@@ -1,0 +1,91 @@
+{
+  "verification": "live",
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "time_frame_type": "[REDACTED]",
+    "summary": [
+      {
+        "value": {
+          "total": 90,
+          "variation": -30
+        },
+        "type": "views"
+      },
+      {
+        "value": {
+          "total": 2,
+          "variation": -60
+        },
+        "type": "chats"
+      },
+      {
+        "value": {
+          "total": 10,
+          "variation": -38
+        },
+        "type": "favorites"
+      }
+    ],
+    "items": [
+      {
+        "title": "[REDACTED]",
+        "image_url": "[REDACTED]",
+        "created_at": "[REDACTED]",
+        "views": {
+          "total": 22,
+          "variation": 10
+        },
+        "chats": {
+          "total": 0,
+          "variation": 0
+        },
+        "favorites": {
+          "total": 1,
+          "variation": 1
+        }
+      },
+      {
+        "title": "[REDACTED]",
+        "image_url": "[REDACTED]",
+        "created_at": "[REDACTED]",
+        "views": {
+          "total": 83,
+          "variation": 17
+        },
+        "chats": {
+          "total": 5,
+          "variation": 1
+        },
+        "favorites": {
+          "total": 12,
+          "variation": 2
+        }
+      },
+      {
+        "title": "[REDACTED]",
+        "image_url": "[REDACTED]",
+        "created_at": "[REDACTED]",
+        "views": {
+          "total": 127,
+          "variation": 26
+        },
+        "chats": {
+          "total": 1,
+          "variation": 0
+        },
+        "favorites": {
+          "total": 9,
+          "variation": 1
+        }
+      }
+    ],
+    "last_updated_at": "[REDACTED]"
+  },
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/statistics/user"
+  },
+  "source": "chunk-I2CB6IR2.js:3:1299"
+}

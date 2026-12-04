@@ -1,0 +1,15 @@
+{
+  "verification": "live",
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "phone_number": "[REDACTED]",
+    "origin": "[REDACTED]"
+  },
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/payments/bizum-phones"
+  },
+  "source": "chunk-AU562XJH.js:3:1105"
+}

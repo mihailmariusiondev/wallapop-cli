@@ -1,0 +1,16 @@
+{
+  "verification": "negative answer",
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/pros-statistics",
+    "query": {}
+  },
+  "status": 404,
+  "content_type": "application/json",
+  "body": {
+    "message": "[REDACTED]"
+  },
+  "reason": "Live 28 November: HTTP 404 'Statistics not available'. The account is not a Pro seller; the endpoint's own answer.",
+  "source": "chunk-UX6GL5TH.js:3:8358"
+}

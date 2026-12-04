@@ -1,0 +1,246 @@
+"""Task layer (the front door): help, the `api` layer, composites on fixtures, write tasks previewing without sending."""
+import json
+
+import pytest
+
+from test_cli import Resp, cli, fixture_body, run  # noqa: F401  (cli is a fixture)
+
+EDIT_VIEW = {"id": "it1", "taxonomy": [{"id": "100"}, {"id": "12485"}], "location": {"latitude": 40.4, "longitude": -3.7},
+             "shipping": {"user_allows_shipping": True, "cost_configuration_id": "cc1"}, "type_attributes": {"up_to_kg": {"value": 2}},
+             "images": [{"id": "p1"}, {"id": "p2"}]}
+FORM = {"components": [{"id": "photos", "type": "custom", "data": {"type": "photo", "photos": []}},
+                       {"id": "title", "type": "text_input", "data": {"value": "Old title"}},
+                       {"id": "description", "type": "text_area", "data": {"value": "Old text"}},
+                       {"id": "condition", "type": "dropdown", "data": {"value": [{"id": "good", "title": "Good"}], "is_multiple": False}},
+                       {"id": "price_amount", "type": "text_input", "data": {"value": "50"}}]}
+
+
+def routes(cli, table):
+    """Answer by URL substring; anything else is an empty 200."""
+    cli.reply = lambda method, url: next((Resp(200, body) for key, body in table.items() if key in url), Resp())
+
+
+def test_top_help_lists_only_tasks(cli, capsys):
+    text = cli.p.format_help()
+    for name in ("inbox", "reply CONVERSATION_ID", "listing edit", "seller USER_ID", "wallapop api --help"):
+        assert name in text
+    for advanced in ("bizum-phone-add", "user-items-sold", "payment-intent-confirm", "bff-delivery"):
+        assert advanced not in text
+    sub = next(a for a in cli.p._actions if a.__class__.__name__ == "_SubParsersAction")
+    for _, rows in cli.TASK_GROUPS:  # every advertised command exists
+        for usage, _ in rows:
+            words = usage.split()
+            for name in words[0].split("|"):
+                assert name in sub.choices, usage
+            if words[0] == "listing":
+                verbs = next(a for a in sub.choices["listing"]._actions if a.__class__.__name__ == "_SubParsersAction").choices
+                assert set(words[1].split("|")) <= set(verbs), usage
+
+
+def test_api_layer_lists_and_runs_endpoint_commands(cli, capsys, monkeypatch):
+    code, env = run(cli, capsys, monkeypatch, "--json", "api", "--help")
+    assert code == 0 and "bizum-phone-add" in env["data"] and "inbox" not in env["data"] and len(env["data"]) > 300
+    for name in ("payments-c2b-stripe-customer-session-key", "payments-cards-tokenizer-information"):
+        assert name not in env["data"]
+        for argv in ((name,), ("api", name)):
+            removed_code, removed = run(cli, capsys, monkeypatch, "--json", *argv, "--help")
+            assert (removed_code, removed["outcome"]) == (2, "usage")
+    assert cli.calls == []
+    code, env = run(cli, capsys, monkeypatch, "--json", "api", "reserve", "it1", "--clear")
+    old = env["data"]["requests"]
+    code2, env = run(cli, capsys, monkeypatch, "--json", "listing", "unreserve", "it1")
+    assert code == code2 == 0 and env["data"]["requests"][-1] == old[-1] and cli.calls == []  # PREVIEWS accumulates within one loaded module
+
+
+@pytest.mark.parametrize("verb,method,path", [("reserve", "PUT", "/it1/reserve"), ("unreserve", "PUT", "/it1/reserve"), ("sold", "PUT", "/it1/sold"),
+                                              ("pause", "PUT", "/it1/inactivate"), ("resume", "PUT", "/it1/activate"), ("renew", "PUT", "/it1/reactivate"), ("delete", "DELETE", "/it1")])
+def test_listing_state_verbs_preview(cli, capsys, monkeypatch, verb, method, path):
+    code, env = run(cli, capsys, monkeypatch, "--json", "listing", verb, "it1")
+    req = env["data"]["requests"]
+    assert (code, env["outcome"]) == (0, "preview") and len(req) == 1 and req[0]["method"] == method and req[0]["url"].endswith("/api/v3/items" + path)
+    assert cli.calls == []
+
+
+@pytest.mark.parametrize("verb,action", [("pause", "inactivate"), ("resume", "activate")])
+@pytest.mark.parametrize("featured", [False, True])
+def test_listing_pause_checks_pro_and_resume_uses_native_put(cli, capsys, monkeypatch, verb, action, featured):
+    request = cli.call
+    payloads = []
+
+    def record(session, method, path, **kwargs):
+        if method == "PUT":
+            payloads.append(kwargs["json"])
+        return request(session, method, path, **kwargs)
+
+    monkeypatch.setattr(cli, "call", record)
+    cli.reply = lambda *_: Resp(200, {"id": "example", "featured": featured})
+    code, env = run(cli, capsys, monkeypatch, "--json", "listing", verb, "it1", "--confirm")
+    expected = [("GET", cli.API + "/api/v3/users/me")] if verb == "pause" else []
+    if featured or verb == "resume":
+        assert (code, env["outcome"]) == (0, "ok")
+        expected.append(("PUT", cli.API + "/api/v3/items/it1/" + action))
+        assert payloads == [{}]
+    else:
+        assert (code, env["outcome"]) == (4, "not_available")
+        assert "not available for this account" in env["error"]["message"]
+        assert not env["error"]["write_happened"] and not env["error"]["retryable"]
+        assert not payloads
+    assert cli.calls == expected
+
+
+def test_listing_resume_forbidden_keeps_clear_error_and_cooldown(cli, capsys, monkeypatch):
+    cli.reply = lambda *_: Resp(403)
+    code, env = run(cli, capsys, monkeypatch, "--json", "listing", "resume", "it1", "--confirm")
+    assert (code, env["outcome"]) == (5, "halted")
+    assert env["error"]["http"] == 403 and not env["error"]["write_happened"]
+    assert "not available for this account" in env["error"]["message"]
+    assert cli.halt_until() > cli.time.time()
+    assert cli.calls == [("PUT", cli.API + "/api/v3/items/it1/activate")]
+
+
+def test_listing_photo_and_create_preview(cli, capsys, monkeypatch, tmp_path):
+    photo = tmp_path / "a.jpg"; photo.write_bytes(b"x")
+    for argv in (["photo-add", "it1", str(photo), "--order", "1"], ["photo-delete", "it1", "p1"], ["create", str(photo), "--data", '{"attributes": {"title": "x"}}']):
+        code, env = run(cli, capsys, monkeypatch, "--json", "listing", *argv)
+        assert (code, env["outcome"]) == (0, "preview"), argv
+    assert cli.calls == []
+
+
+def test_listing_edit_previews_offline(cli, capsys, monkeypatch):
+    code, env = run(cli, capsys, monkeypatch, "--json", "listing", "edit", "it1", "--price", "45")
+    assert (code, env["outcome"]) == (0, "preview") and cli.calls == []
+    req = env["data"]["requests"][0]
+    assert req["method"] == "PUT" and req["url"].endswith("/api/v3/items/it1")
+    assert req["body"] == {"attributes": {"price_amount": 45.0}} and env["data"]["deferred"]
+    assert run(cli, capsys, monkeypatch, "--json", "listing", "edit", "it1")[0] == 2
+    assert cli.calls == []
+
+
+def test_listing_edit_builds_full_update_before_sending(cli, capsys, monkeypatch):
+    routes(cli, {"/edit": EDIT_VIEW, "/upload/components": FORM})
+    requests = []
+    call = cli.call
+
+    def capture(session, method, path, **kwargs):
+        if method == "PUT":
+            requests.append(kwargs["json"])
+            return {"id": "it1"}
+        return call(session, method, path, **kwargs)
+
+    monkeypatch.setattr(cli, "call", capture)
+    args = cli.p.parse_args(["listing", "edit", "it1", "--price", "45"])
+    cli.CONFIRM = True
+    cli.listing_edit(cli.LazySession(), args)
+    assert [method for method, _ in cli.calls] == ["GET", "POST"]
+    body, = requests
+    assert body["attributes"] == {"title": "Old title", "description": "Old text", "condition": "good", "price_amount": 45.0}
+    assert body["category_leaf_id"] == "12485" and body["pictures"] == [{"id": "p1", "order": 0}, {"id": "p2", "order": 1}]
+    assert body["delivery"] == {"allowed_by_user": True, "cost_configuration_id": "cc1", "max_weight_kg": 2}
+    assert body["location"]["approximated"] is False
+    routes(cli, {"/edit": EDIT_VIEW, "/upload/components": {"components": FORM["components"][:2]}})
+    with pytest.raises(cli.CliError, match="price_amount"):
+        cli.listing_edit(cli.LazySession(), args)
+    assert requests == [body]
+
+
+def test_reply_previews_offline_in_both_forms(cli, capsys, monkeypatch):
+    code, env = run(cli, capsys, monkeypatch, "--json", "reply", "conv-1", "hola, sigue disponible?")
+    assert (code, env["outcome"]) == (0, "preview") and cli.calls == []
+    req = env["data"]["requests"][0]
+    assert "/%7Bchannel%7D/" in req["url"] and "hola" in req["url"] and env["data"]["deferred"]
+    code, env = run(cli, capsys, monkeypatch, "--json", "reply", "conv-1", "chan-1", "me-1", "them", "hola")
+    assert (code, env["outcome"]) == (0, "preview") and cli.calls == []
+    assert "/chan-1/" in env["data"]["requests"][-1]["url"] and "deferred" not in env["data"]
+    assert run(cli, capsys, monkeypatch, "--json", "reply", "conv-1", "hola", "que")[0] == 2
+
+
+def test_reply_resolves_participants_at_execution(cli):
+    routes(cli, {"/conversation/": {**fixture_body(cli, "chat.json"), "channel": "chan-1", "with_user": {"hash": "them", "name": "Example"}}, "/users/me": {"id": "me-1"}})
+    args = cli.p.parse_args(["reply", "conv-1", "hola"])
+    cli.CONFIRM = True
+    cli.reply_args(cli.LazySession(), args)
+    assert (args.channel, args.to_user, args.from_user) == ("chan-1", "them", "me-1")
+    assert [method for method, _ in cli.calls] == ["GET", "GET"]
+
+
+def test_inbox_composes_chats_and_unread(cli, capsys, monkeypatch):
+    chats = fixture_body(cli, "chats.json")
+    routes(cli, {"/bff/messaging/inbox": chats, "/messages/unread": {"unread_counter": 3}})
+    code, env = run(cli, capsys, monkeypatch, "--json", "inbox")
+    assert code == 0 and env["data"]["unread"] == 3 and len(env["data"]["chats"]) == len(chats["conversations"])
+    assert set(env["data"]["chats"][0]) == {"id", "with", "with_id", "item", "unread", "last_at", "last_from", "last_type", "last", "role"}
+    code, env = run(cli, capsys, monkeypatch, "--json", "inbox", "--unread")
+    assert all(r["unread"] for r in env["data"]["chats"])
+
+
+def test_chats_chat_unread_layout_unchanged(cli, capsys, monkeypatch):
+    """Scripts that call `chats`, `chat` and `unread` read these exact keys: the layout is a compatibility contract."""
+    routes(cli, {"/bff/messaging/inbox": fixture_body(cli, "chats.json"), "/messages/unread": {"unread_counter": 2}, "/conversation/": fixture_body(cli, "chat.json")})
+    code, env = run(cli, capsys, monkeypatch, "--json", "chats", "-n", "30")
+    assert code == 0 and isinstance(env["data"], list) and "role" not in env["data"][0]
+    code, env = run(cli, capsys, monkeypatch, "--json", "unread")
+    assert env["data"] == {"unread_counter": 2}
+    code, env = run(cli, capsys, monkeypatch, "--json", "chat", "c1", "-n", "5")
+    assert set(env["data"]) == {"with", "with_id", "item", "item_id", "channel", "messages"}
+
+
+def test_seller_and_listing_show_compose_reads(cli, capsys, monkeypatch):
+    routes(cli, {"/reviews/summary": {"stars": 5}, "/counters": {"views": 4}, "/u1/items": {"data": [{"id": "a", "title": "t", "price": {"amount": 3}}]}, "/users/u1": {"id": "u1"}, "/api/v3/items/it1": {**fixture_body(cli, "item.json"), "id": "it1"}})
+    code, env = run(cli, capsys, monkeypatch, "--json", "seller", "u1")
+    assert code == 0 and env["data"]["user"] == {"id": "u1"} and env["data"]["reviews"] == {"stars": 5} and env["data"]["items"][0]["id"] == "a"
+    code, env = run(cli, capsys, monkeypatch, "--json", "listing", "show", "it1")
+    assert code == 0 and env["data"]["counters"] == {"views": 4} and env["data"]["item"]["id"] == "it1"
+    assert {m for m, _ in cli.calls} == {"GET"}
+
+
+def test_listings_sold_and_deliveries_buyer_paths(cli, capsys, monkeypatch):
+    routes(cli, {"/user/items": {"data": []}, "/ongoing/": {"ongoing_deliveries": []}})
+    run(cli, capsys, monkeypatch, "--json", "listings", "--sold")
+    run(cli, capsys, monkeypatch, "--json", "deliveries", "--buyer")
+    run(cli, capsys, monkeypatch, "--json", "deliveries")
+    urls = [u for _, u in cli.calls]
+    assert urls[0].endswith("/api/v3/user/items/sold") and urls[1].endswith("/as_buyer") and urls[2].endswith("/as_seller")
+
+
+def test_listings_and_pending_reviews_return_the_rows_directly(cli, capsys, monkeypatch):
+    routes(cli, {"/user/items/review": {"data": [{"id": "r1"}]}, "/user/items": {"data": [{"id": "a"}]}})
+    assert run(cli, capsys, monkeypatch, "--json", "listings")[1]["data"] == [{"id": "a"}]
+    assert run(cli, capsys, monkeypatch, "--json", "pending-reviews")[1]["data"] == [{"id": "r1"}]
+
+
+def test_write_tasks_with_confirm_flag_absent_send_nothing(cli, capsys, monkeypatch):
+    for argv in (["favorite", "it1"], ["block", "u1"], ["archive", "c1"], ["saved-search-add", "bicicleta"], ["review-create", "s1", "--stars", "5"]):
+        code, env = run(cli, capsys, monkeypatch, "--json", *argv)
+        assert (code, env["outcome"]) == (0, "preview"), argv
+    assert cli.calls == []
+    assert json.dumps(env)  # envelope serialisable
+
+
+@pytest.mark.parametrize("status,headers", [(429, {"Retry-After": "60"}), (200, {"cf-mitigated": "challenge"})])
+def test_reply_blocked_after_publish_is_write_unverified(cli, capsys, monkeypatch, status, headers):
+    """04/12/2026: PubNub answered the publish with a block-class status, the message landed, and the CLI said halted/write_happened false."""
+    table = {"/conversation/": {**fixture_body(cli, "chat.json"), "channel": "chan-1", "with_user": {"hash": "them", "name": "Example"}},
+             "/users/me": {"id": "me-1"}, "/instant-messaging/token": {"token": "t"}}
+    cli.reply = lambda method, url: Resp(status, headers=headers) if "pndsn.com" in url else next(Resp(200, b) for k, b in table.items() if k in url)
+    code, env = run(cli, capsys, monkeypatch, "--json", "--confirm", "reply", "conv-1", "hola")
+    assert (code, env["outcome"]) == (4, "write_unverified") and env["error"]["write_happened"] is None
+    assert not env["error"]["retryable"] and "read" in env["error"]["next_step"]
+    assert cli.halt_until() > cli.time.time()  # the cool-down is still stored for later commands
+    sent = len(cli.calls); cli.STAGES.clear()  # a new process starts with no sent writes
+    assert run(cli, capsys, monkeypatch, "--json", "--confirm", "reply", "conv-1", "hola")[0] == 5 and len(cli.calls) == sent
+
+
+def test_api_write_answered_429_is_write_unverified(cli, capsys, monkeypatch):
+    cli.reply = lambda *_: Resp(429, headers={"Retry-After": "60"})
+    code, env = run(cli, capsys, monkeypatch, "--json", "--confirm", "listing", "sold", "it1")
+    assert (code, env["outcome"], env["error"]["write_happened"]) == (4, "write_unverified", None) and cli.halt_until() > cli.time.time()
+
+
+def test_reply_publish_403_is_write_unverified_without_cooldown(cli, capsys, monkeypatch):
+    """04/12/2026: PubNub answered 403 (no Retry-After: the 60 s default halt), the message landed. The web app counts that 403 as sent."""
+    table = {"/conversation/": {**fixture_body(cli, "chat.json"), "channel": "chan-1", "with_user": {"hash": "them", "name": "Example"}},
+             "/users/me": {"id": "me-1"}, "/instant-messaging/token": {"token": "t"}}
+    cli.reply = lambda method, url: Resp(403) if "pndsn.com" in url else next(Resp(200, b) for k, b in table.items() if k in url)
+    code, env = run(cli, capsys, monkeypatch, "--json", "--confirm", "reply", "conv-1", "hola")
+    assert (code, env["outcome"], env["error"]["write_happened"], env["error"]["http"]) == (4, "write_unverified", None, 403)
+    assert cli.halt_until() == 0  # no cool-down: the next reply in a batch is not halted

@@ -1,0 +1,15 @@
+{
+  "verification": "live",
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/bff/delivery/deliveries/ongoing/as_buyer",
+    "query": {}
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "ongoing_deliveries": []
+  },
+  "source": "chunk-LSMWXZRP.js:5:524"
+}

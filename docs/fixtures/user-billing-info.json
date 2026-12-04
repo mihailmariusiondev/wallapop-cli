@@ -1,0 +1,18 @@
+{
+  "verification": "live",
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "invoicing_email": {
+      "enabled": false
+    },
+    "invoicing_enabled": false,
+    "invoicing_generation_enabled": true
+  },
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/user/billing-info"
+  },
+  "source": "chunk-U3EPJL5F.js:14:206"
+}

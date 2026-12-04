@@ -1,0 +1,14 @@
+{
+  "verification": "live",
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "requests": []
+  },
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/sales/ongoing"
+  },
+  "source": "endpoints.txt:99 (static scan line)"
+}

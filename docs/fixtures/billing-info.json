@@ -1,0 +1,19 @@
+{
+  "verification": "negative answer",
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/payments/billing-info/me",
+    "query": {}
+  },
+  "status": 404,
+  "content_type": "application/json",
+  "body": [
+    {
+      "error_code": "[REDACTED]",
+      "message": "[REDACTED]"
+    }
+  ],
+  "reason": "HTTP 404 is the endpoint's answer for an account without invoicing data. The web's checkout and billing form treat any error of this GET as 'billing info missing' and show the empty form (read from the bundle, not re-run).",
+  "source": "chunk-HV3YOAIC.js:3:9914"
+}

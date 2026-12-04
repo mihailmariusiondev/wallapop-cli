@@ -1,0 +1,14 @@
+{
+  "verification": "live",
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "data": []
+  },
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/user/items/review"
+  },
+  "source": "chunk-L7UV5TLD.js:3:670"
+}

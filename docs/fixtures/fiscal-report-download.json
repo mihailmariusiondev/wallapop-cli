@@ -1,0 +1,10 @@
+{
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/fiscal/data/report/{}"
+  },
+  "verification": "blocked read",
+  "reason": "The available fiscal report list contained no downloadable reports.",
+  "source": "chunk-SBU4UGN7.js:10:303"
+}

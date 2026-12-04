@@ -1,0 +1,17 @@
+{
+  "verification": "live",
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "id": "[REDACTED]",
+    "iban": "[REDACTED]",
+    "owner_name": "[REDACTED]",
+    "owner_last_name": "[REDACTED]"
+  },
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/payments/bank_accounts/main/short"
+  },
+  "source": "chunk-GVAEPXTH.js:3:5168"
+}

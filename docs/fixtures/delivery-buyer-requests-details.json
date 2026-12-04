@@ -1,0 +1,25 @@
+{
+  "verification": "blocked read",
+  "status": 404,
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/delivery/buyer/requests/details",
+    "query": {
+      "item_id": "[REDACTED]"
+    }
+  },
+  "content_type": "application/json",
+  "body": [
+    {
+      "error_code": "[REDACTED]",
+      "message": "[REDACTED]"
+    }
+  ],
+  "source": "chunk-BHS43VA6.js:3:1695",
+  "observed_statuses": [
+    404,
+    500
+  ],
+  "reason": "The web calls this while loading a checkout. The account returned no active purchases or sales. Known historical item IDs returned 404 and one historical bundle returned 500."
+}

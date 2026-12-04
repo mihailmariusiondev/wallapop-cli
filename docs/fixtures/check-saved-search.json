@@ -1,0 +1,17 @@
+{
+  "verification": "blocked read",
+  "request": {
+    "method": "HEAD",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/searchalerts/savedsearch/exists",
+    "query": {
+      "keywords": "[REDACTED]",
+      "order_by": "newest"
+    }
+  },
+  "status": 404,
+  "content_type": "application/json",
+  "body": null,
+  "reason": "The authenticated existence check returned 404. The saved-search collection was empty.",
+  "source": "chunk-HJEAWXOK.js:3:1194"
+}

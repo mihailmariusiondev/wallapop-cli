@@ -1,0 +1,108 @@
+{
+  "verification": "live",
+  "status": 200,
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/subscriptions/products/{}/benefits"
+  },
+  "content_type": "application/json",
+  "body": {
+    "benefits_screen": {
+      "title": "[REDACTED]",
+      "cards": [
+        {
+          "icon": "[REDACTED]",
+          "title": "[REDACTED]",
+          "description": "[REDACTED]",
+          "tracking": {
+            "name": "[REDACTED]"
+          },
+          "help_topic_id": "[REDACTED]",
+          "perk_summary_id": "[REDACTED]"
+        },
+        {
+          "icon": "[REDACTED]",
+          "title": "[REDACTED]",
+          "description": "[REDACTED]",
+          "tracking": {
+            "name": "[REDACTED]"
+          },
+          "help_topic_id": "[REDACTED]",
+          "perk_summary_id": "[REDACTED]"
+        },
+        {
+          "icon": "[REDACTED]",
+          "title": "[REDACTED]",
+          "description": "[REDACTED]",
+          "tracking": {
+            "name": "[REDACTED]"
+          },
+          "help_topic_id": "[REDACTED]",
+          "perk_summary_id": "[REDACTED]"
+        },
+        {
+          "icon": "[REDACTED]",
+          "title": "[REDACTED]",
+          "description": "[REDACTED]",
+          "tracking": {
+            "name": "[REDACTED]"
+          },
+          "help_topic_id": "[REDACTED]",
+          "perk_summary_id": "[REDACTED]"
+        },
+        {
+          "icon": "[REDACTED]",
+          "title": "[REDACTED]",
+          "description": "[REDACTED]",
+          "tracking": {
+            "name": "[REDACTED]"
+          },
+          "help_topic_id": "[REDACTED]",
+          "perk_summary_id": "[REDACTED]"
+        },
+        {
+          "icon": "[REDACTED]",
+          "title": "[REDACTED]",
+          "description": "[REDACTED]",
+          "tracking": {
+            "name": "[REDACTED]"
+          },
+          "help_topic_id": "[REDACTED]",
+          "perk_summary_id": "[REDACTED]"
+        },
+        {
+          "icon": "[REDACTED]",
+          "title": "[REDACTED]",
+          "description": "[REDACTED]",
+          "tracking": {
+            "name": "[REDACTED]"
+          },
+          "help_topic_id": "[REDACTED]",
+          "perk_summary_id": "[REDACTED]"
+        },
+        {
+          "icon": "[REDACTED]",
+          "title": "[REDACTED]",
+          "description": "[REDACTED]",
+          "tracking": {
+            "name": "[REDACTED]"
+          },
+          "help_topic_id": "[REDACTED]",
+          "perk_summary_id": "[REDACTED]"
+        },
+        {
+          "icon": "[REDACTED]",
+          "title": "[REDACTED]",
+          "description": "[REDACTED]",
+          "tracking": {
+            "name": "[REDACTED]"
+          },
+          "help_topic_id": "[REDACTED]",
+          "perk_summary_id": "[REDACTED]"
+        }
+      ]
+    }
+  },
+  "source": "chunk-U3EPJL5F.js:3:4848"
+}

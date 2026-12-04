@@ -1,0 +1,18 @@
+{
+  "verification": "blocked read",
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/web/items/{}/available-reactivation-products",
+    "query": {}
+  },
+  "status": 404,
+  "content_type": "application/json",
+  "body": {
+    "code": 404,
+    "message": "[REDACTED]",
+    "type": 1
+  },
+  "reason": "All 15 surfaced listing states were allowed. The account supplied no expired listing eligible for reactivation.",
+  "source": "chunk-ZUZSSCSE.js:3:7732"
+}

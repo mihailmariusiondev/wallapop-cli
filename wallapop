@@ -1,0 +1,1554 @@
+#!/usr/bin/env -S uv run --quiet --script
+# /// script
+# requires-python = ">=3.11"
+# dependencies = ["requests==2.34.2", "yt-dlp==2026.11.23"]
+# ///
+"""Wallapop client for agents: the web app's own API (logged-in session, no browser). Run `wallapop COMMAND --help`; coverage table in COVERAGE.md in the repository."""
+import argparse, base64, fcntl, io, json, mimetypes, os, random, re, sys, time, urllib.parse, uuid, warnings
+from contextlib import ExitStack, contextmanager, nullcontext, redirect_stdout
+from datetime import datetime
+from email.utils import parsedate_to_datetime
+from functools import cache
+from http.cookiejar import MozillaCookieJar
+import requests
+
+CONFIG_FILE = os.path.join(os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser("~/.config"), "wallapop-cli/config")
+
+
+def read_config():
+    """Optional KEY=VALUE file with non-secret settings; the environment always wins over it."""
+    values = {}
+    try:
+        with open(CONFIG_FILE, encoding="utf-8") as f:
+            for line in f:
+                key, sep, value = line.strip().partition("=")
+                if sep and not key.startswith("#"):
+                    values[key.strip()] = value.strip().strip("\"'")
+    except OSError:
+        pass
+    return values
+
+
+CONFIG = read_config()
+
+
+def setting(key, default=""):
+    return os.environ.get(key) or CONFIG.get(key) or default
+
+
+VERSION = "2.1.0"
+PROFILE = os.path.expanduser(setting("WALLAPOP_CHROME_PROFILE", "~/.config/google-chrome"))  # Chrome user-data dir holding the logged-in session
+COOKIE_FILE = os.path.expanduser(setting("WALLAPOP_COOKIE_FILE"))  # Netscape export, optional, 0600; used instead of Chrome when set
+UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36"
+API = "https://api.wallapop.com"
+WEB = "https://es.wallapop.com"
+VERSION_URL = "https://web-static.wallapop.com/version.json"  # the web app polls it (`${cdnUrl}version.json`); X-AppVersion = version without dots
+FLOW_GET = re.compile(r"^/(?:api/auth/go-to-signout|api/v3/ai-pg/chatbot)$|/(?:payment/start|start_3ds|start_user_interaction|setup_intent_secret|zendesk/auth)(?:/|$)")
+UPLOAD_V2 = {"Accept": "application/vnd.upload-v2+json"}  # header the web sends on item create/update
+PUBNUB = {"pub": "pub-c-255dc549-86f5-4abd-8b9e-921d5a02fde7", "sub": "sub-c-89405e27-d4df-4d87-aca1-d6e9118f0a0d"}  # public keys shipped in the web bundle to every browser, not secrets  trufflehog:ignore
+MAX_CHARS = 300  # the web chat box cuts here
+STATE = os.path.expanduser(setting("WALLAPOP_STATE_DIR", "~/.local/state/wallapop-cli"))  # shared request clock + 429/403 cool-down
+MIN_REQUEST_GAP = 1
+try:
+    MIN_REQUEST_GAP = max(1, min(60, int(setting("WALLAPOP_MIN_REQUEST_GAP", "1"))))
+except ValueError:
+    pass
+SESSION_COOKIE = "__Secure-next-auth.session-token"
+SCHEMA = 2  # family envelope; 1 had error.code = the exit code (a number)
+BROWSER_CMD = setting("WALLAPOP_BROWSER_CMD")  # optional command that starts that Chrome, shown in the login hint
+LOGIN_STEP = "log in to es.wallapop.com in the Chrome profile at WALLAPOP_CHROME_PROFILE" + (f" (start it with `{BROWSER_CMD}`)" if BROWSER_CMD else "")
+CONFIRM = False  # fail closed: every non-GET previews offline unless --confirm (and no --dry-run) is given
+JSON = False
+STRICT_DRIFT = False
+COMMAND = ""
+DRIFT_WARNINGS = []
+PREVIEWS = []  # requests a preview printed, reported by done()
+STAGES = []  # one entry per write request sent: {"request", "landed": True | False (4xx, nothing changed) | None (unknown)}
+EXITS = {0: "ok or offline preview", 1: "local failure (bad local input, unexpected response shape)", 2: "usage", 3: "authentication: no session or an expired one",
+         4: "upstream unavailable or rejected, or a write that may have landed (write_unverified: read it back, never retry)", 5: "blocked: HTTP 403/429 or browser challenge; cool-down stored, every later command halts"}
+
+
+class CliError(Exception):
+    """Exit codes: see EXITS (family table, 28/11/2026)."""
+    def __init__(self, msg, code=1, http=None, hint=None, outcome=None):
+        super().__init__(msg); self.code, self.http, self.hint, self.outcome = code, http, hint, outcome
+
+
+def write_happened():
+    """True if any write landed, None if one may have landed, False if none did. A later rejection never hides an earlier landed write."""
+    states = [x["landed"] for x in STAGES]
+    return True if True in states else None if None in states else False
+
+
+# --- auth -----------------------------------------------------------------------------------------
+
+def cookie_jar():
+    """(source category, Wallapop cookies incl. expired). Order: Netscape export file (WALLAPOP_COOKIE_FILE), then the Chrome profile."""
+    if os.path.exists(COOKIE_FILE):
+        jar = MozillaCookieJar(COOKIE_FILE)
+        with warnings.catch_warnings():
+            warnings.filterwarnings("ignore", message="http.cookiejar bug!", category=UserWarning)
+            jar.load(ignore_discard=True)
+        src = "config"
+    else:
+        from yt_dlp.cookies import extract_cookies_from_browser
+        jar = extract_cookies_from_browser("chrome", PROFILE); src = "chrome-session"
+        for c in jar:
+            if c.expires: c.expires = c.expires // 1_000_000 - 11644473600  # yt-dlp hands over Chrome's raw microseconds since 1601; cookiejar wants Unix seconds
+    return src, [c for c in jar if c.domain.lstrip(".") in ("wallapop.com", "es.wallapop.com")]
+
+
+def cookie_source():
+    """(source category, live cookie dict)."""
+    src, jar = cookie_jar()
+    return src, {c.name: c.value for c in jar if not c.is_expired()}
+
+
+def web_session(source=None):
+    try:
+        _, ck = cookie_source() if source is None else source
+    except Exception:
+        raise CliError("could not read the Wallapop cookie source", 3, hint="check WALLAPOP_COOKIE_FILE or WALLAPOP_CHROME_PROFILE") from None
+    if SESSION_COOKIE not in ck:
+        raise CliError("no Wallapop session cookie", 3, hint=LOGIN_STEP)
+    s = requests.Session(); s.headers["User-Agent"] = UA
+    for k, v in ck.items():
+        if k != "accessToken": s.cookies.set(k, v, domain=".wallapop.com")  # stale bearer would be served back
+    return s, ck
+
+
+def login(source=None):
+    """Federated session exchanges the Chrome session for a short-lived API bearer."""
+    s, ck = web_session(source)
+    app = app_version()
+    with pace():
+        r = s.get(WEB + "/api/auth/federated-session", timeout=20, allow_redirects=False)
+        blocked(r, "federated-session")
+    token = next((c.value for c in s.cookies if c.name == "accessToken"), None)
+    if r.status_code == 401 or (200 <= r.status_code < 300 and not token):
+        raise CliError("session expired", 3, r.status_code, LOGIN_STEP)
+    if not 200 <= r.status_code < 300:
+        raise CliError("Wallapop session endpoint unavailable", 4, r.status_code)
+    s.cookies.clear()
+    s.headers.update({"Authorization": f"Bearer {token}", "X-DeviceID": ck.get("device_id", ""), "X-DeviceOS": "0", "DeviceOS": "0", "X-AppVersion": app["app_version"]})
+    return s
+
+
+def app_version():
+    """Live web version (version.json, unauthenticated, paced). X-AppVersion is it without dots (8.3288.0 -> 832880), as the web bundle builds it. Recorded for doctor/drift."""
+    with pace():
+        try: r = requests.get(VERSION_URL, headers={"User-Agent": UA}, timeout=20, allow_redirects=False)
+        except requests.RequestException as e: raise CliError(f"version.json: network error ({type(e).__name__})", 4) from None
+        blocked(r, "version.json")
+    try: v = r.json(); version, app_id = str(v["version"]), v.get("appId")
+    except (ValueError, KeyError, TypeError): raise CliError(f"version.json: HTTP {r.status_code}, no version", 4, r.status_code) from None
+    seen = {"version": version, "app_id": app_id, "app_version": version.replace(".", ""), "seen_at": datetime.now().isoformat(timespec="seconds")}
+    with open(os.path.join(STATE, "version.json"), "w") as f: json.dump(seen, f)
+    return seen
+
+
+# --- http / output --------------------------------------------------------------------------------
+
+def bearer_expiry(session):
+    """Read the expiry timestamp of the bearer returned by Wallapop."""
+    token = session.headers.get("Authorization", "").removeprefix("Bearer ").split(".")
+    if len(token) != 3:
+        return None
+    try:
+        payload = json.loads(base64.urlsafe_b64decode(token[1] + "=" * (-len(token[1]) % 4)))
+        expires = payload.get("exp")
+        return expires if type(expires) is int else None
+    except (ValueError, AttributeError):
+        return None
+
+
+class LazySession:
+    """Logs in on the first real request, so previews and offline commands never touch the network."""
+    s = None
+    expires = None
+
+    def session(self):
+        if self.s is None or (self.expires is not None and self.expires <= time.time() + MIN_REQUEST_GAP + 20):
+            self.s = login()
+            self.expires = bearer_expiry(self.s)
+        return self.s
+
+    def request(self, *a, **k):
+        return self.session().request(*a, **k)
+
+
+def halt_until():
+    try: return float(open(os.path.join(STATE, "halt")).read())
+    except (OSError, ValueError): return 0
+
+
+@contextmanager
+def pace():
+    """Space requests from the end of the preceding call, across processes."""
+    os.makedirs(STATE, exist_ok=True)
+    clock = os.path.join(STATE, "clock")
+    with open(clock, "a") as f:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        if time.time() < (until := halt_until()):
+            raise CliError(f"halted: Wallapop asked to back off for another {int(until - time.time())} s", 5, None, f"wait until {datetime.fromtimestamp(until):%Y-%m-%d %H:%M:%S}; writes are never retried")
+        wait = os.fstat(f.fileno()).st_mtime + random.uniform(MIN_REQUEST_GAP, MIN_REQUEST_GAP + 1) - time.time()
+        if wait > 0:
+            time.sleep(wait)
+        try:
+            yield
+        finally:
+            os.utime(clock)
+
+
+def blocked(r, what):
+    """403, 429 or a Cloudflare challenge (any status): store the cool-down and halt. Call it inside `with pace()`."""
+    if r.status_code in (403, 429) or r.headers.get("cf-mitigated") == "challenge": halt(r, what)
+
+
+def halt(r, what):
+    """Keep Retry-After (seconds or HTTP date; else 300 s for 429, 60 s for 403/challenge) as a cool-down for later processes (no 1 h cap). Nothing is retried."""
+    ra = r.headers.get("Retry-After", "")
+    try: secs = float(ra)
+    except ValueError:
+        try: secs = parsedate_to_datetime(ra).timestamp() - time.time()
+        except (TypeError, ValueError): secs = 300 if r.status_code == 429 else 60
+    secs = min(max(secs, 1), 30 * 86400)  # only to keep the timestamp representable; the message shows the raw header next to the applied wait
+    with open(os.path.join(STATE, "halt"), "w") as f: f.write(str(time.time() + secs))
+    kind = "browser challenge" if r.headers.get("cf-mitigated") == "challenge" else f"HTTP {r.status_code}"
+    raise CliError(f"{what}: {kind}; halted for {int(secs)} s (Retry-After {ra or 'absent, default used'})", 5, r.status_code,
+                   f"wait until {datetime.fromtimestamp(time.time() + secs):%Y-%m-%d %H:%M:%S}; check wallapop --json doctor")
+
+
+def call(s, method, path, read=False, raw=False, **kw):
+    """One API call. Every non-GET (read=False) only previews offline unless --confirm. Never retried. Non-2xx -> CliError."""
+    write = method not in ("GET", "HEAD") and not read
+    flow = method in ("GET", "HEAD") and FLOW_GET.search(urllib.parse.unquote(path.split("?")[0]))
+    if flow: browser_only()
+    base = WEB if path.startswith("/api/auth/") else API
+    if flow or (write and not CONFIRM):
+        preview(method, base + path, **kw)
+        return None
+    if isinstance(s, LazySession): s = s.session()  # log in before taking the clock: login paces its own requests
+    what = f"{method} {path.split('?')[0]}"
+    with (nullcontext() if isinstance(s, FixtureSession) else pace()):
+        if write: STAGES.append(stage := {"request": what, "landed": None})
+        try:
+            r = s.request(method, base + path, timeout=60, allow_redirects=False, **kw)
+        except requests.RequestException as e:
+            raise CliError(f"{what}: network error ({type(e).__name__})" + ("; the write may have landed" if write else ""), 4)
+        if write and 200 <= r.status_code < 300: stage["landed"] = True
+        elif write and 400 <= r.status_code < 500 and r.status_code not in (408, 429) and r.headers.get("cf-mitigated") != "challenge": stage["landed"] = False  # rejected: nothing changed; a 429 may still have been processed
+        if (write and r.status_code == 403 and r.headers.get("cf-mitigated") != "challenge"
+                and path.startswith("/api/v3/items/") and path.endswith(("/activate", "/inactivate"))):
+            what += ": not available for this account or listing"
+        blocked(r, what)
+    if not 200 <= r.status_code < 300:
+        raise CliError(f"{what}: HTTP {r.status_code} {redact_body(r.text, 200)}", 3 if r.status_code == 401 else 4, r.status_code)
+    schema = None if write else response_schema(method, path)
+    if raw and not schema:
+        return r
+    plain = False
+    try:
+        body = r.json() if r.content else {}
+    except ValueError:
+        if schema and "string" not in schema.get("type", []):
+            raise drift_error(method, "$", "expected JSON") from None
+        body, plain = r.text, True
+    if schema:
+        for field, detail, optional in schema_errors(schema, body):
+            error = drift_error(method, field, detail)
+            if STRICT_DRIFT or not optional:
+                raise error
+            DRIFT_WARNINGS.append(str(error))
+    if raw:
+        return r
+    return {"_text": redact_body(body, 500)} if plain else body
+
+
+@cache
+def response_schemas():
+    with open(os.path.join(DOCS, "response-schemas.json"), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def response_schema(method, path):
+    path = path.partition("?")[0].rstrip("/")
+    schemas = response_schemas()
+    exact = schemas.get(f"{method} {path}")
+    if exact is not None:
+        return exact
+    for key, schema in schemas.items():
+        verb, route = key.split(" ", 1)
+        if verb == method and "{}" in route and re.fullmatch(re.escape(route).replace(r"\{\}", "[^/]+"), path):
+            return schema
+    return None
+
+
+def schema_errors(schema, value, path="$", optional=False):
+    """Validate the subset emitted by build-response-schemas.py."""
+    kind = {dict: "object", list: "array", str: "string", int: "number",
+            float: "number", bool: "boolean", type(None): "null"}.get(type(value))
+    kinds = schema.get("type")
+    if kinds and kind not in kinds:
+        yield path, f"expected {' or '.join(kinds)}, got {kind}", optional
+        return
+    if optional and (value is None or value == "" or value == [] or value == {}):
+        yield path, "optional field is null or empty", True
+        return
+    if isinstance(value, dict):
+        required = schema.get("required", ())
+        for key, child in schema.get("properties", {}).items():
+            field = f"{path}.{key}"
+            child_optional = optional or key not in required
+            if key not in value:
+                yield field, "optional field is missing" if child_optional else "required field is missing", child_optional
+            else:
+                yield from schema_errors(child, value[key], field, child_optional)
+    if isinstance(value, list) and "items" in schema:
+        for index, item in enumerate(value):
+            yield from schema_errors(schema["items"], item, f"{path}[{index}]", optional)
+
+
+def drift_error(method, field, detail):
+    return CliError(f"{COMMAND}: {method} response at {field}: {detail}", 4, outcome="drift",
+                    hint="inspect the Wallapop read and update the response schema from a scrubbed capture before retrying")
+
+
+def preview(method, path, **kw):
+    params = urllib.parse.urlencode(kw.get("params") or {})
+    if params: path += ("&" if "?" in path else "?") + params
+    data = kw.get("json", kw.get("data"))
+    if kw.get("files"):
+        data = dict(data or {})
+        for key, part in kw["files"].items():
+            data[key] = {"filename": part[0], "content_type": part[2]} if part[0] else part[1]
+    payload = json.dumps(redact(data), ensure_ascii=False)
+    headers = kw.get("headers")
+    header_preview = " headers=" + json.dumps(redact(headers), ensure_ascii=False) if headers else ""
+    PREVIEWS.append({"method": method, "url": redact_text(path), "body": redact(data), "headers": redact(headers)})
+    note(f"[preview] {method} {redact_text(path)} {payload}{header_preview}")
+
+
+def get(s, path, **params):
+    return call(s, "GET", path, params=params or None)
+
+
+def fields(value):
+    return value if isinstance(value, dict) else {}
+
+
+def when(ms):
+    return datetime.fromtimestamp(int(ms) / 1000).strftime("%Y-%m-%d %H:%M")
+
+
+def note(msg):
+    print(redact_text(msg), file=sys.stderr if JSON else sys.stdout)
+
+
+SECRET = re.compile(r"password|token|secret|authorization|cookie|card|iban|apikey|api_key|session|^(?:auth|key|device_id)$", re.I)
+JWT = re.compile(r"eyJ[\w-]{8,}\.[\w-]{8,}\.[\w-]*|(?i:Bearer)\s+(?!\[REDACTED)[\w.~+/=-]{16,}")
+HEADER = re.compile(r"authorization|cookie", re.I)  # header values are the WHOLE line: `Basic <t>`, `a=1; b=2; Path=/`
+KEYED = re.compile(r"""(?i)(?<![\w-])(?:\\*["'])?(?:[\w-]*(?:password|token|secret|authorization|cookie|card|iban|apikey|api_key|session)[\w-]*|auth|key|device_id)(?:\\*["'])?\s*[:=]\s*(?:Bearer\s+)?""")
+
+
+def _span(s, i, line=False):
+    """End index of the value starting at s[i]: a balanced JSON/repr array or object, a quoted string, or a bare word (line=True: the rest of the line, for header values with spaces and `;`). Unterminated -> end of text."""
+    if i >= len(s): return i
+    if s[i] in "[{":
+        depth, q, j = 0, None, i
+        while j < len(s):
+            c = s[j]
+            if q:
+                if c == "\\": j += 1
+                elif c == q: q = None
+            elif c in "\"'": q = c
+            elif c in "[{": depth += 1
+            elif c in "]}":
+                depth -= 1
+                if depth == 0: return j + 1
+            j += 1
+        return len(s)
+    m = re.match(r"""\\*(["'])(?:\\.|(?!\1).)*(?:\1|$)""", s[i:], re.S)
+    if m: return i + m.end()
+    return i + len(re.match(r"[^\r\n]*" if line else r"""[^\s"'&,}\]]*""", s[i:]).group())
+
+
+def redact_text(s):
+    """Mask secrets inside free text (URLs with a query, error bodies, previews): the WHOLE value (string, array or object, any length) after a sensitive `key=` / `"key":`, plus bare JWTs."""
+    s = str(s); o = []; pos = 0
+    for m in KEYED.finditer(s):
+        if m.start() < pos: continue
+        o.append(s[pos:m.end()] + "[REDACTED]"); pos = _span(s, m.end(), bool(HEADER.search(m.group())))  # shortcut: a bare Authorization/Cookie value eats the rest of the line, so a `?cookie=x&page=2` loses `&page=2`; safe over informative
+    return JWT.sub("[REDACTED]", "".join(o) + s[pos:])
+
+
+def redact_body(text, limit=None):
+    """Redact an HTTP body: parse JSON and redact by structure first, else by text; truncate only AFTER redacting."""
+    try: text = json.dumps(redact(json.loads(text)), ensure_ascii=False)
+    except (ValueError, TypeError): text = redact_text(text)
+    return text[:limit] if limit else text
+
+
+def redact(value):
+    """Redact credential/payment/session fields recursively in everything the CLI prints, without changing the request that is sent."""
+    if isinstance(value, dict): return {k: "[REDACTED]" if SECRET.search(str(k)) else redact(v) for k, v in value.items()}
+    if isinstance(value, list): return [redact(v) for v in value]
+    if isinstance(value, str): return redact_text(value)
+    return value
+
+
+def emit(**body):
+    print(json.dumps({"schema_version": SCHEMA, "ok": True, "outcome": "ok", "exit_code": 0, "data": None, "error": None, **body}, ensure_ascii=False, indent=1))
+
+
+def out(data, lines=None, **extra):
+    """--json: {"schema_version":2,"ok":true,"outcome":"ok","exit_code":0,"data":...,"next_cursor":..} ; text mode: the human lines."""
+    if data is None and PREVIEWS: return done("")  # a flow GET that only previewed
+    data = redact(data)
+    if not JSON:
+        for warning in DRIFT_WARNINGS:
+            print(redact_text(warning), file=sys.stderr)
+    if JSON: emit(ok=True, outcome="ok", exit_code=0, data=data, **extra, **({"warnings": DRIFT_WARNINGS} if DRIFT_WARNINGS else {}))
+    else: print("\n".join(redact_text(l) for l in lines) if lines is not None else json.dumps(data, ensure_ascii=False, indent=1))
+
+
+def done(msg, *, deferred=None, **data):
+    """Result of a write. A preview reports the requests it printed and how to execute them."""
+    if not CONFIRM:
+        if JSON:
+            info = {"requests": PREVIEWS, "next_step": "add --confirm to execute"}
+            if deferred: info["deferred"] = deferred
+            emit(ok=True, outcome="preview", exit_code=0, dry_run=True, data=info)
+        else:
+            if deferred: print(deferred)
+            print("preview only, nothing was sent: add --confirm to execute")
+        return
+    out({"message": msg, **data}, [msg])
+
+
+def browser_only():
+    """Browser-navigation GETs (payment/3-D Secure start, sign-out, chatbot, support SSO): the CLI cannot complete them, so they only preview."""
+    if CONFIRM: raise CliError("this is a browser-navigation URL the CLI cannot complete; it only previews (run without --confirm)", 2)
+
+
+def query_pairs(items):
+    """Keep repeated query keys in order as sent by the web client."""
+    pairs = []
+    for item in items:
+        k, sep, v = item.partition("=")
+        if not k or not sep: raise CliError("expected KEY=VALUE with a non-empty key", 2)
+        pairs.append((k, v))
+    return pairs
+
+
+def kv(items):
+    return dict(query_pairs(items))
+
+
+def page_rows(s, path, want, cursor=None, key="since", **params):
+    """Follow the server's own cursor until at least `want` rows are collected. Whole pages only, so no row is dropped between continuations; returns (rows, next_cursor)."""
+    rows, seen = [], set()
+    while True:
+        if cursor in seen: raise CliError("pagination cursor repeated", 4)
+        seen.add(cursor)
+        q = {**params, **({key: cursor} if cursor else {})}
+        r = call(s, "GET", path, raw=True, params=q or None)
+        body = r.json()
+        page = body["data"] if isinstance(body, dict) else body
+        rows.extend(page)
+        cursor = dict(urllib.parse.parse_qsl(r.headers.get("x-nextpage", ""))).get(key)
+        if not page or not cursor or len(rows) >= want: return rows, cursor
+
+
+def selftest(_, args):
+    global JSON, COMMAND, MIN_REQUEST_GAP
+    if args.live:
+        MIN_REQUEST_GAP = max(10, MIN_REQUEST_GAP)
+    report = []
+    commands = [
+        ("doctor", ["doctor"]), ("me", ["me"]), ("wallet", ["wallet"]),
+        ("search", ["search", "lámpara", "-n", "1"]),
+        ("item", ["item", "{item}"]), ("seller", ["seller", "{seller}", "-n", "1"]),
+        ("categories", ["categories"]), ("favorites", ["favorites", "-n", "1"]),
+        ("saved-searches", ["saved-searches"]), ("inbox", ["inbox", "-n", "1"]),
+        ("chat", ["chat", "{chat}", "-n", "1"]), ("unread", ["unread"]),
+        ("listings", ["listings", "-n", "1"]), ("listings --sold", ["listings", "--sold", "-n", "1"]),
+        ("listing show", ["listing", "show", "{listing}"]), ("listing buyers", ["listing", "buyers", "{listing}"]),
+        ("sales-ongoing", ["sales-ongoing"]), ("deliveries", ["deliveries"]),
+        ("deliveries --buyer", ["deliveries", "--buyer"]), ("delivery", ["delivery", "{delivery}"]),
+        ("reviews", ["reviews"]), ("pending-reviews", ["pending-reviews"]), ("drift", ["drift"]),
+    ]
+    discovered = {}
+    session = LazySession() if args.live else FixtureSession()
+    for name, argv in commands:
+        status, reason = "ok", "live read" if args.live else "recorded response"
+        if name in ("doctor", "drift"):
+            reason = "local diagnostics"
+        try:
+            if any(a.startswith("{") and a[1:-1] not in discovered for a in argv):
+                key = next(a[1:-1] for a in argv if a.startswith("{"))
+                status, reason = ("n.a.", discovered[key + "_empty"]) if key + "_empty" in discovered else ("fail", f"{key} discovery did not succeed")
+            else:
+                parsed = p.parse_args(["--json", *(discovered.get(a[1:-1], a) for a in argv)])
+                # Child output is captured to obtain IDs without including any account data in the report.
+                outer_json = JSON
+                COMMAND = name
+                try:
+                    JSON = True
+                    with redirect_stdout(io.StringIO()) as captured:
+                        parsed.fn(session, parsed)
+                finally:
+                    JSON = outer_json
+                    DRIFT_WARNINGS.clear()
+                data = json.loads(captured.getvalue())["data"]
+                if name == "drift" and data["drift"]:
+                    status, reason = "fail", "inventory or fixtures differ; run wallapop --json drift"
+                if name in ("search", "inbox", "listings", "deliveries"):
+                    fields, rows = {
+                        "search": ({"item": "id", "seller": "seller_id"}, data),
+                        "inbox": ({"chat": "id"}, data["chats"] if name == "inbox" else data),
+                        "listings": ({"listing": "id"}, data),
+                        "deliveries": ({"delivery": "request_id"}, data),
+                    }[name]
+                    for key, field in fields.items():
+                        if rows:
+                            discovered[key] = rows[0][field]
+                        else:
+                            discovered[key + "_empty"] = f"{name} returned no matching records"
+        except CliError as e:
+            status, reason = "fail", e.outcome or SLUG.get(e.code, "error")
+            if e.outcome == "drift":
+                reason += ": " + str(e)
+            if e.code == 5:
+                reason += ": " + (e.hint or NEXT_STEP[5])
+        except (KeyError, TypeError, ValueError, requests.RequestException) as e:
+            status, reason = "fail", type(e).__name__
+        report.append({"command": name, "status": status, "reason": reason})
+        if status == "fail" and reason.startswith("halted"):
+            report.extend({"command": other, "status": "fail", "reason": "Wallapop cooldown"} for other, _ in commands[len(report):])
+            break
+    code = int(any(row["status"] == "fail" for row in report))
+    if JSON:
+        emit(ok=not code, outcome="ok" if not code else "local_error", exit_code=code, data=report,
+             error={"code": "local_error", "message": "one or more checks failed", "retryable": False,
+                    "write_happened": False, "next_step": "see the failing row in data"} if code else None)
+    else:
+        print(f"{'Command':<22} {'Status':<6} Reason")
+        for row in report:
+            print(f"{row['command']:<22} {row['status']:<6} {row['reason']}")
+    return code
+
+
+DOCS = os.path.join(os.path.dirname(os.path.realpath(__file__)), "docs")
+
+
+class FixtureSession:
+    """Replay known successful reads through the regular HTTP decoders."""
+    def request(self, method, url, **_):
+        path = urllib.parse.urlsplit(url).path.rstrip("/")
+        for pattern, fixture in recorded_reads().get(method, ()):
+            if pattern.fullmatch(path):
+                response = requests.Response()
+                response.status_code = fixture["status"]
+                body = restore_masked(fixture["body"], response_schema(method, path) or {})
+                response.raw = io.BytesIO(json.dumps(body).encode())
+                return response
+        raise CliError("no successful fixture for this route", 1)
+
+
+def restore_masked(value, schema):
+    if value == "[REDACTED]":
+        replacements = {"number": 0, "boolean": False, "string": "example", "null": None,
+                        "object": {}, "array": []}
+        return replacements.get(next(iter(schema.get("type", [])), ""), value)
+    if isinstance(value, list):
+        return [restore_masked(item, schema.get("items", {})) for item in value]
+    if isinstance(value, dict):
+        return {k: restore_masked(v, schema.get("properties", {}).get(k, {})) for k, v in value.items()}
+    return value
+
+
+@cache
+def recorded_reads():
+    fixtures = {}
+    for name in sorted(os.listdir(os.path.join(DOCS, "fixtures"))):
+        with open(os.path.join(DOCS, "fixtures", name), encoding="utf-8") as f:
+            example = json.load(f)
+        request = example.get("request", {})
+        status = example.get("status") or 0
+        if 200 <= status < 300 and "body" in example and request.get("path"):
+            path = request["path"].split("?")[0].rstrip("/")
+            fixtures.setdefault(request["method"], []).append((path, example))
+    return {method: [(re.compile(re.escape(path).replace(r"\{\}", "[^/]+")), example)
+                     for path, example in sorted(rows, key=lambda row: (row[0].count("{}"), row[0]))]
+            for method, rows in fixtures.items()}
+
+
+# --- account --------------------------------------------------------------------------------------
+
+def doctor(s, args):
+    """Local files only: never calls Wallapop and never tries to log in."""
+    src = "config" if os.path.exists(COOKIE_FILE) else "chrome-session"
+    mark = {"found": False, "expires": None}  # key names avoid the redaction pattern (cookie/session/token)
+    try:
+        for c in cookie_jar()[1]:
+            if c.name == SESSION_COOKIE: mark = {"found": True, "expires": c.expires and datetime.fromtimestamp(c.expires).isoformat(timespec="minutes"), "expired": c.is_expired()}
+        state = "expired" if not mark["found"] or mark["expired"] else "present"  # absent or past expiry: both need a new login; the server's verdict is not checked offline
+        reason = "no Wallapop session cookie in the source" if not mark["found"] else "session cookie is past its expiry" if mark["expired"] else "cookie not expired; Wallapop's verdict needs a live call (`wallapop --json me`)"
+    except Exception as e:
+        state, reason = "unreadable", f"could not read the cookie source ({type(e).__name__})"
+    until = halt_until()
+    try: seen = json.load(open(os.path.join(STATE, "version.json")))
+    except (OSError, ValueError): seen = None
+    cookies_db = next((q for q in (os.path.join(PROFILE, "Default", "Network", "Cookies"), os.path.join(PROFILE, "Default", "Cookies")) if os.path.exists(q)), None)
+    data = {"version": VERSION, "gate": "every non-GET previews offline unless --confirm",
+            "config": {"file": CONFIG_FILE, "exists": os.path.isfile(CONFIG_FILE)}, "auth_source": src if mark["found"] else "none", "credential_names": [SESSION_COOKIE, "WALLAPOP_COOKIE_FILE", "WALLAPOP_CHROME_PROFILE"],
+            "exit_codes": EXITS, "web_version_seen": seen,
+            "source": {"category": src, "export_file": COOKIE_FILE, "export_file_exists": src == "config", "chrome_profile": PROFILE, "chrome_profile_exists": os.path.isdir(PROFILE), "chrome_db": cookies_db},
+            "login": {"state": state, "reason": reason, "marker": mark},
+            "paths": {"state_dir": STATE, "docs": os.path.join(os.path.dirname(os.path.realpath(__file__)), "docs")},
+            "halt": {"active": time.time() < until, "until": datetime.fromtimestamp(until).isoformat(timespec="seconds") if until else None},
+            "generated_actions": len(ACTIONS)}
+    if state != "present": data["next_step"] = LOGIN_STEP
+    if args.live: data["api"] = live_session_check()
+    out(data, [f"{k}: {json.dumps(v, ensure_ascii=False)}" for k, v in data.items()])
+
+
+def live_session_check():
+    """doctor --live: exactly one GET (the website's session endpoint with the Chrome cookies), no redirects, no retry, no API login."""
+    r = call(web_session()[0], "GET", "/api/auth/session", raw=True)  # 401 -> exit 3, 403/429/challenge -> 5, other non-2xx -> 4
+    try: body = r.json()
+    except ValueError: raise CliError("session endpoint answered without JSON", 4, r.status_code) from None
+    if not (isinstance(body, dict) and "user" in body):  # next-auth answers {} when logged out
+        raise CliError("Wallapop does not accept the session cookie", 3, r.status_code, LOGIN_STEP)
+    return {"state": "accepted", "http": r.status_code, "expires": body.get("expires")}
+
+
+def shape(v, depth=3, at=""):
+    """Key paths of a JSON value down to `depth` levels; list items are merged under `[]`."""
+    if depth == 0: return set()
+    if isinstance(v, list): return set().union(*(shape(x, depth, at + "[]") for x in v)) if v else {at + "[]"}
+    if isinstance(v, dict): return set().union(*({at + "." + k} | shape(x, depth - 1, at + "." + k) for k, x in v.items()))
+    return set()
+
+
+def drift(s, args):
+    """Offline: the inventory (docs/inventory.tsv) against this parser (every mapped command exists, every command is mapped) and every fixture
+    it names parses. --live: web version and bundle id (version.json) vs the last one seen, plus the shape of one public read vs its saved
+    fixture (two GETs, no login). A changed site is drift:true, never an upstream error."""
+    if not args.live:
+        docs = os.path.join(os.path.dirname(os.path.realpath(__file__)), "docs")
+        with open(os.path.join(docs, "inventory.tsv"), encoding="utf-8") as f:
+            rows = [r for r in (l.rstrip("\n").split("\t") for l in f) if len(r) > 7 and r[6] == "site"]
+        mapped = {name.split()[0] for r in rows for name in r[4].split(",") if name not in ("", "-")}
+        names = sorted({r[7] for r in rows if r[7].startswith("fixtures/")})
+        if not rows or not names: raise CliError("docs/inventory.tsv has no site rows or fixtures: nothing to check", 1)
+        commands = set(next(a for a in p._actions if isinstance(a, argparse._SubParsersAction)).choices) - LOCAL_COMMANDS
+        bad = []
+        for name in names:
+            try: json.load(open(os.path.join(docs, name), encoding="utf-8"))
+            except (OSError, ValueError): bad.append(name)
+        data = {"live": False, "routes": len(rows), "fixtures": len(names), "unreadable_fixtures": bad,
+                "inventory_commands_missing": sorted(mapped - commands), "commands_not_in_inventory": sorted(commands - mapped)}
+        data["drift"] = bool(bad or data["inventory_commands_missing"] or data["commands_not_in_inventory"])
+        return out(data, [f"{len(rows)} routes, {len(names)} fixtures checked against {len(commands)} commands: " + ("DRIFT, rebuild the inventory (COVERAGE.md)" if data["drift"] else "consistent") + "; `drift --live` compares with the site"])
+    try: before = json.load(open(os.path.join(STATE, "version.json")))
+    except (OSError, ValueError): before = None
+    try: now = app_version()
+    except CliError as e:
+        if e.http != 200: raise
+        return out({"live": True, "previous": before, "drift": True, "reason": "version.json answered 200 without a version"}, ["DRIFT: version.json answered 200 without a version"])
+    with pace():
+        r = requests.get(API + "/api/v3/categories", headers={"User-Agent": UA, "X-AppVersion": now["app_version"]}, timeout=20, allow_redirects=False)
+        blocked(r, "GET /api/v3/categories")
+    if r.status_code != 200: raise CliError(f"GET /api/v3/categories: HTTP {r.status_code}", 4, r.status_code)
+    fixture = json.load(open(os.path.join(os.path.dirname(os.path.realpath(__file__)), "docs", "fixtures", "categories.json")))["body"]
+    try: body = r.json()
+    except ValueError: body = None  # not JSON any more: every saved key counts as missing
+    live, saved = shape(body), {k for k in shape(fixture) if "[REDACTED" not in k}  # keys masked at capture cannot be compared; new_keys may list their live names
+    data = {"live": True, "version": now, "previous": before,
+            "version_changed": bool(before) and before.get("version") != now["version"], "bundle_changed": bool(before) and before.get("app_id") != now["app_id"],
+            "read": {"command": "categories", "fixture": "docs/fixtures/categories.json", "missing_keys": sorted(saved - live), "new_keys": sorted(live - saved)}}
+    data["drift"] = data["version_changed"] or data["bundle_changed"] or bool(data["read"]["missing_keys"])
+    out(data, [f"web {now['version']} (X-AppVersion {now['app_version']}, bundle {now['app_id']})" + (f", was {before['version']} / {before.get('app_id')}" if data["version_changed"] or data["bundle_changed"] else ", unchanged" if before else ", first record"),
+               f"categories shape: {len(data['read']['missing_keys'])} keys missing, {len(data['read']['new_keys'])} new vs fixture"])
+
+
+def me(s, args):
+    out(get(s, "/api/v3/users/me"))
+
+
+def wallet(s, args):
+    w = get(s, "/api/v3/payments/wallets/main/")
+    if JSON: return out(w)
+    out(w, [f"wallet {w['amount']:.2f} {w['currency']}" + ("  [blocked]" if w.get("blocked") else "")])
+
+
+# --- search / public reads ------------------------------------------------------------------------
+
+def search(s, args):
+    """Whole server pages until at least --limit rows; next_cursor continues exactly after the last row returned."""
+    cursor, rows, seen = args.cursor, [], {args.cursor}
+    if not cursor:
+        p = {"keywords": args.keywords, "source": "search_box", "order_by": args.order, "search_id": str(uuid.uuid4()), "search_country": "ES", "section_type": "organic_search_results"}
+        for k, v in (("min_sale_price", args.min_price), ("max_sale_price", args.max_price), ("category_id", args.category), ("condition", args.condition), ("distance_in_km", args.distance_km)):
+            if v is not None: p[k] = v
+        if args.shipping: p["shipping"] = "true"
+        p.update(kv(args.param))
+        d = get(s, "/api/v3/search/section", **p)
+    else:
+        d = get(s, "/api/v3/search/section", next_page=cursor)
+    while True:
+        page = d["data"]["section"]["items"]
+        rows.extend(page)
+        cursor = fields(d.get("meta")).get("next_page")
+        if not isinstance(cursor, str): cursor = None
+        if not page or not cursor or len(rows) >= args.limit:
+            break
+        if cursor in seen: raise CliError("pagination cursor repeated", 4)
+        seen.add(cursor)
+        d = get(s, "/api/v3/search/section", next_page=cursor)
+    rows = [{"id": i["id"], "title": i["title"], "price": i["price"]["amount"], "currency": i["price"]["currency"], "seller_id": i["user_id"], "reserved": bool(fields(i.get("reserved")).get("flag")), "url": f"https://es.wallapop.com/item/{i['web_slug']}"} for i in rows]
+    if JSON: return out(rows, next_cursor=cursor)
+    out(rows, [f"{r['price']:>8.2f} {r['currency']}  {r['title'][:60]}\n         {r['id']} seller {r['seller_id']} {r['url']}" for r in rows] + [f"{len(rows)} results" + (" (more: --cursor)" if cursor else "")], next_cursor=cursor)
+
+
+def item(s, args):
+    it = get(s, f"/api/v3/items/{args.id}")
+    if JSON: return out(it)
+    out(it, [f"{it['title']['original']} | {it['price']['cash']['amount']} {it['price']['cash']['currency']} | seller {it['user']['id']} | {it['share_url']}\n{it['description']['original']}"])
+
+
+def search_image(s, args):
+    upload(s, "/api/v3/search/query-image", args.file)
+
+
+def user(s, args):
+    out(get(s, f"/api/v3/users/{args.id}"))
+
+
+def user_items(s, args):
+    body, nxt = page_rows(s, f"/api/v3/users/{args.id}/items", args.limit, args.cursor, order_by="newest")
+    rows = [{"id": i.get("id"), "title": i.get("title"), "price": fields(i.get("price")).get("amount"), "url": f"https://es.wallapop.com/item/{i.get('web_slug') or i.get('slug')}"} for i in body]
+    out(rows, [f"{r['price']} {r['title']}\n      {r['id']} {r['url']}" for r in rows] + [f"{len(rows)} items"], next_cursor=nxt)
+
+
+def seller(s, args):
+    """Task: is this seller trustworthy? Profile, review summary and the first page of their listings."""
+    uid = urllib.parse.quote(args.id, safe="")
+    items, _ = page_rows(s, f"/api/v3/users/{uid}/items", args.limit, order_by="newest")
+    out({"user": get(s, f"/api/v3/users/{uid}"), "reviews": get(s, f"/api/v3/users/{uid}/reviews/summary"),
+         "items": [{"id": i.get("id"), "title": i.get("title"), "price": fields(i.get("price")).get("amount")} for i in items[:args.limit]]})
+
+
+def user_reviews_summary(s, args):
+    out(get(s, f"/api/v3/users/{args.id}/reviews/summary"))
+
+
+def delivery_for(s, args):
+    out(get(s, "/api/v3/delivery/transactions", user_id=args.user, item_id=args.item))
+
+
+def reviews(s, args):
+    uid = args.user or get(s, "/api/v3/users/me")["id"]
+    out(get(s, "/bff/sales/reviews/user-profile", user_id=uid, page=args.page, order_by=args.order))
+
+
+def review_create(s, args):
+    """Preview POST /api/v3/reviews. The web sends twenty rating points per star."""
+    call(s, "POST", "/api/v3/reviews", json={"id": str(uuid.uuid4()), "sale_id": args.sale_id, "comment": args.comment, "rating": args.stars * 20})
+    done("")
+
+
+# --- my listings ----------------------------------------------------------------------------------
+
+def listings(s, args):
+    rows, cursor = page_rows(s, "/api/v3/user/items" if not args.sold else "/api/v3/user/items/sold", args.limit, args.cursor)
+    out(rows, next_cursor=cursor)
+
+
+def listing_show(s, args):
+    """Task: a listing's detail plus its views/favourites counters."""
+    out({"item": get(s, f"/api/v3/items/{args.id}"), "counters": get(s, f"/api/v3/items/{args.id}/counters")})
+
+
+def listing_edit(s, args):
+    """Task: change price/title/description. Builds the complete update the web sends (skill/references/listing-edit.md) from the
+    item-edit view and the form components, so nothing else on the listing changes; previews unless --confirm."""
+    changes = {k: v for k, v in (("title", args.title), ("description", args.description), ("price_amount", args.price)) if v is not None}
+    if not changes: raise CliError("give at least one of --price, --title, --description", 2)
+    item_id = urllib.parse.quote(args.id, safe="")
+    path = f"/api/v3/items/{item_id}"
+    if not CONFIRM:
+        preview("PUT", API + path, json={"attributes": changes}, headers=UPLOAD_V2)
+        return done("", deferred="The complete update is built from the current listing and its edit form at execution.")
+    it = get(s, f"/api/v3/items/{item_id}/edit", language="es")
+    leaf = it["taxonomy"][-1]["id"]
+    form = call(s, "POST", "/api/v3/items/upload/components", read=True, json={"fields": {"id": args.id, "category_leaf_id": leaf}, "mode": {"action": "edit", "id": str(uuid.uuid4())}})
+    attrs = {}
+    for c in form["components"]:
+        v = (c.get("data") or {}).get("value")
+        if v in (None, "", []) or c.get("type") in ("custom", "lock"): continue
+        pick = lambda o: o["id"] if isinstance(o, dict) else o  # dropdown/combo values are options: the update takes their id
+        attrs[c["id"]] = ([pick(o) for o in v] if c["data"].get("is_multiple") else pick(v[0])) if isinstance(v, list) else pick(v)
+    if missing := [k for k in changes if k not in attrs]:
+        raise CliError(f"the edit form has no {', '.join(missing)} field for this listing; build the update by hand (`wallapop api edit --help`)", 1)
+    attrs.update(changes)
+    if "price_amount" in attrs: attrs["price_amount"] = float(attrs["price_amount"])
+    ship, loc = it.get("shipping") or {}, it["location"]
+    delivery = {"allowed_by_user": bool(ship.get("user_allows_shipping")), "cost_configuration_id": ship.get("cost_configuration_id")}
+    if (kg := ((it.get("type_attributes") or {}).get("up_to_kg") or {}).get("value")) is not None: delivery["max_weight_kg"] = kg
+    body = {"attributes": attrs, "category_leaf_id": leaf, "apply_discount": False, "location": {"latitude": loc["latitude"], "longitude": loc["longitude"], "approximated": False},
+            "delivery": delivery, "pictures": [{"id": im["id"], "order": i} for i, im in enumerate(it.get("images") or [])]}
+    write_result(call(s, "PUT", path, json=body, headers=UPLOAD_V2))
+
+
+def pending_reviews(s, args):
+    out(get(s, "/api/v3/user/items/review")["data"])
+
+
+def counters(s, args):
+    out(get(s, f"/api/v3/items/{args.id}/counters"))
+
+
+def buyers(s, args):
+    out(get(s, f"/api/v3/items/{args.id}/conversation-users"))
+
+
+def edit(s, args):
+    body = object_body(args.data)
+    if args.photo:
+        return upload(s, f"/api/v3/items/{args.id}", args.photo, item=body, method="PUT")
+    response = call(s, "PUT", f"/api/v3/items/{args.id}", json=body, headers=UPLOAD_V2)
+    write_result(response)
+
+
+def photo_add(s, args):
+    upload(s, f"/api/v3/items/{args.id}/picture2", args.file, data={"order": str(args.order)})
+
+
+def photo_delete(s, args):
+    call(s, "DELETE", f"/api/v3/items/{args.id}/picture/{args.picture_id}")
+    done(f"photo {args.picture_id} removed from {args.id}", id=args.id)
+
+
+def item_state(s, args):
+    command, item_id = args.cmd, args.id
+    path = f"/api/v3/items/{item_id}"
+    if command == "delete":
+        return write_result(call(s, "DELETE", path))
+    if CONFIRM and command == "deactivate":
+        # The web catalog derives Pro eligibility from the profile's featured flag.
+        profile = get(s, "/api/v3/users/me")
+        if profile.get("featured") is not True:
+            raise CliError(f"{COMMAND}: not available for this account (requires Wallapop PRO)",
+                           4, outcome="not_available",
+                           hint="check Pause or Activate availability in your Wallapop catalog")
+    action = "inactivate" if command == "deactivate" else command
+    body = {"reserved": not args.clear} if command == "reserve" else {} if command != "sold" else None
+    write_result(call(s, "PUT", f"{path}/{action}", json=body))
+
+
+def bulk_delete(s, args):
+    ids = args.ids
+    if len(ids) > 40: raise CliError("bulk-delete accepts at most 40 IDs", 2)
+    call(s, "DELETE", "/api/v3/items", json={"ids": ids})
+    done(f"bulk-delete: {len(ids)} items", ids=ids)
+
+
+def categories(s, args):
+    rows = []
+    def walk(nodes, depth):
+        if not isinstance(nodes, list):
+            return
+        for n in nodes:
+            if isinstance(n, dict):
+                rows.append({"id": n.get("id"), "name": n.get("name"), "depth": depth})
+                walk(n.get("subcategories"), depth + 1)
+    walk(get(s, "/api/v3/categories")["categories"], 0)
+    out(rows, [f"{'  ' * r['depth']}{r['id']} {r['name']}" for r in rows])
+
+
+def object_body(payload):
+    try:
+        body = json.loads(payload)
+    except ValueError:
+        raise CliError("--data is not valid JSON", 2)
+    if not isinstance(body, dict):
+        raise CliError("--data must be a JSON object", 2)
+    return body
+
+
+def write_result(response):
+    if not CONFIRM:
+        return done("")
+    out(response)
+
+
+def upload(s, path, file, data=None, item=None, method="POST"):
+    if not os.path.isfile(file):
+        raise CliError("image file does not exist", 2)
+    with open(file, "rb") as image:
+        files = {"image": (os.path.basename(file), image, mimetypes.guess_type(file)[0] or "image/jpeg")}
+        if item is not None:
+            files["item"] = (None, json.dumps(item, ensure_ascii=False))
+        headers = UPLOAD_V2 if item is not None else None
+        write_result(call(s, method, path, files=files, data=data, headers=headers))
+
+
+def create_item(s, args):
+    upload(s, "/api/v3/items", args.file, item=object_body(args.data))
+
+
+def upload_draft_photo(s, args):
+    upload(s, f"/api/v3/upload/{args.id}/pictures", args.file)
+
+
+# --- favourites, follows, saved searches ----------------------------------------------------------
+
+def favorites(s, args):
+    body, nxt = page_rows(s, "/api/v3/user/items/favorited", args.limit, args.cursor, order_by="newest")
+    rows = [{"id": i.get("id"), "title": i.get("title"), "price": fields(i.get("price")).get("amount"), "seller_id": i.get("user_id")} for i in body]
+    out(rows, [f"{r['id']} {r['price']} {r['title']}" for r in rows] + [f"{len(rows)} favourites"], next_cursor=nxt)
+
+
+def favorite_lists(s, args):
+    out(get(s, "/api/v3/favorite-lists").get("data", []))
+
+
+def favorite_set(s, args):
+    call(s, "PUT", f"/api/v3/items/{args.id}/favorite", json={"favorited": not args.clear})
+    done(f"{args.cmd} {args.id}: ok", id=args.id)
+
+
+def follow(s, args):
+    call(s, "PUT", f"/api/v3/users/{args.id}/favorite", json={"favorited": not args.clear})
+    done(f"{args.cmd} {args.id}: ok", id=args.id)
+
+
+def saved_searches(s, args):
+    d = get(s, "/api/v3/searchalerts/savedsearch")
+    out(d, [json.dumps(x, ensure_ascii=False) for x in d] + [f"{len(d)} saved searches"])
+
+
+def saved_search_set(s, args):
+    if args.cmd == "saved-search-add": call(s, "POST", "/api/v3/searchalerts/savedsearch?" + urllib.parse.urlencode({"keywords": args.keywords, "order_by": "newest"}))
+    else: call(s, "DELETE", f"/api/v3/searchalerts/savedsearch/{args.id}")
+    done(f"{args.cmd}: ok")
+
+
+# --- chats ----------------------------------------------------------------------------------------
+
+def chat_rows(d, role=False):
+    rows = []
+    for c in d["conversations"]:
+        messages = fields(c.get("messages")).get("messages")
+        m = fields(messages[0]) if isinstance(messages, list) and messages else {}
+        try:
+            last_at = when(m["timestamp"]) if m.get("timestamp") is not None else ""
+        except (TypeError, ValueError, OverflowError, OSError):
+            last_at = ""
+        rows.append({"id": c["hash"], "with": c["with_user"]["name"], "with_id": c["with_user"].get("hash"), "item": c["item"]["title"], "unread": c["unread_messages"],
+                     "last_at": last_at, "last_from": "me" if m.get("from_self") else c["with_user"]["name"] if m.get("type", "text") == "text" else "system", "last_type": m.get("type"), "last": m.get("text") or ""})
+        if role: rows[-1]["role"] = "seller" if c["item"].get("is_mine") else "buyer"  # seller: the chat is about one of my listings
+    return rows
+
+
+def inbox(s, args):
+    """Task: the inbox page plus the account's unread counter; --unread keeps only chats with unread messages."""
+    params = {"page_size": args.limit, "max_messages": 1}
+    if args.cursor: params["from"] = args.cursor
+    d = get(s, "/bff/messaging/inbox", **params)
+    rows = [r for r in chat_rows(d, role=True) if r["unread"] or not args.unread]
+    n = get(s, "/api/v3/instant-messaging/messages/unread")["unread_counter"]
+    out({"unread": n, "chats": rows}, [f"{'*' if r['unread'] else ' '} {r['id']}  {r['last_at']}  {r['role']:<6} {r['with'][:18]:<18} | {r['item'][:40]:<40} | {r['last_from']}: {str(r['last'])[:60]!r}" for r in rows]
+        + [f"{n} unread messages, {len(rows)} chats shown"], next_cursor=d.get("next_from"))
+
+
+def chats(s, args):
+    params = {"page_size": args.limit, "max_messages": 1}
+    if args.cursor: params["from"] = args.cursor
+    d = get(s, "/bff/messaging/inbox", **params)
+    rows = chat_rows(d)
+    out(rows, [f"{'*' if r['unread'] else ' '} {r['id']}  {r['last_at']}  {r['with'][:18]:<18} | {r['item'][:40]:<40} | {r['last_from']}: {str(r['last'])[:60]!r}" for r in rows]
+        + [f"{len(rows)} chats, {sum(1 for r in rows if r['unread'])} unread (* = unread)"], next_cursor=d.get("next_from"))
+
+
+def chat(s, args):
+    c = get(s, f"/bff/messaging/conversation/{args.id}", max_messages=args.limit)
+    msgs = sorted((c["messages"]["messages"] or []), key=lambda m: int(m["timestamp"]))
+    name = c["with_user"]["name"]
+    rows = [{"id": m.get("id"), "at": when(m["timestamp"]), "from": "me" if m.get("from_self") else (name if m["type"] == "text" else "system"), "type": m["type"], "text": m.get("text") or "", "status": m.get("status")} for m in msgs]
+    out({"with": name, "with_id": c["with_user"].get("hash"), "item": c["item"]["title"], "item_id": c["item"].get("id") or c["item"].get("hash"), "channel": c.get("channel"), "messages": rows},
+        [f"{name} | {c['item']['title']} | {c['item'].get('status', '')}"] + [f"{r['at']}  {r['from']}: {r['text']}" + ("" if r["type"] == "text" else f"  [{r['type']}]") for r in rows])
+
+
+def unread(s, args):
+    d = get(s, "/api/v3/instant-messaging/messages/unread"); out(d, [f"{d['unread_counter']} unread"])
+
+
+def pubnub(s, method, url, params, **kw):
+    """One PubNub write with the messaging token (fetched only when executing). No redirects, never retried; a sent request that fails is write_unverified."""
+    params["auth"] = get(s, "/api/v3/instant-messaging/token")["token"]
+    what = f"{method} {url.split('/')[3]}"
+    with pace():
+        STAGES.append(stage := {"request": what, "landed": None})
+        try: r = requests.request(method, url, params=params, timeout=30, allow_redirects=False, **kw)
+        except requests.RequestException as e: raise CliError(f"{what}: network error ({type(e).__name__}); the message may have landed", 4) from None
+        if 400 <= r.status_code < 500 and r.status_code not in (403, 408, 429): stage["landed"] = False
+        if r.status_code == 403 and r.headers.get("cf-mitigated") != "challenge":  # the web app counts a 403 publish as sent (isPubNubNotAllowedError); 04/12/2026 one landed
+            raise CliError(f"{what}: HTTP 403, which Wallapop's web app counts as sent; the message may have landed", 4, 403)
+        blocked(r, what)  # a 429 or challenge on a sent write stays unknown too
+    if r.status_code != 200:
+        raise CliError(f"{what} failed: HTTP {r.status_code}", 3 if r.status_code == 401 else 4, r.status_code)
+    stage["landed"] = True
+    return r.json()
+
+
+def reply_args(s, args):
+    """`reply CONVERSATION TEXT` (task form: channel and both user hashes come from a chat read and `me`) or the legacy `reply CONVERSATION CHANNEL FROM_USER TO_USER TEXT`."""
+    if len(args.rest) == 4: args.channel, args.from_user, args.to_user, args.text = args.rest
+    elif len(args.rest) == 1:
+        args.text = args.rest[0]
+        if not args.text.strip() or len(args.text) > MAX_CHARS: raise CliError(f"text must contain 1–{MAX_CHARS} characters", 2)
+        if CONFIRM:
+            c = get(s, f"/bff/messaging/conversation/{urllib.parse.quote(args.conversation, safe='')}", max_messages=1)
+            args.channel, args.to_user, args.from_user = c["channel"], c["with_user"]["hash"], get(s, "/api/v3/users/me")["id"]
+        else:
+            args.channel, args.to_user, args.from_user = "{channel}", "{recipient}", "{sender}"
+    else: raise CliError("reply takes CONVERSATION_ID \"TEXT\" (quote the message) or CONVERSATION CHANNEL FROM_USER TO_USER TEXT", 2)
+
+
+def pn_publish(s, args):
+    reply_args(s, args)
+    if not args.text.strip() or len(args.text) > MAX_CHARS:
+        raise CliError(f"text must contain 1–{MAX_CHARS} characters", 2)
+    meta = {"type": "text", "sender": {"platform": {"app_version": "[live version.json, no dots]", "os_version": "0"}},
+            "to_user_hash": args.to_user, "from_user_hash": args.from_user, "conversation_hash": args.conversation}
+    msg = {"id": str(uuid.uuid4()), "payload": {"text": args.text}}
+    message = urllib.parse.quote(json.dumps(msg, ensure_ascii=False, separators=(",", ":")), safe="")
+    channel = urllib.parse.quote(args.channel, safe="")
+    url = f"https://ps.pndsn.com/publish/{PUBNUB['pub']}/{PUBNUB['sub']}/0/{channel}/0/{message}"
+    params = {"meta": json.dumps(meta, separators=(",", ":")), "auth": "[REDACTED]", "uuid": args.from_user, "pnsdk": "PubNub-JS-Web/13.0.3"}
+    if not CONFIRM:
+        preview("GET", url, params=params)
+        if len(args.rest) == 1:
+            return done("", deferred="The channel and participants are resolved from the conversation and the current profile at execution.")
+        return done("")
+    s = s.session() if isinstance(s, LazySession) else s
+    meta["sender"]["platform"]["app_version"] = s.headers.get("X-AppVersion", "")
+    params["meta"] = json.dumps(meta, separators=(",", ":"))
+    response = pubnub(s, "GET", url, params)
+    if not isinstance(response, list) or response[:1] != [1]:
+        STAGES[-1]["landed"] = None
+        raise CliError("PubNub did not acknowledge the message", 4)
+    out(response)
+
+
+def mark_read(s, args):
+    channel = urllib.parse.quote(args.channel, safe="")
+    time_token = urllib.parse.quote(args.time_token, safe="")
+    url = f"https://ps.pndsn.com/v1/message-actions/{PUBNUB['sub']}/channel/{channel}/message/{time_token}"
+    params, body = {"auth": "[REDACTED]", "uuid": args.user}, {"type": "seen", "value": "{}"}
+    if not CONFIRM:
+        preview("POST", url, params=params, json=body)
+        return done("")
+    out(pubnub(s, "POST", url, params, json=body))
+
+
+def chat_state(s, args):
+    c = args.cmd
+    if c == "archive": call(s, "PUT", "/api/v3/instant-messaging/conversations/archive", json={"conversation_ids": [args.id]})
+    elif c == "unarchive": call(s, "PUT", "/api/v3/instant-messaging/conversations/unarchive", json={"conversation_ids": [args.id]})
+    elif c == "block":
+        call(s, "PUT", "/api/v3/instant-messaging/privacy/user", json={"block_user_hashes": [args.id]})
+    elif c == "unblock":
+        call(s, "DELETE", "/api/v3/instant-messaging/privacy/user", json={"unblock_user_hashes": [args.id]})
+    done(f"{c} {args.id}: ok", id=args.id)
+
+
+# --- shipping, sales, money, subscriptions --------------------------------------------------------
+
+def deliveries(s, args):
+    d = get(s, f"/bff/delivery/deliveries/ongoing/{'as_buyer' if args.buyer else 'as_seller'}")["ongoing_deliveries"]
+    rows = [{"request_id": x["request_id"], "status": x["status"], "mode": x.get("handover_mode"), "item": fields(x.get("item")).get("name") or fields(x.get("bundle")).get("title"), "buyer": fields(x.get("buyer")).get("name"), "seller": fields(x.get("seller")).get("name")} for x in d]
+    out(rows, [f"{r['request_id']} {r['status']} {r['item']}" for r in rows] + [f"{len(rows)} ongoing as {'buyer' if args.buyer else 'seller'}"])
+
+
+def delivery(s, args):
+    out(get(s, "/bff/delivery/transaction-tracking-details", **{"requestId" if args.by == "request" else "transactionId": args.id}))
+
+
+def sales_ongoing(s, args):
+    out(get(s, "/api/v3/sales/ongoing"))
+
+
+def purchases(s, args):
+    out(get(s, "/api/v3/web/items/mine/purchases"))
+
+
+def delivery_write(s, args):
+    c = args.cmd
+    if c == "delivery-cancel": call(s, "DELETE", f"/api/v3/delivery/transaction/{args.id}/cancel/by_seller")
+    elif c == "delivery-quality-approve": call(s, "PATCH", f"/api/v3/delivery/dispute/{args.id}/quality-check/seller/approve")
+    elif c == "delivery-quality-report": call(s, "PATCH", f"/api/v3/delivery/dispute/{args.id}/quality-check/seller/report-issue")
+    done(f"{c} {args.id}: ok", id=args.id)
+
+
+def subscriptions(s, args):
+    out(get(s, "/api/v3/subscriptions"))
+
+
+def bumps(s, args):
+    out(get(s, "/api/v3/catalog-management/slots-info"))
+
+
+# --- table-driven endpoints ------------------------------------------------------------------------
+# Reads: name -> (path with {id}/{me}, help, takes an id argument). Own-data writes run live; "gated" writes move money or reach a real
+# person / the public profile. Bodies come from the web bundle.
+READS = {
+    "payment-cards": ("/api/v3/payments/cards", "my payment card on file (number alias only)", False),
+    "stripe-cards": ("/api/v3/payments/c2b/stripe/payment_methods/cards", "my Stripe cards (Pro subscriptions)", False),
+    "bank-account": ("/api/v3/payments/bank_accounts/main", "my payout bank account (IBAN masked by the API)", False),
+    "payments-status": ("/api/v3/payments/user/flows/status", "wallet in/outflow and KYC status", False),
+    "billing-info": ("/api/v3/payments/billing-info/me", "my invoicing data (404 = none)", False),
+    "packs": ("/api/v3/payments/packs", "purchasable promotion packs", False),
+    "products": ("/api/v3/payments/products", "payment products catalogue", False),
+    "pay-per-listing-landing": ("/api/v3/pay-per-listing/landing", "pay-per-listing terms (pass --param item_id=ID)", False),
+    "perks": ("/api/v3/payments/perks/me", "my perks", False),
+    "loyalty": ("/api/v3/promotions/loyalty/profile", "loyalty balance", False),
+    "account-type": ("/api/v3/user/type", "account type and pending verification flags", False),
+    "bumps-balance": ("/api/v3/visibility/bumps/{me}/balance", "bump balance per subscription for a user ID", True),
+    "bumps-scheduled": ("/api/v3/visibility/bumps/scheduled", "scheduled bumps (Pro accounts; others get 422)", False),
+    "item-actions": ("/api/v3/items/{id}/actions-allowed", "what the site lets me do with one of my listings", True),
+    "claim-status": ("/api/v3/delivery/transactions/{id}/claim_period/status", "claim period of a shipping transaction", True),
+    "calls": ("/api/v3/protool/calls", "Pro phone-call leads (empty for non-Pro)", False),
+    "stripe-setup-intent": ("/api/v3/payments/c2b/stripe/setup_intent_secret", "preview the Stripe setup-intent flow for adding a card (dry-run only)", False),
+    "delivery-rules": ("/bff/delivery/rules", "shipping rules", False),
+    "delivery-type": ("/bff/delivery/type?category_id={id}", "shipping type available for a category id", True),
+    "delivery-item-detail": ("/bff/delivery/items/{id}/detail/item-detail", "shipping detail of an item", True),
+    "weight-tiers": ("/api/v3/delivery/weight/tiers/with-suggestion", "parcel weight tiers", False),
+    "balance-history": ("/bff/delivery/wallets/balance_history?page=0", "wallet movements", False),
+    "buyer-requests": ("/api/v3/delivery/buyer/requests", "my shipping requests as buyer (needs --param seller_user_hash=.. --param item_hash=..)", False),
+    "interaction-routing": ("/api/v3/payments/charges/{id}/interaction-routing", "where a shipping transaction's help flow routes", True),
+    "item-edit": ("/api/v3/items/{id}/edit?language=es", "edit-form view of one of my listings", True),
+    "item-vertical": ("/api/v3/items/{id}/vertical", "vertical (cars/real estate/consumer goods) of a listing", True),
+    "item-purchases": ("/api/v3/items/{id}/active-purchases", "active promotions on one listing", True),
+    "reactivation-products": ("/api/v3/web/items/{id}/available-reactivation-products", "products that can reactivate an expired listing", True),
+    "savedsearch-hits": ("/api/v3/searchalerts/savedsearch/alerts/total-hits", "new-hit counter of my saved searches", False),
+    "suggest": ("/api/v3/suggesters/nonlocated?keyword={id}", "keyword suggestions (ID = the typed text)", True),
+    "unsubscribe-reasons": ("/api/v3/users/me/unsubscribe/reason?language=es", "reasons offered when deleting the account", False),
+    "user-follow-state": ("/api/v3/users/{id}/favorite", "do I follow this user", True),
+    "followed-users": ("/api/v3/users/me/users/favorites", "users I follow", False),
+    "nav-categories": ("/api/v3/navigation/categories", "navigation category tree", False),
+    "search-filters": ("/api/v3/search/filters/regular-filters?keywords={id}&source=search_box", "filters the search page offers for a keyword", True),
+    "search-components": ("/api/v3/search/components?keywords={id}&source=search_box", "search page components for a keyword", True),
+    "favorite-list-items": ("/api/v3/favorite-lists/{id}", "items of one favourite list", True),
+    "archived-messages": ("/api/v3/instant-messaging/archive/conversation/{id}/messages", "messages in an archived conversation", True),
+}
+GATED = {  # name -> (method, path, help, body builder(args) or None for multipart/--data, positional args)
+    "bump-use": ("POST", "/api/v3/visibility/bumps", "use package bumps on listings (spends package balance)", lambda a: {"bumps": [{"id": str(uuid.uuid4()), "type": a.type, "item_id": i, "duration_days": a.days} for i in a.ids]}, ["ids*"]),
+    "bump-schedule": ("POST", "/api/v3/visibility/bumps/schedule", "schedule a bump (Pro)", lambda a: [{"id": str(uuid.uuid4()), "item_id": a.id, "start_date": a.start, "end_date": a.end, "bump_type": a.type}], ["id"]),
+    "bump-schedule-cancel": ("PUT", "/api/v3/visibility/bumps/schedule/{id}/cancel", "cancel a scheduled bump", lambda a: {}, ["id"]),
+    "bump-buy": ("POST", "/api/v3/visibility/bump/purchase", "BUY a bump for a listing (charges money)", lambda a: {"id": str(uuid.uuid4()), "charged_with": a.charged_with, "detail": [{"item_id": a.id, "bump_id": a.bump_id, "apply_loyalty": False}]}, ["id", "bump_id"]),
+    "charge-cancel": ("PUT", "/api/v3/payments/charges/{id}/cancel/by_buyer", "cancel a pending charge", lambda a: {}, ["id"]),
+    "payout": ("POST", "/api/v3/payments/pay_user_bank_account_from_user_wallet", "move wallet money to my bank account (body via --data)", None, []),
+    "billing-info-set": ("PUT", "/api/v3/payments/billing-info", "set invoicing data (body via --data)", None, []),
+    "buyer-phone": ("PUT", "/api/v3/conversations/{id}/buyer-phone-number", "store the buyer's phone on a conversation", lambda a: {"phone_number": a.phone}, ["id", "phone"]),
+    "delivery-received": ("POST", "/api/v3/delivery/transaction/{id}/shipping/delivery/manual_by_buyer", "buyer side: confirm the parcel arrived", lambda a: None, ["id"]),
+    "expire-claim-period": ("PATCH", "/api/v3/delivery/transactions/{id}/claim_period/by_buyer", "buyer side: end the claim period", lambda a: None, ["id"]),
+    "delivery-local-cancel": ("POST", "/api/v3/delivery/local-transaction/{id}/cancel", "reject a local (hand-to-hand) transaction", lambda a: {"status": "rejected"}, ["id"]),
+    "kyc-ack": ("PATCH", "/api/v3/delivery/user_preferences/kyc/status/ack", "acknowledge the KYC status notice", lambda a: None, []),
+    "consents-set": ("POST", "/api/v3/user-consents", "set privacy consents (body via --data)", None, []),
+    "email-change": ("POST", "/api/v3/users/me/email/change", "request an e-mail change", lambda a: {}, []),
+    "stripe-attach": ("PUT", "/api/v3/payments/c2b/stripe/payment_methods/{id}/attach", "attach a Stripe payment method (card)", lambda a: {}, ["id"]),
+    "stripe-default": ("PUT", "/api/v3/payments/c2b/stripe/payment_methods/{id}/default", "make a Stripe card the default", lambda a: {}, ["id"]),
+    "stripe-detach": ("POST", "/api/v3/payments/c2b/stripe/payment_methods/{id}/detach", "detach (remove) a Stripe card", lambda a: {}, ["id"]),
+    "bizum-phone-add": ("POST", "/api/v3/payments/bizum-phones", "add a Bizum phone number", lambda a: {"phone_number": a.phone}, ["phone"]),
+    "bizum-phone-change": ("PUT", "/api/v3/payments/bizum-phones", "change the Bizum phone number", lambda a: {"phone_number": a.phone}, ["phone"]),
+    "bizum-phone-delete": ("DELETE", "/api/v3/payments/bizum-phones", "remove the Bizum phone number", lambda a: None, []),
+    "billing-info-delete": ("DELETE", "/api/v3/payments/billing-info/{id}", "delete invoicing data", None, ["id"]),
+    "payment-intent": ("POST", "/api/v3/payments/c2b/stripe/payment_intents/{id}", "start paying an order (ID = payment method type segment; body {order_id})", lambda a: {"order_id": a.order}, ["id"]),
+    "payment-intent-confirm": ("POST", "/api/v3/payments/c2b/stripe/payment_intents/{id}/confirm", "CONFIRM a payment (charges money)", lambda a: {"order_id": a.order, "payment_method_id": a.method}, ["id"]),
+    "pack-order": ("POST", "/api/v3/payments/c2b/pack-order/create", "order a pack (body via --data)", None, []),
+    "bump-pro-items": ("POST", "/api/v3/protool/purchaseItems", "Pro: bump items in bulk (body via --data)", None, []),
+    "autorenew-cancel": ("PUT", "/api/v3/protool/autorenew/update", "stop auto-renew of a listing", lambda a: [{"item_id": a.id, "autorenew": False}], ["id"]),
+    "subscription-cancel": ("PUT", "/api/v3/payments/c2b/stripe/subscription/cancel/{id}", "cancel a Pro subscription", lambda a: None, ["id"]),
+    "subscription-continue": ("PUT", "/api/v3/payments/c2b/stripe/subscription/unsubscription/cancel/{id}", "undo a pending subscription cancellation", lambda a: None, ["id"]),
+    "subscription-edit": ("PUT", "/api/v3/payments/c2b/stripe/subscription/{id}", "change the plan of a subscription", lambda a: {"plan_id": a.plan}, ["id", "plan"]),
+    "subscription-retry": ("PUT", "/api/v3/payments/c2b/stripe/subscription/payment_attempt/{id}", "retry a failed subscription payment (ID = attempt UUID)", lambda a: {"invoice_id": a.invoice, "payment_method_id": a.method}, ["id"]),
+    "profile-set": ("POST", "/api/v3/users/me/", "edit my profile fields (--field KEY=VALUE, e.g. first_name last_name birth_date gender; public profile)", lambda a: kv(a.field), []),
+    "profile-location": ("PUT", "/api/v3/users/me/location", "set my location (public approximate area)", lambda a: {"latitude": a.lat, "longitude": a.lon}, []),
+    "email-set": ("POST", "/api/v3/users/me/email", "set the account e-mail", lambda a: {"email_address": a.email}, []),
+    "password-change": ("POST", "/api/v3/users/me/password", "change the password (credential change; never run by an agent)", lambda a: stdin_passwords(), []),
+    "account-delete": ("POST", "/api/v3/users/me/unsubscribe/", "DELETE THE ACCOUNT", lambda a: {"reason_id": a.reason, "other_reason": a.other}, []),
+    "pro-info": ("POST", "/api/v3/protool/extraInfo", "Pro profile info (body via --data)", None, []),
+    "store-location": ("POST", "/api/v3/users/me/bumped-profile/store-location", "Pro store location (body via --data)", None, []),
+    "call-hide": ("PUT", "/api/v3/protool/calls/{id}/hide", "hide a Pro call lead", lambda a: {}, ["id"]),
+    "call-unhide": ("PUT", "/api/v3/protool/calls/{id}/unhide", "unhide a Pro call lead", lambda a: {}, ["id"]),
+}
+
+
+def table_read(s, args):
+    path, _, _ = READS[args.cmd]
+    path = path.format(id=urllib.parse.quote(str(getattr(args, "id", "")), safe=""), me=urllib.parse.quote(str(getattr(args, "id", "")), safe=""))
+    data = get(s, path, **kv(args.param))
+    if data is None: return done("")
+    out(data)
+
+
+def stdin_passwords():
+    """Old and new password, one per line on stdin: secrets never travel in process arguments."""
+    lines = [l.rstrip("\r\n") for l in sys.stdin.readlines()[:2]]
+    if len(lines) < 2 or not all(lines): raise CliError("password-change reads two lines from stdin: the current password, then the new one", 2)
+    return {"old_password": lines[0], "new_password": lines[1]}
+
+
+def gated_write(s, args):
+    method, path, _, body, _ = GATED[args.cmd]
+    try: data = body(args) if body else (json.loads(args.data) if args.data else None)
+    except ValueError: raise CliError("--data is not valid JSON", 2)
+    call(s, method, path.format(id=getattr(args, "id", "")), json=data)
+    done(f"{args.cmd}: ok")
+
+
+def profile_image(s, args):
+    """POST /api/v3/users/me/image or /cover-image (multipart `image`): changes the PUBLIC profile, so dry-run only."""
+    if not os.path.isfile(args.file): raise CliError(f"file not found: {args.file}", 2)
+    upload(s, f"/api/v3/users/me/{'image' if args.cmd == 'profile-image' else 'cover-image'}", args.file)
+
+
+def favorite_list_write(s, args):
+    """Favourite lists are my own data: live, read back."""
+    c = args.cmd
+    if c == "favorite-list-create":
+        r = call(s, "POST", "/api/v3/favorite-lists", json={"name": args.name, "items": []})
+        if r is not None: return done(f"created list {r['id']}", id=r["id"])
+    elif c == "favorite-list-rename": call(s, "PATCH", f"/api/v3/favorite-lists/{args.id}", json={"name": args.name})
+    elif c == "favorite-list-delete": call(s, "DELETE", f"/api/v3/favorite-lists/{args.id}")
+    elif c == "favorite-list-add": call(s, "POST", f"/api/v3/favorite-lists/{args.id}/items", json={"items": [{"id": i, "is_favorited": True} for i in args.items]})
+    elif c == "favorite-list-remove":
+        call(s, "DELETE", f"/api/v3/favorite-lists/{args.id}/items/{args.item}")
+    done(f"{c} {getattr(args, 'id', '')}: ok")
+
+
+def seller_requests(s, args):
+    out(get(s, "/api/v3/delivery/seller/requests", buyer_user_hash=args.buyer, item_hash=args.item))
+
+
+# --- cli ------------------------------------------------------------------------------------------
+
+class Parser(argparse.ArgumentParser):
+    def __init__(self, *a, **k):
+        super().__init__(*a, **{"allow_abbrev": False, **k})  # `--conf` must not mean --confirm: an approval hook can then match the full flag
+
+    def error(self, message): raise CliError(f"usage: {message.split(' (choose from')[0]}", 2, hint="see `wallapop --help` for the commands")
+
+
+p = Parser(formatter_class=argparse.RawDescriptionHelpFormatter, prog="wallapop", description=__doc__, epilog="Exit codes: " + "; ".join(f"{k} {v}" for k, v in EXITS.items()) + ". Every write previews offline unless --confirm (abbreviated flags are rejected). Pagination: -n/--limit N where listed, --cursor TOKEN (= next_cursor of the previous page).")
+p.add_argument("--json", action="store_true", help='machine output: {"schema_version":2,"ok":true,"outcome":"ok|preview","exit_code":0,"data":..,"error":null,"next_cursor":..}; errors {"ok":false,"outcome":SLUG,"exit_code":N,"data":null,"error":{code:SLUG,message,retryable,write_happened,writes,next_step,http,hint}}; accepted before or after the command')
+p.add_argument("--confirm", action="store_true", help="execute writes; without it every non-GET only previews offline (method, URL, body)")
+p.add_argument("--soft-drift", action="store_true", help="warn about optional response fields (default, overrides --strict-drift)")
+p.add_argument("--strict-drift", action="store_true", help="fail on optional response changes as well as required changes")
+p.add_argument("--dry-run", action="store_true", help="explicit preview (the default); wins over --confirm")
+p.add_argument("--version", action="version", version=VERSION)
+sub = p.add_subparsers(dest="cmd", required=True, metavar="COMMAND")
+
+
+HELP = {}  # endpoint command -> one-line help, listed by `wallapop api --help`; the top-level help shows only TASK_GROUPS
+
+
+def add(name, fn, help, parent=None, **defaults):
+    q = (parent or sub).add_parser(name, description=help, **({"help": help} if parent not in (None, sub) else {}))  # top level: no help=, so argparse lists nothing and the grouped task list is printed instead
+    q.set_defaults(fn=fn, **defaults)
+    if parent is None: HELP[name] = help
+    for flag, h in (("--json", "machine output (also before the command)"), ("--confirm", "execute a write (also before the command)"), ("--dry-run", "force the preview; wins over --confirm"), ("--soft-drift", "warn about optional response fields (default, overrides --strict-drift)"), ("--strict-drift", "fail on optional response changes as well as required changes")):
+        q.add_argument(flag, action="store_true", default=argparse.SUPPRESS, help=h)  # the globals also work after the command
+    return q
+
+
+def body_args(q, required, help):
+    g = q.add_mutually_exclusive_group(required=required)
+    g.add_argument("--data", help=help + "; no secrets here, they are refused (use --data-stdin)")
+    g.add_argument("--data-stdin", action="store_true", help="read the JSON body from stdin: the only way to pass passwords, tokens, card or bank data")
+
+
+ARGV_SECRET = re.compile(r"passw|parola|token|authori[sz]ation|cookie|secret|card|cvv|iban|api_?key", re.I)
+
+
+def argv_secret(args):
+    """Name of the first argv option carrying a secret-looking key (JSON keys at any depth, KEY=VALUE keys) or a bearer/JWT value, else None."""
+    def keys(v):
+        if isinstance(v, dict): return any(ARGV_SECRET.search(str(k)) or keys(x) for k, x in v.items())
+        return isinstance(v, list) and any(keys(x) for x in v)
+    for opt in ("data", "header", "param", "field", "form"):
+        raw = getattr(args, opt, None)
+        if not raw: continue
+        if opt == "data":
+            try: hit = keys(json.loads(raw))
+            except ValueError: hit = False
+        else: hit = any(ARGV_SECRET.search(i.partition("=")[0]) for i in raw)
+        if hit or JWT.search(raw if opt == "data" else " ".join(raw)): return "--" + opt
+    return None
+
+
+def limit(v):
+    n = int(v)
+    if not 1 <= n <= 500: raise argparse.ArgumentTypeError("must be 1-500")
+    return n
+
+
+def paging(q, limit_=30):
+    q.add_argument("-n", "--limit", type=limit, default=limit_, help=f"at least N rows, whole server pages (1-500, default {limit_})"); q.add_argument("--cursor", help="next_cursor of the previous page")
+    return q
+
+
+add("selftest", selftest, "run every read task on fixtures; --live uses the actual site and discovers IDs").add_argument("--live", action="store_true", help="use the real site (read-only)")
+add("doctor", doctor, "offline check: cookie source, Chrome profile, session state, state paths, cool-down (no network, no login); --live adds one GET of the website session endpoint").add_argument("--live", action="store_true")
+add("drift", drift, "offline fixture check; --live: web version + bundle id vs the last seen, and one public read's shape vs its fixture (2 GETs, no login)").add_argument("--live", action="store_true", help="compare with the live site (2 anonymous GETs)")
+add("me", me, "my profile")
+add("wallet", wallet, "wallet balance")
+q = paging(add("search", search, "search all of Wallapop: keywords + filters")); q.add_argument("keywords", nargs="?", default="")
+q.add_argument("--order", default="newest", choices=["newest", "most_relevance", "price_low_to_high", "price_high_to_low", "closest"]); q.add_argument("--min-price", type=float); q.add_argument("--max-price", type=float)
+q.add_argument("--category", type=int); q.add_argument("--condition"); q.add_argument("--distance-km", type=int); q.add_argument("--shipping", action="store_true"); q.add_argument("--param", action="append", default=[], help="extra KEY=VALUE query param")
+add("search-image", search_image, "search by image: uploads it (write: previews unless --confirm)").add_argument("file")
+add("item", item, "any listing's public detail").add_argument("id")
+add("user", user, "any user's public profile").add_argument("id")
+paging(add("user-items", user_items, "any user's listings")).add_argument("id")
+add("user-reviews", user_reviews_summary, "any user's review summary").add_argument("id")
+q = add("delivery-for", delivery_for, "shipping transaction between a user and an item"); q.add_argument("--user", required=True); q.add_argument("--item", required=True)
+q = add("reviews", reviews, "reviews received (mine, or --user ID)"); q.add_argument("--user", help="user id (default: my account)"); q.add_argument("--page", type=int, default=0); q.add_argument("--order", default="creation_desc")
+q = add("review-create", review_create, "review the other party of a finished sale (real person: --dry-run first)"); q.add_argument("sale_id"); q.add_argument("--stars", type=int, choices=range(1, 6), required=True); q.add_argument("--comment", default="")
+paging(add("listings", listings, "my active listings (--sold: my sold ones)"), 50).add_argument("--sold", action="store_true", help="my sold listings instead")
+add("counters", counters, "views / favourites / conversations of one of my listings").add_argument("id")
+add("buyers", buyers, "users who chatted about one of my listings").add_argument("id")
+q = add("edit", edit, "replace an existing listing with the complete edit payload")
+q.add_argument("id")
+body_args(q, True, "complete JSON item update; read item-edit and item-form-components first")
+q.add_argument("--photo", help="replace the main image in the same update")
+q = add("photo-add", photo_add, "append a photo to one of my listings"); q.add_argument("id"); q.add_argument("file"); q.add_argument("--order", type=int, required=True)
+q = add("photo-delete", photo_delete, "remove a photo (id from `item ID` images[].id)"); q.add_argument("id"); q.add_argument("picture_id")
+for c, h in (("reserve", "mark reserved, or clear with --clear"), ("sold", "mark sold outside Wallapop"), ("delete", "delete a listing"),
+             ("deactivate", "hide a listing (Wallapop PRO required)"), ("activate", "show an on-hold listing again if eligible"), ("reactivate", "renew an expired listing")):
+    q = add(c, item_state, h); q.add_argument("id")
+    if c == "reserve": q.add_argument("--clear", action="store_true")
+add("bulk-delete", bulk_delete, "delete several listings (max 40)").add_argument("ids", nargs="+")
+add("categories", categories, "category tree with ids (for publish --category)")
+q = add("create-item", create_item, "create a listing from its complete JSON payload and main image")
+q.add_argument("file")
+body_args(q, True, "complete JSON item object for the multipart request")
+q = add("upload-draft-photo", upload_draft_photo, "upload an image to the listing wizard")
+q.add_argument("id")
+q.add_argument("file")
+paging(add("favorites", favorites, "items I favourited"), 50)
+add("favorite-lists", favorite_lists, "my favourite lists")
+add("favorite", favorite_set, "favourite an item, or remove with --clear").add_argument("id")
+add("follow", follow, "follow a user, or remove with --clear").add_argument("id")
+for name in ("favorite", "follow"):
+    sub.choices[name].add_argument("--clear", action="store_true")
+add("saved-searches", saved_searches, "my saved searches (alerts)")
+add("saved-search-add", saved_search_set, "save a search alert").add_argument("keywords")
+add("saved-search-delete", saved_search_set, "delete a saved search").add_argument("id")
+paging(add("chats", chats, "inbox, newest first, unread flagged"))
+q = add("chat", chat, "messages of one conversation"); q.add_argument("id"); q.add_argument("-n", "--limit", type=limit, default=100, help="newest N messages (1-500)")
+add("unread", unread, "unread message counter")
+q = add("reply", pn_publish, "send one chat message (max 300 chars): reply CONVERSATION_ID \"TEXT\" previews offline and resolves the channel and users when executing; the older form CONVERSATION CHANNEL FROM_USER TO_USER TEXT supplies them directly")
+q.add_argument("conversation"); q.add_argument("rest", nargs="+", metavar="TEXT", help="the quoted message, or CHANNEL FROM_USER TO_USER TEXT")
+q = add("read", mark_read, "preview a seen receipt for one message")
+for name in ("channel", "time_token", "user"):
+    q.add_argument(name)
+for c, h in (("archive", "archive a conversation"), ("unarchive", "unarchive a conversation"), ("block", "block a user (USER_HASH = chats[].with_id)"), ("unblock", "unblock a user")):
+    add(c, chat_state, h).add_argument("id")
+add("deliveries", deliveries, "ongoing shipments as seller (--buyer: as buyer)").add_argument("--buyer", action="store_true", help="shipments I am receiving instead")
+q = add("delivery", delivery, "tracking details of one shipment"); q.add_argument("id"); q.add_argument("--by", choices=["request", "transaction"], default="request")
+add("sales-ongoing", sales_ongoing, "ongoing sale requests")
+add("purchases", purchases, "my paid promotions (bumps) per listing")
+for c, h in (("delivery-cancel", "cancel a shipping transaction as seller"), ("delivery-quality-approve", "seller approves the quality check of a returned item"), ("delivery-quality-report", "seller reports an issue in the quality check")):
+    add(c, delivery_write, h).add_argument("id")
+add("subscriptions", subscriptions, "Wallapop Pro subscription tiers")
+add("bumps", bumps, "listing slots")
+
+for _n, (_p, _h, _id) in READS.items():
+    _q = add(_n, table_read, _h)
+    if _id: _q.add_argument("id")
+    _q.add_argument("--param", action="append", default=[], metavar="KEY=VALUE", help="extra query parameter (repeatable)")
+q = add("seller-requests", seller_requests, "shipping requests between a buyer and one of my items"); q.add_argument("--buyer", required=True, help="buyer user hash"); q.add_argument("--item", required=True, help="item id")
+q = add("favorite-list-create", favorite_list_write, "create a favourite list"); q.add_argument("name")
+q = add("favorite-list-rename", favorite_list_write, "rename a favourite list"); q.add_argument("id"); q.add_argument("name")
+add("favorite-list-delete", favorite_list_write, "delete a favourite list").add_argument("id")
+q = add("favorite-list-add", favorite_list_write, "add items to a favourite list"); q.add_argument("id"); q.add_argument("items", nargs="+")
+q = add("favorite-list-remove", favorite_list_write, "remove one item from a favourite list"); q.add_argument("id"); q.add_argument("item")
+for _n in ("profile-image", "profile-cover"):
+    add(_n, profile_image, "change my PUBLIC profile " + ("picture" if _n == "profile-image" else "cover") + " (write: previews unless --confirm)").add_argument("file")
+for _n, (_m, _p, _h, _b, _pos) in GATED.items():
+    _q = add(_n, gated_write, f"{_h} [{_m} {_p}; write: previews unless --confirm]")
+    for _a in _pos:
+        if _a.endswith("*"): _q.add_argument(_a[:-1], nargs="+")
+        else: _q.add_argument(_a)
+    if _b is None: body_args(_q, not _pos, "JSON body (not capturable without executing the action)")
+    else: _q.add_argument("--data", help=argparse.SUPPRESS)
+    if _n == "bump-use": _q.add_argument("--type", default="city_bump"); _q.add_argument("--days", type=int, default=3)
+    if _n == "bump-schedule": _q.add_argument("--start", type=int, required=True, help="epoch ms"); _q.add_argument("--end", type=int, required=True); _q.add_argument("--type", default="city_bump")
+    if _n == "bump-buy": _q.add_argument("--charged-with", default="CREDIT_CARD")
+    if _n in ("payment-intent", "payment-intent-confirm"): _q.add_argument("--order", required=True)
+    if _n == "payment-intent-confirm": _q.add_argument("--method", required=True)
+    if _n == "subscription-retry":
+        _q.add_argument("--invoice", required=True)
+        _q.add_argument("--method", required=True)
+    if _n == "profile-set": _q.add_argument("--field", action="append", default=[], metavar="KEY=VALUE")
+    if _n == "profile-location": _q.add_argument("--lat", type=float, required=True); _q.add_argument("--lon", type=float, required=True)
+    if _n == "email-set": _q.add_argument("--email", required=True)
+    if _n == "password-change": _q.add_argument("--password-stdin", action="store_true", required=True, help="read the current password, then the new one, one per line from stdin (never as arguments)")
+    if _n == "account-delete": _q.add_argument("--reason", required=True); _q.add_argument("--other", default="")
+
+
+# --- inventoried actions without a hand-written command: docs/actions.tsv, generated by tools/inventory.py from the web bundles ---------
+# The inventory records whether each action is a read or an unexecuted write.
+def load_actions(path=os.path.join(os.path.dirname(os.path.realpath(__file__)), "docs", "actions.tsv")):
+    try: rows = [l.rstrip("\n").split("\t") for l in open(path, encoding="utf-8")][1:]
+    except OSError: return {}
+    return {r[0]: (r[1], r[3], r[4]) for r in rows if len(r) == 5}
+
+
+ACTIONS = {} if os.environ.get("CLI_NO_ACTIONS") else load_actions()  # the inventory tool lists hand-written names only
+
+
+def action(s, args):
+    method, route, mode = ACTIONS[args.cmd]
+    ids, parts = list(args.ids), route.split("/")
+    holes = [i for i, x in enumerate(parts) if x == "{}"]
+    if len(ids) != len(holes): raise CliError(f"{args.cmd} needs {len(holes)} id(s) for {route}", 2)
+    for i, v in zip(holes, ids): parts[i] = urllib.parse.quote(str(v), safe="")
+    path, extra = "/" + "/".join(parts), query_pairs(args.param)
+    try: data = json.loads(args.data) if args.data else None
+    except ValueError: raise CliError("--data is not valid JSON", 2)
+    options = {"params": extra or None, "headers": kv(args.header) or None}
+    if mode == "live":
+        if method == "POST" and args.data is None:
+            raise CliError("this read requires --data JSON", 2)
+        return out(call(s, method, path, read=True, json=data, **options))
+    if method in ("GET", "HEAD"):  # dry-run GETs are browser-navigation URLs
+        browser_only()
+        preview(method, (WEB if path.startswith("/api/auth/") else API) + path, **options)
+    else:
+        if args.data is not None and (args.form or args.file):
+            raise CliError("choose JSON or form data", 2)
+        with ExitStack() as opened:
+            files = {}
+            for key, filename in kv(args.file).items():
+                handle = opened.enter_context(open(filename, "rb"))
+                files[key] = (os.path.basename(filename), handle, mimetypes.guess_type(filename)[0] or "application/octet-stream")
+            if args.form or files:
+                call(s, method, path, data=kv(args.form), files=files or None, **options)
+            else:
+                call(s, method, path, json=data, **options)
+    done("")
+
+
+for _n, (_m, _r, _mode) in ACTIONS.items():
+    _q = add(_n, action, f"{_m} {_r}" + ("" if _mode == "live" else " [browser navigation: preview only]" if _m in ("GET", "HEAD") else " [write, never run in verification: previews unless --confirm]"))
+    _q.add_argument("ids", nargs="*", help="values for the {} parts of the route, in order")
+    _q.add_argument("--param", action="append", default=[], metavar="KEY=VALUE", help="query parameter (repeatable)")
+    body_args(_q, False, "JSON request body")
+    _q.add_argument("--header", action="append", default=[], metavar="KEY=VALUE", help="request header (repeatable)")
+    if _mode == "dry-run":
+        _q.add_argument("--form", action="append", default=[], metavar="KEY=VALUE", help="form field (repeatable)")
+        _q.add_argument("--file", action="append", default=[], metavar="KEY=PATH", help="multipart upload field (repeatable)")
+
+
+# --- task layer: the front door. Composites and the `listing` group; everything above stays reachable as `wallapop api NAME` or plain `wallapop NAME`.
+paging(add("inbox", inbox, "my chats, newest first, with the account's unread counter; role = seller (my listing) or buyer", parent=sub)).add_argument("--unread", action="store_true", help="only chats with unread messages")
+q = add("seller", seller, "a seller's profile, review summary and newest listings", parent=sub); q.add_argument("id"); q.add_argument("-n", "--limit", type=limit, default=10, help="listings to show (1-500, default 10)")
+add("pending-reviews", pending_reviews, "finished sales still waiting for my review", parent=sub)
+lsub = sub.add_parser("listing", description="one of my listings: show, buyers, edit, reserve, unreserve, sold, pause, resume, renew, delete, photo-add, photo-delete, create").add_subparsers(dest="verb", required=True, metavar="VERB")
+add("show", listing_show, "a listing's detail plus views and favourites", parent=lsub).add_argument("id")
+add("buyers", buyers, "users who chatted about one of my listings", parent=lsub).add_argument("id")
+q = add("edit", listing_edit, "change price, title or description; preview the requested fields offline, then build the complete update from the listing's edit form when executing with --confirm", parent=lsub)
+q.add_argument("id"); q.add_argument("--price", type=float, help="new price in EUR"); q.add_argument("--title"); q.add_argument("--description")
+for _v, _c, _h in (("reserve", "reserve", "mark reserved"), ("unreserve", "reserve", "clear the reservation"), ("sold", "sold", "mark sold outside Wallapop"),
+                   ("pause", "deactivate", "hide the listing (Wallapop PRO required)"), ("resume", "activate", "show an on-hold listing again if eligible"), ("renew", "reactivate", "renew an expired listing"), ("delete", "delete", "delete the listing")):
+    add(_v, item_state, _h + " (write: previews unless --confirm)", parent=lsub, cmd=_c, clear=_v == "unreserve").add_argument("id")
+q = add("photo-add", photo_add, "append a photo (write: previews unless --confirm)", parent=lsub); q.add_argument("id"); q.add_argument("file"); q.add_argument("--order", type=int, required=True, help="position, 0 = main photo")
+q = add("photo-delete", photo_delete, "remove a photo (PICTURE_ID from `listing show` images[].id; write: previews unless --confirm)", parent=lsub); q.add_argument("id"); q.add_argument("picture_id")
+q = add("create", create_item, "new listing from the main photo and the complete item JSON (fields: fixture docs/fixtures/create-item.json; write: previews unless --confirm)", parent=lsub)
+q.add_argument("file"); body_args(q, True, "complete JSON item object")
+
+TASK_GROUPS = (
+    ("Start", (("doctor [--live]", "check setup and session offline (--live: one request)"), ("me", "my profile and account ID"), ("wallet", "my wallet balance"))),
+    ("Find and buy", (("search [WORDS] [--min-price N] [--max-price N] [--category ID] [--condition C] [--distance-km N] [--shipping] [--order newest|most_relevance|price_low_to_high|price_high_to_low|closest] [-n N]", "search all listings"),
+                      ("item ITEM_ID", "any listing's detail: description, price, seller, photos, modified_date"),
+                      ("seller USER_ID [-n N]", "a seller's profile, review summary and newest listings"), ("categories", "category tree with IDs"),
+                      ("favorites [-n N]", "items I favourited"), ("favorite ITEM_ID [--clear]", "favourite an item (--clear removes it)"),
+                      ("saved-searches", "my saved search alerts"), ("saved-search-add WORDS", "save a search alert"), ("saved-search-delete SEARCH_ID", "delete a saved search"))),
+    ("Chats", (("inbox [--unread] [-n N]", "my chats with the unread counter; role = seller (my listing) or buyer; ids for chat/reply"),
+               ("chat CONVERSATION_ID [-n N]", "read a conversation by ID; omit -n unless a message count is requested"), ("unread", "unread message counter only"),
+               ("reply CONVERSATION_ID \"TEXT\"", "send one message, max 300 chars (quote the text)"),
+               ("archive|unarchive CONVERSATION_ID", "archive or restore a chat"), ("block|unblock USER_ID", "block a user (USER_ID = inbox with_id)"))),
+    ("My listings", (("listings [--sold] [-n N]", "list my active listings; use listings --sold for sold listings"),
+                     ("listing show ITEM_ID", "detail plus views and favourites"), ("listing buyers ITEM_ID", "see who asked about this listing"),
+                     ("listing edit ITEM_ID [--price EUR] [--title T] [--description D]", "change a listing's price, title or description; offline preview"),
+                     ("listing reserve|unreserve ITEM_ID", "preview with listing reserve ITEM_ID or listing unreserve ITEM_ID"), ("listing sold ITEM_ID", "mark sold outside Wallapop"),
+                     ("listing pause|resume ITEM_ID", "pause with Wallapop PRO or resume an eligible on-hold listing"), ("listing renew ITEM_ID", "renew an expired listing"), ("listing delete ITEM_ID", "delete it"),
+                     ("listing photo-add ITEM_ID FILE --order N", "add a photo"), ("listing photo-delete ITEM_ID PICTURE_ID", "remove a photo"),
+                     ("listing create FILE --data JSON", "publish a new listing from the complete item JSON"))),
+    ("Sales and shipping", (("sales-ongoing", "ongoing sale requests"), ("deliveries [--buyer]", "ongoing shipments I send as seller; --buyer: the ones I am receiving as buyer"),
+                            ("delivery REQUEST_ID [--by transaction]", "tracking of one shipment"), ("reviews [--user USER_ID]", "reviews I received, or another user's"),
+                            ("pending-reviews", "finished sales still waiting for my review"), ("review-create SALE_ID --stars 1-5 [--comment T]", "review the other party of a sale"))),
+    ("Maintenance", (("drift [--live]", "has the site changed since the saved fixtures"),
+                     ("selftest [--live]", "check all read tasks with fixtures or with the live site"))),
+)
+p.description = "Wallapop for agents and scripts: the web app's own API with your logged-in session.\n" + "".join(
+    f"\n{g}:\n" + "".join(f"  {u}\n      {h}\n" for u, h in rows) for g, rows in TASK_GROUPS) + (
+    "\nWrites (reply, listing edit/reserve/sold/delete, favorite, block, review-create...) only preview: add --confirm to execute.\n"
+    f"Advanced commands ({len(HELP)}): `wallapop api --help`; run one as `wallapop api NAME` (or plain `wallapop NAME`). Arguments: `wallapop COMMAND --help`.")
+
+LOCAL_COMMANDS = {"selftest", "doctor", "drift", "inbox", "seller", "pending-reviews", "listing"}  # no route of their own (tasks compose mapped routes), so absent from docs/inventory.tsv
+SLUG = {1: "local_error", 2: "usage", 3: "auth", 4: "upstream_error", 5: "halted"}
+NEXT_STEP = {1: "check the input and the endpoint fixture", 2: "fix the arguments: wallapop COMMAND --help", 3: LOGIN_STEP,
+             4: "retry once later if it was a read; a write is never retried", 5: "wait for the cool-down (doctor shows it); do not retry"}
+
+
+def fail(e):
+    wrote = write_happened()
+    if e.code == 5 and wrote is None:  # blocked after a write was sent: the cool-down stays stored, but the write may have landed
+        e = CliError(f"{e}; the write may have landed", 4, e.http, e.hint)
+    if JSON:
+        code = "write_unverified" if e.code == 4 and wrote is None else e.outcome or SLUG.get(e.code, "error")
+        emit(ok=False, outcome=code, exit_code=e.code, error={"code": code, "message": redact_text(str(e)), "retryable": e.code == 4 and not STAGES and e.outcome not in ("drift", "not_available"),
+                                                               "write_happened": wrote, "writes": STAGES or None,
+                                                               "next_step": "read the item or chat back to see whether the write landed before anything else" if wrote is None else e.hint or NEXT_STEP.get(e.code),
+                                                               "http": e.http, "hint": e.hint})
+    else: print(redact_text(f"error: {e}") + (f"\nhint: {e.hint}" if e.hint else ""), file=sys.stderr)
+    return e.code
+
+
+def main():
+    global CONFIRM, JSON, STRICT_DRIFT, COMMAND
+    DRIFT_WARNINGS.clear()
+    argv = sys.argv[1:]
+    JSON = "--json" in argv
+    try:
+        if (i := next((i for i, a in enumerate(argv) if not a.startswith("-")), None)) is not None and argv[i] == "api":  # advanced layer: `api NAME` = `NAME`
+            argv = argv[:i] + argv[i + 1:]
+            if not any(not a.startswith("-") for a in argv[i:]):
+                return out(HELP, [f"{n:<44} {h}" for n, h in HELP.items()] + ["", "run one as `wallapop api NAME ...` or `wallapop NAME ...`; arguments: `wallapop NAME --help`"]) or 0
+        args = p.parse_args(argv); CONFIRM, JSON = args.confirm and not args.dry_run, args.json
+        STRICT_DRIFT = args.strict_drift and not args.soft_drift
+        COMMAND = "listing " + args.verb if hasattr(args, "verb") else args.cmd
+        if opt := argv_secret(args):  # process arguments are visible to every local user and land in shell history
+            raise CliError(f"{opt} carries a secret-looking key or value; refused", 2, hint="pass the JSON body with --data-stdin (auth headers come from the session; passwords: password-change --password-stdin)")
+        if getattr(args, "data_stdin", False): args.data = sys.stdin.read()
+        session = None if args.cmd in ("doctor", "drift") else LazySession()
+        return args.fn(session, args) or 0
+    except CliError as e:
+        return fail(e)
+    except requests.RequestException as e:
+        return fail(CliError(f"network error: {type(e).__name__}", 4))  # never print the URL: PubNub calls carry an auth token
+    except (KeyError, ValueError, TypeError) as e:
+        return fail(CliError(f"unexpected response shape or input ({type(e).__name__})", 1, hint="check the endpoint fixture and command help"))
+    except Exception as e:  # no raw traceback: its message can carry a response body
+        return fail(CliError(f"unexpected error ({type(e).__name__})", 1))
+
+
+if __name__ == "__main__":
+    sys.exit(main())

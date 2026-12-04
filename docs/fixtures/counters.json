@@ -1,0 +1,15 @@
+{
+  "verification": "live",
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "views": 4,
+    "favorites": 0
+  },
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/items/{}/counters"
+  },
+  "source": "chunk-ZUZSSCSE.js:3:5233"
+}

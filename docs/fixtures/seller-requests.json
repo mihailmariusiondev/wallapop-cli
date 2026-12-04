@@ -1,0 +1,16 @@
+{
+  "verification": "live",
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/delivery/seller/requests",
+    "query": {
+      "buyer_user_hash": "[REDACTED]",
+      "item_hash": "[REDACTED]"
+    }
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": [],
+  "source": "chunk-ZVZANUYW.js:3:977"
+}

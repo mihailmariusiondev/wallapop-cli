@@ -1,0 +1,290 @@
+"""Recorded read schemas, request failure guidance and access-token renewal."""
+
+import base64
+from copy import deepcopy
+import json
+
+import pytest
+import requests
+
+from test_cli import Resp, cli, run  # noqa: F401
+
+
+def bearer(exp):
+    claim = base64.urlsafe_b64encode(json.dumps({"exp": exp}).encode()).decode().rstrip("=")
+    return {"Authorization": f"Bearer header.{claim}.signature"}
+
+
+def test_renewal_before_expiry_and_no_repeat_for_opaque_token(cli, monkeypatch):
+    now = 1000
+    logins = []
+    monkeypatch.setattr(cli.time, "time", lambda: now)
+
+    def login():
+        session = requests.Session()
+        session.headers.update(bearer(now + 300))
+        logins.append(session)
+        return session
+
+    cli.login = login
+    session = cli.LazySession()
+    assert session.session() is logins[0]
+    now = 1278
+    assert session.session() is logins[0]
+    now = 1279
+    assert session.session() is logins[1]
+    assert session.expires == 1579
+    assert session.session() is logins[1]
+    assert len(logins) == 2
+    for token in ("opaque", "x.!.z", "x.W10.z"):
+        opaque = requests.Session()
+        opaque.headers["Authorization"] = f"Bearer {token}"
+        assert cli.bearer_expiry(opaque) is None
+
+
+@pytest.mark.parametrize("status,headers", [(403, {}), (429, {"Retry-After": "30"}),
+                                           (200, {"cf-mitigated": "challenge"})])
+def test_cooldown_next_step_and_doctor(cli, capsys, monkeypatch, status, headers):
+    cli.reply = lambda *_: Resp(status, headers=headers)
+    code, result = run(cli, capsys, monkeypatch, "--json", "me")
+    assert (code, result["outcome"]) == (5, "halted")
+    error = result["error"]
+    assert error["http"] == status and not error["retryable"] and not error["write_happened"]
+    assert "wait until" in error["next_step"] and "wallapop --json doctor" in error["next_step"]
+    code, doctor = run(cli, capsys, monkeypatch, "--json", "doctor")
+    assert code == 0 and doctor["data"]["halt"]["active"] and doctor["data"]["halt"]["until"]
+    assert len(cli.calls) == 1
+    resume_at = cli.halt_until() + 1
+    monkeypatch.setattr(cli.time, "time", lambda: resume_at)
+    cli.reply = lambda *_: Resp(200, {"id": "example-user"})
+    code, doctor = run(cli, capsys, monkeypatch, "--json", "doctor")
+    assert code == 0 and not doctor["data"]["halt"]["active"]
+    code, result = run(cli, capsys, monkeypatch, "--json", "me")
+    assert code == 0 and result["data"]["id"] == "example-user" and len(cli.calls) == 2
+
+
+def test_auth_and_network_next_step(cli, capsys, monkeypatch):
+    cli.reply = lambda *_: Resp(401)
+    code, result = run(cli, capsys, monkeypatch, "--json", "me")
+    assert (code, result["outcome"]) == (3, "auth")
+    assert "log in to es.wallapop.com" in result["error"]["next_step"]
+    assert not result["error"]["retryable"] and not result["error"]["write_happened"]
+    assert len(cli.calls) == 1
+
+    def offline(*_):
+        raise requests.ConnectionError("private request details")
+
+    cli.reply = offline
+    code, result = run(cli, capsys, monkeypatch, "--json", "me")
+    assert (code, result["outcome"]) == (4, "upstream_error")
+    assert "retry once later if it was a read" in result["error"]["next_step"]
+    assert result["error"]["retryable"] and "private request details" not in json.dumps(result)
+
+
+@pytest.mark.parametrize("flags", [[], ["--soft-drift"], ["--strict-drift"]])
+def test_required_drift_through_the_cli(cli, capsys, monkeypatch, flags):
+    cli.reply = lambda *_: Resp(200, {"currency": "EUR"})
+    code, result = run(cli, capsys, monkeypatch, "--json", "wallet", *flags)
+    assert (code, result["outcome"]) == (4, "drift")
+    assert "wallet: GET response at $.amount: required field is missing" in result["error"]["message"]
+    assert "scrubbed capture" in result["error"]["next_step"]
+    assert not result["error"]["retryable"] and not result["error"]["write_happened"]
+
+
+@pytest.mark.parametrize("optional", [{}, {"blocked": None}, {"blocked": ""},
+                                      {"blocked": []}, {"blocked": {}}, {"blocked": "invalid"}])
+def test_optional_drift_warns_and_preserves_data(cli, capsys, monkeypatch, optional):
+    body = {"amount": 5, "currency": "EUR", "new_provider_field": 42, **optional}
+    cli.reply = lambda *_: Resp(200, body)
+    code, result = run(cli, capsys, monkeypatch, "--json", "wallet")
+    assert code == 0 and result["data"] == body
+    assert any("wallet: GET response at $.blocked:" in w for w in result["warnings"])
+    assert not any("$.new_provider_field" in w for w in result["warnings"])
+
+
+def test_strict_drift_is_opt_in_and_can_be_overridden(cli, capsys, monkeypatch):
+    cli.reply = lambda *_: Resp(200, {"amount": 5, "currency": "EUR", "blocked": None})
+    code, result = run(cli, capsys, monkeypatch, "--json", "--strict-drift", "wallet")
+    assert (code, result["outcome"]) == (4, "drift") and "$.blocked" in result["error"]["message"]
+    code, result = run(cli, capsys, monkeypatch, "--json", "--strict-drift", "wallet", "--soft-drift")
+    assert code == 0 and any("$.blocked" in w for w in result["warnings"])
+
+
+def test_optional_wrong_types_do_not_break_task_decoders(cli, capsys, monkeypatch):
+    from test_cli import fixture_body
+
+    search = fixture_body(cli, "search.json")
+    search["meta"] = ["unexpected"]
+    search["data"]["section"]["items"][0]["reserved"] = "unexpected"
+    inbox = fixture_body(cli, "chats.json")
+    inbox["conversations"][0]["messages"] = "unexpected"
+    cli.reply = lambda _, url: Resp(200, search if "/search/section" in url else inbox)
+    code, env = run(cli, capsys, monkeypatch, "--json", "search", "example")
+    assert code == 0 and env["data"] and env["next_cursor"] is None
+    assert any("$.meta" in warning for warning in env["warnings"])
+    code, env = run(cli, capsys, monkeypatch, "--json", "chats")
+    assert code == 0 and env["data"][0]["last_at"] == ""
+    assert any("$.conversations[0].messages" in warning for warning in env["warnings"])
+
+
+def fixture_examples(cli):
+    for method, routes in cli.recorded_reads().items():
+        for _, example in routes:
+            path = example["request"]["path"].replace("{}", "example-id")
+            schema = cli.response_schema(method, path)
+            yield method, path, schema, cli.restore_masked(example["body"], schema)
+
+
+def test_replay_all_successful_read_schemas(cli):
+    examples = list(fixture_examples(cli))
+    assert len(examples) >= 140
+    for method, path, schema, value in examples:
+        assert schema is not None, (method, path)
+        assert not [error for error in cli.schema_errors(schema, value) if not error[2]], (method, path)
+
+
+def required_members(schema, value, path=(), label="$"):
+    if isinstance(value, dict):
+        for key in schema.get("required", []):
+            component = path + (key,)
+            field = f"{label}.{key}"
+            yield component, field
+            yield from required_members(schema["properties"][key], value[key], component, field)
+    elif isinstance(value, list):
+        for index, item in enumerate(value[:2]):
+            yield from required_members(schema.get("items", {}), item, path + (index,), f"{label}[{index}]")
+
+
+def test_removal_and_wrong_type_of_each_required_field(cli):
+    mutations, responses = 0, 0
+    for _, _, schema, value in fixture_examples(cli):
+        fields = list(required_members(schema, value))
+        if fields:
+            responses += 1
+        for path, label in fields:
+            bad = deepcopy(value)
+            parent = bad
+            for key in path[:-1]:
+                parent = parent[key]
+            parent[path[-1]] = None
+            assert any(field == label and not optional for field, _, optional in cli.schema_errors(schema, bad))
+            del parent[path[-1]]
+            assert (label, "required field is missing", False) in cli.schema_errors(schema, bad)
+            mutations += 2
+    assert responses >= 10 and mutations >= 50
+
+
+def test_selftest_offline_replays_reads(cli, capsys, monkeypatch):
+    code, result = run(cli, capsys, monkeypatch, "--json", "selftest")
+    rows = {row["command"]: row["status"] for row in result["data"]}
+    assert code == 0 and len(rows) == 23
+    assert rows["item"] == rows["chat"] == rows["listing show"] == "ok"
+    assert rows["delivery"] in ("ok", "n.a.")
+    assert not cli.calls
+
+
+def test_selftest_drift_row_names_command_and_field(cli, capsys, monkeypatch):
+    request = cli.FixtureSession.request
+
+    def wallet_drift(self, method, url, **kwargs):
+        if url.rstrip("/").endswith("/payments/wallets/main"):
+            return Resp(200, {"currency": "EUR"})
+        return request(self, method, url, **kwargs)
+
+    monkeypatch.setattr(cli.FixtureSession, "request", wallet_drift)
+    code, result = run(cli, capsys, monkeypatch, "--json", "selftest")
+    row = next(row for row in result["data"] if row["command"] == "wallet")
+    assert code == 1 and row["status"] == "fail"
+    assert "wallet" in row["reason"] and "$.amount" in row["reason"]
+
+
+@pytest.mark.parametrize("prefix,suffix,expected", [
+    ([], [], "preview"),
+    (["--confirm"], [], "ok"),
+    ([], ["--confirm"], "ok"),
+    (["--confirm"], ["--dry-run"], "preview"),
+])
+def test_write_gate_full_flags(cli, capsys, monkeypatch, prefix, suffix, expected):
+    code, result = run(cli, capsys, monkeypatch, "--json", *prefix, "delete", "example", *suffix)
+    assert (code, result["outcome"]) == (0, expected)
+    if expected == "preview":
+        assert cli.calls == [] and result["data"]["requests"][0]["method"] == "DELETE"
+    else:
+        assert cli.calls == [("DELETE", cli.API + "/api/v3/items/example")]
+
+
+def test_schema_number_does_not_accept_boolean(cli, capsys, monkeypatch):
+    cli.reply = lambda *_: Resp(200, {"amount": True, "currency": "EUR"})
+    code, result = run(cli, capsys, monkeypatch, "--json", "wallet")
+    assert (code, result["outcome"]) == (4, "drift")
+    assert "$.amount: expected number, got boolean" in result["error"]["message"]
+
+
+def test_search_and_category_rows_match_provider_fields(cli, capsys, monkeypatch):
+    from test_cli import fixture_body
+
+    search = fixture_body(cli, "search.json")
+    search["data"]["section"]["title"] = None  # exact-title results can carry no heading
+    search["data"]["section"]["items"][0].update(id="example-item", title="Scrubbed listing title")
+    categories = fixture_body(cli, "categories.json")
+    category, child = categories["categories"][:2]
+    categories["categories"] = [{**category, "subcategories": [child]}]
+    cli.reply = lambda _, url: Resp(200, search if "/search/section" in url else categories)
+    code, result = run(cli, capsys, monkeypatch, "--json", "search", "example", "-n", "1")
+    assert code == 0
+    item = search["data"]["section"]["items"][0]
+    expected = {"id": item["id"], "title": item["title"], "price": item["price"]["amount"],
+                "currency": item["price"]["currency"], "seller_id": item["user_id"]}
+    assert {key: result["data"][0][key] for key in expected} == expected
+    code, result = run(cli, capsys, monkeypatch, "--json", "categories")
+    assert code == 0
+    assert {"id": category["id"], "name": category["name"], "depth": 0} in result["data"]
+    assert {"id": child["id"], "name": child["name"], "depth": 1} in result["data"]
+
+
+@pytest.mark.parametrize("envelope", [False, True])
+def test_paginated_listing_preserves_bare_and_wrapped_rows(cli, capsys, monkeypatch, envelope):
+    rows = [{"id": "alpha"}, {"id": "beta"}]
+    body = {"data": rows} if envelope else rows
+    cli.reply = lambda *_: Resp(200, body, {"x-nextpage": "since=opaque-next"})
+    code, result = run(cli, capsys, monkeypatch, "--json", "listings", "-n", "1")
+    assert code == 0 and result["data"] == rows and result["next_cursor"] == "opaque-next"
+
+
+def test_delivery_and_chat_preserve_discovered_ids(cli, capsys, monkeypatch):
+    from test_cli import fixture_body
+
+    chat = fixture_body(cli, "chat.json")
+    chat["item"].update(id="linked-item")
+    chat["with_user"].update(hash="other-user")
+    for i, message in enumerate(chat["messages"]["messages"]):
+        message.update(id=f"message-{i}", timestamp=2000 - i)
+    shipments = {"ongoing_deliveries": [{"request_id": "tracking-id", "status": "IN_TRANSIT",
+                 "handover_mode": "pickup", "bundle": {"title": "Example bundle"}}]}
+    cli.reply = lambda _, url: Resp(200, chat if "/conversation/" in url else shipments)
+    code, result = run(cli, capsys, monkeypatch, "--json", "chat", "example")
+    assert code == 0 and result["data"]["item_id"] == "linked-item"
+    assert result["data"]["with_id"] == "other-user"
+    assert result["data"]["messages"][0]["id"] == f"message-{len(chat['messages']['messages']) - 1}"
+    code, result = run(cli, capsys, monkeypatch, "--json", "deliveries")
+    assert code == 0 and result["data"][0]["request_id"] == "tracking-id"
+    assert result["data"][0]["status"] == "IN_TRANSIT" and result["data"][0]["item"] == "Example bundle"
+
+
+def test_empty_search_page_stops_and_preserves_cursor(cli, capsys, monkeypatch):
+    from test_cli import fixture_body
+
+    response = fixture_body(cli, "search.json")
+    response["data"]["section"].update(items=[], title=None)
+    response["meta"] = {**(response.get("meta") or {}), "next_page": "opaque-next"}
+    cli.reply = lambda *_: Resp(200, response)
+    code, result = run(cli, capsys, monkeypatch, "--json", "search", "exact title", "-n", "1")
+    assert code == 0 and result["data"] == [] and result["next_cursor"] == "opaque-next"
+    assert len(cli.calls) == 1
+
+
+def test_empty_listing_page_stops_and_preserves_cursor(cli, capsys, monkeypatch):
+    cli.reply = lambda *_: Resp(200, {"data": []}, {"x-nextpage": "since=opaque-next"})
+    code, result = run(cli, capsys, monkeypatch, "--json", "listings", "-n", "1")
+    assert code == 0 and result["data"] == [] and result["next_cursor"] == "opaque-next"
+    assert len(cli.calls) == 1

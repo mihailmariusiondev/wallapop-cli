@@ -1,0 +1,277 @@
+{
+  "verification": "live",
+  "request": {
+    "method": "POST",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/items/upload/components",
+    "query": {},
+    "body": {
+      "fields": {
+        "id": "[REDACTED]",
+        "category_leaf_id": "[REDACTED]"
+      },
+      "mode": {
+        "action": "[REDACTED]",
+        "id": "[REDACTED]"
+      }
+    }
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "components": [
+      {
+        "id": "[REDACTED]",
+        "reloads_when_changed": false,
+        "is_required": false,
+        "is_disabled": false,
+        "type": "custom",
+        "data": {
+          "type": "photo",
+          "photos": [],
+          "max_number_of_pictures": 10,
+          "label": "[REDACTED]",
+          "placeholder": "[REDACTED]"
+        },
+        "breakpoints": {
+          "extra_small": 12,
+          "small": 12,
+          "medium": 12,
+          "large": 12
+        }
+      },
+      {
+        "id": "[REDACTED]",
+        "reloads_when_changed": false,
+        "is_required": true,
+        "is_disabled": false,
+        "type": "text_input",
+        "data": {
+          "type": "text_input_data",
+          "value": "[REDACTED]",
+          "label": "[REDACTED]",
+          "max_length": 50,
+          "show_char_counter": true,
+          "keyboard_type": "[REDACTED]",
+          "rules": [
+            {
+              "regex": {
+                "type": "contains",
+                "value": "[REDACTED]",
+                "message": "[REDACTED]",
+                "flags": "[REDACTED]"
+              }
+            },
+            {
+              "regex": {
+                "type": "match",
+                "value": "[REDACTED]",
+                "message": "[REDACTED]",
+                "flags": "[REDACTED]"
+              }
+            },
+            {
+              "regex": {
+                "type": "contains",
+                "value": "[REDACTED]",
+                "message": "[REDACTED]",
+                "flags": "[REDACTED]"
+              }
+            }
+          ]
+        },
+        "breakpoints": {
+          "extra_small": 12,
+          "small": 12,
+          "medium": 12,
+          "large": 12
+        }
+      },
+      {
+        "id": "[REDACTED]",
+        "reloads_when_changed": false,
+        "is_required": true,
+        "is_disabled": false,
+        "type": "text_area",
+        "data": {
+          "type": "text_area_data",
+          "value": "[REDACTED]",
+          "label": "[REDACTED]",
+          "max_length": 640,
+          "rules": [
+            {
+              "regex": {
+                "type": "contains",
+                "value": "[REDACTED]",
+                "message": "[REDACTED]",
+                "flags": "[REDACTED]"
+              }
+            },
+            {
+              "regex": {
+                "type": "match",
+                "value": "[REDACTED]",
+                "message": "[REDACTED]",
+                "flags": "[REDACTED]"
+              }
+            }
+          ]
+        },
+        "breakpoints": {
+          "extra_small": 12,
+          "small": 12,
+          "medium": 12,
+          "large": 12
+        }
+      },
+      {
+        "id": "[REDACTED]",
+        "reloads_when_changed": false,
+        "is_required": true,
+        "is_disabled": false,
+        "type": "dropdown",
+        "data": {
+          "type": "dropdown_data",
+          "value": [
+            {
+              "title": "[REDACTED]",
+              "id": "[REDACTED]"
+            }
+          ],
+          "label": "[REDACTED]",
+          "source_type": "[REDACTED]",
+          "source": {
+            "options": [
+              {
+                "id": "[REDACTED]",
+                "title": "[REDACTED]",
+                "description": "[REDACTED]"
+              },
+              {
+                "id": "[REDACTED]",
+                "title": "[REDACTED]",
+                "description": "[REDACTED]"
+              },
+              {
+                "id": "[REDACTED]",
+                "title": "[REDACTED]",
+                "description": "[REDACTED]"
+              },
+              {
+                "id": "[REDACTED]",
+                "title": "[REDACTED]",
+                "description": "[REDACTED]"
+              },
+              {
+                "id": "[REDACTED]",
+                "title": "[REDACTED]",
+                "description": "[REDACTED]"
+              }
+            ]
+          },
+          "is_multiple": false
+        },
+        "breakpoints": {
+          "extra_small": 12,
+          "small": 12,
+          "medium": 6,
+          "large": 6
+        }
+      },
+      {
+        "id": "[REDACTED]",
+        "reloads_when_changed": false,
+        "is_required": true,
+        "is_disabled": false,
+        "type": "text_input",
+        "data": {
+          "type": "text_input_data",
+          "value": "[REDACTED]",
+          "label": "[REDACTED]",
+          "max_length": 11,
+          "show_char_counter": false,
+          "helper_message": "[REDACTED]",
+          "conditional_helper_message": {
+            "message": "[REDACTED]",
+            "regex_condition": "[REDACTED]"
+          },
+          "keyboard_type": "[REDACTED]",
+          "variant": "[REDACTED]",
+          "rules": [
+            {
+              "regex": {
+                "type": "match",
+                "value": "[REDACTED]",
+                "message": "[REDACTED]"
+              }
+            }
+          ]
+        },
+        "breakpoints": {
+          "extra_small": 12,
+          "small": 12,
+          "medium": 6,
+          "large": 6
+        }
+      },
+      {
+        "id": "[REDACTED]",
+        "reloads_when_changed": false,
+        "is_required": false,
+        "is_disabled": false,
+        "type": "lock",
+        "data": {
+          "type": "IGNORED",
+          "variant": "[REDACTED]",
+          "label": "[REDACTED]",
+          "root_category_id": "[REDACTED]"
+        },
+        "breakpoints": {
+          "extra_small": 12,
+          "small": 12,
+          "medium": 12,
+          "large": 12
+        }
+      },
+      {
+        "id": "[REDACTED]",
+        "reloads_when_changed": false,
+        "is_required": false,
+        "is_disabled": false,
+        "type": "lock",
+        "data": {
+          "type": "IGNORED",
+          "variant": "[REDACTED]",
+          "label": "[REDACTED]",
+          "root_category_id": "[REDACTED]"
+        },
+        "breakpoints": {
+          "extra_small": 12,
+          "small": 12,
+          "medium": 12,
+          "large": 12
+        }
+      },
+      {
+        "id": "[REDACTED]",
+        "reloads_when_changed": false,
+        "is_required": false,
+        "is_disabled": false,
+        "type": "lock",
+        "data": {
+          "type": "IGNORED",
+          "variant": "[REDACTED]",
+          "label": "[REDACTED]",
+          "root_category_id": "[REDACTED]"
+        },
+        "breakpoints": {
+          "extra_small": 12,
+          "small": 12,
+          "medium": 12,
+          "large": 12
+        }
+      }
+    ]
+  },
+  "source": "chunk-YJUIPG3B.js:4:188"
+}

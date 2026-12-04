@@ -1,0 +1,29 @@
+# Changelog
+
+## Unreleased
+
+- Report a write answered with HTTP 429 or a challenge as `write_unverified`, exit 4 (cool-down still stored), never as `halted` with `write_happened: false`. A PubNub 403 on a publish, which Wallapop's web app counts as sent, is `write_unverified` with no cool-down.
+- Add offline and paced live self-tests for read tasks, with automatic ID discovery.
+- Validate recorded read schemas during normal use. Required-field drift exits 4 and names the command and field. Optional changes warn by default. The explicit flag is now `--soft-drift`. Use `--strict-drift` to fail on optional changes too.
+- Check Wallapop PRO eligibility before listing pause. Ineligible accounts receive `not_available` before any write. Listing resume uses the native activation request and explains an HTTP 403.
+- Accept an omitted search section title represented by JSON null. Stop automatic pagination at an empty page and preserve its continuation cursor.
+- Renew the in-process API bearer using its expiry claim. Space requests from the end of the preceding call and support a higher minimum gap for verification.
+
+- `listings` and `pending-reviews` return their rows directly in `data` (was `data.data`). `chats`, `chat` and `unread` are byte-identical (checked against 2.1.0 on the fixtures with the exact invocations of existing scripts).
+- Breaking change: removed 14 command names from both the advanced and legacy entry points. Transport and interface commands removed: `auth-federated-session`, `auth-session`, `bottom-bar`, `mark-online`, `message-token`, `personalization-experiment`, `pro-awareness`, `refresh-access-token`, `register-device`, `subscriptions-pro-awareness-modal` and `update-payment-browser-info`. Use `doctor --live` to check the website session.
+- Removed the payment SDK setup commands `payments-c2b-stripe-customer-session-key` and `payments-cards-tokenizer-information` from both entry points.
+- Use `listings --sold` in place of the duplicate `user-items-sold`. The output and paging arguments are identical.
+- `listing edit` and the two-argument `reply` preview offline. The preview marks fields resolved from Wallapop at execution with `data.deferred`.
+
+## 2.1.0 (2026-11-29)
+
+- Task layer as the front door: `wallapop --help` lists only task commands grouped by job (start, find and buy, chats, my listings, sales and shipping).
+- New task commands: `inbox` (chats plus the unread counter, `role` seller or buyer), `seller USER_ID`, `pending-reviews`, and the `listing` group (`show`, `buyers`, `edit --price/--title/--description`, `reserve`, `unreserve`, `sold`, `pause`, `resume`, `renew`, `delete`, `photo-add`, `photo-delete`, `create`).
+- `reply CONVERSATION_ID "TEXT"` reads the chat and your profile for the channel and both users; the five-argument form still works.
+- `listings --sold` and `deliveries --buyer`.
+- Advanced layer: `wallapop api --help` lists every endpoint command; `wallapop api NAME` runs one. Every old command name still works at the top level.
+- Agent eval in `evals/` (task list, runner, results). MIT licence, security policy.
+
+## 2.0.0 (2026-11-28)
+
+- Family contract: JSON envelope v2, documented exit table, every write previews unless `--confirm`, shared request pacing and cool-down on 403/429/challenge, offline `doctor` and `drift`, packaging and offline test suite.

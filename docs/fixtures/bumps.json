@@ -1,0 +1,14 @@
+{
+  "verification": "live",
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "slots": []
+  },
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/catalog-management/slots-info"
+  },
+  "source": "chunk-LE54RTB2.js:3:9126"
+}

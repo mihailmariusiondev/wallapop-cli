@@ -1,0 +1,15 @@
+{
+  "verification": "not executed by rule",
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/payments/c2b/stripe/setup_intent_secret"
+  },
+  "expected_cli_preview": {
+    "ok": true,
+    "dry_run": true
+  },
+  "expected_upstream_response": null,
+  "response_evidence": "The frontend source reviewed does not establish the successful response shape.",
+  "source": "chunk-OYTEKVCW.js:10:2522"
+}

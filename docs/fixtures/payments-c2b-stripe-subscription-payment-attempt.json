@@ -1,0 +1,10 @@
+{
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/payments/c2b/stripe/subscription/payment_attempt/{}"
+  },
+  "verification": "blocked read",
+  "reason": "No existing subscription payment attempt ID was available.",
+  "source": "chunk-XR7YBPGG.js:3:7552"
+}

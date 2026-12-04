@@ -1,0 +1,33 @@
+{
+  "verification": "not executed by rule",
+  "request": {
+    "method": "GET",
+    "host": "ps.pndsn.com",
+    "path": "/publish/{pub_key}/{sub_key}/0/{channel}/0/{encoded_message}",
+    "query": {
+      "meta": "{\"type\":\"text\",\"sender\":{\"platform\":{\"app_version\":\"830120\",\"os_version\":\"0\"}},\"to_user_hash\":\"example-to-user\",\"from_user_hash\":\"example-from-user\",\"conversation_hash\":\"example-versation\"}",
+      "auth": "[REDACTED]",
+      "uuid": "example-from-user",
+      "pnsdk": "PubNub-JS-Web/13.0.3"
+    },
+    "encoded_message": {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "payload": {
+        "text": "Example message"
+      }
+    }
+  },
+  "expected_cli_preview": {
+    "ok": true,
+    "dry_run": true
+  },
+  "expected_upstream_response": {
+    "http_status": 200,
+    "body": [
+      1,
+      "Sent",
+      "time token"
+    ]
+  },
+  "source": "Wallapop web messaging uses PubNub; CLI wire contract"
+}

@@ -1,0 +1,49 @@
+{
+  "verification": "live",
+  "status": 200,
+  "content_type": "application/json",
+  "body": [
+    {
+      "name": "[REDACTED]",
+      "type": "",
+      "textId": "[REDACTED]",
+      "reason_id": "[REDACTED]"
+    },
+    {
+      "name": "[REDACTED]",
+      "type": "",
+      "textId": "[REDACTED]",
+      "reason_id": "[REDACTED]"
+    },
+    {
+      "name": "[REDACTED]",
+      "type": "",
+      "textId": "[REDACTED]",
+      "reason_id": "[REDACTED]"
+    },
+    {
+      "name": "[REDACTED]",
+      "type": "",
+      "textId": "[REDACTED]",
+      "reason_id": "[REDACTED]"
+    },
+    {
+      "name": "[REDACTED]",
+      "type": "",
+      "textId": "[REDACTED]",
+      "reason_id": "[REDACTED]"
+    },
+    {
+      "name": "[REDACTED]",
+      "type": "TEXT",
+      "textId": "[REDACTED]",
+      "reason_id": "[REDACTED]"
+    }
+  ],
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/users/me/unsubscribe/reason"
+  },
+  "source": "chunk-RTBDW5BY.js:23:37890"
+}

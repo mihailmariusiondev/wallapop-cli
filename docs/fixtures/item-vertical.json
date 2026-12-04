@@ -1,0 +1,66 @@
+{
+  "verification": "live",
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "id": "[REDACTED]",
+    "type": "consumer_goods",
+    "content": {
+      "id": "[REDACTED]",
+      "title": "[REDACTED]",
+      "description": "[REDACTED]",
+      "category_id": "[REDACTED]",
+      "seller_id": "[REDACTED]",
+      "flags": {
+        "pending": false,
+        "sold": false,
+        "reserved": false,
+        "banned": false,
+        "expired": false,
+        "onhold": false
+      },
+      "sale_price": 40.0,
+      "currency_code": "[REDACTED]",
+      "modified_date": 1711232000000,
+      "url": "[REDACTED]",
+      "images": [
+        {
+          "id": "[REDACTED]",
+          "urls_by_size": {
+            "small": "[REDACTED]",
+            "xmall": "[REDACTED]",
+            "original": "[REDACTED]",
+            "large": "[REDACTED]",
+            "xlarge": "[REDACTED]",
+            "medium": "[REDACTED]"
+          },
+          "average_hex_color": "[REDACTED]",
+          "original_width": 0,
+          "original_height": 0
+        }
+      ],
+      "sale_conditions": {
+        "fix_price": false,
+        "exchange_allowed": false,
+        "shipping_allowed": true,
+        "supports_shipping": true
+      },
+      "web_slug": "[REDACTED]",
+      "delivery_info": {
+        "min_weight_kg": 10.0,
+        "max_weight_kg": 20.0
+      },
+      "extra_info": {
+        "condition": "good"
+      },
+      "web_url": "[REDACTED]",
+      "hashtags": []
+    }
+  },
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/items/{}/vertical"
+  },
+  "source": "chunk-ZUZSSCSE.js:3:8277"
+}

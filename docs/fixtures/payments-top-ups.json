@@ -1,0 +1,10 @@
+{
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/payments/top-ups/{}"
+  },
+  "verification": "blocked read",
+  "reason": "The inspected account records supplied no wallet top-up ID.",
+  "source": "chunk-6M4PENHP.js:4:473"
+}

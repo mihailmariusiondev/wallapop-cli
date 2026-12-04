@@ -1,0 +1,45 @@
+{
+  "verification": "preview only after live observation",
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/ai-pg/chatbot",
+    "query": {
+      "platform": "WEB"
+    }
+  },
+  "source": "chunk-ZGLJQQHR.js:3:1959",
+  "expected_cli_preview": {
+    "ok": true,
+    "dry_run": true
+  },
+  "expected_upstream_response": {
+    "status": 201,
+    "body": [
+      {
+        "chat_id": "string",
+        "message_id": "string",
+        "author": "string",
+        "text": "string",
+        "links": "array",
+        "actions": "array",
+        "datetime": "string"
+      }
+    ]
+  },
+  "prior_observation": {
+    "status": 201,
+    "body": [
+      {
+        "chat_id": "[REDACTED]",
+        "message_id": "[REDACTED]",
+        "author": "[REDACTED]",
+        "text": "[REDACTED]",
+        "links": [],
+        "actions": [],
+        "datetime": "[REDACTED]"
+      }
+    ],
+    "note": "This GET was classified as a read during the audit. The 201 and chat identifier may indicate support chat initialization. The current command is preview-only. No support message was submitted."
+  }
+}

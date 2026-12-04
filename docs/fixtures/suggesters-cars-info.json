@@ -1,0 +1,23 @@
+{
+  "verification": "live",
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "brand": "[REDACTED]",
+    "model": "[REDACTED]",
+    "version": "[REDACTED]",
+    "gearbox": "[REDACTED]",
+    "engine": "[REDACTED]",
+    "body_type": "[REDACTED]",
+    "horsepower": 125.0,
+    "num_doors": 5,
+    "num_seats": 5,
+    "eco_label": "[REDACTED]"
+  },
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/suggesters/cars/info"
+  },
+  "source": "chunk-ZUZSSCSE.js:3:9537"
+}

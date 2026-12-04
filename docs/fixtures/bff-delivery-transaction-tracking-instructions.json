@@ -1,0 +1,14 @@
+{
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/bff/delivery/transaction-tracking/instructions",
+    "query": {
+      "requestId": "{request_id}",
+      "type": "{type}"
+    }
+  },
+  "verification": "blocked read",
+  "reason": "Historical Wallapop tracking worked, but supplied no instructions action with a native type. The ongoing delivery lists were empty.",
+  "source": "chunk-OS7QH34F.js:3:1492"
+}

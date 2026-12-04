@@ -1,0 +1,28 @@
+{
+  "verification": "live",
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "enabled": false,
+    "conditions": [
+      {
+        "icon": "[REDACTED]",
+        "text": "[REDACTED]"
+      },
+      {
+        "icon": "[REDACTED]",
+        "text": "[REDACTED]"
+      },
+      {
+        "icon": "[REDACTED]",
+        "text": "[REDACTED]"
+      }
+    ]
+  },
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/bff/user/preferences/vacation_mode/view"
+  },
+  "source": "chunk-JVSYEA6U.js:3:1740"
+}

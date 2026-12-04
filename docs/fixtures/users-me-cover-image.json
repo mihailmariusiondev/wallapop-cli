@@ -1,0 +1,12 @@
+{
+  "verification": "live",
+  "status": 200,
+  "content_type": "application/json",
+  "body": null,
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/users/me/cover-image"
+  },
+  "source": "chunk-RTBDW5BY.js:23:36457"
+}

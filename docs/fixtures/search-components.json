@@ -1,0 +1,104 @@
+{
+  "verification": "live",
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "filters": {
+      "keywords": "[REDACTED]",
+      "source": "search_box",
+      "order_by": "newest"
+    },
+    "components": [
+      {
+        "type": "ads_banner",
+        "type_data": null,
+        "id": "[REDACTED]"
+      },
+      {
+        "type": "slider",
+        "type_data": {
+          "title": "[REDACTED]",
+          "url": "[REDACTED]",
+          "card_type": "[REDACTED]"
+        },
+        "id": "[REDACTED]"
+      },
+      {
+        "type": "search_results",
+        "mandatory": true,
+        "type_data": {
+          "title": "[REDACTED]",
+          "card_type": "[REDACTED]",
+          "ads": {
+            "enabled": true
+          },
+          "query_params": {
+            "keywords": "[REDACTED]",
+            "source": "search_box",
+            "order_by": "newest",
+            "search_id": "[REDACTED]",
+            "latitude": "[REDACTED]",
+            "longitude": "[REDACTED]"
+          }
+        },
+        "sub_components": [],
+        "id": "[REDACTED]"
+      }
+    ],
+    "quick_filters": [
+      {
+        "id": "[REDACTED]",
+        "type": "location",
+        "type_data": {
+          "latitude": "[REDACTED]",
+          "longitude": "[REDACTED]"
+        }
+      }
+    ],
+    "search_controls": {
+      "filters_applied_count": 0,
+      "order_by": "newest",
+      "order_by_options": [
+        {
+          "id": "[REDACTED]",
+          "title": "[REDACTED]"
+        },
+        {
+          "id": "[REDACTED]",
+          "title": "[REDACTED]"
+        },
+        {
+          "id": "[REDACTED]",
+          "title": "[REDACTED]"
+        },
+        {
+          "id": "[REDACTED]",
+          "title": "[REDACTED]"
+        },
+        {
+          "id": "[REDACTED]",
+          "title": "[REDACTED]"
+        }
+      ]
+    },
+    "ads_global_config": null,
+    "tracking": {
+      "sequence_id": "[REDACTED]",
+      "search_id": "[REDACTED]",
+      "experiment": null,
+      "ads_experiments": [],
+      "event": "[REDACTED]",
+      "location": {
+        "latitude": "[REDACTED]",
+        "longitude": "[REDACTED]",
+        "country_code": "[REDACTED]"
+      }
+    }
+  },
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/search/components"
+  },
+  "source": "endpoints.txt:23 (Chrome capture)"
+}

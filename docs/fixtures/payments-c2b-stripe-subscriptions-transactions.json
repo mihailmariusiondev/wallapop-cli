@@ -1,0 +1,12 @@
+{
+  "verification": "live",
+  "status": 200,
+  "content_type": "application/json",
+  "body": [],
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/payments/c2b/stripe/subscriptions/transactions"
+  },
+  "source": "chunk-KW4GOTGC.js:3:396"
+}

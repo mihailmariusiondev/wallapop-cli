@@ -1,0 +1,51 @@
+{
+  "verification": "not executed by rule",
+  "request": {
+    "method": "POST",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/items",
+    "headers": {
+      "Accept": "application/vnd.upload-v2+json"
+    },
+    "multipart": {
+      "image": {
+        "filename": "example.jpg",
+        "content_type": "image/jpeg",
+        "content": "<file bytes>"
+      },
+      "item": {
+        "content": {
+          "attributes": {
+            "title": "Example listing",
+            "description": "Example description",
+            "price_amount": 20,
+            "condition": "good"
+          },
+          "category_leaf_id": "12485",
+          "apply_discount": false,
+          "location": {
+            "latitude": 40.42,
+            "longitude": -3.70,
+            "approximated": false
+          },
+          "delivery": {
+            "allowed_by_user": false,
+            "max_weight_kg": 1,
+            "cost_configuration_id": null
+          },
+          "upload_id": "00000000-0000-4000-8000-000000000001"
+        }
+      }
+    }
+  },
+  "expected_cli_preview": {
+    "ok": true,
+    "dry_run": true
+  },
+  "expected_upstream_response": {
+    "body": {
+      "id": "string"
+    }
+  },
+  "source": "20/11 chunk-3K7ZPMZP.js createItemWithFirstImage -> buildUnifiedUploadEvent (POST; API_URL from chunk-QRRGIK34.js)"
+}

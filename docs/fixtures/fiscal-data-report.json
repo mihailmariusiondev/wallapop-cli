@@ -1,0 +1,32 @@
+{
+  "verification": "live",
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "current": {
+      "reportingFiscalYear": 2026,
+      "hasValidFiscalData": false
+    },
+    "historic": [
+      {
+        "reportingFiscalYear": 2025,
+        "hasValidFiscalData": false
+      },
+      {
+        "reportingFiscalYear": 2024,
+        "hasValidFiscalData": false
+      },
+      {
+        "reportingFiscalYear": 2023,
+        "hasValidFiscalData": false
+      }
+    ],
+    "reports": []
+  },
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/fiscal/data/report"
+  },
+  "source": "chunk-SBU4UGN7.js:10:237"
+}

@@ -1,0 +1,37 @@
+{
+  "verification": "live",
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/delivery/buyer/calculator/costs",
+    "query": {
+      "item_id": "[REDACTED]",
+      "product_price_amount": "[REDACTED]",
+      "product_price_currency": "[REDACTED]"
+    }
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "buyer_cost": {
+      "product_price": {
+        "amount": "[REDACTED]",
+        "currency": "EUR"
+      },
+      "delivery_cost": {
+        "amount": "[REDACTED]",
+        "currency": "EUR"
+      },
+      "fees": {
+        "amount": "[REDACTED]",
+        "currency": "EUR"
+      },
+      "total": {
+        "amount": "[REDACTED]",
+        "currency": "EUR"
+      }
+    },
+    "promotion": null
+  },
+  "source": "chunk-OXCAC5XD.js:3:2624"
+}

@@ -1,0 +1,22 @@
+{
+  "verification": "not executed by rule",
+  "request": {
+    "method": "POST",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/favorite-lists",
+    "body": {
+      "name": "ZZID",
+      "items": []
+    }
+  },
+  "expected_cli_preview": {
+    "ok": true,
+    "dry_run": true
+  },
+  "expected_upstream_response": {
+    "body": {
+      "id": "string"
+    }
+  },
+  "source": "chunk-BPMGZHFJ.js:3:811"
+}

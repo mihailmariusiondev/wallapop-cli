@@ -1,0 +1,5 @@
+secret:
+  ignored_matches:
+  - match: 66ce06b4d8b778878c4bb7770a44e88a54aedff3e6c8199b5664db0d95cc0d12
+    name: Wallapop public PubNub web-client keys in wallapop (documented in README)
+version: 2

@@ -1,0 +1,10 @@
+{
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/suggested-item-data/{}"
+  },
+  "verification": "blocked read",
+  "reason": "Requires an upload draft with generated suggestions. Creating the draft or submitting its inputs would change server state.",
+  "source": "chunk-HYFV4TLX.js:22:6772"
+}

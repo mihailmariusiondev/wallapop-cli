@@ -1,0 +1,24 @@
+{
+  "verification": "live",
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "messages": [
+      {
+        "id": "[REDACTED]",
+        "from_self": false,
+        "text": "[REDACTED]",
+        "timestamp": 1702937600000,
+        "status": "read",
+        "type": "text",
+        "time_token": "[REDACTED]"
+      }
+    ]
+  },
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/instant-messaging/archive/conversation/{}/messages"
+  },
+  "source": "chunk-C37YZUGU.js:3:21072"
+}

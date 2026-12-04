@@ -1,0 +1,66 @@
+{
+  "verification": "live",
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "ratings": [
+      {
+        "type": "reviews",
+        "value": 10
+      }
+    ],
+    "counters": [
+      {
+        "type": "publish",
+        "value": 3
+      },
+      {
+        "type": "buys",
+        "value": 1
+      },
+      {
+        "type": "sells",
+        "value": 2
+      },
+      {
+        "type": "favorites",
+        "value": 1
+      },
+      {
+        "type": "views",
+        "value": 0
+      },
+      {
+        "type": "profile_favorited_received",
+        "value": 0
+      },
+      {
+        "type": "profile_favorited",
+        "value": 0
+      },
+      {
+        "type": "onHold",
+        "value": 0
+      },
+      {
+        "type": "reviews",
+        "value": 2
+      },
+      {
+        "type": "sold",
+        "value": 2
+      },
+      {
+        "type": "reports_received",
+        "value": 0
+      }
+    ],
+    "rating_average": 5.0
+  },
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/users/me/stats"
+  },
+  "source": "chunk-RTBDW5BY.js:23:37052"
+}

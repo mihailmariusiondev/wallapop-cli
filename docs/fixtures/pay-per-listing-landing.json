@@ -1,0 +1,20 @@
+{
+  "verification": "live",
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "window_months": 12,
+    "published_items": 0,
+    "next_free_publication_at": 1718921600000,
+    "price": {
+      "amount": "[REDACTED]",
+      "currency": "EUR"
+    }
+  },
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/pay-per-listing/landing"
+  },
+  "source": "chunk-EEJMLUO5.js:3:1510"
+}

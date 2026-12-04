@@ -1,0 +1,29 @@
+{
+  "verification": "live",
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/payments/top-ups/fees/calculator",
+    "query": {
+      "amount": "[REDACTED]",
+      "currency": "EUR"
+    }
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "card": {
+      "amount": "[REDACTED]",
+      "currency": "EUR"
+    },
+    "paypal": {
+      "amount": "[REDACTED]",
+      "currency": "EUR"
+    },
+    "apple_pay": {
+      "amount": "[REDACTED]",
+      "currency": "EUR"
+    }
+  },
+  "source": "chunk-6M4PENHP.js:4:558"
+}

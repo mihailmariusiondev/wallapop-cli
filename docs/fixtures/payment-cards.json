@@ -1,0 +1,14 @@
+{
+  "verification": "blocked read",
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/payments/cards",
+    "query": {}
+  },
+  "status": 404,
+  "content_type": "",
+  "body": null,
+  "reason": "The account's legacy payment-card lookup returned HTTP 404.",
+  "source": "chunk-CSUGA66M.js:3:4801"
+}

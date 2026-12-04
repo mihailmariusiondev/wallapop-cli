@@ -1,0 +1,22 @@
+{
+  "verification": "not executed by rule",
+  "request": {
+    "method": "POST",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/payments/c2b/stripe/incomplete-subscription/example-id",
+    "body": {
+      "product_subscription_id": "example-subscription-product-id",
+      "billing": false
+    }
+  },
+  "expected_cli_preview": {
+    "ok": true,
+    "dry_run": true
+  },
+  "expected_upstream_response": {
+    "body": {
+      "customer_secret": "[REDACTED]"
+    }
+  },
+  "source": "chunk-U3EPJL5F.js:30:343"
+}

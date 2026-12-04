@@ -1,0 +1,48 @@
+{
+  "verification": "live",
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "categories": [
+      {
+        "id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "title": "[REDACTED]",
+        "subtitle": null,
+        "locale": "[REDACTED]",
+        "visibility": "[REDACTED]"
+      },
+      {
+        "id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "title": "[REDACTED]",
+        "subtitle": null,
+        "locale": "[REDACTED]",
+        "visibility": "[REDACTED]"
+      },
+      {
+        "id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "title": "[REDACTED]",
+        "subtitle": null,
+        "locale": "[REDACTED]",
+        "visibility": "[REDACTED]"
+      },
+      {
+        "id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "title": "[REDACTED]",
+        "subtitle": null,
+        "locale": "[REDACTED]",
+        "visibility": "[REDACTED]"
+      }
+    ],
+    "issues": []
+  },
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/delivery/dispute/options/buyer"
+  },
+  "source": "chunk-6CXEB4F5.js:5:637"
+}

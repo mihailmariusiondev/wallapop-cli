@@ -1,0 +1,32 @@
+{
+  "verification": "live",
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/bff/sales/{}/create-review",
+    "query": {}
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "sale": {
+      "items": [
+        {
+          "item_id": "[REDACTED]",
+          "image": "[REDACTED]"
+        }
+      ],
+      "user": {
+        "user_id": "[REDACTED]",
+        "name": "[REDACTED]"
+      },
+      "type": "shipping"
+    },
+    "to_user": {
+      "user_id": "[REDACTED]",
+      "name": "[REDACTED]",
+      "avatar": "[REDACTED]"
+    }
+  },
+  "source": "chunk-WVOYHPYA.js:3:4528"
+}

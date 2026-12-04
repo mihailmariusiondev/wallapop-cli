@@ -1,0 +1,37 @@
+{
+  "verification": "live",
+  "request": {
+    "method": "POST",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/delivery/buyer/purchasable-addons",
+    "query": {},
+    "body": {
+      "items": [
+        "[REDACTED]"
+      ],
+      "carrier_delivery_mode": "[REDACTED]"
+    }
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "addons": [
+      {
+        "type": "EXTENDED_WARRANTY",
+        "variants": [
+          {
+            "cost": {
+              "amount": "[REDACTED]",
+              "currency": "EUR"
+            },
+            "attributes": {
+              "product_code": "[REDACTED]",
+              "pricing_version": "[REDACTED]"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "source": "chunk-LF3J3UJF.js:3:612"
+}

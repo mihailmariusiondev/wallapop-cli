@@ -1,0 +1,51 @@
+{
+  "verification": "live",
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "buy_now_allowed": false,
+    "shipping_banner_enabled": true,
+    "shipping_bulky_banner_enabled": false,
+    "delivery_costs": null,
+    "delivery_times": {
+      "from": 3,
+      "to": 7
+    },
+    "delivery_methods_icons": null,
+    "delivery_carriers": null,
+    "delivery_options": [],
+    "shippable": true,
+    "shipping_allowed": true,
+    "shipping_in_progress_with_other_user": false,
+    "call_to_action": "[REDACTED]",
+    "delivery_type": "[REDACTED]",
+    "transaction_in_progress_payload": null,
+    "map_enabled": true,
+    "sale_conditions": null,
+    "[REDACTED KEY 16]": {
+      "allowed": false,
+      "payment_methods": []
+    },
+    "offer_call_to_action": {
+      "action": "[REDACTED]",
+      "parameters": null
+    },
+    "product_price": {
+      "amount": "[REDACTED]",
+      "currency": "EUR"
+    },
+    "bundle_actions": {
+      "create_allowed": false
+    },
+    "is_external_carrier": false,
+    "protection_fee": null,
+    "fast_checkout_enabled": false,
+    "loyalty_discount": null
+  },
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/bff/delivery/items/{}/detail/item-detail"
+  },
+  "source": "chunk-ADJCHITT.js:14:1785"
+}

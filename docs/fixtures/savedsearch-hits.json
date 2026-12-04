@@ -1,0 +1,15 @@
+{
+  "verification": "live",
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "hits": 0,
+    "savedSearchCount": 0
+  },
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/searchalerts/savedsearch/alerts/total-hits"
+  },
+  "source": "chunk-HJEAWXOK.js:3:1607"
+}

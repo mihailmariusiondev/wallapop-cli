@@ -1,0 +1,25 @@
+{
+  "verification": "live",
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/bff/delivery/costs",
+    "query": {
+      "item_id": "[REDACTED]"
+    }
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "buyer_address_cost": {
+      "amount": "[REDACTED]",
+      "currency": "EUR"
+    },
+    "carrier_office_cost": {
+      "amount": "[REDACTED]",
+      "currency": "EUR"
+    },
+    "click_and_collect_cost": null
+  },
+  "source": "chunk-FIWWDTOY.js:3:2040"
+}

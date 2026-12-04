@@ -1,0 +1,23 @@
+{
+  "verification": "live",
+  "request": {
+    "method": "POST",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/catalog-management/search",
+    "query": {},
+    "body": {
+      "filter": {}
+    }
+  },
+  "status": 202,
+  "content_type": "application/json",
+  "body": {
+    "data": [],
+    "meta": {
+      "total": {
+        "value": 0
+      }
+    }
+  },
+  "source": "chunk-LE54RTB2.js:3:1283"
+}

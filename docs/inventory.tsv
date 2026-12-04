@@ -1,0 +1,362 @@
+method	service	route	mode	cli	source	class	fixture
+GET	es.wallapop.com	api/auth/go-to-signout	dry-run	auth-go-to-signout	chunk-RTBDW5BY.js:23 SIGNOUT_PAGE_URL: browser navigation (logout redirect)	site	fixtures/auth-go-to-signout.json
+GET		api/identity/v2/envelope	-	-	main-IFRO2UIC.js:4:17608	excluded:third-party tracking (LiveRamp)	-
+GET		api/identity/v2/envelope/refresh	-	-	main-IFRO2UIC.js:4:17905	excluded:third-party tracking (LiveRamp)	-
+POST	api.wallapop.com	api/v3/access/authorize	dry-run	log-in	chunk-IH47NL5W.js:3 constant xe (login)	site	fixtures/log-in.json
+POST	api.wallapop.com	api/v3/access/facebook	dry-run	log-in-with-facebook	chunk-IH47NL5W.js:3 constant M (federated login)	site	fixtures/log-in-with-facebook.json
+GET	api.wallapop.com	api/v3/ai-pg/chatbot	dry-run	ai-pg-chatbot	chunk-ZGLJQQHR.js:3:1959	site	fixtures/ai-pg-chatbot.json
+POST	api.wallapop.com	api/v3/ai-pg/chatbot	dry-run	start-support-chat	chunk-ZGLJQQHR.js:3:1878	site	fixtures/start-support-chat.json
+POST	api.wallapop.com	api/v3/ai-pg/chatbot/{}/message/query	dry-run	ask-support-chatbot	chunk-ZGLJQQHR.js:3:2033	site	fixtures/ask-support-chatbot.json
+POST	api.wallapop.com	api/v3/ai-pg/chatbot/{}/message/ticket	dry-run	create-support-ticket	chunk-ZGLJQQHR.js:3:2205	site	fixtures/create-support-ticket.json
+POST	api.wallapop.com	api/v3/ai-pg/chatbot/{}/message/{}/feedback	dry-run	rate-support-answer	chunk-ZGLJQQHR.js:3:2117	site	fixtures/rate-support-answer.json
+POST	api.wallapop.com	api/v3/assessment/operation-attempt	dry-run	record-assessment-attempt	chunk-LUHWIKZE.js:3:2608	site	fixtures/record-assessment-attempt.json
+GET	api.wallapop.com	api/v3/attributes/brand/options	live	attributes-brand-options	chunk-FTCXXSXU.js:3 brand options for the upload form	site	fixtures/attributes-brand-options.json
+GET	api.wallapop.com	api/v3/attributes/cars/bodytype/options	live	attributes-cars-bodytype-options	chunk-3F3WUT7H.js:13 CARS.BODY via get(e)=>http.get(`${baseUrl}api/v3${e}`)	site	fixtures/attributes-cars-bodytype-options.json
+GET	api.wallapop.com	api/v3/attributes/cars/engine/options	live	attributes-cars-engine-options	chunk-3F3WUT7H.js:13 CARS.ENGINE	site	fixtures/attributes-cars-engine-options.json
+GET	api.wallapop.com	api/v3/attributes/cars/gearbox/options	live	attributes-cars-gearbox-options	chunk-3F3WUT7H.js:13 CARS.GEARBOX	site	fixtures/attributes-cars-gearbox-options.json
+GET	api.wallapop.com	api/v3/attributes/cars/{}/options	live	attributes-cars-options	chunk-YJUIPG3B.js:8:18100	site	fixtures/attributes-cars-options.json
+POST	api.wallapop.com	api/v3/catalog-management/search	live	search-my-catalogue	chunk-LE54RTB2.js:3:1283	site	fixtures/search-my-catalogue.json
+GET	api.wallapop.com	api/v3/catalog-management/slots-info	live	bumps	chunk-LE54RTB2.js:3:9126	site	fixtures/bumps.json
+GET	api.wallapop.com	api/v3/categories	live	categories	chunk-HMFQHXL6.js:3:1057	site	fixtures/categories.json
+POST	api.wallapop.com	api/v3/categories/suggester	live	suggest-categories	chunk-HMFQHXL6.js:3:600	site	fixtures/suggest-categories.json
+GET	api.wallapop.com	api/v3/claim-forms/{}	live	claim-forms	chunk-2DXGPADN.js:3:2051	site	fixtures/claim-forms.json
+POST	api.wallapop.com	api/v3/claims	dry-run	create-claim	chunk-WEBR2GTJ.js:3:303	site	fixtures/create-claim.json
+PUT	api.wallapop.com	api/v3/conversations/{}/buyer-phone-number	dry-run	buyer-phone	chunk-C37YZUGU.js:3:18882	site	fixtures/buyer-phone.json
+GET	api.wallapop.com	api/v3/countries/frequent	live	countries-frequent	chunk-CNRTIZCF.js:3:342	site	fixtures/countries-frequent.json
+GET	api.wallapop.com	api/v3/delivery/abandon_checkout_reasons/delivery	live	delivery-abandon-checkout-reasons-delivery	chunk-3YJASGDB.js:3:1366	site	fixtures/delivery-abandon-checkout-reasons-delivery.json
+GET	api.wallapop.com	api/v3/delivery/abandon_checkout_reasons/payment	live	delivery-abandon-checkout-reasons-payment	chunk-3YJASGDB.js:3:1399	site	fixtures/delivery-abandon-checkout-reasons-payment.json
+GET	api.wallapop.com	api/v3/delivery/addresses/main	live	delivery-addresses-main	chunk-GIRQXENK.js:3:3166	site	fixtures/delivery-addresses-main.json
+POST	api.wallapop.com	api/v3/delivery/addresses/main	dry-run	add-delivery-address	chunk-GIRQXENK.js:3:3220	site	fixtures/add-delivery-address.json
+PUT	api.wallapop.com	api/v3/delivery/addresses/main	dry-run	update-delivery-address	chunk-GIRQXENK.js:3:3316	site	fixtures/update-delivery-address.json
+DELETE	api.wallapop.com	api/v3/delivery/addresses/main/{}	dry-run	delete-delivery-address	chunk-GIRQXENK.js:3:3411	site	fixtures/delete-delivery-address.json
+POST	api.wallapop.com	api/v3/delivery/bundle/draft	dry-run	create-bundle-draft	chunk-ADJCHITT.js:14:7360	site	fixtures/create-bundle-draft.json
+GET	api.wallapop.com	api/v3/delivery/buyer/calculator/costs	live	delivery-buyer-calculator-costs	chunk-OXCAC5XD.js:3:2624	site	fixtures/delivery-buyer-calculator-costs.json
+POST	api.wallapop.com	api/v3/delivery/buyer/calculator/costs	live	calculate-bundle-delivery-cost	chunk-OXCAC5XD.js:3:2693	site	fixtures/calculate-bundle-delivery-cost.json
+GET	api.wallapop.com	api/v3/delivery/buyer/calculator/local-costs	live	delivery-buyer-calculator-local-costs	chunk-OXCAC5XD.js:3:2761	site	fixtures/delivery-buyer-calculator-local-costs.json
+POST	api.wallapop.com	api/v3/delivery/buyer/offers	dry-run	make-buyer-offer	chunk-53IWKNMR.js:3:2019	site	fixtures/make-buyer-offer.json
+POST	api.wallapop.com	api/v3/delivery/buyer/purchasable-addons	live	list-purchasable-delivery-addons	chunk-LF3J3UJF.js:3:612	site	fixtures/list-purchasable-delivery-addons.json
+GET	api.wallapop.com	api/v3/delivery/buyer/requests	live	buyer-requests	chunk-BHS43VA6.js:3:1502	site	fixtures/buyer-requests.json
+POST	api.wallapop.com	api/v3/delivery/buyer/requests	dry-run	create-buyer-delivery-request	chunk-BHS43VA6.js:3:1874	site	fixtures/create-buyer-delivery-request.json
+GET	api.wallapop.com	api/v3/delivery/buyer/requests/details	live	delivery-buyer-requests-details	chunk-BHS43VA6.js:3:1695	site	fixtures/delivery-buyer-requests-details.json
+GET	api.wallapop.com	api/v3/delivery/buyer/requests/items/{}/details	live	delivery-buyer-requests-items-details	chunk-BHS43VA6.js:3:1756	site	fixtures/delivery-buyer-requests-items-details.json
+GET	api.wallapop.com	api/v3/delivery/buyer/requests/{}	live	delivery-buyer-requests	chunk-BHS43VA6.js:3:1562	site	fixtures/delivery-buyer-requests.json
+PUT	api.wallapop.com	api/v3/delivery/buyer/requests/{}/charge/cancel	dry-run	cancel-delivery-request-charge	chunk-BHS43VA6.js:3:1911	site	fixtures/cancel-delivery-request-charge.json
+GET	api.wallapop.com	api/v3/delivery/buyer/requests/{}/checkout_status	live	delivery-buyer-requests-checkout-status	chunk-BHS43VA6.js:3:1807	site	fixtures/delivery-buyer-requests-checkout-status.json
+GET	api.wallapop.com	api/v3/delivery/cancellation_reasons/request	live	delivery-cancellation-reasons-request	chunk-UTM76EPC.js:3:1089	site	fixtures/delivery-cancellation-reasons-request.json
+GET	api.wallapop.com	api/v3/delivery/cancellation_reasons/transaction	live	delivery-cancellation-reasons-transaction	chunk-UTM76EPC.js:3:995	site	fixtures/delivery-cancellation-reasons-transaction.json
+GET	api.wallapop.com	api/v3/delivery/carrier-drop-off-mode/request/{}	live	delivery-carrier-drop-off-mode-request	chunk-3YQL556W.js:3:1631	site	fixtures/delivery-carrier-drop-off-mode-request.json
+GET	api.wallapop.com	api/v3/delivery/chat/details	live	delivery-chat-details	chunk-ADJCHITT.js:14:16630	site	fixtures/delivery-chat-details.json
+GET	api.wallapop.com	api/v3/delivery/countries	live	delivery-countries	chunk-NW3CPNA7.js:4:251	site	fixtures/delivery-countries.json
+GET	api.wallapop.com	api/v3/delivery/dispute/issues/{}	live	delivery-dispute-issues	chunk-BOCJ4PVA.js:3:4958	site	fixtures/delivery-dispute-issues.json
+GET	api.wallapop.com	api/v3/delivery/dispute/options/buyer	live	delivery-dispute-options-buyer	chunk-6CXEB4F5.js:5:637	site	fixtures/delivery-dispute-options-buyer.json
+PATCH	api.wallapop.com	api/v3/delivery/dispute/{}/quality-check/seller/approve	dry-run	delivery-quality-approve	chunk-OS7QH34F.js:3:1713	site	fixtures/delivery-quality-approve.json
+PATCH	api.wallapop.com	api/v3/delivery/dispute/{}/quality-check/seller/report-issue	dry-run	delivery-quality-report	chunk-OS7QH34F.js:3:1791	site	fixtures/delivery-quality-report.json
+POST	api.wallapop.com	api/v3/delivery/disputes/evidences	dry-run	upload-dispute-evidence	chunk-PQJ4PMPI.js:4:441	site	fixtures/upload-dispute-evidence.json
+PATCH	api.wallapop.com	api/v3/delivery/disputes/{}	dry-run	update-delivery-dispute	chunk-BOCJ4PVA.js:3:8128	site	fixtures/update-delivery-dispute.json
+POST	api.wallapop.com	api/v3/delivery/local-transaction/{}/cancel	dry-run	delivery-local-cancel	chunk-OS7QH34F.js:3:1857	site	fixtures/delivery-local-cancel.json
+GET	api.wallapop.com	api/v3/delivery/local/is_allowed	live	delivery-local-is-allowed	chunk-QUUKIZWW.js:3:1250	site	fixtures/delivery-local-is-allowed.json
+POST	api.wallapop.com	api/v3/delivery/me/carrier-office-addresses	dry-run	add-carrier-office-address	chunk-WNOTLP4F.js:3:4668	site	fixtures/add-carrier-office-address.json
+PUT	api.wallapop.com	api/v3/delivery/me/carrier-office-addresses/{}	dry-run	update-carrier-office-address	chunk-WNOTLP4F.js:3:4785	site	fixtures/update-carrier-office-address.json
+PATCH	api.wallapop.com	api/v3/delivery/offers/{}/offer-price	dry-run	update-delivery-offer-price	chunk-53IWKNMR.js:3:2175	site	fixtures/update-delivery-offer-price.json
+PATCH	api.wallapop.com	api/v3/delivery/offers/{}/status	dry-run	update-delivery-offer-status	chunk-53IWKNMR.js:3:2063	site	fixtures/update-delivery-offer-status.json
+GET	api.wallapop.com	api/v3/delivery/postal_codes	live	delivery-postal-codes	chunk-NW3CPNA7.js:3:2040	site	fixtures/delivery-postal-codes.json
+GET	api.wallapop.com	api/v3/delivery/request/payment/start/{}	dry-run	delivery-request-payment-start	chunk-QV54GKQY.js:3 H(id): browser navigation URL (getExternalUrl), payment start page	site	fixtures/delivery-request-payment-start.json
+GET	api.wallapop.com	api/v3/delivery/seller/requests	live	seller-requests	chunk-ZVZANUYW.js:3:977	site	fixtures/seller-requests.json
+GET	api.wallapop.com	api/v3/delivery/seller/requests/{}	live	delivery-seller-requests	chunk-ZVZANUYW.js:3:1031	site	fixtures/delivery-seller-requests.json
+PATCH	api.wallapop.com	api/v3/delivery/seller/requests/{}	dry-run	update-seller-delivery-request	chunk-ZVZANUYW.js:3:1076	site	fixtures/update-seller-delivery-request.json
+POST	api.wallapop.com	api/v3/delivery/seller/requests/{}/accept	dry-run	accept-seller-delivery-request	chunk-ZVZANUYW.js:3:1200	site	fixtures/accept-seller-delivery-request.json
+GET	api.wallapop.com	api/v3/delivery/transaction/experience-rating	live	delivery-transaction-experience-rating	chunk-ZPBHRJIG.js:3:3045	site	fixtures/delivery-transaction-experience-rating.json
+POST	api.wallapop.com	api/v3/delivery/transaction/experience-rating	dry-run	rate-delivery-experience	chunk-ZPBHRJIG.js:3:3096	site	fixtures/rate-delivery-experience.json
+DELETE	api.wallapop.com	api/v3/delivery/transaction/{}/cancel/by_seller	dry-run	delivery-cancel	chunk-OS7QH34F.js:3:1577	site	fixtures/delivery-cancel.json
+POST	api.wallapop.com	api/v3/delivery/transaction/{}/shipping/delivery/manual_by_buyer	dry-run	delivery-received	chunk-OS7QH34F.js:3:1933	site	fixtures/delivery-received.json
+GET	api.wallapop.com	api/v3/delivery/transactions	live	delivery-for	chunk-ADJCHITT.js:14:6698	site	fixtures/delivery-for.json
+PATCH	api.wallapop.com	api/v3/delivery/transactions/{}/claim_period/by_buyer	dry-run	expire-claim-period	chunk-OS7QH34F.js:3:1638	site	fixtures/expire-claim-period.json
+GET	api.wallapop.com	api/v3/delivery/transactions/{}/claim_period/status	live	claim-status	chunk-ADJCHITT.js:14:5542	site	fixtures/claim-status.json
+POST	api.wallapop.com	api/v3/delivery/transactions/{}/disputes	dry-run	open-delivery-dispute	chunk-3OAKPI6B.js:3:2119	site	fixtures/open-delivery-dispute.json
+PATCH	api.wallapop.com	api/v3/delivery/user_preferences/kyc/status/ack	dry-run	kyc-ack	chunk-OWSQFHV6.js:3:5076	site	fixtures/kyc-ack.json
+PUT	api.wallapop.com	api/v3/delivery/user_schedule	dry-run	update-delivery-schedule	chunk-VPHRJ4AU.js:3:3433	site	fixtures/update-delivery-schedule.json
+GET	api.wallapop.com	api/v3/delivery/weight/tiers/with-suggestion	live	weight-tiers	chunk-YJUIPG3B.js:12:1478	site	fixtures/weight-tiers.json
+GET	api.wallapop.com	api/v3/fashion/keys/size	live	fashion-keys-size	chunk-E3AXAEIE.js:3:4947	site	fixtures/fashion-keys-size.json
+GET	api.wallapop.com	api/v3/favorite-lists	live	favorite-lists	chunk-BPMGZHFJ.js:3:754	site	fixtures/favorite-lists.json
+POST	api.wallapop.com	api/v3/favorite-lists	dry-run	favorite-list-create	chunk-BPMGZHFJ.js:3:811	site	fixtures/favorite-list-create.json
+DELETE	api.wallapop.com	api/v3/favorite-lists/{}	dry-run	favorite-list-delete	chunk-BPMGZHFJ.js:3:981	site	fixtures/favorite-list-delete.json
+GET	api.wallapop.com	api/v3/favorite-lists/{}	live	favorite-list-items	chunk-BPMGZHFJ.js:3:864	site	fixtures/favorite-list-items.json
+PATCH	api.wallapop.com	api/v3/favorite-lists/{}	dry-run	favorite-list-rename	chunk-BPMGZHFJ.js:3:926	site	fixtures/favorite-list-rename.json
+GET	api.wallapop.com	api/v3/favorite-lists/{}/available-items	live	favorite-lists-available-items	chunk-BPMGZHFJ.js:3:1182	site	fixtures/favorite-lists-available-items.json
+POST	api.wallapop.com	api/v3/favorite-lists/{}/items	dry-run	favorite-list-add	chunk-BPMGZHFJ.js:3:1037	site	fixtures/favorite-list-add.json
+DELETE	api.wallapop.com	api/v3/favorite-lists/{}/items/{}	dry-run	favorite-list-remove	chunk-BPMGZHFJ.js:3:1093	site	fixtures/favorite-list-remove.json
+GET		api/v3/featureflag	-	-	chunk-T4ZKKP5B.js:3:2186	excluded:separate host feature-flag.wallapop.com: public remote-config flags, no account data	-
+GET	api.wallapop.com	api/v3/fiscal/data	live	fiscal-data	chunk-SBU4UGN7.js:3:3545	site	fixtures/fiscal-data.json
+PUT	api.wallapop.com	api/v3/fiscal/data	dry-run	update-fiscal-data	chunk-SBU4UGN7.js:3:3598	site	fixtures/update-fiscal-data.json
+GET	api.wallapop.com	api/v3/fiscal/data/report	live	fiscal-data-report	chunk-SBU4UGN7.js:10:237	site	fixtures/fiscal-data-report.json
+GET	api.wallapop.com	api/v3/fiscal/data/report/{}	live	fiscal-report-download	chunk-SBU4UGN7.js:10:303	site	fixtures/fiscal-report-download.json
+PUT	api.wallapop.com	api/v3/fiscal/data/with-dsa	dry-run	submit-fiscal-data-with-dsa	chunk-SBU4UGN7.js:3:3803	site	fixtures/submit-fiscal-data-with-dsa.json
+GET	api.wallapop.com	api/v3/instant-messaging/archive/conversation/{}/messages	live	archived-messages	chunk-C37YZUGU.js:3:21072	site	fixtures/archived-messages.json
+POST	api.wallapop.com	api/v3/instant-messaging/conversation	dry-run	create-conversation	chunk-C37YZUGU.js:3:15448	site	fixtures/create-conversation.json
+PUT	api.wallapop.com	api/v3/instant-messaging/conversations/archive	dry-run	archive	chunk-C37YZUGU.js:3:20625	site	fixtures/archive.json
+POST	api.wallapop.com	api/v3/instant-messaging/conversations/translate	live	translate	chunk-ADJCHITT.js:3:7540	site	fixtures/translate.json
+PUT	api.wallapop.com	api/v3/instant-messaging/conversations/unarchive	dry-run	unarchive	chunk-C37YZUGU.js:3:20736	site	fixtures/unarchive.json
+GET	api.wallapop.com	api/v3/instant-messaging/messages/unread	live	unread	chunk-VV6ZWNA5.js:3:556	site	fixtures/unread.json
+DELETE	api.wallapop.com	api/v3/instant-messaging/privacy/user	dry-run	unblock	chunk-PTXACCIB.js:3 unblockUser: httpClient.request('delete', baseUrl+BLOCK_USER_ENDPOINT, {body})	site	fixtures/unblock.json
+PUT	api.wallapop.com	api/v3/instant-messaging/privacy/user	dry-run	block	chunk-PTXACCIB.js:3 blockUser: httpClient.put(baseUrl+BLOCK_USER_ENDPOINT)	site	fixtures/block.json
+DELETE	api.wallapop.com	api/v3/items	dry-run	bulk-delete	chunk-ZUZSSCSE.js:3:5464	site	fixtures/bulk-delete.json
+POST	api.wallapop.com	api/v3/items	dry-run	create-item	20/11 chunk-3K7ZPMZP.js createItemWithFirstImage -> buildUnifiedUploadEvent (POST; API_URL from chunk-QRRGIK34.js)	site	fixtures/create-item.json
+PUT	api.wallapop.com	api/v3/items/activate	dry-run	activate-items	chunk-ZUZSSCSE.js:3:8557	site	fixtures/activate-items.json
+PUT	api.wallapop.com	api/v3/items/inactivate	dry-run	deactivate-items	chunk-ZUZSSCSE.js:3:9039	site	fixtures/deactivate-items.json
+GET		api/v3/items/mine/{}	-	-	only a bare template in the older bundle; actual current purchase call is api/v3/web/items/mine/purchases and the bare route returned 404	excluded:unsubstantiated template	-
+PUT	api.wallapop.com	api/v3/items/reserve	dry-run	reserve-items	chunk-ZUZSSCSE.js:3:7533	site	fixtures/reserve-items.json
+POST	api.wallapop.com	api/v3/items/upload/components	live	item-form-components	chunk-YJUIPG3B.js:4:188	site	fixtures/item-form-components.json
+DELETE	api.wallapop.com	api/v3/items/{}	dry-run	delete	chunk-2DEPPTA3.js:3:960	site	fixtures/delete.json
+GET	api.wallapop.com	api/v3/items/{}	live	item	chunk-2DEPPTA3.js:3:694	site	fixtures/item.json
+PUT	api.wallapop.com	api/v3/items/{}	dry-run	edit	chunk-ZUZSSCSE.js:3:7951	site	fixtures/edit.json
+GET	api.wallapop.com	api/v3/items/{}/actions-allowed	live	item-actions	chunk-ZUZSSCSE.js:3:9783	site	fixtures/item-actions.json
+PUT	api.wallapop.com	api/v3/items/{}/activate	dry-run	activate	chunk-ZUZSSCSE.js:3:8760	site	fixtures/activate.json
+GET	api.wallapop.com	api/v3/items/{}/active-purchases	live	item-purchases	chunk-2DEPPTA3.js:3:1081	site	fixtures/item-purchases.json
+GET	api.wallapop.com	api/v3/items/{}/conversation-users	live	buyers	chunk-ZUZSSCSE.js:3:7631	site	fixtures/buyers.json
+GET	api.wallapop.com	api/v3/items/{}/counters	live	counters	chunk-ZUZSSCSE.js:3:5233	site	fixtures/counters.json
+GET	api.wallapop.com	api/v3/items/{}/edit	live	item-edit	chunk-2DEPPTA3.js:3:782	site	fixtures/item-edit.json
+PUT	api.wallapop.com	api/v3/items/{}/favorite	dry-run	favorite	chunk-2DEPPTA3.js:3:840	site	fixtures/favorite.json
+PUT	api.wallapop.com	api/v3/items/{}/inactivate	dry-run	deactivate	chunk-ZUZSSCSE.js:3:8899	site	fixtures/deactivate.json
+DELETE	api.wallapop.com	api/v3/items/{}/picture/{}	dry-run	photo-delete	chunk-ZUZSSCSE.js:3:8208	site	fixtures/photo-delete.json
+POST	api.wallapop.com	api/v3/items/{}/picture2	dry-run	photo-add	chunk-YJUIPG3B.js:9:6548	site	fixtures/photo-add.json
+PUT	api.wallapop.com	api/v3/items/{}/reactivate	dry-run	reactivate	chunk-ZUZSSCSE.js:3:7372	site	fixtures/reactivate.json
+POST	api.wallapop.com	api/v3/items/{}/report	dry-run	report-item	chunk-25MS27K5.js:3:2362	site	fixtures/report-item.json
+PUT	api.wallapop.com	api/v3/items/{}/reserve	dry-run	reserve	chunk-2DEPPTA3.js:3:1008	site	fixtures/reserve.json
+PUT	api.wallapop.com	api/v3/items/{}/sale_price	dry-run	update-sale-price	chunk-FTCXXSXU.js:3:4439	site	fixtures/update-sale-price.json
+PUT	api.wallapop.com	api/v3/items/{}/sold	dry-run	sold	chunk-FTCXXSXU.js:3:464	site	fixtures/sold.json
+GET	api.wallapop.com	api/v3/items/{}/vertical	live	item-vertical	chunk-ZUZSSCSE.js:3:8277	site	fixtures/item-vertical.json
+POST	api.wallapop.com	api/v3/mfa/resend-authorization	dry-run	resend-mfa-code	chunk-224OJ4K4.js:3:4467	site	fixtures/resend-mfa-code.json
+POST	api.wallapop.com	api/v3/mfa/validate	dry-run	validate-mfa-code	chunk-224OJ4K4.js:3:3556	site	fixtures/validate-mfa-code.json
+GET	api.wallapop.com	api/v3/navigation/categories	live	nav-categories	chunk-DLLQIU5K.js:6:6407	site	fixtures/nav-categories.json
+GET	api.wallapop.com	api/v3/notifications/me/config	live	notifications-me-config	chunk-TMOFXHT3.js:3:661	site	fixtures/notifications-me-config.json
+POST	api.wallapop.com	api/v3/notifications/me/{}/disable	dry-run	disable-notification	chunk-TMOFXHT3.js:3:821	site	fixtures/disable-notification.json
+POST	api.wallapop.com	api/v3/notifications/me/{}/enable	dry-run	enable-notification	chunk-TMOFXHT3.js:3:743	site	fixtures/enable-notification.json
+GET	api.wallapop.com	api/v3/pay-per-listing/landing	live	pay-per-listing-landing	chunk-EEJMLUO5.js:3:1510	site	fixtures/pay-per-listing-landing.json
+DELETE	api.wallapop.com	api/v3/payments/bank_accounts/main	dry-run	delete-payout-bank-account	chunk-GVAEPXTH.js:3:5514	site	fixtures/delete-payout-bank-account.json
+GET	api.wallapop.com	api/v3/payments/bank_accounts/main	live	bank-account	chunk-GVAEPXTH.js:3:5109	site	fixtures/bank-account.json
+POST	api.wallapop.com	api/v3/payments/bank_accounts/main	dry-run	add-payout-bank-account	chunk-GVAEPXTH.js:3:5246	site	fixtures/add-payout-bank-account.json
+PUT	api.wallapop.com	api/v3/payments/bank_accounts/main	dry-run	update-payout-bank-account	chunk-GVAEPXTH.js:3:5402	site	fixtures/update-payout-bank-account.json
+GET	api.wallapop.com	api/v3/payments/bank_accounts/main/short	live	payments-bank-accounts-main-short	chunk-GVAEPXTH.js:3:5168	site	fixtures/payments-bank-accounts-main-short.json
+PUT	api.wallapop.com	api/v3/payments/billing-info	dry-run	billing-info-set	chunk-HV3YOAIC.js:3:10042	site	fixtures/billing-info-set.json
+GET	api.wallapop.com	api/v3/payments/billing-info/invoice/document/{}	live	payments-billing-info-invoice-document	chunk-KW4GOTGC.js:3:528	site	fixtures/payments-billing-info-invoice-document.json
+POST	api.wallapop.com	api/v3/payments/billing-info/invoice/document/{}	dry-run	request-invoice-document	chunk-KW4GOTGC.js:3:456	site	fixtures/request-invoice-document.json
+GET	api.wallapop.com	api/v3/payments/billing-info/me	live	billing-info	chunk-HV3YOAIC.js:3:9914	site	fixtures/billing-info.json
+DELETE	api.wallapop.com	api/v3/payments/billing-info/{}	dry-run	billing-info-delete	chunk-HV3YOAIC.js:3:11376	site	fixtures/billing-info-delete.json
+DELETE	api.wallapop.com	api/v3/payments/bizum-phones	dry-run	bizum-phone-delete	chunk-AU562XJH.js:3:1160	site	fixtures/bizum-phone-delete.json
+GET	api.wallapop.com	api/v3/payments/bizum-phones	live	payments-bizum-phones	chunk-AU562XJH.js:3:1105	site	fixtures/payments-bizum-phones.json
+POST	api.wallapop.com	api/v3/payments/bizum-phones	dry-run	bizum-phone-add	chunk-AU562XJH.js:3:1123	site	fixtures/bizum-phone-add.json
+PUT	api.wallapop.com	api/v3/payments/bizum-phones	dry-run	bizum-phone-change	chunk-AU562XJH.js:3:1144	site	fixtures/bizum-phone-change.json
+POST	api.wallapop.com	api/v3/payments/c2b/pack-order/create	dry-run	pack-order	chunk-HV3YOAIC.js:3:10702	site	fixtures/pack-order.json
+POST	api.wallapop.com	api/v3/payments/c2b/stripe/incomplete-subscription/{}	dry-run	create-incomplete-subscription	chunk-U3EPJL5F.js:30:343	site	fixtures/create-incomplete-subscription.json
+POST	api.wallapop.com	api/v3/payments/c2b/stripe/payment_intents/{}	dry-run	payment-intent	chunk-HV3YOAIC.js:3:10118	site	fixtures/payment-intent.json
+POST	api.wallapop.com	api/v3/payments/c2b/stripe/payment_intents/{}/confirm	dry-run	payment-intent-confirm	chunk-HV3YOAIC.js:3:10234	site	fixtures/payment-intent-confirm.json
+GET	api.wallapop.com	api/v3/payments/c2b/stripe/payment_methods/cards	live	stripe-cards	chunk-OYTEKVCW.js:10:1881	site	fixtures/stripe-cards.json
+PUT	api.wallapop.com	api/v3/payments/c2b/stripe/payment_methods/{}/attach	dry-run	stripe-attach	chunk-OYTEKVCW.js:10:2140	site	fixtures/stripe-attach.json
+PUT	api.wallapop.com	api/v3/payments/c2b/stripe/payment_methods/{}/default	dry-run	stripe-default	chunk-OYTEKVCW.js:10:2242	site	fixtures/stripe-default.json
+POST	api.wallapop.com	api/v3/payments/c2b/stripe/payment_methods/{}/detach	dry-run	stripe-detach	chunk-OYTEKVCW.js:10:2041	site	fixtures/stripe-detach.json
+GET	api.wallapop.com	api/v3/payments/c2b/stripe/setup_intent_secret	dry-run	stripe-setup-intent	chunk-OYTEKVCW.js:10:2522	site	fixtures/stripe-setup-intent.json
+PUT	api.wallapop.com	api/v3/payments/c2b/stripe/subscription/cancel/{}	dry-run	subscription-cancel	chunk-XR7YBPGG.js:3:8071	site	fixtures/subscription-cancel.json
+GET	api.wallapop.com	api/v3/payments/c2b/stripe/subscription/payment_attempt/{}	live	payments-c2b-stripe-subscription-payment-attempt	chunk-XR7YBPGG.js:3:7552	site	fixtures/payments-c2b-stripe-subscription-payment-attempt.json
+PUT	api.wallapop.com	api/v3/payments/c2b/stripe/subscription/payment_attempt/{}	dry-run	subscription-retry	chunk-XR7YBPGG.js:3:7389	site	fixtures/subscription-retry.json
+PUT	api.wallapop.com	api/v3/payments/c2b/stripe/subscription/unsubscription/cancel/{}	dry-run	subscription-continue	chunk-XR7YBPGG.js:3:8180	site	fixtures/subscription-continue.json
+PUT	api.wallapop.com	api/v3/payments/c2b/stripe/subscription/{}	dry-run	subscription-edit	chunk-XR7YBPGG.js:3:8302	site	fixtures/subscription-edit.json
+POST	api.wallapop.com	api/v3/payments/c2b/stripe/subscription/{}/bumpPackage	dry-run	add-subscription-bump-package	chunk-XR7YBPGG.js:3:4640	site	fixtures/add-subscription-bump-package.json
+PUT	api.wallapop.com	api/v3/payments/c2b/stripe/subscription/{}/bumpPackage	dry-run	update-subscription-bump-package	chunk-XR7YBPGG.js:3:4699	site	fixtures/update-subscription-bump-package.json
+DELETE	api.wallapop.com	api/v3/payments/c2b/stripe/subscription/{}/bumpPackage/{}	dry-run	remove-subscription-bump-package	chunk-XR7YBPGG.js:3:4757	site	fixtures/remove-subscription-bump-package.json
+GET	api.wallapop.com	api/v3/payments/c2b/stripe/subscription/{}/preview	live	payments-c2b-stripe-subscription-preview	chunk-XR7YBPGG.js:3:4887	site	fixtures/payments-c2b-stripe-subscription-preview.json
+POST	api.wallapop.com	api/v3/payments/c2b/stripe/subscription/{}/schedules/{}/cancel	dry-run	cancel-subscription-schedule	chunk-XR7YBPGG.js:3:4952	site	fixtures/cancel-subscription-schedule.json
+PUT	api.wallapop.com	api/v3/payments/c2b/stripe/subscription/{}/tier	dry-run	change-subscription-tier	chunk-XR7YBPGG.js:3:1650	site	fixtures/change-subscription-tier.json
+GET	api.wallapop.com	api/v3/payments/c2b/stripe/subscriptions/transactions	live	payments-c2b-stripe-subscriptions-transactions	chunk-KW4GOTGC.js:3:396	site	fixtures/payments-c2b-stripe-subscriptions-transactions.json
+DELETE	api.wallapop.com	api/v3/payments/cards	dry-run	remove-payment-card	chunk-CSUGA66M.js:3:4953	site	fixtures/remove-payment-card.json
+GET	api.wallapop.com	api/v3/payments/cards	live	payment-cards	chunk-CSUGA66M.js:3:4801	site	fixtures/payment-cards.json
+POST	api.wallapop.com	api/v3/payments/cards	dry-run	add-payment-card	chunk-CSUGA66M.js:3:5205	site	fixtures/add-payment-card.json
+PUT	api.wallapop.com	api/v3/payments/cards	dry-run	update-payment-card	chunk-CSUGA66M.js:3:5255	site	fixtures/update-payment-card.json
+GET	api.wallapop.com	api/v3/payments/cards/start_3ds/{}	dry-run	payments-cards-start-3ds	chunk-CSUGA66M.js:3 getCardValidationExternalUrl: browser navigation URL, 3-D Secure start	site	fixtures/payments-cards-start-3ds.json
+GET	api.wallapop.com	api/v3/payments/charge_user/start_user_interaction/{}	dry-run	payments-charge-user-start-user-interaction	chunk-QUUKIZWW.js:3:1149	site	fixtures/payments-charge-user-start-user-interaction.json
+GET	api.wallapop.com	api/v3/payments/charges/interaction-routing/retryable	live	payments-charges-interaction-routing-retryable	chunk-V6VRDSYM.js:3:523	site	fixtures/payments-charges-interaction-routing-retryable.json
+PUT	api.wallapop.com	api/v3/payments/charges/{}/cancel/by_buyer	dry-run	charge-cancel	chunk-AC77OICK.js:3:8675	site	fixtures/charge-cancel.json
+GET	api.wallapop.com	api/v3/payments/charges/{}/interaction-routing	live	interaction-routing	chunk-V6VRDSYM.js:3:558	site	fixtures/interaction-routing.json
+GET	api.wallapop.com	api/v3/payments/charges/{}/refund	live	payments-charges-refund	chunk-V6VRDSYM.js:3:379	site	fixtures/payments-charges-refund.json
+POST	api.wallapop.com	api/v3/payments/charges/{}/refund	dry-run	request-charge-refund	chunk-V6VRDSYM.js:3:472	site	fixtures/request-charge-refund.json
+POST	api.wallapop.com	api/v3/payments/kyc/documents	dry-run	upload-kyc-documents	chunk-SLGKTRS2.js:3:2529	site	fixtures/upload-kyc-documents.json
+POST	api.wallapop.com	api/v3/payments/local	dry-run	create-local-payment	chunk-QUUKIZWW.js:3:1029	site	fixtures/create-local-payment.json
+GET	api.wallapop.com	api/v3/payments/local/fees/calculator	live	payments-local-fees-calculator	chunk-QUUKIZWW.js:3:1083	site	fixtures/payments-local-fees-calculator.json
+POST	api.wallapop.com	api/v3/payments/local/notify	dry-run	notify-local-payment	chunk-QUUKIZWW.js:3:1189	site	fixtures/notify-local-payment.json
+POST	api.wallapop.com	api/v3/payments/local/{}/confirm	dry-run	confirm-local-payment	chunk-QUUKIZWW.js:3:861	site	fixtures/confirm-local-payment.json
+POST	api.wallapop.com	api/v3/payments/local/{}/reject	dry-run	reject-local-payment	chunk-QUUKIZWW.js:3:915	site	fixtures/reject-local-payment.json
+GET	api.wallapop.com	api/v3/payments/packs	live	packs	chunk-HV3YOAIC.js:3:10360	site	fixtures/packs.json
+POST	api.wallapop.com	api/v3/payments/pay_user_bank_account_from_user_wallet	dry-run	payout	chunk-OWSQFHV6.js:10:2458	site	fixtures/payout.json
+HEAD	api.wallapop.com	api/v3/payments/pay_user_bank_accounts	live	check-payout-bank-account	chunk-OWSQFHV6.js:10:2354	site	fixtures/check-payout-bank-account.json
+GET	api.wallapop.com	api/v3/payments/payment-methods	live	payments-payment-methods	chunk-KODF6ZFY.js:3:1297	site	fixtures/payments-payment-methods.json
+GET	api.wallapop.com	api/v3/payments/perks/me	live	perks	chunk-HV3YOAIC.js:3:10843	site	fixtures/perks.json
+GET	api.wallapop.com	api/v3/payments/products	live	products	chunk-HV3YOAIC.js:3:12453	site	fixtures/products.json
+POST	api.wallapop.com	api/v3/payments/top-ups	dry-run	create-wallet-top-up	chunk-6M4PENHP.js:4:511	site	fixtures/create-wallet-top-up.json
+GET	api.wallapop.com	api/v3/payments/top-ups/fees/calculator	live	payments-top-ups-fees-calculator	chunk-6M4PENHP.js:4:558	site	fixtures/payments-top-ups-fees-calculator.json
+GET	api.wallapop.com	api/v3/payments/top-ups/{}	live	payments-top-ups	chunk-6M4PENHP.js:4:473	site	fixtures/payments-top-ups.json
+GET	api.wallapop.com	api/v3/payments/user/flows/status	live	payments-status	chunk-DJCCVWDD.js:3:292	site	fixtures/payments-status.json
+POST	api.wallapop.com	api/v3/payments/user_payment_preferences	dry-run	set-payment-preferences	chunk-IYXXLNZ7.js:3:846	site	fixtures/set-payment-preferences.json
+PUT	api.wallapop.com	api/v3/payments/user_payment_preferences/{}	dry-run	update-payment-preference	chunk-IYXXLNZ7.js:3:901	site	fixtures/update-payment-preference.json
+GET	api.wallapop.com	api/v3/payments/wallets/main	live	wallet	chunk-5LWNSQBE.js:3:340	site	fixtures/wallet.json
+GET		api/v3/premium/pay-per-listing/landing	-	-	chunk-O627E6I4.js:3:1382	excluded:retired route; 404 on 20/11, replaced by api/v3/pay-per-listing/landing	-
+GET	api.wallapop.com	api/v3/promotions/loyalty	live	promotions-loyalty	chunk-7N3AQMWN.js:3:308	site	fixtures/promotions-loyalty.json
+GET	api.wallapop.com	api/v3/promotions/loyalty/history	live	promotions-loyalty-history	chunk-7N3AQMWN.js:3:381	site	fixtures/promotions-loyalty-history.json
+GET	api.wallapop.com	api/v3/promotions/loyalty/profile	live	loyalty	chunk-7N3AQMWN.js:3:277	site	fixtures/loyalty.json
+GET	api.wallapop.com	api/v3/promotions/loyalty/statistics	live	promotions-loyalty-statistics	chunk-7N3AQMWN.js:3:413	site	fixtures/promotions-loyalty-statistics.json
+GET	api.wallapop.com	api/v3/pros-statistics	live	pros-statistics	chunk-UX6GL5TH.js:3:8358	site	fixtures/pros-statistics.json
+PUT	api.wallapop.com	api/v3/protool/autorenew/update	dry-run	autorenew-cancel	chunk-ZUZSSCSE.js:3:9233	site	fixtures/autorenew-cancel.json
+GET	api.wallapop.com	api/v3/protool/calls	live	calls	chunk-ZMRUAG24.js:9:3239	site	fixtures/calls.json
+PUT	api.wallapop.com	api/v3/protool/calls/hide	dry-run	hide-pro-calls	chunk-ZMRUAG24.js:9:3544	site	fixtures/hide-pro-calls.json
+PUT	api.wallapop.com	api/v3/protool/calls/{}/hide	dry-run	call-hide	chunk-ZMRUAG24.js:9:3796	site	fixtures/call-hide.json
+PUT	api.wallapop.com	api/v3/protool/calls/{}/unhide	dry-run	call-unhide	chunk-ZMRUAG24.js:9:4538	site	fixtures/call-unhide.json
+GET	api.wallapop.com	api/v3/protool/dashboard/statistics	live	protool-dashboard-statistics	chunk-VA3UJAVN.js:4:300	site	fixtures/protool-dashboard-statistics.json
+POST	api.wallapop.com	api/v3/protool/extraInfo	dry-run	pro-info	chunk-RTBDW5BY.js:23:36536	site	fixtures/pro-info.json
+POST	api.wallapop.com	api/v3/protool/purchaseItems	dry-run	bump-pro-items	chunk-ZUZSSCSE.js:3:9460	site	fixtures/bump-pro-items.json
+POST	api.wallapop.com	api/v3/purchasable/{}	dry-run	check-purchasable	chunk-O627E6I4.js:3:1792	site	fixtures/check-purchasable.json
+POST	api.wallapop.com	api/v3/recommendations/favorite-lists/{}	live	recommend-favorite-lists	chunk-XKOQMC6O.js:3:4527	site	fixtures/recommend-favorite-lists.json
+POST	api.wallapop.com	api/v3/reviews	dry-run	review-create	chunk-WVOYHPYA.js:3:5612	site	fixtures/review-create.json
+GET	api.wallapop.com	api/v3/reviews/sales/{}	live	reviews-sales	chunk-WVOYHPYA.js:3:5312	site	fixtures/reviews-sales.json
+HEAD	api.wallapop.com	api/v3/reviews/{}/{}	live	check-review	chunk-WVOYHPYA.js:3:5508	site	fixtures/check-review.json
+POST	api.wallapop.com	api/v3/sales	dry-run	record-in-person-sale	chunk-WVOYHPYA.js:3:1556	site	fixtures/record-in-person-sale.json
+GET	api.wallapop.com	api/v3/sales/ongoing	live	sales-ongoing	endpoints.txt:99 (static scan line)	site	fixtures/sales-ongoing.json
+GET	api.wallapop.com	api/v3/search/components	live	search-components	endpoints.txt:23 (Chrome capture)	site	fixtures/search-components.json
+GET	api.wallapop.com	api/v3/search/filters/regular-filters	live	search-filters	endpoints.txt:25 (Chrome capture)	site	fixtures/search-filters.json
+POST	api.wallapop.com	api/v3/search/query-image	dry-run	search-image	chunk-YBJ6LVM3.js:94:2613	site	fixtures/search-image.json
+GET	api.wallapop.com	api/v3/search/section	live	search	endpoints.txt:26 (Chrome capture)	site	fixtures/search.json
+GET	api.wallapop.com	api/v3/searchalerts/savedsearch	live	saved-searches	chunk-HJEAWXOK.js:3:850	site	fixtures/saved-searches.json
+POST	api.wallapop.com	api/v3/searchalerts/savedsearch	dry-run	saved-search-add	chunk-HJEAWXOK.js:3:928	site	fixtures/saved-search-add.json
+GET	api.wallapop.com	api/v3/searchalerts/savedsearch/alerts/total-hits	live	savedsearch-hits	chunk-HJEAWXOK.js:3:1607	site	fixtures/savedsearch-hits.json
+HEAD	api.wallapop.com	api/v3/searchalerts/savedsearch/exists	live	check-saved-search	chunk-HJEAWXOK.js:3:1194	site	fixtures/check-saved-search.json
+GET	api.wallapop.com	api/v3/searchalerts/savedsearch/search	live	searchalerts-savedsearch-search	chunk-HJEAWXOK.js:3:1496	site	fixtures/searchalerts-savedsearch-search.json
+DELETE	api.wallapop.com	api/v3/searchalerts/savedsearch/{}	dry-run	saved-search-delete	chunk-HJEAWXOK.js:3:1117	site	fixtures/saved-search-delete.json
+GET	api.wallapop.com	api/v3/searchalerts/savedsearch/{}	live	searchalerts-savedsearch	chunk-HJEAWXOK.js:3:1397	site	fixtures/searchalerts-savedsearch.json
+POST	api.wallapop.com	api/v3/searchalerts/savedsearch/{}/alert/enable	dry-run	enable-saved-search-alert	chunk-HJEAWXOK.js:3:1021	site	fixtures/enable-saved-search-alert.json
+GET	api.wallapop.com	api/v3/searchalerts/savedsearch/{}/search	live	search-saved-alert	chunk-HJEAWXOK.js:3:1291	site	fixtures/search-saved-alert.json
+GET	api.wallapop.com	api/v3/smartbump	live	smartbump	chunk-UZYA6KKJ.js:9:194	site	fixtures/smartbump.json
+PATCH	api.wallapop.com	api/v3/smartbump	dry-run	update-smart-bump	chunk-UZYA6KKJ.js:9:232	site	fixtures/update-smart-bump.json
+GET	api.wallapop.com	api/v3/statistics/item/{}	live	statistics-item	chunk-MLWTUK34.js:4:244	site	fixtures/statistics-item.json
+GET	api.wallapop.com	api/v3/statistics/user	live	statistics-user	chunk-I2CB6IR2.js:3:1299	site	fixtures/statistics-user.json
+POST	api.wallapop.com	api/v3/steps	dry-run	upload-next-step	chunk-HYFV4TLX.js:22:6579	site	fixtures/upload-next-step.json
+PUT	api.wallapop.com	api/v3/stock/{}	dry-run	update-stock	chunk-GMGLYNVJ.js:3:3889	site	fixtures/update-stock.json
+GET	api.wallapop.com	api/v3/subscriptions	live	subscriptions	chunk-XR7YBPGG.js:3:1372	site	fixtures/subscriptions.json
+GET	api.wallapop.com	api/v3/subscriptions/perks	live	subscriptions-perks	chunk-RTBDW5BY.js:23:33153	site	fixtures/subscriptions-perks.json
+GET	api.wallapop.com	api/v3/subscriptions/perks/featured_profile	live	subscriptions-perks-featured-profile	chunk-XR7YBPGG.js:3:1538	site	fixtures/subscriptions-perks-featured-profile.json
+PUT	api.wallapop.com	api/v3/subscriptions/perks/featured_profile	dry-run	update-featured-profile	chunk-XR7YBPGG.js:3:1588	site	fixtures/update-featured-profile.json
+GET	api.wallapop.com	api/v3/subscriptions/products/bumps/packages	live	subscriptions-products-bumps-packages	chunk-XR7YBPGG.js:3:4563	site	fixtures/subscriptions-products-bumps-packages.json
+GET	api.wallapop.com	api/v3/subscriptions/products/bumps/packages/preview	live	subscriptions-products-bumps-packages-preview	chunk-XR7YBPGG.js:3:4804	site	fixtures/subscriptions-products-bumps-packages-preview.json
+GET	api.wallapop.com	api/v3/subscriptions/products/{}/benefits	live	subscriptions-products-benefits	chunk-U3EPJL5F.js:3:4848	site	fixtures/subscriptions-products-benefits.json
+GET	api.wallapop.com	api/v3/subscriptions/products/{}/coupons/{}	live	subscriptions-products-coupons	chunk-XR7YBPGG.js:3:3896	site	fixtures/subscriptions-products-coupons.json
+GET	api.wallapop.com	api/v3/subscriptions/{}/action-allowed/update	live	subscriptions-action-allowed-update	chunk-XR7YBPGG.js:3:1468	site	fixtures/subscriptions-action-allowed-update.json
+GET	api.wallapop.com	api/v3/suggested-item-data/{}	live	suggested-item-data	chunk-HYFV4TLX.js:22:6772	site	fixtures/suggested-item-data.json
+GET	api.wallapop.com	api/v3/suggesters/cars/brands	live	suggesters-cars-brands	chunk-YJUIPG3B.js:9:232	site	fixtures/suggesters-cars-brands.json
+GET	api.wallapop.com	api/v3/suggesters/cars/brands-and-models	live	suggesters-cars-brands-and-models	chunk-3F3WUT7H.js:13 CARS.BRAND_MODEL	site	fixtures/suggesters-cars-brands-and-models.json
+GET	api.wallapop.com	api/v3/suggesters/cars/info	live	suggesters-cars-info	chunk-ZUZSSCSE.js:3:9537	site	fixtures/suggesters-cars-info.json
+GET	api.wallapop.com	api/v3/suggesters/cars/models	live	suggesters-cars-models	chunk-YJUIPG3B.js:9:332	site	fixtures/suggesters-cars-models.json
+GET	api.wallapop.com	api/v3/suggesters/cars/versions	live	suggesters-cars-versions	chunk-YJUIPG3B.js:9:584	site	fixtures/suggesters-cars-versions.json
+GET	api.wallapop.com	api/v3/suggesters/cars/years	live	suggesters-cars-years	chunk-YJUIPG3B.js:9:452	site	fixtures/suggesters-cars-years.json
+GET	api.wallapop.com	api/v3/suggesters/nonlocated	live	suggest	chunk-WAPB3EE3.js:6:1411	site	fixtures/suggest.json
+GET	api.wallapop.com	api/v3/upload/me/config	live	upload-me-config	chunk-76RD36ZI.js:3:3956	site	fixtures/upload-me-config.json
+PUT	api.wallapop.com	api/v3/upload/me/config/{}	dry-run	update-upload-config	chunk-76RD36ZI.js:3:3994	site	fixtures/update-upload-config.json
+GET	api.wallapop.com	api/v3/upload/{}/isbn/{}	live	upload-isbn	chunk-FTCXXSXU.js:3:4148	site	fixtures/upload-isbn.json
+POST	api.wallapop.com	api/v3/upload/{}/pictures	dry-run	upload-draft-photo	20/11 chunk-MB7DVFR3.js wizard fixture supplies step.picture_upload.path=/api/v3/upload/123/pictures	site	fixtures/upload-draft-photo.json
+POST	api.wallapop.com	api/v3/user-consents	dry-run	consents-set	chunk-IH47NL5W.js:3 constant Le (consents)	site	fixtures/consents-set.json
+GET	api.wallapop.com	api/v3/user/billing-info	live	user-billing-info	chunk-U3EPJL5F.js:14:206	site	fixtures/user-billing-info.json
+PUT	api.wallapop.com	api/v3/user/billing-info	dry-run	update-user-billing-info	chunk-U3EPJL5F.js:14:244	site	fixtures/update-user-billing-info.json
+GET	api.wallapop.com	api/v3/user/items	live	listings	chunk-L7UV5TLD.js:3:610	site	fixtures/listings.json
+GET	api.wallapop.com	api/v3/user/items/favorited	live	favorites	chunk-UNZEGF6C.js:3:3463	site	fixtures/favorites.json
+GET	api.wallapop.com	api/v3/user/items/review	live	user-items-review	chunk-L7UV5TLD.js:3:670	site	fixtures/user-items-review.json
+GET	api.wallapop.com	api/v3/user/items/sold	live	listings --sold	chunk-L7UV5TLD.js:3:548	site	fixtures/listings-sold.json
+PUT	api.wallapop.com	api/v3/user/preferences/vacation_mode	dry-run	set-vacation-mode	chunk-JVSYEA6U.js:3:1816	site	fixtures/set-vacation-mode.json
+GET	api.wallapop.com	api/v3/user/type	live	account-type	chunk-6TR72QIK.js:3:441	site	fixtures/account-type.json
+PUT	api.wallapop.com	api/v3/user/type	dry-run	update-account-type	chunk-6TR72QIK.js:3:514	site	fixtures/update-account-type.json
+GET	api.wallapop.com	api/v3/users/me	live	me	chunk-RTBDW5BY.js:23:35812	site	fixtures/me.json
+POST	api.wallapop.com	api/v3/users/me	dry-run	profile-set	chunk-RTBDW5BY.js:23:37367	site	fixtures/profile-set.json
+POST	api.wallapop.com	api/v3/users/me/bumped-profile/store-location	dry-run	store-location	chunk-RTBDW5BY.js:23:36996	site	fixtures/store-location.json
+GET	api.wallapop.com	api/v3/users/me/cover-image	live	users-me-cover-image	chunk-RTBDW5BY.js:23:36457	site	fixtures/users-me-cover-image.json
+POST	api.wallapop.com	api/v3/users/me/cover-image	dry-run	profile-cover	chunk-ZMRUAG24.js:14:1876	site	fixtures/profile-cover.json
+POST	api.wallapop.com	api/v3/users/me/email	dry-run	email-set	chunk-RTBDW5BY.js:23:37681	site	fixtures/email-set.json
+POST	api.wallapop.com	api/v3/users/me/email/change	dry-run	email-change	chunk-ZMLN6CWH.js:3:830	site	fixtures/email-change.json
+GET	api.wallapop.com	api/v3/users/me/extra-info	live	me-extra-info	chunk-ZMLN6CWH.js:3:541	site	fixtures/me-extra-info.json
+POST	api.wallapop.com	api/v3/users/me/image	dry-run	profile-image	chunk-ZMRUAG24.js:15:1561	site	fixtures/profile-image.json
+PUT	api.wallapop.com	api/v3/users/me/location	dry-run	profile-location	chunk-RTBDW5BY.js:23:36599	site	fixtures/profile-location.json
+POST	api.wallapop.com	api/v3/users/me/password	dry-run	password-change	chunk-RTBDW5BY.js:23:37762	site	fixtures/password-change.json
+POST	api.wallapop.com	api/v3/users/me/report/user/{}	dry-run	report-user	chunk-25MS27K5.js:3:2250	site	fixtures/report-user.json
+GET	api.wallapop.com	api/v3/users/me/stats	live	me-stats	chunk-RTBDW5BY.js:23:37052	site	fixtures/me-stats.json
+PUT	api.wallapop.com	api/v3/users/me/terms-comms	dry-run	update-communication-consent	chunk-DLLQIU5K.js:4:2173	site	fixtures/update-communication-consent.json
+POST	api.wallapop.com	api/v3/users/me/unsubscribe	dry-run	account-delete	chunk-RTBDW5BY.js:23:37960	site	fixtures/account-delete.json
+GET	api.wallapop.com	api/v3/users/me/unsubscribe/reason	live	unsubscribe-reasons	chunk-RTBDW5BY.js:23:37890	site	fixtures/unsubscribe-reasons.json
+GET	api.wallapop.com	api/v3/users/me/users/favorites	live	followed-users	chunk-AY2SHWDF.js:3 followed users list	site	fixtures/followed-users.json
+GET	api.wallapop.com	api/v3/users/{}	live	user	chunk-AY2SHWDF.js:3:1305	site	fixtures/user.json
+GET	api.wallapop.com	api/v3/users/{}/chat-type	live	users-chat-type	chunk-ADJCHITT.js:3:9006	site	fixtures/users-chat-type.json
+GET	api.wallapop.com	api/v3/users/{}/extra-info	live	users-extra-info	chunk-RTBDW5BY.js:23:36397	site	fixtures/users-extra-info.json
+GET	api.wallapop.com	api/v3/users/{}/favorite	live	user-follow-state	endpoints.txt:35 (Chrome capture)	site	fixtures/user-follow-state.json
+PUT	api.wallapop.com	api/v3/users/{}/favorite	dry-run	follow	chunk-AY2SHWDF.js:3:1637	site	fixtures/follow.json
+GET	api.wallapop.com	api/v3/users/{}/items	live	user-items	live: 24/10/2026 wallapop user-items on own user id answered HTTP 200 with the listing array (also via the raw request command)	site	fixtures/user-items.json
+GET	api.wallapop.com	api/v3/users/{}/latest-car	live	users-latest-car	chunk-ZUZSSCSE.js:3:9332	site	fixtures/users-latest-car.json
+GET	api.wallapop.com	api/v3/users/{}/reviews/summary	live	user-reviews	endpoints.txt:36 (Chrome capture)	site	fixtures/user-reviews.json
+GET	api.wallapop.com	api/v3/users/{}/type	live	users-type	chunk-6TR72QIK.js:3:476	site	fixtures/users-type.json
+POST	api.wallapop.com	api/v3/verification/mobile	dry-run	request-mobile-verification	chunk-224OJ4K4.js:3:3372	site	fixtures/request-mobile-verification.json
+POST	api.wallapop.com	api/v3/visibility/bump/purchase	dry-run	bump-buy	chunk-AC77OICK.js:3:8567	site	fixtures/bump-buy.json
+GET	api.wallapop.com	api/v3/visibility/bump/purchase/{}	live	visibility-bump-purchase	chunk-AC77OICK.js:3:8620	site	fixtures/visibility-bump-purchase.json
+POST	api.wallapop.com	api/v3/visibility/bumps	dry-run	bump-use	chunk-AC77OICK.js:3:8410	site	fixtures/bump-use.json
+POST	api.wallapop.com	api/v3/visibility/bumps/schedule	dry-run	bump-schedule	chunk-AC77OICK.js:3:8459	site	fixtures/bump-schedule.json
+PUT	api.wallapop.com	api/v3/visibility/bumps/schedule/{}/cancel	dry-run	bump-schedule-cancel	chunk-AC77OICK.js:3:8515	site	fixtures/bump-schedule-cancel.json
+GET	api.wallapop.com	api/v3/visibility/bumps/scheduled	live	bumps-scheduled	chunk-AC77OICK.js:3:8362	site	fixtures/bumps-scheduled.json
+GET	api.wallapop.com	api/v3/visibility/bumps/{}/balance	live	bumps-balance	chunk-AC77OICK.js:3:8307	site	fixtures/bumps-balance.json
+GET	api.wallapop.com	api/v3/visibility/view/bump/available	live	visibility-view-bump-available	chunk-XGIFQ52D.js:3:7974	site	fixtures/visibility-view-bump-available.json
+GET	api.wallapop.com	api/v3/visibility/view/bump/selection	live	visibility-view-bump-selection	chunk-NNU4DZIF.js:17:9751	site	fixtures/visibility-view-bump-selection.json
+GET	api.wallapop.com	api/v3/web/items/mine/purchases	live	purchases	chunk-ZUZSSCSE.js:3:5357	site	fixtures/purchases.json
+GET	api.wallapop.com	api/v3/web/items/{}/available-reactivation-products	live	reactivation-products	chunk-ZUZSSCSE.js:3:7732	site	fixtures/reactivation-products.json
+GET	api.wallapop.com	api/v3/zendesk/auth	dry-run	zendesk-auth	chunk-NPNTEQPL.js:3:1182	site	fixtures/zendesk-auth.json
+GET	api.wallapop.com	bff/delivery/buyer/delivery-methods	live	bff-delivery-buyer-delivery-methods	chunk-FIWWDTOY.js:3:722	site	fixtures/bff-delivery-buyer-delivery-methods.json
+GET	api.wallapop.com	bff/delivery/carrier-offices/dropoff	live	bff-delivery-carrier-offices-dropoff	chunk-WNOTLP4F.js:3:2516	site	fixtures/bff-delivery-carrier-offices-dropoff.json
+GET	api.wallapop.com	bff/delivery/carrier-offices/pickup	live	bff-delivery-carrier-offices-pickup	chunk-WNOTLP4F.js:3:2389	site	fixtures/bff-delivery-carrier-offices-pickup.json
+GET	api.wallapop.com	bff/delivery/costs	live	bff-delivery-costs	chunk-FIWWDTOY.js:3:2040	site	fixtures/bff-delivery-costs.json
+GET	api.wallapop.com	bff/delivery/deliveries/ongoing/as_buyer	live	bff-delivery-deliveries-ongoing-as-buyer	chunk-LSMWXZRP.js:5:524	site	fixtures/bff-delivery-deliveries-ongoing-as-buyer.json
+GET	api.wallapop.com	bff/delivery/deliveries/ongoing/as_seller	live	deliveries	chunk-LSMWXZRP.js:5:564	site	fixtures/deliveries.json
+GET	api.wallapop.com	bff/delivery/items/{}/detail/item-detail	live	delivery-item-detail	chunk-ADJCHITT.js:14:1785	site	fixtures/delivery-item-detail.json
+GET	api.wallapop.com	bff/delivery/make-an-offer	live	bff-delivery-make-an-offer	chunk-E6BXXDDG.js:3:512	site	fixtures/bff-delivery-make-an-offer.json
+GET	api.wallapop.com	bff/delivery/offer-details	live	bff-delivery-offer-details	chunk-53IWKNMR.js:3:690	site	fixtures/bff-delivery-offer-details.json
+GET	api.wallapop.com	bff/delivery/rules	live	delivery-rules	chunk-YJUIPG3B.js:13:4353	site	fixtures/delivery-rules.json
+GET	api.wallapop.com	bff/delivery/self_service/dispute/form	live	bff-delivery-self-service-dispute-form	chunk-3OAKPI6B.js:3:7849	site	fixtures/bff-delivery-self-service-dispute-form.json
+GET	api.wallapop.com	bff/delivery/self_service/dispute/header	live	bff-delivery-self-service-dispute-header	chunk-EQPJNK2I.js:5:296	site	fixtures/bff-delivery-self-service-dispute-header.json
+GET	api.wallapop.com	bff/delivery/self_service/disputes/{}/summary	live	bff-delivery-self-service-disputes-summary	chunk-BOCJ4PVA.js:3:2267	site	fixtures/bff-delivery-self-service-disputes-summary.json
+GET	api.wallapop.com	bff/delivery/self_service/disputes/{}/translation	live	bff-delivery-self-service-disputes-translation	chunk-BOCJ4PVA.js:3:5877	site	fixtures/bff-delivery-self-service-disputes-translation.json
+GET	api.wallapop.com	bff/delivery/transaction-tracking	live	bff-delivery-transaction-tracking	chunk-OS7QH34F.js:3:1299	site	fixtures/bff-delivery-transaction-tracking.json
+GET	api.wallapop.com	bff/delivery/transaction-tracking-details	live	delivery	chunk-OS7QH34F.js:3:1393	site	fixtures/delivery.json
+GET	api.wallapop.com	bff/delivery/transaction-tracking/instructions	live	bff-delivery-transaction-tracking-instructions	chunk-OS7QH34F.js:3:1492	site	fixtures/bff-delivery-transaction-tracking-instructions.json
+GET	api.wallapop.com	bff/delivery/type	live	delivery-type	chunk-Z65SCIP2.js:3:324	site	fixtures/delivery-type.json
+GET	api.wallapop.com	bff/delivery/user_schedule	live	bff-delivery-user-schedule	chunk-VPHRJ4AU.js:3:2059	site	fixtures/bff-delivery-user-schedule.json
+GET	api.wallapop.com	bff/delivery/wallets/balance_history	live	balance-history	chunk-OWSQFHV6.js:24:1166	site	fixtures/balance-history.json
+GET	api.wallapop.com	bff/messaging/archived	live	bff-messaging-archived	chunk-PTXACCIB.js:3:4049	site	fixtures/bff-messaging-archived.json
+GET	api.wallapop.com	bff/messaging/conversation/{}	live	chat	chunk-C37YZUGU.js:3:17524	site	fixtures/chat.json
+GET	api.wallapop.com	bff/messaging/inbox	live	chats	chunk-PTXACCIB.js:3:3427	site	fixtures/chats.json
+GET	api.wallapop.com	bff/payments/local/qr/{}	live	bff-payments-local-qr	chunk-QUUKIZWW.js:3:803	site	fixtures/bff-payments-local-qr.json
+GET	api.wallapop.com	bff/payments/local/{}	live	bff-payments-local	chunk-QUUKIZWW.js:3:803	site	fixtures/bff-payments-local.json
+GET	api.wallapop.com	bff/payments/user_payment_preferences	live	bff-payments-user-payment-preferences	chunk-IYXXLNZ7.js:3:810	site	fixtures/bff-payments-user-payment-preferences.json
+GET	api.wallapop.com	bff/personal-impact-stats	live	bff-personal-impact-stats	chunk-M34NPVIF.js:3:1576	site	fixtures/bff-personal-impact-stats.json
+GET	api.wallapop.com	bff/sales/as_buyer	live	bff-sales-as-buyer	chunk-TXD4JZEG.js:3:8020	site	fixtures/bff-sales-as-buyer.json
+GET	api.wallapop.com	bff/sales/as_seller	live	bff-sales-as-seller	chunk-TXD4JZEG.js:3:9477	site	fixtures/bff-sales-as-seller.json
+GET	api.wallapop.com	bff/sales/reviews/user-profile	live	reviews	endpoints.txt:47 (Chrome capture)	site	fixtures/reviews.json
+GET	api.wallapop.com	bff/sales/{}/create-review	live	bff-sales-create-review	chunk-WVOYHPYA.js:3:4528	site	fixtures/bff-sales-create-review.json
+GET	api.wallapop.com	bff/user/preferences/vacation_mode/view	live	bff-user-preferences-vacation-mode-view	chunk-JVSYEA6U.js:3:1740	site	fixtures/bff-user-preferences-vacation-mode-view.json
+DELETE		design-system/{}.svg	-	-	chunk-6HLPFPKP.js:3:472	excluded:static SVG icons	-
+GET		design-system/{}.svg	-	-	chunk-6HLPFPKP.js:3:236	excluded:static SVG icons	-
+POST		log	-	-	chunk-243XTFV5.js:13:12827	excluded:third-party fingerprint telemetry	-
+GET	api.wallapop.com	sdui/{}	live	sdui	chunk-YPIINMOG.js:5:1310	site	fixtures/sdui.json
+POST	api.wallapop.com	shnm-portlet/api/v1/access.json/logout2	dry-run	log-out	chunk-IH47NL5W.js:3 constant qe; chunk-RTBDW5BY.js HG	site	fixtures/log-out.json
+POST	api.wallapop.com	shnm-portlet/api/v1/access.json/passwordRecovery	dry-run	request-password-recovery	chunk-ZMLN6CWH.js:3:695	site	fixtures/request-password-recovery.json
+POST	api.wallapop.com	shnm-portlet/api/v1/access.json/sendVerifyEmail	dry-run	send-verification-email	chunk-ZMLN6CWH.js:3:589	site	fixtures/send-verification-email.json
+GET		version.json	-	-	chunk-DLLQIU5K.js:6:2483	excluded:static asset	-
+GET		{A.webseoBaseUrl}api/auth/federated-session	-	-	chunk-IH47NL5W.js:3:2864	excluded:dynamic/vendor URL (no fixed route)	-
+DELETE		{m}/{?computed}.svg	-	-	chunk-6HLPFPKP.js:3:472	excluded:dynamic/vendor URL (no fixed route)	-
+GET		{m}/{?computed}.svg	-	-	chunk-6HLPFPKP.js:3:236	excluded:dynamic/vendor URL (no fixed route)	-
+DELETE		{t}/{?computed}.svg	-	-	chunk-WDW4BTXC.js:4:2146	excluded:dynamic/vendor URL (no fixed route)	-
+GET		{t}/{?computed}.svg	-	-	chunk-WDW4BTXC.js:4:1906	excluded:dynamic/vendor URL (no fixed route)	-
+DELETE		{}	-	-	chunk-PTXACCIB.js:3:7225	excluded:generic HTTP helper or mock handler (e.g. `t.get(baseUrl+o)`, MSW handlers in chunk-HYFV4TLX.js) that takes the path as a parameter: the concrete routes are the call sites, listed as their own rows	-
+GET		{}	-	-	chunk-7N3AQMWN.js:3:381	excluded:generic HTTP helper or mock handler (e.g. `t.get(baseUrl+o)`, MSW handlers in chunk-HYFV4TLX.js) that takes the path as a parameter: the concrete routes are the call sites, listed as their own rows	-
+POST		{}	-	-	chunk-7N3AQMWN.js:3:448	excluded:generic HTTP helper or mock handler (e.g. `t.get(baseUrl+o)`, MSW handlers in chunk-HYFV4TLX.js) that takes the path as a parameter: the concrete routes are the call sites, listed as their own rows	-
+PUT		{}	-	-	chunk-PTXACCIB.js:3:7119	excluded:generic HTTP helper or mock handler (e.g. `t.get(baseUrl+o)`, MSW handlers in chunk-HYFV4TLX.js) that takes the path as a parameter: the concrete routes are the call sites, listed as their own rows	-
+POST		{}/v1/identities/resolve	-	-	chunk-NHKFTBH7.js:3:77079	excluded:analytics (tracking id)	-
+GET		{….key}/{t.key}	-	-	chunk-K46IWI3F.js:806:83756	excluded:dynamic/vendor URL (no fixed route)	-
+GET	ps.pndsn.com	publish/{pub}/{sub}/0/{channel}/0/{message}	dry-run	reply	Wallapop web messaging uses PubNub; CLI wire contract	site	fixtures/reply.json
+POST	ps.pndsn.com	v1/message-actions/{sub}/channel/{channel}/message/{timetoken}	dry-run	read	Wallapop web messaging uses PubNub; CLI wire contract	site	fixtures/read.json

@@ -1,0 +1,17 @@
+{
+  "verification": "live",
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "data": [],
+    "meta": {
+      "search_enabled": true
+    }
+  },
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/user/items/favorited"
+  },
+  "source": "chunk-UNZEGF6C.js:3:3463"
+}

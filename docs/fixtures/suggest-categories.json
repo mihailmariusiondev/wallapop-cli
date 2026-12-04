@@ -1,0 +1,28 @@
+{
+  "verification": "unverified read",
+  "status": 400,
+  "request": {
+    "method": "POST",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/categories/suggester",
+    "body": {
+      "draft": {
+        "summary": "[REDACTED]"
+      },
+      "mode": {
+        "action": "upload",
+        "id": "00000000-0000-4000-8000-000000000001"
+      }
+    },
+    "headers": {
+      "Accept": "[REDACTED]"
+    }
+  },
+  "content_type": "",
+  "body": null,
+  "source": "chunk-HMFQHXL6.js:3:600",
+  "observed_statuses": [
+    400
+  ],
+  "reason": "The earlier 400s sent only {summary}. The web sends {draft:{summary}, mode:{action:\"upload\", id:UPLOAD_ID}} (the same mode object as upload-next-step), only in production and only when both are non-empty. Source-confirmed body, not re-run: no session available."
+}

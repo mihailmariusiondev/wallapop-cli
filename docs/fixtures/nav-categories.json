@@ -1,0 +1,1297 @@
+{
+  "verification": "live",
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "data": [
+      {
+        "id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "icon": "[REDACTED]",
+        "action": {
+          "action_type": "[REDACTED]",
+          "payload": {
+            "link_url": "[REDACTED]"
+          }
+        }
+      },
+      {
+        "id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "icon": "[REDACTED]",
+        "action": {
+          "action_type": "[REDACTED]",
+          "payload": {
+            "link_url": "[REDACTED]"
+          }
+        }
+      },
+      {
+        "id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "icon": "[REDACTED]",
+        "action": {
+          "action_type": "[REDACTED]",
+          "payload": {
+            "link_url": "[REDACTED]"
+          }
+        },
+        "[REDACTED KEY 4]": [
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "icon": "[REDACTED]",
+        "action": {
+          "action_type": "[REDACTED]",
+          "payload": {
+            "link_url": "[REDACTED]"
+          }
+        },
+        "[REDACTED KEY 4]": [
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "icon": "[REDACTED]",
+        "action": {
+          "action_type": "[REDACTED]",
+          "payload": {
+            "link_url": "[REDACTED]"
+          }
+        }
+      },
+      {
+        "id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "icon": "[REDACTED]",
+        "action": {
+          "action_type": "[REDACTED]",
+          "payload": {
+            "link_url": "[REDACTED]"
+          }
+        },
+        "[REDACTED KEY 4]": [
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "icon": "[REDACTED]",
+        "action": {
+          "action_type": "[REDACTED]",
+          "payload": {
+            "link_url": "[REDACTED]"
+          }
+        },
+        "[REDACTED KEY 4]": [
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "icon": "[REDACTED]",
+        "action": {
+          "action_type": "[REDACTED]",
+          "payload": {
+            "link_url": "[REDACTED]"
+          }
+        },
+        "[REDACTED KEY 4]": [
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "icon": "[REDACTED]",
+        "action": {
+          "action_type": "[REDACTED]",
+          "payload": {
+            "link_url": "[REDACTED]"
+          }
+        },
+        "[REDACTED KEY 4]": [
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "icon": "[REDACTED]",
+        "action": {
+          "action_type": "[REDACTED]",
+          "payload": {
+            "link_url": "[REDACTED]"
+          }
+        },
+        "[REDACTED KEY 4]": [
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "icon": "[REDACTED]",
+        "action": {
+          "action_type": "[REDACTED]",
+          "payload": {
+            "link_url": "[REDACTED]"
+          }
+        },
+        "[REDACTED KEY 4]": [
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "icon": "[REDACTED]",
+        "action": {
+          "action_type": "[REDACTED]",
+          "payload": {
+            "link_url": "[REDACTED]"
+          }
+        },
+        "[REDACTED KEY 4]": [
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "icon": "[REDACTED]",
+        "action": {
+          "action_type": "[REDACTED]",
+          "payload": {
+            "link_url": "[REDACTED]"
+          }
+        },
+        "[REDACTED KEY 4]": [
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "icon": "[REDACTED]",
+        "action": {
+          "action_type": "[REDACTED]",
+          "payload": {
+            "link_url": "[REDACTED]"
+          }
+        },
+        "[REDACTED KEY 4]": [
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "icon": "[REDACTED]",
+        "action": {
+          "action_type": "[REDACTED]",
+          "payload": {
+            "link_url": "[REDACTED]"
+          }
+        },
+        "[REDACTED KEY 4]": [
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "icon": "[REDACTED]",
+        "action": {
+          "action_type": "[REDACTED]",
+          "payload": {
+            "link_url": "[REDACTED]"
+          }
+        },
+        "[REDACTED KEY 4]": [
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "icon": "[REDACTED]",
+        "action": {
+          "action_type": "[REDACTED]",
+          "payload": {
+            "link_url": "[REDACTED]"
+          }
+        },
+        "[REDACTED KEY 4]": [
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "action": {
+              "action_type": "[REDACTED]",
+              "payload": {
+                "link_url": "[REDACTED]"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "icon": "[REDACTED]",
+        "action": {
+          "action_type": "[REDACTED]",
+          "payload": {
+            "link_url": "[REDACTED]"
+          }
+        }
+      }
+    ],
+    "meta": {
+      "type": "categories",
+      "title": "[REDACTED]",
+      "layout": "[REDACTED]",
+      "variant": "[REDACTED]"
+    }
+  },
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/navigation/categories"
+  },
+  "source": "chunk-DLLQIU5K.js:6:6407"
+}

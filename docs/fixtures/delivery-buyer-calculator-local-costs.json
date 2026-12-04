@@ -1,0 +1,52 @@
+{
+  "verification": "live",
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/delivery/buyer/calculator/local-costs",
+    "query": {
+      "item_hash": "[REDACTED]"
+    }
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "card": {
+      "amount": "[REDACTED]",
+      "currency": "EUR"
+    },
+    "apple_pay": {
+      "amount": "[REDACTED]",
+      "currency": "EUR"
+    },
+    "google_pay": {
+      "amount": "[REDACTED]",
+      "currency": "EUR"
+    },
+    "bizum": {
+      "amount": "[REDACTED]",
+      "currency": "EUR"
+    },
+    "wallet": {
+      "amount": "[REDACTED]",
+      "currency": "EUR"
+    },
+    "wallet_and_card": {
+      "amount": "[REDACTED]",
+      "currency": "EUR"
+    },
+    "wallet_and_apple_pay": {
+      "amount": "[REDACTED]",
+      "currency": "EUR"
+    },
+    "wallet_and_google_pay": {
+      "amount": "[REDACTED]",
+      "currency": "EUR"
+    },
+    "wallet_and_bizum": {
+      "amount": "[REDACTED]",
+      "currency": "EUR"
+    }
+  },
+  "source": "chunk-OXCAC5XD.js:3:2761"
+}

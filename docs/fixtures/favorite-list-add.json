@@ -1,0 +1,23 @@
+{
+  "verification": "not executed by rule",
+  "request": {
+    "method": "POST",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/favorite-lists/example-id/items",
+    "body": {
+      "items": [
+        {
+          "id": "ZZID",
+          "is_favorited": true
+        }
+      ]
+    }
+  },
+  "expected_cli_preview": {
+    "ok": true,
+    "dry_run": true
+  },
+  "expected_upstream_response": null,
+  "response_evidence": "The frontend source reviewed does not establish the successful response shape.",
+  "source": "chunk-BPMGZHFJ.js:3:1037"
+}

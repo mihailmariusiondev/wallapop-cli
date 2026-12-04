@@ -1,0 +1,28 @@
+{
+  "verification": "not executed by rule",
+  "request": {
+    "method": "POST",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/payments/top-ups",
+    "body": {
+      "amount": 20,
+      "currency": "EUR",
+      "id": "00000000-0000-4000-8000-000000000001",
+      "charged_with": "CARD"
+    }
+  },
+  "expected_cli_preview": {
+    "ok": true,
+    "dry_run": true
+  },
+  "expected_upstream_response": {
+    "body": {
+      "amount": "number",
+      "currency": "string",
+      "id": "string",
+      "charge_user_id": "string",
+      "status": "string"
+    }
+  },
+  "source": "chunk-6M4PENHP.js:4:511"
+}

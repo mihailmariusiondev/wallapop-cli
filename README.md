@@ -1,0 +1,247 @@
+# wallapop
+
+A command-line tool for Wallapop, made for agents and scripts: search, your listings, chats, sales and shipping through the web app's own API, with the session of a Chrome profile where you are logged in. Every change only previews until you add `--confirm`. Version 2.1.0 ([changelog](CHANGELOG.md)), MIT licence.
+
+> Unofficial tool, not affiliated with or endorsed by Wallapop. It talks to the site's private web API; automated use may breach the site's terms and get the account suspended. Use it on your own account at your own risk.
+
+## Install
+
+From a checkout with Python 3.11 or later:
+
+```sh
+git clone https://github.com/mihailmariusiondev/wallapop-cli.git && cd wallapop-cli
+python3 -m pip install .
+```
+
+Use a virtual environment if your system manages its Python installation.
+
+The `wallapop` file is also a standalone uv script you can run in place.
+
+## Task commands (start here)
+
+Use `wallapop COMMAND --help` for the full options for each command.
+
+<!-- command-inventory:start -->
+```text
+usage: wallapop [-h] [--json] [--confirm] [--soft-drift] [--strict-drift]
+                [--dry-run] [--version]
+                COMMAND ...
+
+Wallapop for agents and scripts: the web app's own API with your logged-in session.
+
+Start:
+  doctor [--live]
+      check setup and session offline (--live: one request)
+  me
+      my profile and account ID
+  wallet
+      my wallet balance
+
+Find and buy:
+  search [WORDS] [--min-price N] [--max-price N] [--category ID] [--condition C] [--distance-km N] [--shipping] [--order newest|most_relevance|price_low_to_high|price_high_to_low|closest] [-n N]
+      search all listings
+  item ITEM_ID
+      any listing's detail: description, price, seller, photos, modified_date
+  seller USER_ID [-n N]
+      a seller's profile, review summary and newest listings
+  categories
+      category tree with IDs
+  favorites [-n N]
+      items I favourited
+  favorite ITEM_ID [--clear]
+      favourite an item (--clear removes it)
+  saved-searches
+      my saved search alerts
+  saved-search-add WORDS
+      save a search alert
+  saved-search-delete SEARCH_ID
+      delete a saved search
+
+Chats:
+  inbox [--unread] [-n N]
+      my chats with the unread counter; role = seller (my listing) or buyer; ids for chat/reply
+  chat CONVERSATION_ID [-n N]
+      read a conversation by ID; omit -n unless a message count is requested
+  unread
+      unread message counter only
+  reply CONVERSATION_ID "TEXT"
+      send one message, max 300 chars (quote the text)
+  archive|unarchive CONVERSATION_ID
+      archive or restore a chat
+  block|unblock USER_ID
+      block a user (USER_ID = inbox with_id)
+
+My listings:
+  listings [--sold] [-n N]
+      list my active listings; use listings --sold for sold listings
+  listing show ITEM_ID
+      detail plus views and favourites
+  listing buyers ITEM_ID
+      see who asked about this listing
+  listing edit ITEM_ID [--price EUR] [--title T] [--description D]
+      change a listing's price, title or description; offline preview
+  listing reserve|unreserve ITEM_ID
+      preview with listing reserve ITEM_ID or listing unreserve ITEM_ID
+  listing sold ITEM_ID
+      mark sold outside Wallapop
+  listing pause|resume ITEM_ID
+      pause with Wallapop PRO or resume an eligible on-hold listing
+  listing renew ITEM_ID
+      renew an expired listing
+  listing delete ITEM_ID
+      delete it
+  listing photo-add ITEM_ID FILE --order N
+      add a photo
+  listing photo-delete ITEM_ID PICTURE_ID
+      remove a photo
+  listing create FILE --data JSON
+      publish a new listing from the complete item JSON
+
+Sales and shipping:
+  sales-ongoing
+      ongoing sale requests
+  deliveries [--buyer]
+      ongoing shipments I send as seller; --buyer: the ones I am receiving as buyer
+  delivery REQUEST_ID [--by transaction]
+      tracking of one shipment
+  reviews [--user USER_ID]
+      reviews I received, or another user's
+  pending-reviews
+      finished sales still waiting for my review
+  review-create SALE_ID --stars 1-5 [--comment T]
+      review the other party of a sale
+
+Maintenance:
+  drift [--live]
+      has the site changed since the saved fixtures
+  selftest [--live]
+      check all read tasks with fixtures or with the live site
+
+Writes (reply, listing edit/reserve/sold/delete, favorite, block, review-create...) only preview: add --confirm to execute.
+Advanced commands (343): `wallapop api --help`; run one as `wallapop api NAME` (or plain `wallapop NAME`). Arguments: `wallapop COMMAND --help`.
+
+positional arguments:
+  COMMAND
+
+options:
+  -h, --help      show this help message and exit
+  --json          machine output: {"schema_version":2,"ok":true,"outcome":"ok|
+                  preview","exit_code":0,"data":..,"error":null,"next_cursor":
+                  ..}; errors {"ok":false,"outcome":SLUG,"exit_code":N,"data":
+                  null,"error":{code:SLUG,message,retryable,write_happened,wri
+                  tes,next_step,http,hint}}; accepted before or after the
+                  command
+  --confirm       execute writes; without it every non-GET only previews
+                  offline (method, URL, body)
+  --soft-drift    warn about optional response fields (default, overrides
+                  --strict-drift)
+  --strict-drift  fail on optional response changes as well as required
+                  changes
+  --dry-run       explicit preview (the default); wins over --confirm
+  --version       show program's version number and exit
+
+Exit codes: 0 ok or offline preview; 1 local failure (bad local input, unexpected response shape); 2 usage; 3 authentication: no session or an expired one; 4 upstream unavailable or rejected, or a write that may have landed (write_unverified: read it back, never retry); 5 blocked: HTTP 403/429 or browser challenge; cool-down stored, every later command halts. Every write previews offline unless --confirm (abbreviated flags are rejected). Pagination: -n/--limit N where listed, --cursor TOKEN (= next_cursor of the previous page).
+```
+<!-- command-inventory:end -->
+
+```bash
+wallapop --json doctor
+wallapop --json search "bicicleta" --max-price 80 -n 5
+wallapop --json inbox --unread
+wallapop --json chat CONVERSATION_ID -n 20
+wallapop --json reply CONVERSATION_ID "hola, sigue disponible"     # preview; add --confirm to send
+wallapop --json listing show ITEM_ID
+wallapop --json listing edit ITEM_ID --price 45                  # offline preview of requested changes
+wallapop --json listing reserve ITEM_ID                          # preview
+```
+
+## Advanced commands
+
+`wallapop api --help` lists the advanced commands, and `wallapop api NAME ...` runs one. Retained names still work directly as `wallapop NAME ...`. `chats`, `chat` and `unread` keep their JSON layout. Use `wallapop listings --sold` to read sold listings. See the [endpoint, command and fixture map](docs/inventory.tsv), [coverage notes](COVERAGE.md) and [removed commands](CHANGELOG.md#unreleased).
+
+## Configuration
+
+Every setting is read in this order: the environment variable, then the optional file `${XDG_CONFIG_HOME:-~/.config}/<tool>/config`, then the generic default. That file holds non-secret settings only, one `KEY=VALUE` per line (`#` starts a comment, surrounding quotes are dropped). Secrets come only from the environment, or from the file a `<TOOL>_ENV_FILE` setting names (that pointer may itself sit in the config file). A process started with a bare environment (a service, a scheduler, an agent gateway) therefore still finds your setup.
+
+See [config.example](config.example). Here `<tool>` is `wallapop-cli`; none is required when the default Chrome profile holds the session. No secret variables: the session is that profile's cookies, or the cookie export at `WALLAPOP_COOKIE_FILE`.
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `WALLAPOP_CHROME_PROFILE` | `~/.config/google-chrome` | Chrome user-data directory whose cookies hold the Wallapop session |
+| `WALLAPOP_COOKIE_FILE` | unset | Netscape cookie export (0600); used instead of Chrome when set and present |
+| `WALLAPOP_STATE_DIR` | `~/.local/state/wallapop-cli` | shared request clock, cool-down and last web version |
+| `WALLAPOP_MIN_REQUEST_GAP` | `1` | minimum seconds between requests (1–60); `selftest --live` uses at least 10 |
+| `WALLAPOP_BROWSER_CMD` | unset | command that starts your Chrome, only shown in the login hint |
+
+## Session and output
+
+If the session has expired, sign in to es.wallapop.com in that Chrome profile. `doctor --live` checks the website session with one read. Other API commands obtain a fresh API bearer as transport setup. Wallapop issued a bearer with 300 seconds between its `iat` and `exp` claims in the live check. A long-running command reads the actual expiry and asks the same federated endpoint for a replacement before expiry. Bearers stay in memory. When Chrome’s underlying session expires, sign in again in the configured profile.
+
+`--json`, `--confirm` and `--dry-run` work before or after the command. Family envelope: `{schema_version, ok, outcome, exit_code, data, error}`, plus `next_cursor` on paged reads and `dry_run` on previews. `error` is null on success, otherwise `{code, message, retryable, write_happened, next_step}` plus `http` and `hint`; `code` is the outcome slug (`local_error`, `usage`, `auth`, `upstream_error`, `write_unverified`, `halted`) and `data` is null. `write_happened` is `true` (a write landed), `null` (a write was sent and its result is unknown) or `false`; `writes[]` lists every write request of the run with its own `landed` value, so a later failure never hides an earlier landed write. Usage errors use the same envelope. `schema_version` is the family contract version, 2 in every CLI (1 had `error.code` equal to the exit code and no `data` or `error` key on some envelopes); a CLI bumps it only when it removes or retypes a documented key, new keys never bump. Callers read `ok`, `outcome`, `exit_code` and ignore unknown keys.
+
+| Exit | Meaning |
+|---|---|
+| 0 | success or offline preview |
+| 1 | local failure (bad local input, unexpected response shape) |
+| 2 | usage (abbreviated flags such as `--conf` are rejected) |
+| 3 | authentication (no or expired session) |
+| 4 | upstream unavailable or rejected, or `drift` naming a changed response field; also `write_unverified`: a write was sent and then got a 5xx, 408, network error or timeout, or a 429 or challenge (the cool-down is still stored), or a PubNub 403 (Wallapop's web app counts that as sent; no cool-down), so it may have landed (read it back, never retry) |
+| 5 | blocked: HTTP 403 or 429 or a Cloudflare challenge, on any request including the session bootstrap; the cool-down halts every later command |
+
+This table dates from 28 November 2026. Before it, 1 covered network and upstream errors and halts; `doctor --json` carries the table in `data.exit_codes`.
+
+Some commands format the result for humans or existing consumers. The saved read fixture contains the upstream response with private values redacted. `search`, `user-items`, `favorites` and `listings` take `-n/--limit` (1-500; whole server pages until at least N rows or an empty page, so the result can exceed N) and `--cursor`; `chats -n` is the page size and `chat -n` the message count. `listings` and `pending-reviews` return the rows directly in `data` (until 2.1.0 they were nested as `data.data[]`). `chats` and `chat` keep a stable JSON layout.
+
+## Doctor, pacing and halts
+
+`wallapop --json doctor` never touches the network or tries to log in. `doctor --live` makes exactly one request, a GET of the website's session endpoint (`es.wallapop.com/api/auth/session`) with the profile's cookies, with no redirect followed, no retry and no API login, and adds `data.api` (`state: accepted`); a session Wallapop does not accept exits 3, 403/429/challenge exits 5. It reports the version, the exit table, `auth_source` (`config` for the export file, `chrome-session` for the Chrome profile, `none` when no session cookie is found), the credential names it reads (never values), the last web version seen, the cookie source (export file or Chrome profile and its cookie database), whether the session cookie is present, expired or missing (read from the cookie store, expiry converted from Chrome's own format), the state directory, any active cool-down, and a `next_step` when you must log in again (`log in to es.wallapop.com in the Chrome profile at WALLAPOP_CHROME_PROFILE`, plus `WALLAPOP_BROWSER_CMD` when set).
+
+Every request waits for the configured minimum plus up to one random second after the previous one finishes, on a clock shared by all processes (`WALLAPOP_STATE_DIR`). The clock's `flock` is held through the request, and the cool-down is checked while holding it, so queued processes never overlap or slip past a fresh halt. HTTP 429 or 403 or a Cloudflare challenge, on the session bootstrap, an API call or a PubNub publish (except a plain PubNub 403, see exit 4), stops the command with exit 5 (exit 4 `write_unverified` when it answers a write that may have landed) and stores the full `Retry-After` (seconds or HTTP date; default 300 s for 429, 60 s for 403 and challenges; no cap, the error and `doctor` show the end time) as the cool-down. Nothing is retried, writes never follow redirects and are never replayed.
+
+PubNub keys: `reply` and `read` publish through PubNub with the publish and subscribe keys the Wallapop web bundle ships to every browser (public client keys, hardcoded in `PUBNUB`); the per-user auth token is fetched only when executing. If Wallapop rotates them, take the new pair from the bundle.
+
+The session bootstrap first reads the public `https://web-static.wallapop.com/version.json` (the file the web app polls) and sends its version without dots as `X-AppVersion` (8.3288.0 gives `832880`), as the web bundle does; a live `reply` uses the same value as PubNub `app_version`. The version seen is stored in the state directory.
+
+`wallapop --json drift` is offline: it compares `docs/inventory.tsv` with the parser (every mapped command exists and every command except `doctor`/`drift` is mapped) and checks that every fixture it names parses; any mismatch is `data.drift: true`, and an inventory with nothing to check is exit 1. `wallapop --json drift --live` makes two unauthenticated GETs (no login): it compares the live web version and bundle id (`appId` of version.json) with the last one seen, and the key shape of the public `categories` read with `docs/fixtures/categories.json` (keys masked at capture are skipped). `data.drift` is true when the version or bundle changed, version.json lost its version or a fixture key disappeared (a changed page is drift, not an upstream error); rebuild the inventory then (COVERAGE.md).
+
+## Read checks
+
+`wallapop selftest` exercises the task reads against the packaged fixtures with no network. `wallapop selftest --live` runs them sequentially with the authenticated session, discovers item, seller, conversation, listing and shipping request IDs itself, and lists the result per command. A dependent check is `n.a.` when its discovery read succeeds with no matching records. The report only contains statuses and reasons. A failure makes the command exit nonzero. Add `--json` for the same rows in the v2 envelope.
+
+Reads with recorded successful examples validate the response before rendering it, including paged tasks and individual reads in composite commands. A missing, null or wrong-type required field exits 4 with `outcome: "drift"` and names the command and JSON field path. A known optional field that is missing, null, empty or of another type keeps the data and adds a warning by default. New keys are accepted. Use `--strict-drift` to fail on optional changes too, or `--soft-drift` to explicitly retain the default. [Coverage](COVERAGE.md) lists routes awaiting a successful capture. See `scripts/build-response-schemas.py --help` for generation from scrubbed fixtures and private captures.
+
+## Endpoint commands by area
+
+- Profile details use `me`, `me-stats` and `me-extra-info`. Public profiles use `user`, `user-reviews` (review summary) and `user-items`.
+- Active listings use `listings`, sold listings use `listings --sold`, and counters use `counters ITEM_ID`. `reviews` reads my received reviews (`--user USER_ID` for another account; it looks up my ID with one `/users/me` read) and `user-items-review` reads sales still waiting for a review.
+- The listing wizard uses `upload-next-step`, `upload-draft-photo`, `item-form-components` and `create-item`. `item-edit` and `item-form-components` provide inputs for the full replacement sent by `edit ITEM_ID --data JSON`. Pass an explicit `--order` to `photo-add`.
+- Seller shipments use `deliveries` and buyer shipments use `bff-delivery-deliveries-ongoing-as-buyer`. Use `delivery REQUEST_ID` or `delivery TRANSACTION_ID --by transaction` for tracking details.
+- Archived chats use `bff-messaging-archived`. `translate --data JSON` takes the conversation ID and message IDs and timestamps shown in its fixture. `reply CONVERSATION_ID "TEXT"` previews one message of up to 300 characters offline. On execution it reads the chat and `me` for the channel and participants. The older `reply CONVERSATION_ID CHANNEL FROM_USER TO_USER TEXT` skips those reads. Sending needs `--confirm`; read the conversation separately to verify delivery.
+- `password-change --password-stdin` reads the current and the new password from stdin, one per line; passwords are never arguments and previews mask them.
+- `reserve`, `favorite` and `follow` accept `--clear` to send the inverse boolean to the same endpoint. `sold` marks a listing sold outside Wallapop, while `record-in-person-sale` represents the separate native sale action.
+
+## Writes preview until `--confirm`
+
+Every write (`delete`, `sold`, `reserve`, `deactivate`, `edit`, photos, `create-item`, favourite lists, saved searches, `reply`, `read`, `block`, `follow`, `review-create`, `delivery-*`, bumps, payments, profile changes and every generated write) prints its method, URL and body offline and sends nothing, with `outcome: "preview"` and `data.requests[]` in JSON. A preview needs no session and makes no request. `listing edit` and the two-argument `reply` show the requested changes or message and mark the fields resolved at execution in `data.deferred`. To preview a fully specified request, supply the complete body to `api edit` or use the five-argument `reply`. Only an explicit `--confirm` sends it. `--dry-run` is an alias of the default preview and wins over `--confirm`. Read commands still read.
+
+`listing pause` uses the Wallapop PRO catalogue action. On execution it checks the account first and returns exit 4 `not_available` with “not available for this account” if the profile lacks PRO eligibility. `listing resume` uses the web action for listings on hold, subject to Wallapop eligibility. The web sends `PUT /api/v3/items/ITEM_ID/inactivate` or `/activate` with an empty JSON object. If Wallapop refuses either write with HTTP 403, the CLI reports that the action is unavailable for the account or listing and stores the usual cooldown. Both commands preview offline.
+
+Generated actions whose mode in `docs/actions.tsv` is `live` are reads even when their HTTP method is not GET: 7 POST queries (catalogue search, category suggester, delivery cost calculator, purchasable add-ons, chat translation, item form components, favourite-list recommendations) and 3 HEAD existence checks. They run without `--confirm`. Browser-navigation GETs (payment and 3-D Secure start, sign-out, chatbot, support SSO and Stripe setup intents) only ever preview; `--confirm` on them is a usage error. Every other generated action is a write: its mode `dry-run` in `docs/actions.tsv` means it was never executed during verification, not that it cannot run; it previews like every write and executes with `--confirm` (help: `[write, never run in verification: previews unless --confirm]`). Generated actions take path IDs in route order, repeated `--param KEY=VALUE` and `--header KEY=VALUE`, plus `--data JSON` (or `--data-stdin`), or `--form KEY=VALUE` and `--file FIELD=PATH` for form requests. Use the fixture to see which inputs were established.
+
+Secrets never go in process arguments: a command whose `--data`, `--header`, `--param`, `--field` or `--form` carries a secret-looking key (password, token, authorization, cookie, secret, card, cvv, iban, api_key, at any JSON depth) or a bearer/JWT value is refused with exit 2 before anything is built. Pipe such a body with `--data-stdin` (`edit`, `create-item`, the `--data` bumps/payments/profile writes and every generated write accept it); auth headers come from the session; passwords go through `password-change --password-stdin`.
+
+The verification run executed reads only. The examples marked **not executed by rule** show requests prepared offline with placeholder values.
+
+## Tests and packaging
+
+Run `uv run --locked --group dev pytest` for the offline suite with sockets blocked. Run `uv run --locked python scripts/command-inventory.py --check` to validate the generated command block. Use `--readme` to regenerate the block.
+
+## Public keys
+
+The PubNub keys in `wallapop` are Wallapop's public web-client keys and carry a `trufflehog:ignore` marker.
+
+## Troubleshooting
+
+- Exit 3 `auth`: no session cookie in `WALLAPOP_CHROME_PROFILE` (or `WALLAPOP_COOKIE_FILE`); sign in to es.wallapop.com in that Chrome and run `wallapop --json doctor`.
+- Exit 5 `halted`: Wallapop sent 403/429 or a challenge; wait until the time in the error (`doctor` shows it). Do not delete the `halt` file to force a retry.
+- Exit 4 `write_unverified`: a write may have landed; read the item or chat back, never resend.

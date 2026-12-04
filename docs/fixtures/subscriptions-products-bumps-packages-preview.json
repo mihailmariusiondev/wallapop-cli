@@ -1,0 +1,22 @@
+{
+  "verification": "blocked read",
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/subscriptions/products/bumps/packages/preview",
+    "query": {
+      "subscriptionId": "{subscription_id}",
+      "bumpPackageId": "{bump_package_id}"
+    }
+  },
+  "status": 400,
+  "content_type": "application/problem+json",
+  "body": {
+    "title": "[REDACTED]",
+    "status": 400,
+    "detail": "[REDACTED]",
+    "instance": "[REDACTED]"
+  },
+  "reason": "Requires an eligible subscription and bump-package ID. The account supplied neither.",
+  "source": "chunk-XR7YBPGG.js:3:4804"
+}

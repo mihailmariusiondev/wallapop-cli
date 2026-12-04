@@ -1,0 +1,22 @@
+{
+  "verification": "live",
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "id": "[REDACTED]",
+    "full_name": "[REDACTED]",
+    "street": "[REDACTED]",
+    "postal_code": "[REDACTED]",
+    "city": "[REDACTED]",
+    "region": "[REDACTED]",
+    "country": "Spain",
+    "phone_number": "[REDACTED]",
+    "flat_and_floor": "[REDACTED]"
+  },
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/delivery/addresses/main"
+  },
+  "source": "chunk-GIRQXENK.js:3:3166"
+}

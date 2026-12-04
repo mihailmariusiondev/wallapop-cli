@@ -1,0 +1,25 @@
+{
+  "verification": "not executed by rule",
+  "request": {
+    "method": "POST",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/search/query-image",
+    "multipart": {
+      "image": {
+        "filename": "example.jpg",
+        "content_type": "image/jpeg",
+        "content": "<file bytes>"
+      }
+    }
+  },
+  "expected_cli_preview": {
+    "ok": true,
+    "dry_run": true
+  },
+  "expected_upstream_response": {
+    "body": {
+      "query_params": "object"
+    }
+  },
+  "source": "chunk-YBJ6LVM3.js:94:2613"
+}

@@ -1,0 +1,78 @@
+{
+  "verification": "live",
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "entries": [
+      {
+        "date": 1708899200000,
+        "values": {
+          "favs": 0,
+          "chats": 0,
+          "views": 0
+        },
+        "bumped": false
+      },
+      {
+        "date": 1708985600000,
+        "values": {
+          "favs": 0,
+          "chats": 0,
+          "views": 0
+        },
+        "bumped": false
+      },
+      {
+        "date": 1709244800000,
+        "values": {
+          "favs": 0,
+          "chats": 0,
+          "views": 0
+        },
+        "bumped": false
+      },
+      {
+        "date": 1709676800000,
+        "values": {
+          "favs": 0,
+          "chats": 0,
+          "views": 0
+        },
+        "bumped": false
+      },
+      {
+        "date": 1709763200000,
+        "values": {
+          "favs": 0,
+          "chats": 0,
+          "views": 0
+        },
+        "bumped": false
+      },
+      {
+        "date": 1709849600000,
+        "values": {
+          "favs": 0,
+          "chats": 0,
+          "views": 0
+        },
+        "bumped": false
+      },
+      {
+        "date": 1711664000000,
+        "values": {
+          "favs": 0,
+          "chats": 0,
+          "views": 0
+        },
+        "bumped": false
+      }
+    ]
+  },
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/statistics/item/{}"
+  },
+  "source": "chunk-MLWTUK34.js:4:244"
+}

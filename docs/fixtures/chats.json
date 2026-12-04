@@ -1,0 +1,324 @@
+{
+  "verification": "live",
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/bff/messaging/inbox",
+    "query": {
+      "max_messages": 1,
+      "page_size": 5
+    }
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "user_hash": "[REDACTED]",
+    "next_from": "[REDACTED]",
+    "unread_messages": 0,
+    "conversations": [
+      {
+        "hash": "[REDACTED]",
+        "sale": {
+          "seller": {
+            "hash": "[REDACTED]"
+          },
+          "buyer": {
+            "hash": "[REDACTED]"
+          }
+        },
+        "with_user": {
+          "hash": "[REDACTED]",
+          "name": "[REDACTED]",
+          "image_url": "[REDACTED]",
+          "available": true,
+          "malicious": false,
+          "blocked": false,
+          "reviews_count": 0,
+          "location": {
+            "longitude": "[REDACTED]",
+            "latitude": "[REDACTED]"
+          },
+          "response_rate": "[REDACTED]",
+          "slug": "[REDACTED]",
+          "preferences": {}
+        },
+        "item": {
+          "hash": "[REDACTED]",
+          "title": "[REDACTED]",
+          "status": "published",
+          "image_url": "[REDACTED]",
+          "price": {
+            "amount": "[REDACTED]",
+            "currency": "EUR"
+          },
+          "slug": "[REDACTED]",
+          "is_mine": true,
+          "category_id": "[REDACTED]"
+        },
+        "messages": {
+          "messages": [
+            {
+              "id": "[REDACTED]",
+              "from_self": false,
+              "text": "[REDACTED]",
+              "timestamp": 1711836800000,
+              "status": "read",
+              "type": "text",
+              "time_token": "[REDACTED]"
+            }
+          ],
+          "next_from": "[REDACTED]"
+        },
+        "unread_messages": 0,
+        "translatable": false,
+        "map_enabled": true,
+        "topic_id": "[REDACTED]",
+        "items_count": 1,
+        "channel": "[REDACTED]"
+      },
+      {
+        "hash": "[REDACTED]",
+        "sale": {
+          "seller": {
+            "hash": "[REDACTED]"
+          },
+          "buyer": {
+            "hash": "[REDACTED]"
+          }
+        },
+        "with_user": {
+          "hash": "[REDACTED]",
+          "name": "[REDACTED]",
+          "image_url": "[REDACTED]",
+          "available": true,
+          "malicious": false,
+          "blocked": false,
+          "score": 100,
+          "rating_average": 5.0,
+          "reviews_count": 4,
+          "response_rate": "[REDACTED]",
+          "slug": "[REDACTED]",
+          "preferences": {}
+        },
+        "item": {
+          "hash": "[REDACTED]",
+          "title": "[REDACTED]",
+          "status": "published",
+          "image_url": "[REDACTED]",
+          "price": {
+            "amount": "[REDACTED]",
+            "currency": "EUR"
+          },
+          "slug": "[REDACTED]",
+          "is_mine": true,
+          "category_id": "[REDACTED]"
+        },
+        "messages": {
+          "messages": [
+            {
+              "id": "[REDACTED]",
+              "from_self": true,
+              "text": "[REDACTED]",
+              "timestamp": 1711577600000,
+              "status": "received",
+              "type": "text",
+              "time_token": "[REDACTED]"
+            }
+          ],
+          "next_from": "[REDACTED]"
+        },
+        "unread_messages": 0,
+        "translatable": false,
+        "map_enabled": true,
+        "topic_id": "[REDACTED]",
+        "items_count": 1,
+        "channel": "[REDACTED]"
+      },
+      {
+        "hash": "[REDACTED]",
+        "sale": {
+          "seller": {
+            "hash": "[REDACTED]"
+          },
+          "buyer": {
+            "hash": "[REDACTED]"
+          }
+        },
+        "with_user": {
+          "hash": "[REDACTED]",
+          "name": "[REDACTED]",
+          "image_url": "[REDACTED]",
+          "available": true,
+          "malicious": false,
+          "blocked": false,
+          "score": 90,
+          "rating_average": 4.5,
+          "reviews_count": 2,
+          "location": {
+            "longitude": "[REDACTED]",
+            "latitude": "[REDACTED]"
+          },
+          "response_rate": "[REDACTED]",
+          "slug": "[REDACTED]",
+          "preferences": {}
+        },
+        "item": {
+          "hash": "[REDACTED]",
+          "title": "[REDACTED]",
+          "status": "published",
+          "image_url": "[REDACTED]",
+          "price": {
+            "amount": "[REDACTED]",
+            "currency": "EUR"
+          },
+          "slug": "[REDACTED]",
+          "is_mine": true,
+          "category_id": "[REDACTED]"
+        },
+        "messages": {
+          "messages": [
+            {
+              "id": "[REDACTED]",
+              "from_self": true,
+              "text": "[REDACTED]",
+              "timestamp": 1711491200000,
+              "status": "received",
+              "type": "text",
+              "time_token": "[REDACTED]"
+            }
+          ],
+          "next_from": "[REDACTED]"
+        },
+        "unread_messages": 0,
+        "translatable": false,
+        "map_enabled": true,
+        "topic_id": "[REDACTED]",
+        "items_count": 1,
+        "channel": "[REDACTED]"
+      },
+      {
+        "hash": "[REDACTED]",
+        "sale": {
+          "seller": {
+            "hash": "[REDACTED]"
+          },
+          "buyer": {
+            "hash": "[REDACTED]"
+          }
+        },
+        "with_user": {
+          "hash": "[REDACTED]",
+          "name": "[REDACTED]",
+          "image_url": "",
+          "available": true,
+          "malicious": false,
+          "blocked": false,
+          "reviews_count": 0,
+          "location": {
+            "longitude": "[REDACTED]",
+            "latitude": "[REDACTED]"
+          },
+          "response_rate": "[REDACTED]",
+          "slug": "[REDACTED]",
+          "preferences": {}
+        },
+        "item": {
+          "hash": "[REDACTED]",
+          "title": "[REDACTED]",
+          "status": "published",
+          "image_url": "[REDACTED]",
+          "price": {
+            "amount": "[REDACTED]",
+            "currency": "EUR"
+          },
+          "slug": "[REDACTED]",
+          "is_mine": true,
+          "category_id": "[REDACTED]"
+        },
+        "messages": {
+          "messages": [
+            {
+              "id": "[REDACTED]",
+              "from_self": true,
+              "text": "[REDACTED]",
+              "timestamp": 1711318400000,
+              "status": "read",
+              "type": "text",
+              "time_token": "[REDACTED]"
+            }
+          ],
+          "next_from": "[REDACTED]"
+        },
+        "unread_messages": 0,
+        "translatable": false,
+        "map_enabled": true,
+        "topic_id": "[REDACTED]",
+        "items_count": 1,
+        "channel": "[REDACTED]"
+      },
+      {
+        "hash": "[REDACTED]",
+        "sale": {
+          "seller": {
+            "hash": "[REDACTED]"
+          },
+          "buyer": {
+            "hash": "[REDACTED]"
+          }
+        },
+        "with_user": {
+          "hash": "[REDACTED]",
+          "name": "[REDACTED]",
+          "image_url": "[REDACTED]",
+          "available": true,
+          "malicious": false,
+          "blocked": false,
+          "score": 98,
+          "rating_average": 4.9,
+          "reviews_count": 14,
+          "location": {
+            "longitude": "[REDACTED]",
+            "latitude": "[REDACTED]"
+          },
+          "response_rate": "[REDACTED]",
+          "slug": "[REDACTED]",
+          "preferences": {}
+        },
+        "item": {
+          "hash": "[REDACTED]",
+          "title": "[REDACTED]",
+          "status": "sold",
+          "image_url": "[REDACTED]",
+          "price": {
+            "amount": "[REDACTED]",
+            "currency": "EUR"
+          },
+          "slug": "[REDACTED]",
+          "is_mine": true,
+          "category_id": "[REDACTED]"
+        },
+        "messages": {
+          "messages": [
+            {
+              "id": "[REDACTED]",
+              "text": "[REDACTED]",
+              "timestamp": 1709590400000,
+              "status": "read",
+              "payload": "[REDACTED]",
+              "type": "review",
+              "time_token": "[REDACTED]"
+            }
+          ],
+          "next_from": "[REDACTED]"
+        },
+        "unread_messages": 0,
+        "translatable": false,
+        "map_enabled": true,
+        "topic_id": "[REDACTED]",
+        "items_count": 1,
+        "channel": "[REDACTED]"
+      }
+    ]
+  },
+  "source": "chunk-PTXACCIB.js:3:3427"
+}

@@ -1,0 +1,19 @@
+{
+  "verification": "not executed by rule",
+  "request": {
+    "method": "PUT",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/protool/calls/hide",
+    "body": {},
+    "query": {
+      "until": "1711923200000"
+    }
+  },
+  "expected_cli_preview": {
+    "ok": true,
+    "dry_run": true
+  },
+  "expected_upstream_response": null,
+  "response_evidence": "The frontend source reviewed does not establish the successful response shape.",
+  "source": "chunk-ZMRUAG24.js:9:3544"
+}

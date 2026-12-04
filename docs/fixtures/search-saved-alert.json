@@ -1,0 +1,10 @@
+{
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/searchalerts/savedsearch/{}/search"
+  },
+  "verification": "blocked read",
+  "reason": "The empty saved-search collection supplied no saved-search ID.",
+  "source": "chunk-HJEAWXOK.js:3:1291"
+}

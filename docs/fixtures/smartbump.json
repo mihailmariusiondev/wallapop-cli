@@ -1,0 +1,11 @@
+{
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/smartbump"
+  },
+  "status": 403,
+  "verification": "blocked read",
+  "reason": "Wallapop returned HTTP 403. The web client explicitly checks the Smart Bump perk.",
+  "source": "chunk-UZYA6KKJ.js:9:194"
+}

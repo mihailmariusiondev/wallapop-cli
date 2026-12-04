@@ -1,0 +1,18 @@
+{
+  "verification": "live",
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "id": "[REDACTED]",
+    "amount": "[REDACTED]",
+    "currency": "EUR",
+    "blocked": false,
+    "blocked_reason": null
+  },
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/payments/wallets/main"
+  },
+  "source": "chunk-5LWNSQBE.js:3:340"
+}

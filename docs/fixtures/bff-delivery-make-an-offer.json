@@ -1,0 +1,77 @@
+{
+  "verification": "live",
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/bff/delivery/make-an-offer",
+    "query": {
+      "item_id": "[REDACTED]"
+    }
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "restriction": {
+      "max_offers_per_day": 10,
+      "remaining_offers_per_day": 10,
+      "max_offer_percentage": 30
+    },
+    "item": {
+      "icon": {
+        "url": "[REDACTED]"
+      },
+      "title": "[REDACTED]",
+      "price": {
+        "amount": "[REDACTED]",
+        "currency": "EUR"
+      }
+    },
+    "items": [
+      {
+        "icon": {
+          "url": "[REDACTED]"
+        },
+        "title": "[REDACTED]",
+        "price": {
+          "amount": "[REDACTED]",
+          "currency": "EUR"
+        }
+      }
+    ],
+    "items_price": {
+      "amount": "[REDACTED]",
+      "currency": "EUR"
+    },
+    "offer": null,
+    "analytics": {
+      "user_type": "[REDACTED]",
+      "item_id": "[REDACTED]",
+      "buyer_user_id": "[REDACTED]",
+      "item_count": 1
+    },
+    "suggested_offers": [],
+    "top_action": {
+      "title": "[REDACTED]",
+      "style": "[REDACTED]",
+      "state": "enabled",
+      "type": null,
+      "action": {
+        "action_type": "[REDACTED]",
+        "payload": {
+          "link_url": "[REDACTED]"
+        },
+        "analytics": {
+          "source": "[REDACTED]",
+          "user_type": null,
+          "item_id": null,
+          "offer_id": null,
+          "offer_price": null,
+          "offer_status": null,
+          "buyer_user_id": null,
+          "item_count": null
+        }
+      }
+    }
+  },
+  "source": "chunk-E6BXXDDG.js:3:512"
+}

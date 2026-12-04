@@ -1,0 +1,35 @@
+{
+  "verification": "live",
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "last_updated_at": "[REDACTED]",
+    "co2": {
+      "label": "[REDACTED]",
+      "value": 0.0,
+      "unit": "kg"
+    },
+    "h2o": {
+      "label": "[REDACTED]",
+      "value": 0.0,
+      "unit": "liters"
+    },
+    "plastic": {
+      "label": "[REDACTED]",
+      "value": 0.0,
+      "unit": "kg"
+    },
+    "savings": {
+      "label": "[REDACTED]",
+      "value": 0.0,
+      "unit": "[REDACTED]"
+    },
+    "milestones": []
+  },
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/bff/personal-impact-stats"
+  },
+  "source": "chunk-M34NPVIF.js:3:1576"
+}

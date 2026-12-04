@@ -1,0 +1,22 @@
+{
+  "verification": "live",
+  "status": 200,
+  "content_type": "application/vnd.bankaccount.v2+json",
+  "body": {
+    "id": "[REDACTED]",
+    "iban": "[REDACTED]",
+    "owner_name": "[REDACTED]",
+    "owner_last_name": "[REDACTED]",
+    "street": "[REDACTED]",
+    "flat_and_floor": "[REDACTED]",
+    "postal_code": "[REDACTED]",
+    "city": "[REDACTED]",
+    "country": "ES"
+  },
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/payments/bank_accounts/main"
+  },
+  "source": "chunk-GVAEPXTH.js:3:5109"
+}

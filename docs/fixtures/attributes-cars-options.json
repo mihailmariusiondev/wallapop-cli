@@ -1,0 +1,54 @@
+{
+  "verification": "live",
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/attributes/cars/{}/options",
+    "query": {}
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": [
+    {
+      "id": "[REDACTED]",
+      "text": "[REDACTED]"
+    },
+    {
+      "id": "[REDACTED]",
+      "text": "[REDACTED]"
+    },
+    {
+      "id": "[REDACTED]",
+      "text": "[REDACTED]"
+    },
+    {
+      "id": "[REDACTED]",
+      "text": "[REDACTED]"
+    },
+    {
+      "id": "[REDACTED]",
+      "text": "[REDACTED]"
+    },
+    {
+      "id": "[REDACTED]",
+      "text": "[REDACTED]"
+    },
+    {
+      "id": "[REDACTED]",
+      "text": "[REDACTED]"
+    },
+    {
+      "id": "[REDACTED]",
+      "text": "[REDACTED]"
+    },
+    {
+      "id": "[REDACTED]",
+      "text": "[REDACTED]"
+    },
+    {
+      "id": "[REDACTED]",
+      "text": "[REDACTED]"
+    }
+  ],
+  "source": "chunk-YJUIPG3B.js:8:18100"
+}

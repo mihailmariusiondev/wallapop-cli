@@ -1,0 +1,22 @@
+{
+  "verification": "not executed by rule",
+  "request": {
+    "method": "POST",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/upload/example-id/pictures",
+    "multipart": {
+      "image": {
+        "filename": "example.jpg",
+        "content_type": "image/jpeg",
+        "content": "<file bytes>"
+      }
+    }
+  },
+  "expected_cli_preview": {
+    "ok": true,
+    "dry_run": true
+  },
+  "expected_upstream_response": null,
+  "response_evidence": "The frontend source reviewed does not establish the successful response shape.",
+  "source": "20/11 chunk-MB7DVFR3.js wizard fixture supplies step.picture_upload.path=/api/v3/upload/123/pictures"
+}

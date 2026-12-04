@@ -1,0 +1,19 @@
+{
+  "verification": "negative answer",
+  "status": 404,
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/promotions/loyalty/statistics"
+  },
+  "content_type": "application/json",
+  "body": {
+    "error_code": "[REDACTED]",
+    "message": "[REDACTED]"
+  },
+  "source": "chunk-7N3AQMWN.js:3:413",
+  "observed_statuses": [
+    404
+  ],
+  "reason": "Live 28 November: GET api/v3/promotions/loyalty/statistics (no body, no headers, as the web sends it) answered HTTP 404 error_code 'user loyalty program report not visible': the report exists as a feature but is not visible for this user. That is the endpoint's own answer, not a client error."
+}

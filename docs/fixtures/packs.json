@@ -1,0 +1,67 @@
+{
+  "verification": "live",
+  "status": 200,
+  "content_type": "application/json",
+  "body": [
+    {
+      "id": "[REDACTED]",
+      "benefits": {
+        "[REDACTED KEY 0]": 90.0
+      },
+      "price": "[REDACTED]",
+      "original_price": "[REDACTED]",
+      "currency": "EUR"
+    },
+    {
+      "id": "[REDACTED]",
+      "benefits": {
+        "[REDACTED]": 90.0
+      },
+      "price": "[REDACTED]",
+      "original_price": "[REDACTED]",
+      "currency": "EUR"
+    },
+    {
+      "id": "[REDACTED]",
+      "benefits": {
+        "[REDACTED]": 25.0
+      },
+      "price": "[REDACTED]",
+      "original_price": "[REDACTED]",
+      "currency": "EUR"
+    },
+    {
+      "id": "[REDACTED]",
+      "benefits": {
+        "[REDACTED]": 300.0
+      },
+      "price": "[REDACTED]",
+      "original_price": "[REDACTED]",
+      "currency": "EUR"
+    },
+    {
+      "id": "[REDACTED]",
+      "benefits": {
+        "[REDACTED KEY 0]": 25.0
+      },
+      "price": "[REDACTED]",
+      "original_price": "[REDACTED]",
+      "currency": "EUR"
+    },
+    {
+      "id": "[REDACTED]",
+      "benefits": {
+        "[REDACTED KEY 0]": 300.0
+      },
+      "price": "[REDACTED]",
+      "original_price": "[REDACTED]",
+      "currency": "EUR"
+    }
+  ],
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/payments/packs"
+  },
+  "source": "chunk-HV3YOAIC.js:3:10360"
+}

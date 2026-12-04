@@ -1,0 +1,128 @@
+{
+  "verification": "live",
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/items/{}",
+    "query": {}
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "id": "[REDACTED]",
+    "title": {
+      "original": "[REDACTED]"
+    },
+    "description": {
+      "original": "[REDACTED]"
+    },
+    "taxonomy": [
+      {
+        "id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "icon": "[REDACTED]",
+        "link": "[REDACTED]"
+      },
+      {
+        "id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "link": "[REDACTED]"
+      },
+      {
+        "id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "link": "[REDACTED]"
+      }
+    ],
+    "type": "consumer_goods",
+    "user": {
+      "id": "[REDACTED]",
+      "is_top_profile": false
+    },
+    "slug": "[REDACTED]",
+    "share_url": "[REDACTED]",
+    "modified_date": 1703196800,
+    "images": [
+      {
+        "id": "[REDACTED]",
+        "average_color": "[REDACTED]",
+        "urls": {
+          "small": "[REDACTED]",
+          "medium": "[REDACTED]",
+          "big": "[REDACTED]"
+        }
+      },
+      {
+        "id": "[REDACTED]",
+        "average_color": "[REDACTED]",
+        "urls": {
+          "small": "[REDACTED]",
+          "medium": "[REDACTED]",
+          "big": "[REDACTED]"
+        }
+      }
+    ],
+    "price": {
+      "cash": {
+        "amount": "[REDACTED]",
+        "currency": "EUR"
+      }
+    },
+    "location": {
+      "latitude": "[REDACTED]",
+      "longitude": "[REDACTED]",
+      "approximated": true,
+      "country_code": "[REDACTED]",
+      "city": "[REDACTED]",
+      "postal_code": "[REDACTED]"
+    },
+    "type_attributes": {
+      "condition": {
+        "value": "[REDACTED]",
+        "title": "[REDACTED]",
+        "text": "[REDACTED]",
+        "icon_text": "[REDACTED]"
+      },
+      "brand": {
+        "value": "[REDACTED]",
+        "title": "[REDACTED]",
+        "text": "[REDACTED]",
+        "icon_text": "[REDACTED]"
+      },
+      "up_to_kg": {
+        "value": "[REDACTED]",
+        "title": "[REDACTED]",
+        "text": "[REDACTED]",
+        "icon_text": "[REDACTED]"
+      }
+    },
+    "sold": {
+      "flag": true
+    },
+    "supports_shipping": {
+      "flag": true
+    },
+    "shipping": {
+      "item_is_shippable": true,
+      "user_allows_shipping": true
+    },
+    "hashtags": {
+      "values": []
+    },
+    "favorited": {
+      "flag": false
+    },
+    "counters": {
+      "views": 137,
+      "favorites": 0,
+      "conversations": 2
+    },
+    "characteristics": {
+      "text": "[REDACTED]",
+      "original": "[REDACTED]"
+    },
+    "characteristics_details": [],
+    "limit_status": "[REDACTED]"
+  },
+  "source": "chunk-2DEPPTA3.js:3:694"
+}

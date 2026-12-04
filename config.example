@@ -1,0 +1,5 @@
+# Save as ${XDG_CONFIG_HOME:-$HOME/.config}/wallapop-cli/config.
+WALLAPOP_CHROME_PROFILE=~/.config/google-chrome
+WALLAPOP_STATE_DIR=~/.local/state/wallapop-cli
+WALLAPOP_MIN_REQUEST_GAP=1
+# WALLAPOP_COOKIE_FILE=

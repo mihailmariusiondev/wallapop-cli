@@ -1,0 +1,3 @@
+# method	service	route	evidence
+GET		api/v3/users/{}/items	24/10/2026 wallapop user-items on own user id answered HTTP 200 with the listing array (also via the raw request command)
+GET		api/v3/users/{}/stats	24/10/2026 `wallapop request /api/v3/users/<own id>/stats` answered HTTP 200 (ratings, counters); endpoints.txt:133 shows the same path with a symbolic id

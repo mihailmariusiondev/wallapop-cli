@@ -1,0 +1,109 @@
+{
+  "verification": "live",
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/bff/delivery/transaction-tracking-details",
+    "query": {
+      "transactionId": "[REDACTED]"
+    }
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "item": {
+      "icon": {
+        "url": "[REDACTED]",
+        "thumbnail_url": "[REDACTED]",
+        "style": "[REDACTED]"
+      },
+      "price": {
+        "amount": "[REDACTED]",
+        "currency": "EUR"
+      },
+      "title": "[REDACTED]"
+    },
+    "bundle": {
+      "size": 1,
+      "icon": {
+        "url": "[REDACTED]",
+        "thumbnail_url": "[REDACTED]",
+        "style": "[REDACTED]"
+      },
+      "title": "[REDACTED]",
+      "price": {
+        "total": {
+          "amount": "[REDACTED]",
+          "currency": "EUR"
+        }
+      }
+    },
+    "user": {
+      "icon": {
+        "url": "[REDACTED]",
+        "thumbnail_url": "[REDACTED]",
+        "style": "[REDACTED]"
+      }
+    },
+    "title": "[REDACTED]",
+    "details_info": [
+      {
+        "icon": {
+          "url": "[REDACTED]",
+          "thumbnail_url": "[REDACTED]",
+          "style": "[REDACTED]"
+        },
+        "action_icon": "[REDACTED]",
+        "action": {
+          "action_type": "[REDACTED]",
+          "payload": {
+            "link_url": "[REDACTED]"
+          },
+          "analytics": null
+        },
+        "description": "[REDACTED]",
+        "payment_method": null
+      },
+      {
+        "icon": {
+          "url": "[REDACTED]",
+          "thumbnail_url": "[REDACTED]",
+          "style": "[REDACTED]"
+        },
+        "action_icon": "[REDACTED]",
+        "action": null,
+        "description": "[REDACTED]",
+        "payment_method": null
+      },
+      {
+        "icon": {
+          "url": "[REDACTED]",
+          "thumbnail_url": "[REDACTED]",
+          "style": "[REDACTED]"
+        },
+        "action_icon": "[REDACTED]",
+        "action": {
+          "action_type": "[REDACTED]",
+          "payload": {
+            "link_url": "[REDACTED]"
+          },
+          "analytics": null
+        },
+        "description": "[REDACTED]",
+        "payment_method": null
+      },
+      {
+        "icon": {
+          "url": "[REDACTED]",
+          "thumbnail_url": "[REDACTED]",
+          "style": "[REDACTED]"
+        },
+        "action_icon": "[REDACTED]",
+        "action": null,
+        "description": "[REDACTED]",
+        "payment_method": null
+      }
+    ]
+  },
+  "source": "chunk-OS7QH34F.js:3:1393"
+}

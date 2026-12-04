@@ -1,0 +1,57 @@
+{
+  "verification": "live",
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/delivery/buyer/requests",
+    "query": {
+      "seller_user_hash": "[REDACTED]",
+      "item_hash": "[REDACTED]"
+    }
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": [
+    {
+      "id": "[REDACTED]",
+      "item_hash": "[REDACTED]",
+      "seller_user_hash": "[REDACTED]",
+      "offered_price": {
+        "amount": "[REDACTED]",
+        "currency": "EUR"
+      },
+      "buyer_cost": {
+        "item": {
+          "amount": "[REDACTED]",
+          "currency": "EUR"
+        },
+        "delivery": {
+          "amount": "[REDACTED]",
+          "currency": "EUR"
+        },
+        "fees": {
+          "amount": "[REDACTED]",
+          "currency": "EUR"
+        },
+        "total": {
+          "amount": "[REDACTED]",
+          "currency": "EUR"
+        }
+      },
+      "buyer_cost_promotion": null,
+      "status": {
+        "request": "[REDACTED]",
+        "payment": "[REDACTED]"
+      },
+      "fail_reason": {
+        "request": null,
+        "payment": null
+      },
+      "created_at": "[REDACTED]",
+      "handover_mode": "[REDACTED]",
+      "bundle_id": "[REDACTED]",
+      "payment_information": null
+    }
+  ],
+  "source": "chunk-BHS43VA6.js:3:1502"
+}

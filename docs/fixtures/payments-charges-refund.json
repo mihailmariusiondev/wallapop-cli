@@ -1,0 +1,24 @@
+{
+  "verification": "blocked read",
+  "status": 404,
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/payments/charges/{}/refund",
+    "headers": {
+      "Accept": "[REDACTED]"
+    }
+  },
+  "content_type": "application/vnd.charges.v2+json",
+  "body": [
+    {
+      "error_code": "[REDACTED]",
+      "message": "[REDACTED]"
+    }
+  ],
+  "source": "chunk-V6VRDSYM.js:3:379",
+  "observed_statuses": [
+    404
+  ],
+  "reason": "A real historical charge ID worked for interaction routing, but the refund lookup returned 404."
+}

@@ -1,0 +1,27 @@
+{
+  "verification": "live",
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "create_new_value": {
+      "id": "[REDACTED]",
+      "text": "[REDACTED]"
+    },
+    "results": [
+      {
+        "id": "[REDACTED]",
+        "title": "[REDACTED]"
+      },
+      {
+        "id": "[REDACTED]",
+        "title": "[REDACTED]"
+      }
+    ]
+  },
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/attributes/brand/options"
+  },
+  "source": "chunk-FTCXXSXU.js:3 brand options for the upload form"
+}

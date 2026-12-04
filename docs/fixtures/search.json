@@ -1,0 +1,4516 @@
+{
+  "verification": "live",
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "data": {
+      "section": {
+        "type": "organic_search_results",
+        "title": "[REDACTED]",
+        "items": [
+          {
+            "id": "[REDACTED]",
+            "user_id": "[REDACTED]",
+            "title": "[REDACTED]",
+            "description": "[REDACTED]",
+            "category_id": "[REDACTED]",
+            "price": {
+              "amount": "[REDACTED]",
+              "currency": "EUR"
+            },
+            "images": [
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              }
+            ],
+            "reserved": {
+              "flag": false
+            },
+            "location": {
+              "latitude": "[REDACTED]",
+              "longitude": "[REDACTED]",
+              "postal_code": "[REDACTED]",
+              "city": "[REDACTED]",
+              "region": "[REDACTED]",
+              "region2": "[REDACTED]",
+              "country_code": "[REDACTED]"
+            },
+            "shipping": {
+              "item_is_shippable": true,
+              "user_allows_shipping": true
+            },
+            "favorited": {
+              "flag": false
+            },
+            "bump": {
+              "type": "none"
+            },
+            "web_slug": "[REDACTED]",
+            "created_at": 1718489600000,
+            "modified_at": 1718576000000,
+            "taxonomy": [
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": "[REDACTED]"
+              },
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": null
+              },
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": null
+              }
+            ],
+            "is_favoriteable": {
+              "flag": true
+            },
+            "is_refurbished": {
+              "flag": false
+            },
+            "is_top_profile": {
+              "flag": false
+            },
+            "has_warranty": {
+              "flag": false
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "user_id": "[REDACTED]",
+            "title": "[REDACTED]",
+            "description": "[REDACTED]",
+            "category_id": "[REDACTED]",
+            "price": {
+              "amount": "[REDACTED]",
+              "currency": "EUR"
+            },
+            "images": [
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              }
+            ],
+            "reserved": {
+              "flag": false
+            },
+            "location": {
+              "latitude": "[REDACTED]",
+              "longitude": "[REDACTED]",
+              "postal_code": "[REDACTED]",
+              "city": "[REDACTED]",
+              "region": "[REDACTED]",
+              "region2": "[REDACTED]",
+              "country_code": "[REDACTED]"
+            },
+            "shipping": {
+              "item_is_shippable": true,
+              "user_allows_shipping": false
+            },
+            "favorited": {
+              "flag": false
+            },
+            "bump": {
+              "type": "none"
+            },
+            "web_slug": "[REDACTED]",
+            "created_at": 1718316800000,
+            "modified_at": 1718403200000,
+            "taxonomy": [
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": "[REDACTED]"
+              },
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": null
+              },
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": null
+              }
+            ],
+            "is_favoriteable": {
+              "flag": true
+            },
+            "is_refurbished": {
+              "flag": false
+            },
+            "is_top_profile": {
+              "flag": false
+            },
+            "has_warranty": {
+              "flag": false
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "user_id": "[REDACTED]",
+            "title": "[REDACTED]",
+            "description": "[REDACTED]",
+            "category_id": "[REDACTED]",
+            "price": {
+              "amount": "[REDACTED]",
+              "currency": "EUR"
+            },
+            "images": [
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              }
+            ],
+            "reserved": {
+              "flag": false
+            },
+            "location": {
+              "latitude": "[REDACTED]",
+              "longitude": "[REDACTED]",
+              "postal_code": "[REDACTED]",
+              "city": "[REDACTED]",
+              "region": "[REDACTED]",
+              "region2": "[REDACTED]",
+              "country_code": "[REDACTED]"
+            },
+            "shipping": {
+              "item_is_shippable": true,
+              "user_allows_shipping": true
+            },
+            "favorited": {
+              "flag": false
+            },
+            "bump": {
+              "type": "none"
+            },
+            "web_slug": "[REDACTED]",
+            "created_at": 1718144000000,
+            "modified_at": 1718230400000,
+            "taxonomy": [
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": "[REDACTED]"
+              }
+            ],
+            "is_favoriteable": {
+              "flag": true
+            },
+            "is_refurbished": {
+              "flag": false
+            },
+            "is_top_profile": {
+              "flag": false
+            },
+            "has_warranty": {
+              "flag": false
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "user_id": "[REDACTED]",
+            "title": "[REDACTED]",
+            "description": "[REDACTED]",
+            "category_id": "[REDACTED]",
+            "price": {
+              "amount": "[REDACTED]",
+              "currency": "EUR"
+            },
+            "images": [
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              }
+            ],
+            "reserved": {
+              "flag": false
+            },
+            "location": {
+              "latitude": "[REDACTED]",
+              "longitude": "[REDACTED]",
+              "postal_code": "[REDACTED]",
+              "city": "[REDACTED]",
+              "region": "[REDACTED]",
+              "region2": "[REDACTED]",
+              "country_code": "[REDACTED]"
+            },
+            "shipping": {
+              "item_is_shippable": true,
+              "user_allows_shipping": true
+            },
+            "favorited": {
+              "flag": false
+            },
+            "bump": {
+              "type": "none"
+            },
+            "web_slug": "[REDACTED]",
+            "created_at": 1717798400000,
+            "modified_at": 1718057600000,
+            "taxonomy": [
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": "[REDACTED]"
+              },
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": null
+              },
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": null
+              }
+            ],
+            "is_favoriteable": {
+              "flag": true
+            },
+            "is_refurbished": {
+              "flag": false
+            },
+            "is_top_profile": {
+              "flag": false
+            },
+            "has_warranty": {
+              "flag": false
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "user_id": "[REDACTED]",
+            "title": "[REDACTED]",
+            "description": "[REDACTED]",
+            "category_id": "[REDACTED]",
+            "price": {
+              "amount": "[REDACTED]",
+              "currency": "EUR"
+            },
+            "images": [
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              }
+            ],
+            "reserved": {
+              "flag": false
+            },
+            "location": {
+              "latitude": "[REDACTED]",
+              "longitude": "[REDACTED]",
+              "postal_code": "[REDACTED]",
+              "city": "[REDACTED]",
+              "region": "[REDACTED]",
+              "region2": "[REDACTED]",
+              "country_code": "[REDACTED]"
+            },
+            "shipping": {
+              "item_is_shippable": true,
+              "user_allows_shipping": true
+            },
+            "favorited": {
+              "flag": false
+            },
+            "bump": {
+              "type": "none"
+            },
+            "web_slug": "[REDACTED]",
+            "created_at": 1717625600000,
+            "modified_at": 1717884800000,
+            "taxonomy": [
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": "[REDACTED]"
+              },
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": null
+              },
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": null
+              }
+            ],
+            "is_favoriteable": {
+              "flag": true
+            },
+            "is_refurbished": {
+              "flag": false
+            },
+            "is_top_profile": {
+              "flag": false
+            },
+            "has_warranty": {
+              "flag": false
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "user_id": "[REDACTED]",
+            "title": "[REDACTED]",
+            "description": "[REDACTED]",
+            "category_id": "[REDACTED]",
+            "price": {
+              "amount": "[REDACTED]",
+              "currency": "EUR"
+            },
+            "images": [
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              }
+            ],
+            "reserved": {
+              "flag": false
+            },
+            "location": {
+              "latitude": "[REDACTED]",
+              "longitude": "[REDACTED]",
+              "postal_code": "[REDACTED]",
+              "city": "[REDACTED]",
+              "region": "[REDACTED]",
+              "region2": "[REDACTED]",
+              "country_code": "[REDACTED]"
+            },
+            "shipping": {
+              "item_is_shippable": true,
+              "user_allows_shipping": false
+            },
+            "favorited": {
+              "flag": false
+            },
+            "bump": {
+              "type": "none"
+            },
+            "web_slug": "[REDACTED]",
+            "created_at": 1717366400000,
+            "modified_at": 1717971200000,
+            "taxonomy": [
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": "[REDACTED]"
+              },
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": null
+              },
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": null
+              }
+            ],
+            "is_favoriteable": {
+              "flag": true
+            },
+            "is_refurbished": {
+              "flag": false
+            },
+            "is_top_profile": {
+              "flag": false
+            },
+            "has_warranty": {
+              "flag": false
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "user_id": "[REDACTED]",
+            "title": "[REDACTED]",
+            "description": "[REDACTED]",
+            "category_id": "[REDACTED]",
+            "price": {
+              "amount": "[REDACTED]",
+              "currency": "EUR"
+            },
+            "images": [
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              }
+            ],
+            "reserved": {
+              "flag": false
+            },
+            "location": {
+              "latitude": "[REDACTED]",
+              "longitude": "[REDACTED]",
+              "postal_code": "[REDACTED]",
+              "city": "[REDACTED]",
+              "region": "[REDACTED]",
+              "region2": "[REDACTED]",
+              "country_code": "[REDACTED]"
+            },
+            "shipping": {
+              "item_is_shippable": true,
+              "user_allows_shipping": true,
+              "cost_configuration_id": "[REDACTED]"
+            },
+            "favorited": {
+              "flag": false
+            },
+            "bump": {
+              "type": "none"
+            },
+            "web_slug": "[REDACTED]",
+            "created_at": 1717280000000,
+            "modified_at": 1717539200000,
+            "taxonomy": [
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": "[REDACTED]"
+              },
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": null
+              }
+            ],
+            "is_favoriteable": {
+              "flag": true
+            },
+            "is_refurbished": {
+              "flag": false
+            },
+            "is_top_profile": {
+              "flag": false
+            },
+            "has_warranty": {
+              "flag": false
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "user_id": "[REDACTED]",
+            "title": "[REDACTED]",
+            "description": "[REDACTED]",
+            "category_id": "[REDACTED]",
+            "price": {
+              "amount": "[REDACTED]",
+              "currency": "EUR"
+            },
+            "images": [
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              }
+            ],
+            "reserved": {
+              "flag": false
+            },
+            "location": {
+              "latitude": "[REDACTED]",
+              "longitude": "[REDACTED]",
+              "postal_code": "[REDACTED]",
+              "city": "[REDACTED]",
+              "region": "[REDACTED]",
+              "region2": "[REDACTED]",
+              "country_code": "[REDACTED]"
+            },
+            "shipping": {
+              "item_is_shippable": true,
+              "user_allows_shipping": false
+            },
+            "favorited": {
+              "flag": false
+            },
+            "bump": {
+              "type": "none"
+            },
+            "web_slug": "[REDACTED]",
+            "created_at": 1717193600000,
+            "modified_at": 1717712000000,
+            "taxonomy": [
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": "[REDACTED]"
+              },
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": null
+              },
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": null
+              },
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": null
+              }
+            ],
+            "is_favoriteable": {
+              "flag": true
+            },
+            "is_refurbished": {
+              "flag": false
+            },
+            "is_top_profile": {
+              "flag": false
+            },
+            "has_warranty": {
+              "flag": false
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "user_id": "[REDACTED]",
+            "title": "[REDACTED]",
+            "description": "[REDACTED]",
+            "category_id": "[REDACTED]",
+            "price": {
+              "amount": "[REDACTED]",
+              "currency": "EUR"
+            },
+            "images": [
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              }
+            ],
+            "reserved": {
+              "flag": false
+            },
+            "location": {
+              "latitude": "[REDACTED]",
+              "longitude": "[REDACTED]",
+              "postal_code": "[REDACTED]",
+              "city": "[REDACTED]",
+              "region": "[REDACTED]",
+              "region2": "[REDACTED]",
+              "country_code": "[REDACTED]"
+            },
+            "shipping": {
+              "item_is_shippable": true,
+              "user_allows_shipping": true
+            },
+            "favorited": {
+              "flag": false
+            },
+            "bump": {
+              "type": "none"
+            },
+            "web_slug": "[REDACTED]",
+            "created_at": 1717107200000,
+            "modified_at": 1717452800000,
+            "taxonomy": [
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": "[REDACTED]"
+              },
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": null
+              }
+            ],
+            "is_favoriteable": {
+              "flag": true
+            },
+            "is_refurbished": {
+              "flag": false
+            },
+            "is_top_profile": {
+              "flag": true
+            },
+            "has_warranty": {
+              "flag": false
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "user_id": "[REDACTED]",
+            "title": "[REDACTED]",
+            "description": "[REDACTED]",
+            "category_id": "[REDACTED]",
+            "price": {
+              "amount": "[REDACTED]",
+              "currency": "EUR"
+            },
+            "images": [
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              }
+            ],
+            "reserved": {
+              "flag": false
+            },
+            "location": {
+              "latitude": "[REDACTED]",
+              "longitude": "[REDACTED]",
+              "postal_code": "[REDACTED]",
+              "city": "[REDACTED]",
+              "region": "[REDACTED]",
+              "region2": "[REDACTED]",
+              "country_code": "[REDACTED]"
+            },
+            "shipping": {
+              "item_is_shippable": true,
+              "user_allows_shipping": true
+            },
+            "favorited": {
+              "flag": false
+            },
+            "bump": {
+              "type": "none"
+            },
+            "web_slug": "[REDACTED]",
+            "created_at": 1716848000000,
+            "modified_at": 1717020800000,
+            "taxonomy": [
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": "[REDACTED]"
+              },
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": null
+              },
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": null
+              }
+            ],
+            "is_favoriteable": {
+              "flag": true
+            },
+            "is_refurbished": {
+              "flag": false
+            },
+            "is_top_profile": {
+              "flag": false
+            },
+            "has_warranty": {
+              "flag": false
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "user_id": "[REDACTED]",
+            "title": "[REDACTED]",
+            "description": "[REDACTED]",
+            "category_id": "[REDACTED]",
+            "price": {
+              "amount": "[REDACTED]",
+              "currency": "EUR"
+            },
+            "images": [
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              }
+            ],
+            "reserved": {
+              "flag": false
+            },
+            "location": {
+              "latitude": "[REDACTED]",
+              "longitude": "[REDACTED]",
+              "postal_code": "[REDACTED]",
+              "city": "[REDACTED]",
+              "region": "[REDACTED]",
+              "region2": "[REDACTED]",
+              "country_code": "[REDACTED]"
+            },
+            "shipping": {
+              "item_is_shippable": true,
+              "user_allows_shipping": true
+            },
+            "favorited": {
+              "flag": false
+            },
+            "bump": {
+              "type": "none"
+            },
+            "web_slug": "[REDACTED]",
+            "created_at": 1716675200000,
+            "modified_at": 1716934400000,
+            "taxonomy": [
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": "[REDACTED]"
+              },
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": null
+              },
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": null
+              }
+            ],
+            "is_favoriteable": {
+              "flag": true
+            },
+            "is_refurbished": {
+              "flag": false
+            },
+            "is_top_profile": {
+              "flag": false
+            },
+            "has_warranty": {
+              "flag": false
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "user_id": "[REDACTED]",
+            "title": "[REDACTED]",
+            "description": "[REDACTED]",
+            "category_id": "[REDACTED]",
+            "price": {
+              "amount": "[REDACTED]",
+              "currency": "EUR"
+            },
+            "images": [
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              }
+            ],
+            "reserved": {
+              "flag": false
+            },
+            "location": {
+              "latitude": "[REDACTED]",
+              "longitude": "[REDACTED]",
+              "postal_code": "[REDACTED]",
+              "city": "[REDACTED]",
+              "region": "[REDACTED]",
+              "region2": "[REDACTED]",
+              "country_code": "[REDACTED]"
+            },
+            "shipping": {
+              "item_is_shippable": true,
+              "user_allows_shipping": true
+            },
+            "favorited": {
+              "flag": false
+            },
+            "bump": {
+              "type": "none"
+            },
+            "web_slug": "[REDACTED]",
+            "created_at": 1716329600000,
+            "modified_at": 1716502400000,
+            "taxonomy": [
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": "[REDACTED]"
+              },
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": null
+              },
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": null
+              }
+            ],
+            "is_favoriteable": {
+              "flag": true
+            },
+            "is_refurbished": {
+              "flag": false
+            },
+            "is_top_profile": {
+              "flag": false
+            },
+            "has_warranty": {
+              "flag": false
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "user_id": "[REDACTED]",
+            "title": "[REDACTED]",
+            "description": "[REDACTED]",
+            "category_id": "[REDACTED]",
+            "price": {
+              "amount": "[REDACTED]",
+              "currency": "EUR"
+            },
+            "images": [
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              }
+            ],
+            "reserved": {
+              "flag": false
+            },
+            "location": {
+              "latitude": "[REDACTED]",
+              "longitude": "[REDACTED]",
+              "postal_code": "[REDACTED]",
+              "city": "[REDACTED]",
+              "region": "[REDACTED]",
+              "region2": "[REDACTED]",
+              "country_code": "[REDACTED]"
+            },
+            "shipping": {
+              "item_is_shippable": true,
+              "user_allows_shipping": true
+            },
+            "favorited": {
+              "flag": false
+            },
+            "bump": {
+              "type": "none"
+            },
+            "web_slug": "[REDACTED]",
+            "created_at": 1716243200000,
+            "modified_at": 1716761600000,
+            "taxonomy": [
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": "[REDACTED]"
+              },
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": null
+              },
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": null
+              }
+            ],
+            "is_favoriteable": {
+              "flag": true
+            },
+            "is_refurbished": {
+              "flag": false
+            },
+            "is_top_profile": {
+              "flag": true
+            },
+            "has_warranty": {
+              "flag": false
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "user_id": "[REDACTED]",
+            "title": "[REDACTED]",
+            "description": "[REDACTED]",
+            "category_id": "[REDACTED]",
+            "price": {
+              "amount": "[REDACTED]",
+              "currency": "EUR"
+            },
+            "images": [
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              }
+            ],
+            "reserved": {
+              "flag": false
+            },
+            "location": {
+              "latitude": "[REDACTED]",
+              "longitude": "[REDACTED]",
+              "postal_code": "[REDACTED]",
+              "city": "[REDACTED]",
+              "region": "[REDACTED]",
+              "region2": "[REDACTED]",
+              "country_code": "[REDACTED]"
+            },
+            "shipping": {
+              "item_is_shippable": true,
+              "user_allows_shipping": true
+            },
+            "favorited": {
+              "flag": false
+            },
+            "bump": {
+              "type": "none"
+            },
+            "web_slug": "[REDACTED]",
+            "created_at": 1716156800000,
+            "modified_at": 1716588800000,
+            "taxonomy": [
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": "[REDACTED]"
+              },
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": null
+              },
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": null
+              }
+            ],
+            "is_favoriteable": {
+              "flag": true
+            },
+            "is_refurbished": {
+              "flag": false
+            },
+            "is_top_profile": {
+              "flag": false
+            },
+            "has_warranty": {
+              "flag": false
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "user_id": "[REDACTED]",
+            "title": "[REDACTED]",
+            "description": "[REDACTED]",
+            "category_id": "[REDACTED]",
+            "price": {
+              "amount": "[REDACTED]",
+              "currency": "EUR"
+            },
+            "images": [
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              }
+            ],
+            "reserved": {
+              "flag": false
+            },
+            "location": {
+              "latitude": "[REDACTED]",
+              "longitude": "[REDACTED]",
+              "postal_code": "[REDACTED]",
+              "city": "[REDACTED]",
+              "region": "[REDACTED]",
+              "region2": "[REDACTED]",
+              "country_code": "[REDACTED]"
+            },
+            "shipping": {
+              "item_is_shippable": true,
+              "user_allows_shipping": false
+            },
+            "favorited": {
+              "flag": false
+            },
+            "bump": {
+              "type": "none"
+            },
+            "web_slug": "[REDACTED]",
+            "created_at": 1716070400000,
+            "modified_at": 1716416000000,
+            "taxonomy": [
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": "[REDACTED]"
+              },
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": null
+              },
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": null
+              }
+            ],
+            "is_favoriteable": {
+              "flag": true
+            },
+            "is_refurbished": {
+              "flag": false
+            },
+            "is_top_profile": {
+              "flag": false
+            },
+            "has_warranty": {
+              "flag": false
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "user_id": "[REDACTED]",
+            "title": "[REDACTED]",
+            "description": "[REDACTED]",
+            "category_id": "[REDACTED]",
+            "price": {
+              "amount": "[REDACTED]",
+              "currency": "EUR"
+            },
+            "images": [
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              }
+            ],
+            "reserved": {
+              "flag": false
+            },
+            "location": {
+              "latitude": "[REDACTED]",
+              "longitude": "[REDACTED]",
+              "postal_code": "[REDACTED]",
+              "city": "[REDACTED]",
+              "region": "[REDACTED]",
+              "region2": "[REDACTED]",
+              "country_code": "[REDACTED]"
+            },
+            "shipping": {
+              "item_is_shippable": true,
+              "user_allows_shipping": true,
+              "cost_configuration_id": "[REDACTED]"
+            },
+            "favorited": {
+              "flag": false
+            },
+            "bump": {
+              "type": "none"
+            },
+            "web_slug": "[REDACTED]",
+            "created_at": 1715984000000,
+            "modified_at": 1718662400000,
+            "taxonomy": [
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": "[REDACTED]"
+              },
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": null
+              },
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": null
+              }
+            ],
+            "is_favoriteable": {
+              "flag": true
+            },
+            "is_refurbished": {
+              "flag": false
+            },
+            "is_top_profile": {
+              "flag": false
+            },
+            "has_warranty": {
+              "flag": false
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "user_id": "[REDACTED]",
+            "title": "[REDACTED]",
+            "description": "[REDACTED]",
+            "category_id": "[REDACTED]",
+            "price": {
+              "amount": "[REDACTED]",
+              "currency": "EUR"
+            },
+            "images": [
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              }
+            ],
+            "reserved": {
+              "flag": false
+            },
+            "location": {
+              "latitude": "[REDACTED]",
+              "longitude": "[REDACTED]",
+              "postal_code": "[REDACTED]",
+              "city": "[REDACTED]",
+              "region": "[REDACTED]",
+              "region2": "[REDACTED]",
+              "country_code": "[REDACTED]"
+            },
+            "shipping": {
+              "item_is_shippable": true,
+              "user_allows_shipping": false
+            },
+            "favorited": {
+              "flag": false
+            },
+            "bump": {
+              "type": "none"
+            },
+            "web_slug": "[REDACTED]",
+            "created_at": 1715638400000,
+            "modified_at": 1715897600000,
+            "taxonomy": [
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": "[REDACTED]"
+              },
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": null
+              }
+            ],
+            "is_favoriteable": {
+              "flag": true
+            },
+            "is_refurbished": {
+              "flag": false
+            },
+            "is_top_profile": {
+              "flag": false
+            },
+            "has_warranty": {
+              "flag": false
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "user_id": "[REDACTED]",
+            "title": "[REDACTED]",
+            "description": "[REDACTED]",
+            "category_id": "[REDACTED]",
+            "price": {
+              "amount": "[REDACTED]",
+              "currency": "EUR"
+            },
+            "images": [
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              }
+            ],
+            "reserved": {
+              "flag": false
+            },
+            "location": {
+              "latitude": "[REDACTED]",
+              "longitude": "[REDACTED]",
+              "postal_code": "[REDACTED]",
+              "city": "[REDACTED]",
+              "region": "[REDACTED]",
+              "region2": "[REDACTED]",
+              "country_code": "[REDACTED]"
+            },
+            "shipping": {
+              "item_is_shippable": true,
+              "user_allows_shipping": true
+            },
+            "favorited": {
+              "flag": false
+            },
+            "bump": {
+              "type": "none"
+            },
+            "web_slug": "[REDACTED]",
+            "created_at": 1715552000000,
+            "modified_at": 1715811200000,
+            "taxonomy": [
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": "[REDACTED]"
+              }
+            ],
+            "is_favoriteable": {
+              "flag": true
+            },
+            "is_refurbished": {
+              "flag": false
+            },
+            "is_top_profile": {
+              "flag": true
+            },
+            "has_warranty": {
+              "flag": false
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "user_id": "[REDACTED]",
+            "title": "[REDACTED]",
+            "description": "[REDACTED]",
+            "category_id": "[REDACTED]",
+            "price": {
+              "amount": "[REDACTED]",
+              "currency": "EUR"
+            },
+            "images": [
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              }
+            ],
+            "reserved": {
+              "flag": false
+            },
+            "location": {
+              "latitude": "[REDACTED]",
+              "longitude": "[REDACTED]",
+              "postal_code": "[REDACTED]",
+              "city": "[REDACTED]",
+              "region": "[REDACTED]",
+              "region2": "[REDACTED]",
+              "country_code": "[REDACTED]"
+            },
+            "shipping": {
+              "item_is_shippable": true,
+              "user_allows_shipping": false
+            },
+            "favorited": {
+              "flag": false
+            },
+            "bump": {
+              "type": "none"
+            },
+            "web_slug": "[REDACTED]",
+            "created_at": 1715465600000,
+            "modified_at": 1718748800000,
+            "taxonomy": [
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": "[REDACTED]"
+              },
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": null
+              },
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": null
+              }
+            ],
+            "is_favoriteable": {
+              "flag": true
+            },
+            "is_refurbished": {
+              "flag": false
+            },
+            "is_top_profile": {
+              "flag": false
+            },
+            "has_warranty": {
+              "flag": false
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "user_id": "[REDACTED]",
+            "title": "[REDACTED]",
+            "description": "[REDACTED]",
+            "category_id": "[REDACTED]",
+            "price": {
+              "amount": "[REDACTED]",
+              "currency": "EUR"
+            },
+            "images": [
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              }
+            ],
+            "reserved": {
+              "flag": false
+            },
+            "location": {
+              "latitude": "[REDACTED]",
+              "longitude": "[REDACTED]",
+              "postal_code": "[REDACTED]",
+              "city": "[REDACTED]",
+              "region": "[REDACTED]",
+              "region2": "[REDACTED]",
+              "country_code": "[REDACTED]"
+            },
+            "shipping": {
+              "item_is_shippable": true,
+              "user_allows_shipping": true
+            },
+            "favorited": {
+              "flag": false
+            },
+            "bump": {
+              "type": "none"
+            },
+            "web_slug": "[REDACTED]",
+            "created_at": 1715379200000,
+            "modified_at": 1715724800000,
+            "taxonomy": [
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": "[REDACTED]"
+              },
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": null
+              }
+            ],
+            "is_favoriteable": {
+              "flag": true
+            },
+            "is_refurbished": {
+              "flag": false
+            },
+            "is_top_profile": {
+              "flag": true
+            },
+            "has_warranty": {
+              "flag": false
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "user_id": "[REDACTED]",
+            "title": "[REDACTED]",
+            "description": "[REDACTED]",
+            "category_id": "[REDACTED]",
+            "price": {
+              "amount": "[REDACTED]",
+              "currency": "EUR"
+            },
+            "images": [
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              }
+            ],
+            "reserved": {
+              "flag": false
+            },
+            "location": {
+              "latitude": "[REDACTED]",
+              "longitude": "[REDACTED]",
+              "postal_code": "[REDACTED]",
+              "city": "[REDACTED]",
+              "region": "[REDACTED]",
+              "region2": "",
+              "country_code": "[REDACTED]"
+            },
+            "shipping": {
+              "item_is_shippable": true,
+              "user_allows_shipping": false
+            },
+            "favorited": {
+              "flag": false
+            },
+            "bump": {
+              "type": "none"
+            },
+            "web_slug": "[REDACTED]",
+            "created_at": 1715033600000,
+            "modified_at": 1715206400000,
+            "taxonomy": [
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": "[REDACTED]"
+              },
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": null
+              },
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": null
+              }
+            ],
+            "is_favoriteable": {
+              "flag": true
+            },
+            "is_refurbished": {
+              "flag": false
+            },
+            "is_top_profile": {
+              "flag": false
+            },
+            "has_warranty": {
+              "flag": false
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "user_id": "[REDACTED]",
+            "title": "[REDACTED]",
+            "description": "[REDACTED]",
+            "category_id": "[REDACTED]",
+            "price": {
+              "amount": "[REDACTED]",
+              "currency": "EUR"
+            },
+            "images": [
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              }
+            ],
+            "reserved": {
+              "flag": false
+            },
+            "location": {
+              "latitude": "[REDACTED]",
+              "longitude": "[REDACTED]",
+              "postal_code": "[REDACTED]",
+              "city": "[REDACTED]",
+              "region": "[REDACTED]",
+              "region2": "[REDACTED]",
+              "country_code": "[REDACTED]"
+            },
+            "shipping": {
+              "item_is_shippable": true,
+              "user_allows_shipping": true
+            },
+            "favorited": {
+              "flag": false
+            },
+            "bump": {
+              "type": "none"
+            },
+            "web_slug": "[REDACTED]",
+            "created_at": 1714947200000,
+            "modified_at": 1715120000000,
+            "taxonomy": [
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": "[REDACTED]"
+              },
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": null
+              },
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": null
+              }
+            ],
+            "is_favoriteable": {
+              "flag": true
+            },
+            "is_refurbished": {
+              "flag": false
+            },
+            "is_top_profile": {
+              "flag": false
+            },
+            "has_warranty": {
+              "flag": false
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "user_id": "[REDACTED]",
+            "title": "[REDACTED]",
+            "description": "[REDACTED]",
+            "category_id": "[REDACTED]",
+            "price": {
+              "amount": "[REDACTED]",
+              "currency": "EUR"
+            },
+            "images": [
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              }
+            ],
+            "reserved": {
+              "flag": false
+            },
+            "location": {
+              "latitude": "[REDACTED]",
+              "longitude": "[REDACTED]",
+              "postal_code": "[REDACTED]",
+              "city": "[REDACTED]",
+              "region": "[REDACTED]",
+              "region2": "[REDACTED]",
+              "country_code": "[REDACTED]"
+            },
+            "shipping": {
+              "item_is_shippable": true,
+              "user_allows_shipping": true
+            },
+            "favorited": {
+              "flag": false
+            },
+            "bump": {
+              "type": "none"
+            },
+            "web_slug": "[REDACTED]",
+            "created_at": 1714601600000,
+            "modified_at": 1714688000000,
+            "taxonomy": [
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": "[REDACTED]"
+              },
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": null
+              },
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": null
+              }
+            ],
+            "is_favoriteable": {
+              "flag": true
+            },
+            "is_refurbished": {
+              "flag": false
+            },
+            "is_top_profile": {
+              "flag": true
+            },
+            "has_warranty": {
+              "flag": false
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "user_id": "[REDACTED]",
+            "title": "[REDACTED]",
+            "description": "[REDACTED]",
+            "category_id": "[REDACTED]",
+            "price": {
+              "amount": "[REDACTED]",
+              "currency": "EUR"
+            },
+            "images": [
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              }
+            ],
+            "reserved": {
+              "flag": false
+            },
+            "location": {
+              "latitude": "[REDACTED]",
+              "longitude": "[REDACTED]",
+              "postal_code": "[REDACTED]",
+              "city": "[REDACTED]",
+              "region": "[REDACTED]",
+              "region2": "[REDACTED]",
+              "country_code": "[REDACTED]"
+            },
+            "shipping": {
+              "item_is_shippable": true,
+              "user_allows_shipping": true
+            },
+            "favorited": {
+              "flag": false
+            },
+            "bump": {
+              "type": "none"
+            },
+            "web_slug": "[REDACTED]",
+            "created_at": 1714256000000,
+            "modified_at": 1714515200000,
+            "taxonomy": [
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": "[REDACTED]"
+              },
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": null
+              },
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": null
+              }
+            ],
+            "is_favoriteable": {
+              "flag": true
+            },
+            "is_refurbished": {
+              "flag": false
+            },
+            "is_top_profile": {
+              "flag": false
+            },
+            "has_warranty": {
+              "flag": false
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "user_id": "[REDACTED]",
+            "title": "[REDACTED]",
+            "description": "[REDACTED]",
+            "category_id": "[REDACTED]",
+            "price": {
+              "amount": "[REDACTED]",
+              "currency": "EUR"
+            },
+            "images": [
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              }
+            ],
+            "reserved": {
+              "flag": false
+            },
+            "location": {
+              "latitude": "[REDACTED]",
+              "longitude": "[REDACTED]",
+              "postal_code": "[REDACTED]",
+              "city": "[REDACTED]",
+              "region": "[REDACTED]",
+              "region2": "[REDACTED]",
+              "country_code": "[REDACTED]"
+            },
+            "shipping": {
+              "item_is_shippable": true,
+              "user_allows_shipping": false
+            },
+            "favorited": {
+              "flag": false
+            },
+            "bump": {
+              "type": "none"
+            },
+            "web_slug": "[REDACTED]",
+            "created_at": 1714169600000,
+            "modified_at": 1714428800000,
+            "taxonomy": [
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": "[REDACTED]"
+              },
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": null
+              },
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": null
+              }
+            ],
+            "is_favoriteable": {
+              "flag": true
+            },
+            "is_refurbished": {
+              "flag": false
+            },
+            "is_top_profile": {
+              "flag": false
+            },
+            "has_warranty": {
+              "flag": false
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "user_id": "[REDACTED]",
+            "title": "[REDACTED]",
+            "description": "[REDACTED]",
+            "category_id": "[REDACTED]",
+            "price": {
+              "amount": "[REDACTED]",
+              "currency": "EUR"
+            },
+            "images": [
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              }
+            ],
+            "reserved": {
+              "flag": false
+            },
+            "location": {
+              "latitude": "[REDACTED]",
+              "longitude": "[REDACTED]",
+              "postal_code": "[REDACTED]",
+              "city": "[REDACTED]",
+              "region": "[REDACTED]",
+              "region2": "[REDACTED]",
+              "country_code": "[REDACTED]"
+            },
+            "shipping": {
+              "item_is_shippable": true,
+              "user_allows_shipping": true
+            },
+            "favorited": {
+              "flag": false
+            },
+            "bump": {
+              "type": "none"
+            },
+            "web_slug": "[REDACTED]",
+            "created_at": 1714083200000,
+            "modified_at": 1714342400000,
+            "taxonomy": [
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": "[REDACTED]"
+              },
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": null
+              },
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": null
+              },
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": null
+              }
+            ],
+            "is_favoriteable": {
+              "flag": true
+            },
+            "is_refurbished": {
+              "flag": false
+            },
+            "is_top_profile": {
+              "flag": true
+            },
+            "has_warranty": {
+              "flag": false
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "user_id": "[REDACTED]",
+            "title": "[REDACTED]",
+            "description": "[REDACTED]",
+            "category_id": "[REDACTED]",
+            "price": {
+              "amount": "[REDACTED]",
+              "currency": "EUR"
+            },
+            "images": [
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              }
+            ],
+            "reserved": {
+              "flag": false
+            },
+            "location": {
+              "latitude": "[REDACTED]",
+              "longitude": "[REDACTED]",
+              "postal_code": "[REDACTED]",
+              "city": "[REDACTED]",
+              "region": "[REDACTED]",
+              "region2": "[REDACTED]",
+              "country_code": "[REDACTED]"
+            },
+            "shipping": {
+              "item_is_shippable": true,
+              "user_allows_shipping": true,
+              "cost_configuration_id": "[REDACTED]"
+            },
+            "favorited": {
+              "flag": false
+            },
+            "bump": {
+              "type": "none"
+            },
+            "web_slug": "[REDACTED]",
+            "created_at": 1713910400000,
+            "modified_at": 1714860800000,
+            "taxonomy": [
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": "[REDACTED]"
+              },
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": null
+              },
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": null
+              }
+            ],
+            "is_favoriteable": {
+              "flag": true
+            },
+            "is_refurbished": {
+              "flag": false
+            },
+            "is_top_profile": {
+              "flag": false
+            },
+            "has_warranty": {
+              "flag": false
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "user_id": "[REDACTED]",
+            "title": "[REDACTED]",
+            "description": "[REDACTED]",
+            "category_id": "[REDACTED]",
+            "price": {
+              "amount": "[REDACTED]",
+              "currency": "EUR"
+            },
+            "images": [
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              }
+            ],
+            "reserved": {
+              "flag": false
+            },
+            "location": {
+              "latitude": "[REDACTED]",
+              "longitude": "[REDACTED]",
+              "postal_code": "[REDACTED]",
+              "city": "[REDACTED]",
+              "region": "[REDACTED]",
+              "region2": "",
+              "country_code": "[REDACTED]"
+            },
+            "shipping": {
+              "item_is_shippable": true,
+              "user_allows_shipping": false
+            },
+            "favorited": {
+              "flag": false
+            },
+            "bump": {
+              "type": "none"
+            },
+            "web_slug": "[REDACTED]",
+            "created_at": 1713737600000,
+            "modified_at": 1713996800000,
+            "taxonomy": [
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": "[REDACTED]"
+              },
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": null
+              },
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": null
+              }
+            ],
+            "is_favoriteable": {
+              "flag": true
+            },
+            "is_refurbished": {
+              "flag": false
+            },
+            "is_top_profile": {
+              "flag": false
+            },
+            "has_warranty": {
+              "flag": false
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "user_id": "[REDACTED]",
+            "title": "[REDACTED]",
+            "description": "[REDACTED]",
+            "category_id": "[REDACTED]",
+            "price": {
+              "amount": "[REDACTED]",
+              "currency": "EUR"
+            },
+            "images": [
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              }
+            ],
+            "reserved": {
+              "flag": false
+            },
+            "location": {
+              "latitude": "[REDACTED]",
+              "longitude": "[REDACTED]",
+              "postal_code": "[REDACTED]",
+              "city": "[REDACTED]",
+              "region": "[REDACTED]",
+              "region2": "[REDACTED]",
+              "country_code": "[REDACTED]"
+            },
+            "shipping": {
+              "item_is_shippable": true,
+              "user_allows_shipping": false
+            },
+            "favorited": {
+              "flag": false
+            },
+            "bump": {
+              "type": "none"
+            },
+            "web_slug": "[REDACTED]",
+            "created_at": 1713651200000,
+            "modified_at": 1715292800000,
+            "taxonomy": [
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": "[REDACTED]"
+              },
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": null
+              },
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": null
+              }
+            ],
+            "is_favoriteable": {
+              "flag": true
+            },
+            "is_refurbished": {
+              "flag": false
+            },
+            "is_top_profile": {
+              "flag": false
+            },
+            "has_warranty": {
+              "flag": false
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "user_id": "[REDACTED]",
+            "title": "[REDACTED]",
+            "description": "[REDACTED]",
+            "category_id": "[REDACTED]",
+            "price": {
+              "amount": "[REDACTED]",
+              "currency": "EUR"
+            },
+            "images": [
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              }
+            ],
+            "reserved": {
+              "flag": false
+            },
+            "location": {
+              "latitude": "[REDACTED]",
+              "longitude": "[REDACTED]",
+              "postal_code": "[REDACTED]",
+              "city": "[REDACTED]",
+              "region": "[REDACTED]",
+              "region2": "[REDACTED]",
+              "country_code": "[REDACTED]"
+            },
+            "shipping": {
+              "item_is_shippable": true,
+              "user_allows_shipping": true
+            },
+            "favorited": {
+              "flag": false
+            },
+            "bump": {
+              "type": "none"
+            },
+            "web_slug": "[REDACTED]",
+            "created_at": 1713564800000,
+            "modified_at": 1718835200000,
+            "taxonomy": [
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": "[REDACTED]"
+              },
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": null
+              },
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": null
+              }
+            ],
+            "is_favoriteable": {
+              "flag": true
+            },
+            "is_refurbished": {
+              "flag": false
+            },
+            "is_top_profile": {
+              "flag": false
+            },
+            "has_warranty": {
+              "flag": false
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "user_id": "[REDACTED]",
+            "title": "[REDACTED]",
+            "description": "[REDACTED]",
+            "category_id": "[REDACTED]",
+            "price": {
+              "amount": "[REDACTED]",
+              "currency": "EUR"
+            },
+            "images": [
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              }
+            ],
+            "reserved": {
+              "flag": false
+            },
+            "location": {
+              "latitude": "[REDACTED]",
+              "longitude": "[REDACTED]",
+              "postal_code": "[REDACTED]",
+              "city": "[REDACTED]",
+              "region": "[REDACTED]",
+              "region2": "[REDACTED]",
+              "country_code": "[REDACTED]"
+            },
+            "shipping": {
+              "item_is_shippable": true,
+              "user_allows_shipping": true
+            },
+            "favorited": {
+              "flag": false
+            },
+            "bump": {
+              "type": "none"
+            },
+            "web_slug": "[REDACTED]",
+            "created_at": 1713392000000,
+            "modified_at": 1713478400000,
+            "taxonomy": [
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": "[REDACTED]"
+              },
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": null
+              },
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": null
+              }
+            ],
+            "is_favoriteable": {
+              "flag": true
+            },
+            "is_refurbished": {
+              "flag": false
+            },
+            "is_top_profile": {
+              "flag": false
+            },
+            "has_warranty": {
+              "flag": false
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "user_id": "[REDACTED]",
+            "title": "[REDACTED]",
+            "description": "[REDACTED]",
+            "category_id": "[REDACTED]",
+            "price": {
+              "amount": "[REDACTED]",
+              "currency": "EUR"
+            },
+            "images": [
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              }
+            ],
+            "reserved": {
+              "flag": false
+            },
+            "location": {
+              "latitude": "[REDACTED]",
+              "longitude": "[REDACTED]",
+              "postal_code": "[REDACTED]",
+              "city": "[REDACTED]",
+              "region": "[REDACTED]",
+              "region2": "[REDACTED]",
+              "country_code": "[REDACTED]"
+            },
+            "shipping": {
+              "item_is_shippable": true,
+              "user_allows_shipping": true,
+              "cost_configuration_id": "[REDACTED]"
+            },
+            "favorited": {
+              "flag": false
+            },
+            "bump": {
+              "type": "none"
+            },
+            "web_slug": "[REDACTED]",
+            "created_at": 1713305600000,
+            "modified_at": 1714774400000,
+            "taxonomy": [
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": "[REDACTED]"
+              },
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": null
+              },
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": null
+              }
+            ],
+            "is_favoriteable": {
+              "flag": true
+            },
+            "is_refurbished": {
+              "flag": false
+            },
+            "is_top_profile": {
+              "flag": false
+            },
+            "has_warranty": {
+              "flag": false
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "user_id": "[REDACTED]",
+            "title": "[REDACTED]",
+            "description": "[REDACTED]",
+            "category_id": "[REDACTED]",
+            "price": {
+              "amount": "[REDACTED]",
+              "currency": "EUR"
+            },
+            "images": [
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              }
+            ],
+            "reserved": {
+              "flag": false
+            },
+            "location": {
+              "latitude": "[REDACTED]",
+              "longitude": "[REDACTED]",
+              "postal_code": "[REDACTED]",
+              "city": "[REDACTED]",
+              "region": "[REDACTED]",
+              "region2": "[REDACTED]",
+              "country_code": "[REDACTED]"
+            },
+            "shipping": {
+              "item_is_shippable": false,
+              "user_allows_shipping": false
+            },
+            "favorited": {
+              "flag": false
+            },
+            "bump": {
+              "type": "none"
+            },
+            "web_slug": "[REDACTED]",
+            "created_at": 1713046400000,
+            "modified_at": 1713219200000,
+            "taxonomy": [
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": "[REDACTED]"
+              },
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": null
+              },
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": null
+              }
+            ],
+            "is_favoriteable": {
+              "flag": true
+            },
+            "is_refurbished": {
+              "flag": false
+            },
+            "is_top_profile": {
+              "flag": false
+            },
+            "has_warranty": {
+              "flag": false
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "user_id": "[REDACTED]",
+            "title": "[REDACTED]",
+            "description": "[REDACTED]",
+            "category_id": "[REDACTED]",
+            "price": {
+              "amount": "[REDACTED]",
+              "currency": "EUR"
+            },
+            "images": [
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              }
+            ],
+            "reserved": {
+              "flag": false
+            },
+            "location": {
+              "latitude": "[REDACTED]",
+              "longitude": "[REDACTED]",
+              "postal_code": "[REDACTED]",
+              "city": "[REDACTED]",
+              "region": "[REDACTED]",
+              "region2": "[REDACTED]",
+              "country_code": "[REDACTED]"
+            },
+            "shipping": {
+              "item_is_shippable": true,
+              "user_allows_shipping": false
+            },
+            "favorited": {
+              "flag": false
+            },
+            "bump": {
+              "type": "none"
+            },
+            "web_slug": "[REDACTED]",
+            "created_at": 1712960000000,
+            "modified_at": 1713132800000,
+            "taxonomy": [
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": "[REDACTED]"
+              },
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": null
+              },
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": null
+              }
+            ],
+            "is_favoriteable": {
+              "flag": true
+            },
+            "is_refurbished": {
+              "flag": false
+            },
+            "is_top_profile": {
+              "flag": false
+            },
+            "has_warranty": {
+              "flag": false
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "user_id": "[REDACTED]",
+            "title": "[REDACTED]",
+            "description": "[REDACTED]",
+            "category_id": "[REDACTED]",
+            "price": {
+              "amount": "[REDACTED]",
+              "currency": "EUR"
+            },
+            "images": [
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              }
+            ],
+            "reserved": {
+              "flag": false
+            },
+            "location": {
+              "latitude": "[REDACTED]",
+              "longitude": "[REDACTED]",
+              "postal_code": "[REDACTED]",
+              "city": "[REDACTED]",
+              "region": "[REDACTED]",
+              "region2": "[REDACTED]",
+              "country_code": "[REDACTED]"
+            },
+            "shipping": {
+              "item_is_shippable": true,
+              "user_allows_shipping": true,
+              "cost_configuration_id": "[REDACTED]"
+            },
+            "favorited": {
+              "flag": false
+            },
+            "bump": {
+              "type": "none"
+            },
+            "web_slug": "[REDACTED]",
+            "created_at": 1712787200000,
+            "modified_at": 1713824000000,
+            "discount": {
+              "previous_price": {
+                "amount": "[REDACTED]",
+                "currency": "EUR"
+              },
+              "percentage": 38
+            },
+            "taxonomy": [
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": "[REDACTED]"
+              }
+            ],
+            "is_favoriteable": {
+              "flag": true
+            },
+            "is_refurbished": {
+              "flag": false
+            },
+            "is_top_profile": {
+              "flag": true
+            },
+            "has_warranty": {
+              "flag": false
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "user_id": "[REDACTED]",
+            "title": "[REDACTED]",
+            "description": "[REDACTED]",
+            "category_id": "[REDACTED]",
+            "price": {
+              "amount": "[REDACTED]",
+              "currency": "EUR"
+            },
+            "images": [
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              }
+            ],
+            "reserved": {
+              "flag": false
+            },
+            "location": {
+              "latitude": "[REDACTED]",
+              "longitude": "[REDACTED]",
+              "postal_code": "[REDACTED]",
+              "city": "[REDACTED]",
+              "region": "[REDACTED]",
+              "region2": "[REDACTED]",
+              "country_code": "[REDACTED]"
+            },
+            "shipping": {
+              "item_is_shippable": true,
+              "user_allows_shipping": true,
+              "cost_configuration_id": "[REDACTED]"
+            },
+            "favorited": {
+              "flag": false
+            },
+            "bump": {
+              "type": "none"
+            },
+            "web_slug": "[REDACTED]",
+            "created_at": 1712700800000,
+            "modified_at": 1712873600000,
+            "taxonomy": [
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": "[REDACTED]"
+              },
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": null
+              },
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": null
+              }
+            ],
+            "is_favoriteable": {
+              "flag": true
+            },
+            "is_refurbished": {
+              "flag": false
+            },
+            "is_top_profile": {
+              "flag": false
+            },
+            "has_warranty": {
+              "flag": false
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "user_id": "[REDACTED]",
+            "title": "[REDACTED]",
+            "description": "[REDACTED]",
+            "category_id": "[REDACTED]",
+            "price": {
+              "amount": "[REDACTED]",
+              "currency": "EUR"
+            },
+            "images": [
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              }
+            ],
+            "reserved": {
+              "flag": false
+            },
+            "location": {
+              "latitude": "[REDACTED]",
+              "longitude": "[REDACTED]",
+              "postal_code": "[REDACTED]",
+              "city": "[REDACTED]",
+              "region": "[REDACTED]",
+              "region2": "[REDACTED]",
+              "country_code": "[REDACTED]"
+            },
+            "shipping": {
+              "item_is_shippable": true,
+              "user_allows_shipping": false
+            },
+            "favorited": {
+              "flag": false
+            },
+            "bump": {
+              "type": "none"
+            },
+            "web_slug": "[REDACTED]",
+            "created_at": 1712528000000,
+            "modified_at": 1712614400000,
+            "taxonomy": [
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": "[REDACTED]"
+              },
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": null
+              },
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": null
+              }
+            ],
+            "is_favoriteable": {
+              "flag": true
+            },
+            "is_refurbished": {
+              "flag": false
+            },
+            "is_top_profile": {
+              "flag": false
+            },
+            "has_warranty": {
+              "flag": false
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "user_id": "[REDACTED]",
+            "title": "[REDACTED]",
+            "description": "[REDACTED]",
+            "category_id": "[REDACTED]",
+            "price": {
+              "amount": "[REDACTED]",
+              "currency": "EUR"
+            },
+            "images": [
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              }
+            ],
+            "reserved": {
+              "flag": false
+            },
+            "location": {
+              "latitude": "[REDACTED]",
+              "longitude": "[REDACTED]",
+              "postal_code": "[REDACTED]",
+              "city": "[REDACTED]",
+              "region": "[REDACTED]",
+              "region2": "[REDACTED]",
+              "country_code": "[REDACTED]"
+            },
+            "shipping": {
+              "item_is_shippable": true,
+              "user_allows_shipping": false
+            },
+            "favorited": {
+              "flag": false
+            },
+            "bump": {
+              "type": "none"
+            },
+            "web_slug": "[REDACTED]",
+            "created_at": 1712182400000,
+            "modified_at": 1712441600000,
+            "taxonomy": [
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": "[REDACTED]"
+              },
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": null
+              },
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": null
+              }
+            ],
+            "is_favoriteable": {
+              "flag": true
+            },
+            "is_refurbished": {
+              "flag": false
+            },
+            "is_top_profile": {
+              "flag": false
+            },
+            "has_warranty": {
+              "flag": false
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "user_id": "[REDACTED]",
+            "title": "[REDACTED]",
+            "description": "[REDACTED]",
+            "category_id": "[REDACTED]",
+            "price": {
+              "amount": "[REDACTED]",
+              "currency": "EUR"
+            },
+            "images": [
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              }
+            ],
+            "reserved": {
+              "flag": false
+            },
+            "location": {
+              "latitude": "[REDACTED]",
+              "longitude": "[REDACTED]",
+              "postal_code": "[REDACTED]",
+              "city": "[REDACTED]",
+              "region": "[REDACTED]",
+              "region2": "[REDACTED]",
+              "country_code": "[REDACTED]"
+            },
+            "shipping": {
+              "item_is_shippable": true,
+              "user_allows_shipping": true
+            },
+            "favorited": {
+              "flag": false
+            },
+            "bump": {
+              "type": "none"
+            },
+            "web_slug": "[REDACTED]",
+            "created_at": 1712096000000,
+            "modified_at": 1712355200000,
+            "taxonomy": [
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": "[REDACTED]"
+              },
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": null
+              },
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": null
+              }
+            ],
+            "is_favoriteable": {
+              "flag": true
+            },
+            "is_refurbished": {
+              "flag": false
+            },
+            "is_top_profile": {
+              "flag": false
+            },
+            "has_warranty": {
+              "flag": false
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "user_id": "[REDACTED]",
+            "title": "[REDACTED]",
+            "description": "[REDACTED]",
+            "category_id": "[REDACTED]",
+            "price": {
+              "amount": "[REDACTED]",
+              "currency": "EUR"
+            },
+            "images": [
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              },
+              {
+                "id": "[REDACTED]",
+                "average_color": "[REDACTED]",
+                "urls": {
+                  "small": "[REDACTED]",
+                  "medium": "[REDACTED]",
+                  "big": "[REDACTED]"
+                }
+              }
+            ],
+            "reserved": {
+              "flag": false
+            },
+            "location": {
+              "latitude": "[REDACTED]",
+              "longitude": "[REDACTED]",
+              "postal_code": "[REDACTED]",
+              "city": "[REDACTED]",
+              "region": "[REDACTED]",
+              "region2": "[REDACTED]",
+              "country_code": "[REDACTED]"
+            },
+            "shipping": {
+              "item_is_shippable": true,
+              "user_allows_shipping": true
+            },
+            "favorited": {
+              "flag": false
+            },
+            "bump": {
+              "type": "none"
+            },
+            "web_slug": "[REDACTED]",
+            "created_at": 1712009600000,
+            "modified_at": 1712268800000,
+            "taxonomy": [
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": "[REDACTED]"
+              },
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": null
+              },
+              {
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "icon": null
+              }
+            ],
+            "is_favoriteable": {
+              "flag": true
+            },
+            "is_refurbished": {
+              "flag": false
+            },
+            "is_top_profile": {
+              "flag": false
+            },
+            "has_warranty": {
+              "flag": false
+            }
+          }
+        ],
+        "footer": null,
+        "omnibus": null
+      },
+      "tracking": {
+        "variant": null,
+        "location": {
+          "latitude": "[REDACTED]",
+          "longitude": "[REDACTED]",
+          "country_code": "[REDACTED]"
+        },
+        "section": "[REDACTED]",
+        "event": "[REDACTED]"
+      }
+    },
+    "meta": {
+      "next_page": "[REDACTED]"
+    }
+  },
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/search/section"
+  },
+  "source": "endpoints.txt:26 (Chrome capture)"
+}

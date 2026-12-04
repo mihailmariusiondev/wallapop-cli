@@ -1,0 +1,10 @@
+{
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/bff/payments/local/qr/{}"
+  },
+  "verification": "blocked read",
+  "reason": "The inspected account records supplied no eligible local payment ID.",
+  "source": "chunk-QUUKIZWW.js:3:803"
+}
