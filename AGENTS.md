@@ -1,8 +1,21 @@
-# Wallapop CLI
+# wallapop-cli
+Unofficial CLI for Wallapop search, account reads and listing/chat actions; writes are previews until `--confirm`.
+Skill: `skill/SKILL.md`
 
-This CLI searches Wallapop, reads account data, and previews listing and messaging actions.
+## Commands
+| Task | Command |
+|------|---------|
+| Install | `uv sync --locked --group dev` |
+| Test | `uv run --group dev pytest -q` |
+| Test one | `uv run --group dev pytest tests/test_cli.py -k NAME` |
+| Command inventory | `uv run --locked python scripts/command-inventory.py --check`; after changing the command surface, `--readme` rewrites the README help |
 
-- `wallapop` is the executable. `docs/` contains the routes, response schemas and scrubbed examples. `skill/` documents workflows.
-- Run `uv run --locked --group dev pytest` offline and `uv run --locked python scripts/command-inventory.py --check`.
-- Regenerate the README help with `scripts/command-inventory.py --readme` after changing the command surface. Keep documented JSON fields stable.
-- Never commit personal data. Place non-secret settings in `$XDG_CONFIG_HOME/wallapop-cli/config` or environment variables. Use fictional examples for account data.
+## Runtime
+- Python 3.11+, uv. Account commands need a Chrome profile (or a cookie file) with the Wallapop login.
+
+## Gotchas
+- `wallapop` is one executable file at the repo root.
+- Config is optional `KEY=VALUE` lines in `$XDG_CONFIG_HOME/wallapop-cli/config` (template: `config.example`); the environment wins. Keys: `WALLAPOP_CHROME_PROFILE`, `WALLAPOP_COOKIE_FILE`, `WALLAPOP_STATE_DIR`, `WALLAPOP_MIN_REQUEST_GAP`, `WALLAPOP_BROWSER_CMD`.
+- `WALLAPOP_STATE_DIR` holds the shared request clock and the 429/403 cool-down: one command at a time, never loop a live command.
+- `--live` commands (`doctor --live`, `drift --live`, `selftest --live`) hit the real site: run by hand only. Tests are offline (sockets disabled, fictional fixtures).
+- Documented JSON fields in `docs/` and the README stay stable; `COVERAGE.md` says how `tools/` rebuilds the route inventory.
