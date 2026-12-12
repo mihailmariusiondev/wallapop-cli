@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add `dispute REQUEST_ID` (a buyer's dispute on one of my shipments: status, claim, return parcel and deadline), `dispute-accept DISPUTE_ID` and `dispute-escalate DISPUTE_ID REASON`. Accept a null `analytics` in transaction-tracking actions.
 - Report a write answered with HTTP 429 or a challenge as `write_unverified`, exit 4 (cool-down still stored), never as `halted` with `write_happened: false`. A PubNub 403 on a publish, which Wallapop's web app counts as sent, is `write_unverified` with no cool-down.
 - Add offline and paced live self-tests for read tasks, with automatic ID discovery.
 - Validate recorded read schemas during normal use. Required-field drift exits 4 and names the command and field. Optional changes warn by default. The explicit flag is now `--soft-drift`. Use `--strict-drift` to fail on optional changes too.

@@ -1079,6 +1079,21 @@ def delivery(s, args):
     out(get(s, "/bff/delivery/transaction-tracking-details", **{"requestId" if args.by == "request" else "transactionId": args.id}))
 
 
+def dispute(s, args):
+    """A buyer's dispute on one of my shipments: tracking -> dispute id (deeplink d=) -> summary."""
+    track = get(s, "/bff/delivery/transaction-tracking", requestId=args.id)
+    link = next((x for x in re.findall(r"wallapop://selfservice/dispute\?[^\"']+", json.dumps(track))), None)
+    if not link: return out({"dispute": None}, [f"{args.id}: no dispute"])
+    q = urllib.parse.parse_qs(link.split("?", 1)[1])
+    d = get(s, f"/bff/delivery/self_service/disputes/{q['d'][0]}/summary")
+    ret = fields(d.get("delivery_return_info"))
+    lines = [f"dispute {d.get('id')}  status: {d.get('status')}  opened {d.get('created_at')}"
+             + ("  (seller answers within 72 h, then Wallapop mediates)" if d.get("status") == "created" else ""),
+             f"buyer: {d.get('description')}", f"photos: {len(d.get('photo_urls') or [])}"]
+    if ret: lines.append(f"return: {ret.get('status')}  {ret.get('carrier_name')} {ret.get('tag')}  buyer drops off by {ret.get('deliver_to_carrier_deadline')}")
+    out(d, lines)
+
+
 def sales_ongoing(s, args):
     out(get(s, "/api/v3/sales/ongoing"))
 
@@ -1092,6 +1107,10 @@ def delivery_write(s, args):
     if c == "delivery-cancel": call(s, "DELETE", f"/api/v3/delivery/transaction/{args.id}/cancel/by_seller")
     elif c == "delivery-quality-approve": call(s, "PATCH", f"/api/v3/delivery/dispute/{args.id}/quality-check/seller/approve")
     elif c == "delivery-quality-report": call(s, "PATCH", f"/api/v3/delivery/dispute/{args.id}/quality-check/seller/report-issue")
+    elif c == "dispute-accept": call(s, "PATCH", f"/api/v3/delivery/disputes/{args.id}", json={"status": "accepted by seller"})
+    elif c == "dispute-escalate":
+        if not 60 <= len(args.reason.strip()) <= 1000: raise CliError("dispute-escalate: the reason must be 60-1000 characters", 2)
+        call(s, "PATCH", f"/api/v3/delivery/disputes/{args.id}", json={"status": "escalated by seller", "reason": args.reason.strip()})
     done(f"{c} {args.id}: ok", id=args.id)
 
 
@@ -1361,6 +1380,9 @@ for c, h in (("archive", "archive a conversation"), ("unarchive", "unarchive a c
     add(c, chat_state, h).add_argument("id")
 add("deliveries", deliveries, "ongoing shipments as seller (--buyer: as buyer)").add_argument("--buyer", action="store_true", help="shipments I am receiving instead")
 q = add("delivery", delivery, "tracking details of one shipment"); q.add_argument("id"); q.add_argument("--by", choices=["request", "transaction"], default="request")
+add("dispute", dispute, "a buyer's dispute on one of my shipments: status, claim, return").add_argument("id", help="REQUEST_ID from deliveries")
+add("dispute-accept", delivery_write, "accept a buyer's dispute (agree to the return)").add_argument("id", help="dispute id from `dispute`")
+q = add("dispute-escalate", delivery_write, "contest a buyer's dispute: Wallapop decides"); q.add_argument("id", help="dispute id from `dispute`"); q.add_argument("reason", help="60-1000 characters")
 add("sales-ongoing", sales_ongoing, "ongoing sale requests")
 add("purchases", purchases, "my paid promotions (bumps) per listing")
 for c, h in (("delivery-cancel", "cancel a shipping transaction as seller"), ("delivery-quality-approve", "seller approves the quality check of a returned item"), ("delivery-quality-report", "seller reports an issue in the quality check")):
@@ -1492,7 +1514,9 @@ TASK_GROUPS = (
                      ("listing photo-add ITEM_ID FILE --order N", "add a photo"), ("listing photo-delete ITEM_ID PICTURE_ID", "remove a photo"),
                      ("listing create FILE --data JSON", "publish a new listing from the complete item JSON"))),
     ("Sales and shipping", (("sales-ongoing", "ongoing sale requests"), ("deliveries [--buyer]", "ongoing shipments I send as seller; --buyer: the ones I am receiving as buyer"),
-                            ("delivery REQUEST_ID [--by transaction]", "tracking of one shipment"), ("reviews [--user USER_ID]", "reviews I received, or another user's"),
+                            ("delivery REQUEST_ID [--by transaction]", "tracking of one shipment"),
+                            ("dispute REQUEST_ID", "a buyer's dispute: status, claim, return deadline"), ("dispute-accept DISPUTE_ID", "accept it (agree to the return)"),
+                            ("dispute-escalate DISPUTE_ID \"REASON\"", "contest it, Wallapop decides (60-1000 chars)"), ("reviews [--user USER_ID]", "reviews I received, or another user's"),
                             ("pending-reviews", "finished sales still waiting for my review"), ("review-create SALE_ID --stars 1-5 [--comment T]", "review the other party of a sale"))),
     ("Maintenance", (("drift [--live]", "has the site changed since the saved fixtures"),
                      ("selftest [--live]", "check all read tasks with fixtures or with the live site"))),
@@ -1502,7 +1526,7 @@ p.description = "Wallapop for agents and scripts: the web app's own API with you
     "\nWrites (reply, listing edit/reserve/sold/delete, favorite, block, review-create...) only preview: add --confirm to execute.\n"
     f"Advanced commands ({len(HELP)}): `wallapop api --help`; run one as `wallapop api NAME` (or plain `wallapop NAME`). Arguments: `wallapop COMMAND --help`.")
 
-LOCAL_COMMANDS = {"selftest", "doctor", "drift", "inbox", "seller", "pending-reviews", "listing"}  # no route of their own (tasks compose mapped routes), so absent from docs/inventory.tsv
+LOCAL_COMMANDS = {"selftest", "doctor", "drift", "inbox", "seller", "pending-reviews", "listing", "dispute", "dispute-accept", "dispute-escalate"}  # no route of their own (tasks compose mapped routes), so absent from docs/inventory.tsv
 SLUG = {1: "local_error", 2: "usage", 3: "auth", 4: "upstream_error", 5: "halted"}
 NEXT_STEP = {1: "check the input and the endpoint fixture", 2: "fix the arguments: wallapop COMMAND --help", 3: LOGIN_STEP,
              4: "retry once later if it was a read; a write is never retried", 5: "wait for the cool-down (doctor shows it); do not retry"}

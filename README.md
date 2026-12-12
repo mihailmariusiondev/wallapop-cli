@@ -104,6 +104,12 @@ Sales and shipping:
       ongoing shipments I send as seller; --buyer: the ones I am receiving as buyer
   delivery REQUEST_ID [--by transaction]
       tracking of one shipment
+  dispute REQUEST_ID
+      a buyer's dispute: status, claim, return deadline
+  dispute-accept DISPUTE_ID
+      accept it (agree to the return)
+  dispute-escalate DISPUTE_ID "REASON"
+      contest it, Wallapop decides (60-1000 chars)
   reviews [--user USER_ID]
       reviews I received, or another user's
   pending-reviews
@@ -118,7 +124,7 @@ Maintenance:
       check all read tasks with fixtures or with the live site
 
 Writes (reply, listing edit/reserve/sold/delete, favorite, block, review-create...) only preview: add --confirm to execute.
-Advanced commands (343): `wallapop api --help`; run one as `wallapop api NAME` (or plain `wallapop NAME`). Arguments: `wallapop COMMAND --help`.
+Advanced commands (346): `wallapop api --help`; run one as `wallapop api NAME` (or plain `wallapop NAME`). Arguments: `wallapop COMMAND --help`.
 
 positional arguments:
   COMMAND

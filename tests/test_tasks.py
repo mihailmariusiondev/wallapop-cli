@@ -244,3 +244,16 @@ def test_reply_publish_403_is_write_unverified_without_cooldown(cli, capsys, mon
     code, env = run(cli, capsys, monkeypatch, "--json", "--confirm", "reply", "conv-1", "hola")
     assert (code, env["outcome"], env["error"]["write_happened"], env["error"]["http"]) == (4, "write_unverified", None, 403)
     assert cli.halt_until() == 0  # no cool-down: the next reply in a batch is not halted
+
+
+def test_dispute_reads_summary_from_tracking_deeplink_and_accept_previews(cli, capsys, monkeypatch):
+    link = "wallapop://selfservice/dispute?t=tx1&d=dp1&b=false"
+    routes(cli, {"/transaction-tracking": {"shipping_status": {"actions": [{"action": {"action_type": "deeplink", "payload": {"link_url": link}}}]}},
+                 "/disputes/dp1/summary": {"id": "dp1", "status": "created", "description": "no enciende", "delivery_return_info": None}})
+    code, env = run(cli, capsys, monkeypatch, "--json", "dispute", "req1")
+    assert code == 0 and env["data"]["status"] == "created"
+    assert cli.calls[-1][1].endswith("/bff/delivery/self_service/disputes/dp1/summary")
+    code, env = run(cli, capsys, monkeypatch, "--json", "dispute-accept", "dp1")
+    assert code == 0 and env["outcome"] == "preview" and env["data"]["requests"][0]["method"] == "PATCH"
+    code, _ = run(cli, capsys, monkeypatch, "--json", "dispute-escalate", "dp1", "corto")
+    assert code == 2

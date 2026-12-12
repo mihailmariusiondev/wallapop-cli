@@ -13,7 +13,7 @@ Use the installed `wallapop` command. `wallapop --help` lists the task commands 
 - Listings: `listings` / `listings --sold`; `listing show ITEM_ID` (detail plus views and favourites); `listing buyers ITEM_ID`; `listing reserve|unreserve|sold|pause|resume|renew|delete ITEM_ID`; `listing photo-add|photo-delete`; `listing create FILE --data JSON`.
 - Price, title or description: `listing edit ITEM_ID --price 45` (or `--title`, `--description`) previews the requested change offline. At execution it builds the complete update from the listing's edit form, as [the listing edit instructions](references/listing-edit.md) describe; if it says the form lacks the field, build the body by hand with `wallapop api edit`.
 - Buying: `search WORDS --max-price N -n 10`, `item ITEM_ID`, `seller USER_ID` (profile, reviews and listings in one call), `favorites`, `saved-searches`.
-- Sales and shipping: `sales-ongoing`, `deliveries` (as seller) or `deliveries --buyer`, `delivery REQUEST_ID` (or `TRANSACTION_ID --by transaction`), `reviews`, `pending-reviews`, `review-create SALE_ID --stars N`.
+- Sales and shipping: `sales-ongoing`, `deliveries` (as seller) or `deliveries --buyer`, `delivery REQUEST_ID` (or `TRANSACTION_ID --by transaction`), `reviews`, `pending-reviews`, `review-create SALE_ID --stars N`. A buyer's dispute: `dispute REQUEST_ID` (status, claim, return deadline and the dispute id), then `dispute-accept DISPUTE_ID` or `dispute-escalate DISPUTE_ID "REASON"` (60-1000 characters, Wallapop decides).
 
 ## Start with doctor
 
