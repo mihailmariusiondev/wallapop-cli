@@ -169,12 +169,12 @@ wallapop --json listing reserve ITEM_ID                          # preview
 
 Every setting is read in this order: the environment variable, then the optional file `${XDG_CONFIG_HOME:-~/.config}/<tool>/config`, then the generic default. That file holds non-secret settings only, one `KEY=VALUE` per line (`#` starts a comment, surrounding quotes are dropped). Secrets come only from the environment, or from the file a `<TOOL>_ENV_FILE` setting names (that pointer may itself sit in the config file). A process started with a bare environment (a service, a scheduler, an agent gateway) therefore still finds your setup.
 
-See [config.example](config.example). Here `<tool>` is `wallapop-cli`; none is required when the default Chrome profile holds the session. No secret variables: the session is that profile's cookies, or the cookie export at `WALLAPOP_COOKIE_FILE`.
+See [config.example](config.example). Here `<tool>` is `wallapop-cli`; none is required when the default Chrome profile holds the session. No secret variables: the session is that profile's cookies (copied once into the cookie jar `WALLAPOP_COOKIE_FILE`, which then renews itself).
 
 | Variable | Default | Meaning |
 |---|---|---|
 | `WALLAPOP_CHROME_PROFILE` | `~/.config/google-chrome` | Chrome user-data directory whose cookies hold the Wallapop session |
-| `WALLAPOP_COOKIE_FILE` | unset | Netscape cookie export (0600); used instead of Chrome when set and present |
+| `WALLAPOP_COOKIE_FILE` | `$XDG_DATA_HOME/wallapop-cli/cookies.txt` | Netscape cookie jar (0600); used instead of Chrome once it exists. Every login rewrites its session cookie with the renewed one (30 days), so Chrome is only the first bootstrap; a session unused for a month needs a new bootstrap |
 | `WALLAPOP_STATE_DIR` | `~/.local/state/wallapop-cli` | shared request clock, cool-down and last web version |
 | `WALLAPOP_MIN_REQUEST_GAP` | `1` | minimum seconds between requests (1–60); `selftest --live` uses at least 10 |
 | `WALLAPOP_BROWSER_CMD` | unset | command that starts your Chrome, only shown in the login hint |
@@ -248,6 +248,6 @@ The PubNub keys in `wallapop` are Wallapop's public web-client keys and carry a 
 
 ## Troubleshooting
 
-- Exit 3 `auth`: no session cookie in `WALLAPOP_CHROME_PROFILE` (or `WALLAPOP_COOKIE_FILE`); sign in to es.wallapop.com in that Chrome and run `wallapop --json doctor`.
+- Exit 3 `auth`: no session cookie in `WALLAPOP_COOKIE_FILE` or `WALLAPOP_CHROME_PROFILE`, or the session lapsed after a month unused; sign in to es.wallapop.com in that Chrome, delete the old jar and run `wallapop --json doctor`. A password login over HTTP does not exist: the login page is behind an AWS WAF challenge and reCAPTCHA.
 - Exit 5 `halted`: Wallapop sent 403/429 or a challenge; wait until the time in the error (`doctor` shows it). Do not delete the `halt` file to force a retry.
 - Exit 4 `write_unverified`: a write may have landed; read the item or chat back, never resend.

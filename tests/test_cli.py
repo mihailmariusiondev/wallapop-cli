@@ -33,6 +33,7 @@ def cli(tmp_path, monkeypatch):
     """A fresh CLI module per test (its globals collect previews), state in tmp, a recording transport and a fake login."""
     monkeypatch.setenv("WALLAPOP_STATE_DIR", str(tmp_path))
     monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path))  # never the real owner config
+    monkeypatch.setenv("XDG_DATA_HOME", str(tmp_path))  # nor the real default cookie jar
     monkeypatch.setenv("WALLAPOP_CHROME_PROFILE", str(tmp_path / "no-chrome"))
     monkeypatch.delenv("WALLAPOP_COOKIE_FILE", raising=False)
     m = types.ModuleType("wallapop_under_test"); m.__file__ = str(CLI)

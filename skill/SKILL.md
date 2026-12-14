@@ -17,7 +17,7 @@ Use the installed `wallapop` command. `wallapop --help` lists the task commands 
 
 ## Start with doctor
 
-`wallapop --json doctor` is offline: it reports the cookie source, the Chrome profile, whether the Wallapop session cookie is present or expired, the state paths and any 429/403 cool-down. `doctor --live` makes one request (the website's session endpoint, no API login) when you need the server's verdict. Never run a login attempt to find out. If `data.next_step` is set (session expired), ask the user to log in to es.wallapop.com in the Chrome profile `WALLAPOP_CHROME_PROFILE` points to; do not retry commands in a loop.
+`wallapop --json doctor` is offline: it reports the cookie source, the Chrome profile, whether the Wallapop session cookie is present or expired, the state paths and any 429/403 cool-down. `doctor --live` makes one request (the website's session endpoint, no API login) when you need the server's verdict. Never run a login attempt to find out. The session renews itself: every login rewrites the cookie jar with the fresh 30-day session cookie, so it only lapses after a month unused. If `data.next_step` is set (session expired), ask the user to log in to es.wallapop.com in the Chrome profile `WALLAPOP_CHROME_PROFILE` points to; do not retry commands in a loop.
 
 `wallapop selftest` replays the read tasks with packaged fixtures. Use `wallapop selftest --live` for a paced site check that discovers its own IDs. Exit 4 with `outcome: "drift"` names the changed response field. Optional response changes warn by default (`--soft-drift`). Use `--strict-drift` to fail on optional changes too.
 

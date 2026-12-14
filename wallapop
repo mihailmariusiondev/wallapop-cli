@@ -38,7 +38,7 @@ def setting(key, default=""):
 
 VERSION = "2.1.0"
 PROFILE = os.path.expanduser(setting("WALLAPOP_CHROME_PROFILE", "~/.config/google-chrome"))  # Chrome user-data dir holding the logged-in session
-COOKIE_FILE = os.path.expanduser(setting("WALLAPOP_COOKIE_FILE"))  # Netscape export, optional, 0600; used instead of Chrome when set
+COOKIE_FILE = os.path.expanduser(setting("WALLAPOP_COOKIE_FILE", os.path.join(os.environ.get("XDG_DATA_HOME") or "~/.local/share", "wallapop-cli/cookies.txt")))  # Netscape jar, 0600; used instead of Chrome once it exists; every login rewrites its session cookie
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36"
 API = "https://api.wallapop.com"
 WEB = "https://es.wallapop.com"
@@ -129,9 +129,31 @@ def login(source=None):
         raise CliError("session expired", 3, r.status_code, LOGIN_STEP)
     if not 200 <= r.status_code < 300:
         raise CliError("Wallapop session endpoint unavailable", 4, r.status_code)
+    save_session(s, ck)
     s.cookies.clear()
     s.headers.update({"Authorization": f"Bearer {token}", "X-DeviceID": ck.get("device_id", ""), "X-DeviceOS": "0", "DeviceOS": "0", "X-AppVersion": app["app_version"]})
     return s
+
+
+def save_session(s, ck):
+    """The session endpoint hands back a fresh 30-day session cookie on every call. Keep it in COOKIE_FILE (first run: copied from Chrome), so the session renews by use and Chrome is only the one-time bootstrap."""
+    new = next((c for c in s.cookies if c.name == SESSION_COOKIE and c.value != ck[SESSION_COOKIE]), None)
+    if not new: return
+    try:
+        jar = MozillaCookieJar(COOKIE_FILE)
+        if os.path.exists(COOKIE_FILE):
+            with warnings.catch_warnings():
+                warnings.filterwarnings("ignore", message="http.cookiejar bug!", category=UserWarning)
+                jar.load(ignore_discard=True)
+        else:
+            os.makedirs(os.path.dirname(COOKIE_FILE), mode=0o700, exist_ok=True)
+            for c in cookie_jar()[1]: jar.set_cookie(c)
+        jar.set_cookie(new)
+        tmp = COOKIE_FILE + ".tmp"
+        fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600); os.close(fd)
+        jar.save(tmp, ignore_discard=True, ignore_expires=True); os.replace(tmp, COOKIE_FILE)
+    except Exception as e:  # the command itself works; only the renewal is lost
+        note(f"could not save the renewed session ({type(e).__name__}): {COOKIE_FILE}")
 
 
 def app_version():

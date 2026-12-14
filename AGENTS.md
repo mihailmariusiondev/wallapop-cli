@@ -11,7 +11,7 @@ Skill: `skill/SKILL.md`
 | Command inventory | `uv run --locked python scripts/command-inventory.py --check`; after changing the command surface, `--readme` rewrites the README help |
 
 ## Runtime
-- Python 3.11+, uv. Account commands need a Chrome profile (or a cookie file) with the Wallapop login.
+- Python 3.11+, uv. Account commands need the Wallapop session cookie in the cookie jar (`WALLAPOP_COOKIE_FILE`, renewed by every login) or, for the first bootstrap, in a Chrome profile. No password login exists (AWS WAF + reCAPTCHA on the login page).
 
 ## Gotchas
 - `wallapop` is one executable file at the repo root.

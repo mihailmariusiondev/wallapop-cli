@@ -2,4 +2,4 @@
 WALLAPOP_CHROME_PROFILE=~/.config/google-chrome
 WALLAPOP_STATE_DIR=~/.local/state/wallapop-cli
 WALLAPOP_MIN_REQUEST_GAP=1
-# WALLAPOP_COOKIE_FILE=
+# WALLAPOP_COOKIE_FILE=  # default ~/.local/share/wallapop-cli/cookies.txt; kept renewed by every login

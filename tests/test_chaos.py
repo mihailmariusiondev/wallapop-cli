@@ -79,3 +79,23 @@ def test_support_chatbot_history_is_a_preview_never_a_request(cli, capsys, monke
     assert (code, env["outcome"], cli.calls) == (0, "preview", [])
     code, env = run(cli, capsys, monkeypatch, "--json", "ai-pg-chatbot", "--confirm")
     assert cli.calls == [] and env["outcome"] in ("preview", "usage")
+
+
+def test_login_keeps_the_renewed_session_cookie_in_the_file(cli, capsys, monkeypatch, tmp_path):
+    """The session endpoint answers with a fresh session cookie; the next run must start from it, 0600, nothing else lost."""
+    cookie_file(cli, tmp_path, monkeypatch)
+    renewed = int(time.time()) + 30 * 86400
+
+    def request(self, method, url, **kw):
+        cli.calls.append((method.upper(), url))
+        if "federated" in url:
+            self.cookies.set("accessToken", "a.b.c", domain=".wallapop.com")
+            self.cookies.set(cli.SESSION_COOKIE, "renewed", domain=".wallapop.com", path="/", expires=renewed)
+        return Resp(200, {"version": "8.1.0", "appId": "web"} if "version.json" in url else {})
+    monkeypatch.setattr(cli.requests.Session, "request", request)
+    cli.real_login()
+    text = (tmp_path / "cookies.txt").read_text()
+    assert f"{renewed}\t{cli.SESSION_COOKIE}\trenewed" in text and "device_id\tfake-device_id" in text
+    assert oct((tmp_path / "cookies.txt").stat().st_mode & 0o777) == "0o600"
+    cli.real_login()  # unchanged value on the next call: no rewrite needed, nothing breaks
+    assert (tmp_path / "cookies.txt").read_text() == text
