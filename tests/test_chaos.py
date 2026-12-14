@@ -151,3 +151,5 @@ def test_user_agent_is_the_owner_chromes_own(cli, tmp_path, monkeypatch):
     (tmp_path / "chrome").mkdir(); (tmp_path / "chrome/Last Version").write_text("188.0.1.2")
     monkeypatch.setattr(cli, "PROFILE", str(tmp_path / "chrome"))
     assert cli.chrome_major() == 188
+    monkeypatch.setattr(cli, "PROFILE", str(tmp_path / "no-chrome"))
+    assert cli.chrome_major() == 154  # no Last Version: the old fixed User-Agent, not Chrome/0.0.0.0

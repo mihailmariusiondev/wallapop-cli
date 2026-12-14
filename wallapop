@@ -40,10 +40,10 @@ VERSION = "2.1.0"
 PROFILE = os.path.expanduser(setting("WALLAPOP_CHROME_PROFILE", "~/.config/google-chrome"))  # Chrome user-data dir holding the logged-in session
 COOKIE_FILE = os.path.expanduser(setting("WALLAPOP_COOKIE_FILE", os.path.join(os.environ.get("XDG_DATA_HOME") or "~/.local/share", "wallapop-cli/cookies.txt")))  # Netscape jar, 0600; used instead of Chrome once it exists; every login rewrites its session cookie
 def chrome_major():
-    """Major version of the owner Chrome, from the `Last Version` file of its user-data dir (0 when unreadable)."""
+    """Major version of the owner Chrome, from the `Last Version` file of its user-data dir (154, the old fixed User-Agent's, when unreadable)."""
     try:
         with open(os.path.join(PROFILE, "Last Version")) as f: return int(f.read().split(".")[0])
-    except (OSError, ValueError): return 0
+    except (OSError, ValueError): return 154
 
 
 UA = setting("WALLAPOP_USER_AGENT") or f"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/{chrome_major()}.0.0.0 Safari/537.36"  # the owner Chrome's own
@@ -105,7 +105,7 @@ def cookie_jar():
 def chrome_jar():
     """The owner Chrome profile's cookies, read from its files on disk: no browser is started and no debugging port is used."""
     from yt_dlp.cookies import extract_cookies_from_browser
-    jar = extract_cookies_from_browser("chrome", PROFILE)
+    jar = extract_cookies_from_browser("chrome", os.path.join(PROFILE, "Default"))  # not the user-data dir: yt-dlp would take the newest Cookies of any profile
     for c in jar:
         if c.expires: c.expires = c.expires // 1_000_000 - 11644473600  # yt-dlp hands over Chrome's raw microseconds since 1601; cookiejar wants Unix seconds
     return jar
