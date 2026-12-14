@@ -67,7 +67,7 @@ def test_auth_and_network_next_step(cli, capsys, monkeypatch):
     cli.reply = lambda *_: Resp(401)
     code, result = run(cli, capsys, monkeypatch, "--json", "me")
     assert (code, result["outcome"]) == (3, "auth")
-    assert "log in to es.wallapop.com" in result["error"]["next_step"]
+    assert "open es.wallapop.com once in the owner Chrome" in result["error"]["next_step"]
     assert not result["error"]["retryable"] and not result["error"]["write_happened"]
     assert len(cli.calls) == 1
 

@@ -33,7 +33,7 @@ def test_federated_session_refused_is_exit_3(cli, capsys, monkeypatch, tmp_path,
     cli.reply = answer(federated)
     code, env = run(cli, capsys, monkeypatch, "--json", "me")
     assert (code, env["ok"], env["outcome"], env["error"]["write_happened"]) == (3, False, "auth", False), env
-    assert "log in" in env["error"]["next_step"].lower()
+    assert "owner chrome" in env["error"]["next_step"].lower()
 
 
 def test_federated_session_5xx_is_exit_4(cli, capsys, monkeypatch, tmp_path):
@@ -99,3 +99,55 @@ def test_login_keeps_the_renewed_session_cookie_in_the_file(cli, capsys, monkeyp
     assert oct((tmp_path / "cookies.txt").stat().st_mode & 0o777) == "0o600"
     cli.real_login()  # unchanged value on the next call: no rewrite needed, nothing breaks
     assert (tmp_path / "cookies.txt").read_text() == text
+
+
+def chrome_cookie(cli, value, expires=None):
+    from http.cookiejar import Cookie
+    stamp = int(time.time()) + 3600 if expires is None else expires
+    return Cookie(0, cli.SESSION_COOKIE, value, None, False, ".wallapop.com", True, True, "/", True, True, stamp, False, None, None, {})
+
+
+def test_a_refused_session_is_replaced_from_the_owner_chrome_and_the_login_repeats_once(cli, capsys, monkeypatch, tmp_path):
+    cookie_file(cli, tmp_path, monkeypatch)
+    import http.cookiejar
+    fresh = http.cookiejar.CookieJar(); fresh.set_cookie(chrome_cookie(cli, "newer-session"))
+    monkeypatch.setattr(cli, "chrome_jar", lambda: fresh)
+    seen = []
+
+    def reply(method, url):
+        if "version.json" in url:
+            return Resp(body={"version": "8.1.0", "appId": "web"})
+        seen.append(url)
+        return Resp(401)
+    cli.reply = reply
+    code, env = run(cli, capsys, monkeypatch, "--json", "me")
+    assert code == 3 and "newer-session" in (tmp_path / "cookies.txt").read_text() and len(seen) == 2  # one repeat, then the stop
+
+
+def test_the_same_chrome_session_cannot_help_so_it_stays_exit_3_after_one_request(cli, capsys, monkeypatch, tmp_path):
+    cookie_file(cli, tmp_path, monkeypatch)
+    import http.cookiejar
+    same = http.cookiejar.CookieJar(); same.set_cookie(chrome_cookie(cli, "fake-" + cli.SESSION_COOKIE))
+    monkeypatch.setattr(cli, "chrome_jar", lambda: same)
+    cli.reply = answer(Resp(401))
+    code, env = run(cli, capsys, monkeypatch, "--json", "me")
+    assert (code, env["outcome"]) == (3, "auth") and len([c for c in cli.calls if "federated" in c[1]]) == 1
+    assert "open es.wallapop.com once in the owner Chrome" in env["error"]["next_step"]
+
+
+def test_no_cookie_file_and_a_chrome_session_logs_in_from_the_profile_files(cli, capsys, monkeypatch, tmp_path):
+    import http.cookiejar
+    fresh = http.cookiejar.CookieJar(); fresh.set_cookie(chrome_cookie(cli, "chrome-session"))
+    monkeypatch.setattr(cli, "chrome_jar", lambda: fresh)
+    monkeypatch.setattr(cli, "COOKIE_FILE", str(tmp_path / "none.txt"))
+    cli.login = cli.real_login
+    cli.reply = answer(Resp(401))
+    run(cli, capsys, monkeypatch, "--json", "me")
+    assert (tmp_path / "none.txt").exists() is False  # the profile cookie is the one in use: nothing newer to copy
+    assert cli.calls and "federated" in cli.calls[-1][1]
+
+
+def test_user_agent_is_the_owner_chromes_own(cli, tmp_path, monkeypatch):
+    (tmp_path / "chrome").mkdir(); (tmp_path / "chrome/Last Version").write_text("188.0.1.2")
+    monkeypatch.setattr(cli, "PROFILE", str(tmp_path / "chrome"))
+    assert cli.chrome_major() == 188

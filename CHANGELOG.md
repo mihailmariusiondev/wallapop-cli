@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- A missing or refused session is replaced once, by itself, from the owner Chrome profile's files (no browser, no CDP) and the login repeats; the User-Agent is the owner Chrome's own (`WALLAPOP_USER_AGENT` overrides); the login hint says to open Wallapop once in the owner Chrome.
 - The session renews by use. Each login keeps the fresh 30-day session cookie the website returns in the cookie file (`WALLAPOP_COOKIE_FILE`, default `$XDG_DATA_HOME/wallapop-cli/cookies.txt`, 0600; first run copies Chrome's cookies there), so Chrome is only the one-time bootstrap and a session used at least monthly never expires. A password login is not possible over plain HTTP: Wallapop's login page sits behind an AWS WAF challenge and reCAPTCHA, and a new account needs a verified phone number.
 - Add `dispute REQUEST_ID` (a buyer's dispute on one of my shipments: status, claim, return parcel and deadline), `dispute-accept DISPUTE_ID` and `dispute-escalate DISPUTE_ID REASON`. Accept a null `analytics` in transaction-tracking actions.
 - Report a write answered with HTTP 429 or a challenge as `write_unverified`, exit 4 (cool-down still stored), never as `halted` with `write_happened: false`. A PubNub 403 on a publish, which Wallapop's web app counts as sent, is `write_unverified` with no cool-down.

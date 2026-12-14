@@ -39,7 +39,14 @@ def setting(key, default=""):
 VERSION = "2.1.0"
 PROFILE = os.path.expanduser(setting("WALLAPOP_CHROME_PROFILE", "~/.config/google-chrome"))  # Chrome user-data dir holding the logged-in session
 COOKIE_FILE = os.path.expanduser(setting("WALLAPOP_COOKIE_FILE", os.path.join(os.environ.get("XDG_DATA_HOME") or "~/.local/share", "wallapop-cli/cookies.txt")))  # Netscape jar, 0600; used instead of Chrome once it exists; every login rewrites its session cookie
-UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36"
+def chrome_major():
+    """Major version of the owner Chrome, from the `Last Version` file of its user-data dir (0 when unreadable)."""
+    try:
+        with open(os.path.join(PROFILE, "Last Version")) as f: return int(f.read().split(".")[0])
+    except (OSError, ValueError): return 0
+
+
+UA = setting("WALLAPOP_USER_AGENT") or f"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/{chrome_major()}.0.0.0 Safari/537.36"  # the owner Chrome's own
 API = "https://api.wallapop.com"
 WEB = "https://es.wallapop.com"
 VERSION_URL = "https://web-static.wallapop.com/version.json"  # the web app polls it (`${cdnUrl}version.json`); X-AppVersion = version without dots
@@ -56,7 +63,7 @@ except ValueError:
 SESSION_COOKIE = "__Secure-next-auth.session-token"
 SCHEMA = 2  # family envelope; 1 had error.code = the exit code (a number)
 BROWSER_CMD = setting("WALLAPOP_BROWSER_CMD")  # optional command that starts that Chrome, shown in the login hint
-LOGIN_STEP = "log in to es.wallapop.com in the Chrome profile at WALLAPOP_CHROME_PROFILE" + (f" (start it with `{BROWSER_CMD}`)" if BROWSER_CMD else "")
+LOGIN_STEP = "open es.wallapop.com once in the owner Chrome (the profile at WALLAPOP_CHROME_PROFILE), logged in" + (f" (start it with `{BROWSER_CMD}`)" if BROWSER_CMD else "") + ", then retry"
 CONFIRM = False  # fail closed: every non-GET previews offline unless --confirm (and no --dry-run) is given
 JSON = False
 STRICT_DRIFT = False
@@ -91,11 +98,39 @@ def cookie_jar():
             jar.load(ignore_discard=True)
         src = "config"
     else:
-        from yt_dlp.cookies import extract_cookies_from_browser
-        jar = extract_cookies_from_browser("chrome", PROFILE); src = "chrome-session"
-        for c in jar:
-            if c.expires: c.expires = c.expires // 1_000_000 - 11644473600  # yt-dlp hands over Chrome's raw microseconds since 1601; cookiejar wants Unix seconds
+        jar, src = chrome_jar(), "chrome-session"
     return src, [c for c in jar if c.domain.lstrip(".") in ("wallapop.com", "es.wallapop.com")]
+
+
+def chrome_jar():
+    """The owner Chrome profile's cookies, read from its files on disk: no browser is started and no debugging port is used."""
+    from yt_dlp.cookies import extract_cookies_from_browser
+    jar = extract_cookies_from_browser("chrome", PROFILE)
+    for c in jar:
+        if c.expires: c.expires = c.expires // 1_000_000 - 11644473600  # yt-dlp hands over Chrome's raw microseconds since 1601; cookiejar wants Unix seconds
+    return jar
+
+
+def write_jar(jar):
+    os.makedirs(os.path.dirname(COOKIE_FILE), mode=0o700, exist_ok=True)
+    tmp = COOKIE_FILE + ".tmp"
+    fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600); os.close(fd)
+    jar.save(tmp, ignore_discard=True, ignore_expires=True); os.replace(tmp, COOKIE_FILE)
+
+
+def renew_from_chrome():
+    """Replace the cookie file with the owner Chrome's Wallapop cookies. True only when the profile holds a live session cookie different from the one in use (the same one cannot help)."""
+    try:
+        fresh = [c for c in chrome_jar() if c.domain.lstrip(".") in ("wallapop.com", "es.wallapop.com")]
+        try: used = cookie_source()[1].get(SESSION_COOKIE)
+        except Exception: used = None
+        if not any(c.name == SESSION_COOKIE and not c.is_expired() and c.value != used for c in fresh): return False
+        jar = MozillaCookieJar(COOKIE_FILE)
+        for c in fresh: jar.set_cookie(c)
+        write_jar(jar)
+        return True
+    except Exception:  # no such profile, unreadable store: the caller keeps its own failure
+        return False
 
 
 def cookie_source():
@@ -118,6 +153,15 @@ def web_session(source=None):
 
 
 def login(source=None):
+    """A session that is missing or refused is re-read once from the owner Chrome profile's files before giving up (exit 3)."""
+    try:
+        return exchange(source)
+    except CliError as e:
+        if e.code != 3 or source is not None or not renew_from_chrome(): raise
+        return exchange()
+
+
+def exchange(source=None):
     """Federated session exchanges the Chrome session for a short-lived API bearer."""
     s, ck = web_session(source)
     app = app_version()
@@ -146,12 +190,9 @@ def save_session(s, ck):
                 warnings.filterwarnings("ignore", message="http.cookiejar bug!", category=UserWarning)
                 jar.load(ignore_discard=True)
         else:
-            os.makedirs(os.path.dirname(COOKIE_FILE), mode=0o700, exist_ok=True)
             for c in cookie_jar()[1]: jar.set_cookie(c)
         jar.set_cookie(new)
-        tmp = COOKIE_FILE + ".tmp"
-        fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600); os.close(fd)
-        jar.save(tmp, ignore_discard=True, ignore_expires=True); os.replace(tmp, COOKIE_FILE)
+        write_jar(jar)
     except Exception as e:  # the command itself works; only the renewal is lost
         note(f"could not save the renewed session ({type(e).__name__}): {COOKIE_FILE}")
 
@@ -638,12 +679,17 @@ def doctor(s, args):
 
 def live_session_check():
     """doctor --live: exactly one GET (the website's session endpoint with the Chrome cookies), no redirects, no retry, no API login."""
-    r = call(web_session()[0], "GET", "/api/auth/session", raw=True)  # 401 -> exit 3, 403/429/challenge -> 5, other non-2xx -> 4
-    try: body = r.json()
-    except ValueError: raise CliError("session endpoint answered without JSON", 4, r.status_code) from None
-    if not (isinstance(body, dict) and "user" in body):  # next-auth answers {} when logged out
-        raise CliError("Wallapop does not accept the session cookie", 3, r.status_code, LOGIN_STEP)
-    return {"state": "accepted", "http": r.status_code, "expires": body.get("expires")}
+    def read():
+        r = call(web_session()[0], "GET", "/api/auth/session", raw=True)  # 401 -> exit 3, 403/429/challenge -> 5, other non-2xx -> 4
+        try: body = r.json()
+        except ValueError: raise CliError("session endpoint answered without JSON", 4, r.status_code) from None
+        if not (isinstance(body, dict) and "user" in body):  # next-auth answers {} when logged out
+            raise CliError("Wallapop does not accept the session cookie", 3, r.status_code, LOGIN_STEP)
+        return {"state": "accepted", "http": r.status_code, "expires": body.get("expires")}
+    try: return read()
+    except CliError as e:
+        if e.code != 3 or not renew_from_chrome(): raise
+        return read()
 
 
 def shape(v, depth=3, at=""):

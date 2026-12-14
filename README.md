@@ -174,14 +174,15 @@ See [config.example](config.example). Here `<tool>` is `wallapop-cli`; none is r
 | Variable | Default | Meaning |
 |---|---|---|
 | `WALLAPOP_CHROME_PROFILE` | `~/.config/google-chrome` | Chrome user-data directory whose cookies hold the Wallapop session |
-| `WALLAPOP_COOKIE_FILE` | `$XDG_DATA_HOME/wallapop-cli/cookies.txt` | Netscape cookie jar (0600); used instead of Chrome once it exists. Every login rewrites its session cookie with the renewed one (30 days), so Chrome is only the first bootstrap; a session unused for a month needs a new bootstrap |
+| `WALLAPOP_COOKIE_FILE` | `$XDG_DATA_HOME/wallapop-cli/cookies.txt` | Netscape cookie jar (0600); used instead of Chrome once it exists. Every login rewrites its session cookie with the renewed one (30 days). A session that is missing or refused is replaced once, by itself, from the owner Chrome profile's files (no browser is started), then the login repeats |
+| `WALLAPOP_USER_AGENT` | the owner Chrome's own (version from its profile) | User-Agent of every request |
 | `WALLAPOP_STATE_DIR` | `~/.local/state/wallapop-cli` | shared request clock, cool-down and last web version |
 | `WALLAPOP_MIN_REQUEST_GAP` | `1` | minimum seconds between requests (1–60); `selftest --live` uses at least 10 |
 | `WALLAPOP_BROWSER_CMD` | unset | command that starts your Chrome, only shown in the login hint |
 
 ## Session and output
 
-If the session has expired, sign in to es.wallapop.com in that Chrome profile. `doctor --live` checks the website session with one read. Other API commands obtain a fresh API bearer as transport setup. Wallapop issued a bearer with 300 seconds between its `iat` and `exp` claims in the live check. A long-running command reads the actual expiry and asks the same federated endpoint for a replacement before expiry. Bearers stay in memory. When Chrome’s underlying session expires, sign in again in the configured profile.
+If the session has expired the CLI re-reads that Chrome profile's files once by itself; if the profile holds no newer session (exit 3), open es.wallapop.com once in that Chrome, logged in. `doctor --live` checks the website session with one read. Other API commands obtain a fresh API bearer as transport setup. Wallapop issued a bearer with 300 seconds between its `iat` and `exp` claims in the live check. A long-running command reads the actual expiry and asks the same federated endpoint for a replacement before expiry. Bearers stay in memory. When Chrome’s underlying session expires, sign in again in the configured profile.
 
 `--json`, `--confirm` and `--dry-run` work before or after the command. Family envelope: `{schema_version, ok, outcome, exit_code, data, error}`, plus `next_cursor` on paged reads and `dry_run` on previews. `error` is null on success, otherwise `{code, message, retryable, write_happened, next_step}` plus `http` and `hint`; `code` is the outcome slug (`local_error`, `usage`, `auth`, `upstream_error`, `write_unverified`, `halted`) and `data` is null. `write_happened` is `true` (a write landed), `null` (a write was sent and its result is unknown) or `false`; `writes[]` lists every write request of the run with its own `landed` value, so a later failure never hides an earlier landed write. Usage errors use the same envelope. `schema_version` is the family contract version, 2 in every CLI (1 had `error.code` equal to the exit code and no `data` or `error` key on some envelopes); a CLI bumps it only when it removes or retypes a documented key, new keys never bump. Callers read `ok`, `outcome`, `exit_code` and ignore unknown keys.
 
@@ -248,6 +249,6 @@ The PubNub keys in `wallapop` are Wallapop's public web-client keys and carry a 
 
 ## Troubleshooting
 
-- Exit 3 `auth`: no session cookie in `WALLAPOP_COOKIE_FILE` or `WALLAPOP_CHROME_PROFILE`, or the session lapsed after a month unused; sign in to es.wallapop.com in that Chrome, delete the old jar and run `wallapop --json doctor`. A password login over HTTP does not exist: the login page is behind an AWS WAF challenge and reCAPTCHA.
+- Exit 3 `auth`: no session cookie in `WALLAPOP_COOKIE_FILE` or `WALLAPOP_CHROME_PROFILE`, or the session lapsed after a month unused; open es.wallapop.com once in the owner Chrome, logged in (the CLI re-copies the session from its files by itself). A password login over HTTP does not exist: the login page is behind an AWS WAF challenge and reCAPTCHA.
 - Exit 5 `halted`: Wallapop sent 403/429 or a challenge; wait until the time in the error (`doctor` shows it). Do not delete the `halt` file to force a retry.
 - Exit 4 `write_unverified`: a write may have landed; read the item or chat back, never resend.
