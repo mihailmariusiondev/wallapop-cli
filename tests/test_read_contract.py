@@ -288,3 +288,35 @@ def test_empty_listing_page_stops_and_preserves_cursor(cli, capsys, monkeypatch)
     code, result = run(cli, capsys, monkeypatch, "--json", "listings", "-n", "1")
     assert code == 0 and result["data"] == [] and result["next_cursor"] == "opaque-next"
     assert len(cli.calls) == 1
+
+
+def walk(cli, rows_per_page=1):
+    """A server that always has one more page: counts what the command sends."""
+    n = [0]
+
+    def reply(_, url):
+        n[0] += 1
+        if "/search/section" in url:
+            return Resp(200, {"data": {"section": {"title": None, "items": [{"id": f"i{n[0]}", "title": "t", "price": {"amount": 1, "currency": "EUR"}, "user_id": "u", "web_slug": "s"}]}}, "meta": {"next_page": f"p{n[0]}"}})
+        return Resp(200, {"data": [{"id": f"i{n[0]}"}]}, {"x-nextpage": f"since=c{n[0]}"})
+
+    cli.reply = reply
+
+
+@pytest.mark.parametrize("argv", [("search", "x"), ("listings",), ("user-items", "u"), ("favorites",)])
+def test_walkers_stop_at_20_requests_and_200_with_all(cli, capsys, monkeypatch, argv):
+    walk(cli)
+    code, result = run(cli, capsys, monkeypatch, "--json", *argv, "-n", "500")
+    assert code == 0 and len(cli.calls) == 20 and len(result["data"]) == 20
+    assert result["next_cursor"] == ("p20" if argv[0] == "search" else "c20")
+    cli.calls.clear()
+    walk(cli)
+    code, result = run(cli, capsys, monkeypatch, "--json", *argv, "--all")
+    assert code == 0 and len(cli.calls) == 200 and result["next_cursor"]
+
+
+def test_walker_dry_run_sends_nothing_and_estimates(cli, capsys, monkeypatch):
+    code, result = run(cli, capsys, monkeypatch, "--json", "listings", "-n", "500", "--dry-run")
+    assert code == 0 and result["data"]["estimated_requests"] == 20 and cli.calls == []
+    code, result = run(cli, capsys, monkeypatch, "--json", "listings", "--all", "--dry-run")
+    assert result["data"]["estimated_requests"] == 200 and cli.calls == []

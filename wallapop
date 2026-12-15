@@ -66,6 +66,7 @@ BROWSER_CMD = setting("WALLAPOP_BROWSER_CMD")  # optional command that starts th
 LOGIN_STEP = "open es.wallapop.com once in the owner Chrome (the profile at WALLAPOP_CHROME_PROFILE), logged in" + (f" (start it with `{BROWSER_CMD}`)" if BROWSER_CMD else "") + ", then retry"
 CONFIRM = False  # fail closed: every non-GET previews offline unless --confirm (and no --dry-run) is given
 JSON = False
+ALL = False  # --all: rule 16 lifts the 20-request ceiling of a run to 200 and ignores --limit
 FIELDS = None  # --fields: keys kept in each row of a list result
 ARGV = []  # the arguments being parsed, for the hint of a usage error
 STRICT_DRIFT = False
@@ -520,10 +521,14 @@ def kv(items):
     return dict(query_pairs(items))
 
 
+def max_requests():
+    return 200 if ALL else 20
+
+
 def page_rows(s, path, want, cursor=None, key="since", **params):
-    """Follow the server's own cursor until at least `want` rows are collected. Whole pages only, so no row is dropped between continuations; returns (rows, next_cursor)."""
+    """Follow the server's own cursor until at least `want` rows are collected or the run's request ceiling is hit. Whole pages only, so no row is dropped between continuations; returns (rows, next_cursor)."""
     rows, seen = [], set()
-    while True:
+    while len(seen) < max_requests():
         if cursor in seen: raise CliError("pagination cursor repeated", 4)
         seen.add(cursor)
         q = {**params, **({key: cursor} if cursor else {})}
@@ -532,7 +537,8 @@ def page_rows(s, path, want, cursor=None, key="since", **params):
         page = body["data"] if isinstance(body, dict) else body
         rows.extend(page)
         cursor = dict(urllib.parse.parse_qsl(r.headers.get("x-nextpage", ""))).get(key)
-        if not page or not cursor or len(rows) >= want: return rows, cursor
+        if not page or not cursor or (len(rows) >= want and not ALL): return rows, cursor
+    return rows, cursor
 
 
 def selftest(_, args):
@@ -767,7 +773,7 @@ def wallet(s, args):
 # --- search / public reads ------------------------------------------------------------------------
 
 def search(s, args):
-    """Whole server pages until at least --limit rows; next_cursor continues exactly after the last row returned."""
+    """Whole server pages until at least --limit rows (every page with --all) or 20 requests (200 with --all); next_cursor continues exactly after the last row returned."""
     cursor, rows, seen = args.cursor, [], {args.cursor}
     if not cursor:
         p = {"keywords": args.keywords, "source": "search_box", "order_by": args.order, "search_id": str(uuid.uuid4()), "search_country": "ES", "section_type": "organic_search_results"}
@@ -783,7 +789,7 @@ def search(s, args):
         rows.extend(page)
         cursor = fields(d.get("meta")).get("next_page")
         if not isinstance(cursor, str): cursor = None
-        if not page or not cursor or len(rows) >= args.limit:
+        if not page or not cursor or (len(rows) >= args.limit and not ALL) or len(seen) >= max_requests():
             break
         if cursor in seen: raise CliError("pagination cursor repeated", 4)
         seen.add(cursor)
@@ -1367,7 +1373,7 @@ def hint(parser, argv, message):
     return f"Run `{' '.join(path)} --help`."
 
 
-p = Parser(formatter_class=argparse.RawDescriptionHelpFormatter, prog="wallapop", description=__doc__, epilog="Exit codes: " + "; ".join(f"{k} {v}" for k, v in EXITS.items()) + ". Every write previews offline unless --confirm (abbreviated flags are rejected). Pagination: -n/--limit N where listed, --cursor TOKEN (= next_cursor of the previous page).")
+p = Parser(formatter_class=argparse.RawDescriptionHelpFormatter, prog="wallapop", description=__doc__, epilog="Exit codes: " + "; ".join(f"{k} {v}" for k, v in EXITS.items()) + ". Every write previews offline unless --confirm (abbreviated flags are rejected). Pagination: -n/--limit N where listed, --cursor TOKEN (= next_cursor of the previous page); a run sends at most 20 requests, 200 with --all (which ignores --limit); --dry-run prints the estimate.")
 p.add_argument("--json", action="store_true", help='machine output: {"schema_version":2,"ok":true,"outcome":"ok|preview","exit_code":0,"data":..,"error":null,"next_cursor":..}; errors {"ok":false,"outcome":SLUG,"exit_code":N,"data":null,"error":{code:SLUG,message,retryable,write_happened,writes,next_step,http,hint}}; accepted before or after the command')
 p.add_argument("--confirm", action="store_true", help="execute writes; without it every non-GET only previews offline (method, URL, body)")
 p.add_argument("--soft-drift", action="store_true", help="warn about optional response fields (default, overrides --strict-drift)")
@@ -1416,6 +1422,9 @@ def argv_secret(args):
     return None
 
 
+WALKERS = (search, user_items, listings, favorites)  # commands whose request count grows with the data
+
+
 def limit(v):
     n = int(v)
     if not 1 <= n <= 500: raise argparse.ArgumentTypeError("must be 1-500")
@@ -1423,7 +1432,8 @@ def limit(v):
 
 
 def paging(q, limit_=30):
-    q.add_argument("-n", "--limit", "--amount", "--count", "--max", type=limit, default=limit_, help=f"at least N rows, whole server pages (1-500, default {limit_})"); q.add_argument("--cursor", help="next_cursor of the previous page")
+    q.add_argument("-n", "--limit", "--amount", "--count", "--max", type=limit, default=limit_, help=f"at least N rows, whole server pages (1-500, default {limit_}); at most 20 requests per run"); q.add_argument("--cursor", help="next_cursor of the previous page")
+    q.add_argument("--all", "--all-pages", action="store_true", help="every page, ignoring --limit, up to 200 requests per run; next_cursor resumes")
     return q
 
 
@@ -1653,7 +1663,7 @@ def fail(e):
 
 
 def main():
-    global CONFIRM, JSON, STRICT_DRIFT, COMMAND, FIELDS
+    global CONFIRM, JSON, STRICT_DRIFT, COMMAND, FIELDS, ALL
     DRIFT_WARNINGS.clear()
     argv = sys.argv[1:]
     JSON = "--json" in argv
@@ -1665,6 +1675,10 @@ def main():
         ARGV[:] = argv
         args = p.parse_args(argv); CONFIRM, JSON, FIELDS = args.confirm and not args.dry_run, args.json, args.fields
         STRICT_DRIFT = args.strict_drift and not args.soft_drift
+        ALL = getattr(args, "all", False)
+        if args.dry_run and args.fn in WALKERS:  # rule 16: the estimate is the run's ceiling, nothing is sent
+            n = max_requests() if ALL else min(max_requests(), args.limit)
+            return out({"estimated_requests": n, "max_requests": max_requests(), "note": "upper bound: one row per page"}) or 0
         COMMAND = "listing " + args.verb if hasattr(args, "verb") else args.cmd
         if opt := argv_secret(args):  # process arguments are visible to every local user and land in shell history
             raise CliError(f"{opt} carries a secret-looking key or value; refused", 2, hint="pass the JSON body with --data-stdin (auth headers come from the session; passwords: password-change --password-stdin)")
