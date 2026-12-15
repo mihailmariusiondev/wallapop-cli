@@ -4,7 +4,7 @@
 # dependencies = ["requests==2.34.2", "yt-dlp==2026.11.23"]
 # ///
 """Wallapop client for agents: the web app's own API (logged-in session, no browser). Run `wallapop COMMAND --help`; coverage table in COVERAGE.md in the repository."""
-import argparse, base64, fcntl, io, json, mimetypes, os, random, re, sys, time, urllib.parse, uuid, warnings
+import argparse, base64, difflib, fcntl, io, json, mimetypes, os, random, re, shlex, sys, time, urllib.parse, uuid, warnings
 from contextlib import ExitStack, contextmanager, nullcontext, redirect_stdout
 from datetime import datetime
 from email.utils import parsedate_to_datetime
@@ -66,6 +66,8 @@ BROWSER_CMD = setting("WALLAPOP_BROWSER_CMD")  # optional command that starts th
 LOGIN_STEP = "open es.wallapop.com once in the owner Chrome (the profile at WALLAPOP_CHROME_PROFILE), logged in" + (f" (start it with `{BROWSER_CMD}`)" if BROWSER_CMD else "") + ", then retry"
 CONFIRM = False  # fail closed: every non-GET previews offline unless --confirm (and no --dry-run) is given
 JSON = False
+FIELDS = None  # --fields: keys kept in each row of a list result
+ARGV = []  # the arguments being parsed, for the hint of a usage error
 STRICT_DRIFT = False
 COMMAND = ""
 DRIFT_WARNINGS = []
@@ -468,11 +470,21 @@ def out(data, lines=None, **extra):
     """--json: {"schema_version":2,"ok":true,"outcome":"ok","exit_code":0,"data":...,"next_cursor":..} ; text mode: the human lines."""
     if data is None and PREVIEWS: return done("")  # a flow GET that only previewed
     data = redact(data)
+    if FIELDS and isinstance(data, list) and data and all(isinstance(r, dict) for r in data): data = project(data, FIELDS)
     if not JSON:
         for warning in DRIFT_WARNINGS:
             print(redact_text(warning), file=sys.stderr)
     if JSON: emit(ok=True, outcome="ok", exit_code=0, data=data, **extra, **({"warnings": DRIFT_WARNINGS} if DRIFT_WARNINGS else {}))
     else: print("\n".join(redact_text(l) for l in lines) if lines is not None else json.dumps(data, ensure_ascii=False, indent=1))
+
+
+def project(rows, wanted):
+    known = {k for r in rows for k in r}
+    for f in wanted:
+        if f not in known:
+            close = difflib.get_close_matches(f, sorted(known), 1, 0.6)
+            raise CliError(f"unknown field {f!r} in --fields", 2, hint=(f"Did you mean {close[0]!r}? " if close else "") + "The fields of this command's rows: " + ", ".join(sorted(known)) + ".")
+    return [{f: r.get(f) for f in wanted} for r in rows]
 
 
 def done(msg, *, deferred=None, **data):
@@ -1329,7 +1341,30 @@ class Parser(argparse.ArgumentParser):
     def __init__(self, *a, **k):
         super().__init__(*a, **{"allow_abbrev": False, **k})  # `--conf` must not mean --confirm: an approval hook can then match the full flag
 
-    def error(self, message): raise CliError(f"usage: {message.split(' (choose from')[0]}", 2, hint="see `wallapop --help` for the commands")
+    def error(self, message): raise CliError(f"usage: {message.split(' (choose from')[0]}", 2, hint=hint(p, ARGV, message))
+
+
+def hint(parser, argv, message):
+    """next_step of an argparse error: the full corrected command when a valid word is close to the bad one, else the --help to run.
+    Same function as cli_session.cli.hint (this CLI does not depend on cli-session). shortcut: reads argparse's private _actions."""
+    sub, path = parser, [parser.prog]
+    for tok in argv:
+        for a in sub._actions:
+            if isinstance(a, argparse._SubParsersAction) and tok in a.choices:
+                sub = a.choices[tok]
+                path.append(tok)
+                break
+    bad = re.match(r"unrecognized arguments: (\S+)", message) or re.search(r"invalid choice: '([^']*)'", message)
+    if bad:
+        word = bad[1].split("=")[0]
+        if word.startswith("-"):
+            pool = [s for a in sub._actions for s in a.option_strings]
+        else:
+            pool = re.sub(r"['\"]", "", (re.search(r"choose from (.*)\)", message) or [None, ""])[1]).split(", ")
+        close = difflib.get_close_matches(word, pool, 1, 0.6)
+        if close:
+            return "Did you mean `%s`?" % shlex.join([parser.prog] + [close[0] + t[len(word):] if t.split("=")[0] == word else t for t in argv])
+    return f"Run `{' '.join(path)} --help`."
 
 
 p = Parser(formatter_class=argparse.RawDescriptionHelpFormatter, prog="wallapop", description=__doc__, epilog="Exit codes: " + "; ".join(f"{k} {v}" for k, v in EXITS.items()) + ". Every write previews offline unless --confirm (abbreviated flags are rejected). Pagination: -n/--limit N where listed, --cursor TOKEN (= next_cursor of the previous page).")
@@ -1337,6 +1372,7 @@ p.add_argument("--json", action="store_true", help='machine output: {"schema_ver
 p.add_argument("--confirm", action="store_true", help="execute writes; without it every non-GET only previews offline (method, URL, body)")
 p.add_argument("--soft-drift", action="store_true", help="warn about optional response fields (default, overrides --strict-drift)")
 p.add_argument("--strict-drift", action="store_true", help="fail on optional response changes as well as required changes")
+p.add_argument("--fields", type=lambda v: [f for f in v.split(",") if f], metavar="A,B", help="keep only these keys of each row of a list result (for example id,title,price)")
 p.add_argument("--dry-run", action="store_true", help="explicit preview (the default); wins over --confirm")
 p.add_argument("--version", action="version", version=VERSION)
 sub = p.add_subparsers(dest="cmd", required=True, metavar="COMMAND")
@@ -1351,6 +1387,7 @@ def add(name, fn, help, parent=None, **defaults):
     if parent is None: HELP[name] = help
     for flag, h in (("--json", "machine output (also before the command)"), ("--confirm", "execute a write (also before the command)"), ("--dry-run", "force the preview; wins over --confirm"), ("--soft-drift", "warn about optional response fields (default, overrides --strict-drift)"), ("--strict-drift", "fail on optional response changes as well as required changes")):
         q.add_argument(flag, action="store_true", default=argparse.SUPPRESS, help=h)  # the globals also work after the command
+    q.add_argument("--fields", type=lambda v: [f for f in v.split(",") if f], metavar="A,B", default=argparse.SUPPRESS, help="keep only these keys of each row of a list result (for example id,title,price)")
     return q
 
 
@@ -1386,7 +1423,7 @@ def limit(v):
 
 
 def paging(q, limit_=30):
-    q.add_argument("-n", "--limit", type=limit, default=limit_, help=f"at least N rows, whole server pages (1-500, default {limit_})"); q.add_argument("--cursor", help="next_cursor of the previous page")
+    q.add_argument("-n", "--limit", "--amount", "--count", "--max", type=limit, default=limit_, help=f"at least N rows, whole server pages (1-500, default {limit_})"); q.add_argument("--cursor", help="next_cursor of the previous page")
     return q
 
 
@@ -1437,7 +1474,7 @@ add("saved-searches", saved_searches, "my saved searches (alerts)")
 add("saved-search-add", saved_search_set, "save a search alert").add_argument("keywords")
 add("saved-search-delete", saved_search_set, "delete a saved search").add_argument("id")
 paging(add("chats", chats, "inbox, newest first, unread flagged"))
-q = add("chat", chat, "messages of one conversation"); q.add_argument("id"); q.add_argument("-n", "--limit", type=limit, default=100, help="newest N messages (1-500)")
+q = add("chat", chat, "messages of one conversation"); q.add_argument("id"); q.add_argument("-n", "--limit", "--amount", "--count", "--max", type=limit, default=100, help="newest N messages (1-500)")
 add("unread", unread, "unread message counter")
 q = add("reply", pn_publish, "send one chat message (max 300 chars): reply CONVERSATION_ID \"TEXT\" previews offline and resolves the channel and users when executing; the older form CONVERSATION CHANNEL FROM_USER TO_USER TEXT supplies them directly")
 q.add_argument("conversation"); q.add_argument("rest", nargs="+", metavar="TEXT", help="the quoted message, or CHANNEL FROM_USER TO_USER TEXT")
@@ -1548,11 +1585,12 @@ for _n, (_m, _r, _mode) in ACTIONS.items():
 
 # --- task layer: the front door. Composites and the `listing` group; everything above stays reachable as `wallapop api NAME` or plain `wallapop NAME`.
 paging(add("inbox", inbox, "my chats, newest first, with the account's unread counter; role = seller (my listing) or buyer", parent=sub)).add_argument("--unread", action="store_true", help="only chats with unread messages")
-q = add("seller", seller, "a seller's profile, review summary and newest listings", parent=sub); q.add_argument("id"); q.add_argument("-n", "--limit", type=limit, default=10, help="listings to show (1-500, default 10)")
+q = add("seller", seller, "a seller's profile, review summary and newest listings", parent=sub); q.add_argument("id"); q.add_argument("-n", "--limit", "--amount", "--count", "--max", type=limit, default=10, help="listings to show (1-500, default 10)")
 add("pending-reviews", pending_reviews, "finished sales still waiting for my review", parent=sub)
 lsub = sub.add_parser("listing", description="one of my listings: show, buyers, edit, reserve, unreserve, sold, pause, resume, renew, delete, photo-add, photo-delete, create").add_subparsers(dest="verb", required=True, metavar="VERB")
 add("show", listing_show, "a listing's detail plus views and favourites", parent=lsub).add_argument("id")
 add("buyers", buyers, "users who chatted about one of my listings", parent=lsub).add_argument("id")
+paging(add("list", listings, "my active listings, the same as the `listings` task", parent=lsub), 50).add_argument("--sold", action="store_true", help="my sold listings instead")
 q = add("edit", listing_edit, "change price, title or description; preview the requested fields offline, then build the complete update from the listing's edit form when executing with --confirm", parent=lsub)
 q.add_argument("id"); q.add_argument("--price", type=float, help="new price in EUR"); q.add_argument("--title"); q.add_argument("--description")
 for _v, _c, _h in (("reserve", "reserve", "mark reserved"), ("unreserve", "reserve", "clear the reservation"), ("sold", "sold", "mark sold outside Wallapop"),
@@ -1615,7 +1653,7 @@ def fail(e):
 
 
 def main():
-    global CONFIRM, JSON, STRICT_DRIFT, COMMAND
+    global CONFIRM, JSON, STRICT_DRIFT, COMMAND, FIELDS
     DRIFT_WARNINGS.clear()
     argv = sys.argv[1:]
     JSON = "--json" in argv
@@ -1624,7 +1662,8 @@ def main():
             argv = argv[:i] + argv[i + 1:]
             if not any(not a.startswith("-") for a in argv[i:]):
                 return out(HELP, [f"{n:<44} {h}" for n, h in HELP.items()] + ["", "run one as `wallapop api NAME ...` or `wallapop NAME ...`; arguments: `wallapop NAME --help`"]) or 0
-        args = p.parse_args(argv); CONFIRM, JSON = args.confirm and not args.dry_run, args.json
+        ARGV[:] = argv
+        args = p.parse_args(argv); CONFIRM, JSON, FIELDS = args.confirm and not args.dry_run, args.json, args.fields
         STRICT_DRIFT = args.strict_drift and not args.soft_drift
         COMMAND = "listing " + args.verb if hasattr(args, "verb") else args.cmd
         if opt := argv_secret(args):  # process arguments are visible to every local user and land in shell history

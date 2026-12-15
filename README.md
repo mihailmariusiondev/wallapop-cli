@@ -24,7 +24,7 @@ Use `wallapop COMMAND --help` for the full options for each command.
 <!-- command-inventory:start -->
 ```text
 usage: wallapop [-h] [--json] [--confirm] [--soft-drift] [--strict-drift]
-                [--dry-run] [--version]
+                [--fields A,B] [--dry-run] [--version]
                 COMMAND ...
 
 Wallapop for agents and scripts: the web app's own API with your logged-in session.
@@ -143,6 +143,8 @@ options:
                   --strict-drift)
   --strict-drift  fail on optional response changes as well as required
                   changes
+  --fields A,B    keep only these keys of each row of a list result (for
+                  example id,title,price)
   --dry-run       explicit preview (the default); wins over --confirm
   --version       show program's version number and exit
 
@@ -197,7 +199,7 @@ If the session has expired the CLI re-reads that Chrome profile's files once by 
 
 This table dates from 28 November 2026. Before it, 1 covered network and upstream errors and halts; `doctor --json` carries the table in `data.exit_codes`.
 
-Some commands format the result for humans or existing consumers. The saved read fixture contains the upstream response with private values redacted. `search`, `user-items`, `favorites` and `listings` take `-n/--limit` (1-500; whole server pages until at least N rows or an empty page, so the result can exceed N) and `--cursor`; `chats -n` is the page size and `chat -n` the message count. `listings` and `pending-reviews` return the rows directly in `data` (until 2.1.0 they were nested as `data.data[]`). `chats` and `chat` keep a stable JSON layout.
+Some commands format the result for humans or existing consumers. The saved read fixture contains the upstream response with private values redacted. `search`, `user-items`, `favorites` and `listings` take `-n/--limit` (1-500; whole server pages until at least N rows or an empty page, so the result can exceed N) and `--cursor`; `--amount`, `--count` and `--max` are aliases of `--limit`, `--fields id,title` keeps only those keys of each row of a list result, and `listing list` is another name for `listings`. A usage error names the bad word as typed and `error.hint` carries the corrected command (`listings --sol` suggests `--sold`); `chats -n` is the page size and `chat -n` the message count. `listings` and `pending-reviews` return the rows directly in `data` (until 2.1.0 they were nested as `data.data[]`). `chats` and `chat` keep a stable JSON layout.
 
 ## Doctor, pacing and halts
 

@@ -257,3 +257,15 @@ def test_dispute_reads_summary_from_tracking_deeplink_and_accept_previews(cli, c
     assert code == 0 and env["outcome"] == "preview" and env["data"]["requests"][0]["method"] == "PATCH"
     code, _ = run(cli, capsys, monkeypatch, "--json", "dispute-escalate", "dp1", "corto")
     assert code == 2
+
+
+def test_hints_aliases_and_fields(cli, capsys, monkeypatch):
+    for argv, fix in ((("--json", "listin"), "Did you mean `wallapop --json listing`?"), (("--json", "listings", "--sol"), "Did you mean `wallapop --json listings --sold`?"),
+                      (("--json", "listing", "lst"), "Did you mean `wallapop --json listing list`?"),
+                      (("--json", "listing", "zzz"), "Run `wallapop listing --help`.")):
+        code, env = run(cli, capsys, monkeypatch, *argv)
+        assert code == 2 and env["error"]["next_step"] == fix and cli.calls == []
+    routes(cli, {"/user/items": {"data": [{"id": "a", "title": "t"}]}})
+    assert run(cli, capsys, monkeypatch, "--json", "listing", "list", "--amount", "1", "--fields", "id")[1]["data"] == [{"id": "a"}]
+    code, env = run(cli, capsys, monkeypatch, "--json", "listings", "--fields", "idd")
+    assert code == 2 and "Did you mean 'id'?" in env["error"]["next_step"]
