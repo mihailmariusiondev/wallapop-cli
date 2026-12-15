@@ -1,6 +1,6 @@
 ---
 name: wallapop-cli
-description: Read or manage Wallapop listings, search, chats, favourites, sales and shipping through the wallapop CLI's task commands (endpoint commands under `wallapop api`). Use this skill for work on the Wallapop account, when checking what the site actually returned or when preparing an exact request preview.
+description: "Use for any Wallapop task: search listings, read or reply to chats, manage my listings, favourites, sales and shipping (vender, comprar, anuncio). The wallapop CLI does it with no browser, so never open wallapop.com in Chrome for these."
 ---
 # Wallapop CLI
 
@@ -45,3 +45,10 @@ wallapop --json inbox --unread
 wallapop --json reply CONVERSATION_ID "hola, sigue disponible?"   # preview
 wallapop --json listing edit ITEM_ID --price 45                    # preview of the full update
 ```
+
+## Traps
+
+- Pipes: `set -o pipefail` first, or the exit code you see is the pipe's, not the CLI's. Never `| head -c N` on JSON (it cuts the envelope mid-object): use `--json | jq '...'` or the limit flag (`-n N`).
+- Exit codes: 0 ok or preview, 1 local failure, 2 usage (fix the arguments), 3 not logged in or session expired, 4 upstream failed or response drift (`write_unverified`: a write may have landed, read it back, never resend), 5 blocked or cool-down (stop and report, never loop). Read `ok`, `outcome`, `exit_code` and the `next_step` hint of the JSON envelope, not the message text.
+- Flags: the limit is `wallapop --json search bike -n 5`; price filters are `--min-price`/`--max-price` (`wallapop --json search bike --max-price 80`); chat and reply take the id as a positional (`wallapop --json chat CONVERSATION_ID -n 20`).
+- My listings are `wallapop --json listings` (there is no `listing list`); `listing` takes `show`, `edit`, `sold`... plus an ITEM_ID. Every write is a preview until `--confirm` (spelled in full).
