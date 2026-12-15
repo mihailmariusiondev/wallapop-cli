@@ -124,7 +124,7 @@ Maintenance:
       check all read tasks with fixtures or with the live site
 
 Writes (reply, listing edit/reserve/sold/delete, favorite, block, review-create...) only preview: add --confirm to execute.
-Advanced commands (346): `wallapop api --help`; run one as `wallapop api NAME` (or plain `wallapop NAME`). Arguments: `wallapop COMMAND --help`.
+Advanced commands (373): `wallapop api --help`; run one as `wallapop api NAME` (or plain `wallapop NAME`). Arguments: `wallapop COMMAND --help`.
 
 positional arguments:
   COMMAND

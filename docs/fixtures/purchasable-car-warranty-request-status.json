@@ -1,0 +1,15 @@
+{
+  "verification": "not executed by rule",
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/purchasable/car-warranty/request-status"
+  },
+  "expected_cli_preview": {
+    "ok": true,
+    "dry_run": true
+  },
+  "expected_upstream_response": null,
+  "response_evidence": "The route needs account context (an id from an earlier read, a vehicle listing or a charge) that no test account could supply; a bare request answered HTTP 400 or 500.",
+  "source": "chunk-TKJQHMT5.js:14:25505"
+}

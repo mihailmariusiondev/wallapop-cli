@@ -1,0 +1,101 @@
+{
+  "verification": "live",
+  "status": 200,
+  "content_type": "application/json",
+  "body": [
+    {
+      "item": {
+        "id": "example",
+        "title": "example",
+        "category_id": 0,
+        "image": {
+          "original": "example",
+          "xsmall": "example",
+          "small": "example",
+          "large": "example",
+          "medium": "example",
+          "xlarge": "example",
+          "original_width": 0,
+          "original_height": 0
+        },
+        "web_link": "example"
+      },
+      "review": {
+        "id": "example",
+        "date": 0,
+        "published": "example",
+        "scoring": 0,
+        "rating_over_five": 0,
+        "comments": "example",
+        "is_shipping_transaction": true,
+        "can_translate": true
+      },
+      "user": {
+        "id": "example",
+        "micro_name": "example",
+        "image": {
+          "original": "example",
+          "xsmall": "example",
+          "small": "example",
+          "large": "example",
+          "medium": "example",
+          "xlarge": "example",
+          "original_width": 0,
+          "original_height": 0
+        },
+        "web_slug": "example"
+      },
+      "type": "sell"
+    },
+    {
+      "item": {
+        "id": "example",
+        "title": "example",
+        "category_id": 0,
+        "image": {
+          "original": "example",
+          "xsmall": "example",
+          "small": "example",
+          "large": "example",
+          "medium": "example",
+          "xlarge": "example",
+          "original_width": 0,
+          "original_height": 0
+        },
+        "web_link": "example"
+      },
+      "review": {
+        "id": "example",
+        "date": 0,
+        "published": "example",
+        "scoring": 0,
+        "rating_over_five": 0,
+        "comments": "example",
+        "is_shipping_transaction": true,
+        "can_translate": true
+      },
+      "user": {
+        "id": "example",
+        "micro_name": "example",
+        "image": {
+          "original": "example",
+          "xsmall": "example",
+          "small": "example",
+          "large": "example",
+          "medium": "example",
+          "xlarge": "example",
+          "original_width": 0,
+          "original_height": 0
+        },
+        "web_slug": "example"
+      },
+      "type": "sell"
+    }
+  ],
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/users/{}/reviews"
+  },
+  "source": "2zgjep-wwtrds.js:2:10442"
+}

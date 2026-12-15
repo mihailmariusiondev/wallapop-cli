@@ -1,5 +1,7 @@
 # Wallapop endpoint coverage
 
+The feature table (site page, command, status) is [docs/COVERAGE.md](docs/COVERAGE.md); this file is how the route inventory is rebuilt.
+
 [Inventory](docs/inventory.tsv) links routes to commands, evidence and examples. The [action table](docs/actions.tsv) declares whether generated commands are reads or previews. [Response schemas](docs/response-schemas.json) describe the recorded reads.
 
 `wallapop --json drift` checks the parser and the inventory offline. Add `--live` to compare the public web version, bundle and categories shape. `wallapop selftest` replays the packaged examples. The categories sample retains the observed schema without the full catalogue. Fetch the current catalogue with `wallapop --json categories`.

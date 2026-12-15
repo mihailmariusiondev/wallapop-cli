@@ -1,0 +1,14 @@
+{
+  "verification": "live",
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "variant": "example"
+  },
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/promotions/loyalty/campaign"
+  },
+  "source": "chunk-S47F33LA.js:3:466"
+}
