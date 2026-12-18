@@ -4,7 +4,7 @@ Every page and operation of the Wallapop web app (es.wallapop.com) and the comma
 
 Status words: **done** = the command exists. For a read, *proven* = it answered live on a real account (reads only, paced); for a write the command previews offline and runs with `--confirm`; **writes are not proven**: the only test account (Wallapop test account A) is stopped by an SMS code at login (hard wall), and a real account is never written to. **added now** = new on 15 Dec 2026 (unreleased), found by re-reading the current web bundle. **impossible** = no way without a browser or a person, reason given.
 
-Counts: 368 site routes in 368 inventory rows (195 reads executable, 173 writes or context-bound reads that preview only); 20 further bundle routes are excluded as not site features (tracking, static assets, vendor helpers; listed at the end); 27 routes added now; 31 task commands plus `wallapop api` (every other route, one command per route).
+Counts: 368 site routes in 368 inventory rows (195 reads executable, 173 writes or context-bound reads that preview only); 20 further bundle routes are excluded as not site features (tracking, static assets, vendor helpers; listed at the end); 27 routes added now; 32 task commands plus `wallapop api` (every other route, one command per route).
 
 ## Pages and tasks
 
@@ -19,7 +19,7 @@ Counts: 368 site routes in 368 inventory rows (195 reads executable, 173 writes 
 | Favourites and lists | `favorites`, `favorite-lists`, `favorite-list-create|add|remove|rename|delete`, `followed-users` | done |
 | Saved searches and alerts | `saved-searches`, `saved-search-add`, `saved-search-delete`, `enable-saved-search-alert`, `savedsearch-hits` | done |
 | Inbox, conversation, reply, archive, block, translate, read marks | `inbox`, `chat`, `reply`, `archive`, `unarchive`, `block`, `unblock`, `translate`, `unread`, `read` | done; reply is PubNub text only |
-| Support chatbot, tickets | `start-support-chat`, `ask-support-chatbot`, `create-support-ticket` | done, writes unproven |
+| Support chatbot, tickets | `support`, `ai-pg-chatbot`, `start-support-chat`, `ask-support-chatbot`, `create-support-ticket` | done; `support` opens the chat and sends one query (writes unproven here; the ticket route answered 500 in a manual try, the assistant opens tickets itself) |
 | My listings: published, sold, reserved, on hold | `listings`, `listings --sold`, `listing show`, `listing buyers`, `search-my-catalogue` | done, proven |
 | Publish / edit / delete a listing, photos | `listing create`, `listing edit`, `listing delete`, `listing photo-add`, `listing photo-delete`, `item-form-components`, `upload-draft-photo` | done, writes unproven |
 | Reserve, mark sold, pause, resume, renew, bulk actions | `listing reserve|unreserve|sold|pause|resume|renew`, `reserve-items`, `activate-items`, `deactivate-items`, `bulk-delete`, `update-stock`, `update-sale-price` | done, writes unproven |

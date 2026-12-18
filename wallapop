@@ -50,7 +50,9 @@ UA = setting("WALLAPOP_USER_AGENT") or f"Mozilla/5.0 (X11; Linux x86_64) AppleWe
 API = "https://api.wallapop.com"
 WEB = "https://es.wallapop.com"
 VERSION_URL = "https://web-static.wallapop.com/version.json"  # the web app polls it (`${cdnUrl}version.json`); X-AppVersion = version without dots
-FLOW_GET = re.compile(r"^/(?:api/auth/go-to-signout|api/v3/ai-pg/chatbot)$|/(?:payment/start|start_3ds|start_user_interaction|setup_intent_secret|zendesk/auth)(?:/|$)")
+FLOW_GET = re.compile(r"^/api/auth/go-to-signout$|/(?:payment/start|start_3ds|start_user_interaction|setup_intent_secret|zendesk/auth)(?:/|$)")
+STATE_GET = re.compile(r"^/api/v3/ai-pg/chatbot$")  # a GET the CLI can complete that opens a support chat on the account: handled as a write (previews unless --confirm)
+SUPPORT_LIMITS = {"query": (1, 255), "subject": (1, 30), "description": (60, 240)}  # Wallapop's own, from the web bundle (chunk AS6IHDAD)
 UPLOAD_V2 = {"Accept": "application/vnd.upload-v2+json"}  # header the web sends on item create/update
 PUBNUB = {"pub": "pub-c-255dc549-86f5-4abd-8b9e-921d5a02fde7", "sub": "sub-c-89405e27-d4df-4d87-aca1-d6e9118f0a0d"}  # public keys shipped in the web bundle to every browser, not secrets  trufflehog:ignore
 MAX_CHARS = 300  # the web chat box cuts here
@@ -287,7 +289,7 @@ def halt(r, what):
 
 def call(s, method, path, read=False, raw=False, **kw):
     """One API call. Every non-GET (read=False) only previews offline unless --confirm. Never retried. Non-2xx -> CliError."""
-    write = method not in ("GET", "HEAD") and not read
+    write = method not in ("GET", "HEAD") and not read or method == "GET" and bool(STATE_GET.search(path.split("?")[0]))
     flow = method in ("GET", "HEAD") and FLOW_GET.search(urllib.parse.unquote(path.split("?")[0]))
     if flow: browser_only()
     base = WEB if path.startswith("/api/auth/") else API
@@ -500,6 +502,14 @@ def done(msg, *, deferred=None, **data):
             print("preview only, nothing was sent: add --confirm to execute")
         return
     out({"message": msg, **data}, [msg])
+
+
+def check_support(body):
+    """Wallapop's text limits, checked before any request (exit 2)."""
+    for key, (lo, hi) in SUPPORT_LIMITS.items():
+        v = body.get(key) if isinstance(body, dict) else None
+        if isinstance(v, str) and not lo <= len(v.strip()) <= hi:
+            raise CliError(f"support {key} must be {lo}-{hi} characters (Wallapop's limit), got {len(v.strip())}", 2)
 
 
 def browser_only():
@@ -1151,6 +1161,22 @@ def reply_args(s, args):
     else: raise CliError("reply takes CONVERSATION_ID \"TEXT\" (quote the message) or CONVERSATION CHANNEL FROM_USER TO_USER TEXT", 2)
 
 
+def support(s, args):
+    """Wallapop's support assistant, as the web chat does: GET the chatbot (opens the chat, returns its id), then POST the query."""
+    query = args.query.strip()
+    check_support({"query": query})
+    chat = args.chat
+    if not chat:
+        rows = call(s, "GET", "/api/v3/ai-pg/chatbot", params={"platform": "WEB"})
+        chat = (rows[0].get("chat_id") if isinstance(rows, list) and rows and isinstance(rows[0], dict) else None) or "{chat_id}"
+        if chat == "{chat_id}" and CONFIRM: raise CliError("the support chat did not return a chat id", 4, hint="nothing was sent; retry later")
+    body = call(s, "POST", f"/api/v3/ai-pg/chatbot/{urllib.parse.quote(chat, safe='{}')}/message/query", json={"query": query})
+    if body is None:
+        return done("", deferred="The chat id comes from the chat opened at execution (--chat ID continues an open chat and skips that request).")
+    rows = [r for r in (body if isinstance(body, list) else [body]) if isinstance(r, dict)]
+    out(body, [f"{r.get('author', '')}: {r['text']}" for r in rows if r.get("text")] or None, chat_id=chat)
+
+
 def pn_publish(s, args):
     reply_args(s, args)
     if not args.text.strip() or len(args.text) > MAX_CHARS:
@@ -1477,6 +1503,11 @@ def limit(v):
     return n
 
 
+def chat_id(v):
+    if not re.fullmatch(r"[\w.-]+", v): raise argparse.ArgumentTypeError("must be the chat_id of an earlier support answer")
+    return v
+
+
 def paging(q, limit_=30):
     q.add_argument("-n", "--limit", "--amount", "--count", "--max", type=limit, default=limit_, help=f"at least N rows, whole server pages (1-500, default {limit_}); at most 20 requests per run"); q.add_argument("--cursor", help="next_cursor of the previous page")
     q.add_argument("--all", "--all-pages", action="store_true", help="every page, ignoring --limit, up to 200 requests per run; next_cursor resumes")
@@ -1534,6 +1565,8 @@ q = add("chat", chat, "messages of one conversation"); q.add_argument("id"); q.a
 add("unread", unread, "unread message counter")
 q = add("reply", pn_publish, "send one chat message (max 300 chars): reply CONVERSATION_ID \"TEXT\" previews offline and resolves the channel and users when executing; the older form CONVERSATION CHANNEL FROM_USER TO_USER TEXT supplies them directly")
 q.add_argument("conversation"); q.add_argument("rest", nargs="+", metavar="TEXT", help="the quoted message, or CHANNEL FROM_USER TO_USER TEXT")
+q = add("support", support, "ask Wallapop support's chat one question (max 255 chars) and print its reply; opens the chat unless --chat ID is given (write: previews unless --confirm)")
+q.add_argument("query", help="the question, quoted"); q.add_argument("--chat", type=chat_id, metavar="CHAT_ID", help="continue this chat (chat_id of an earlier answer) instead of opening one")
 q = add("read", mark_read, "preview a seen receipt for one message")
 for name in ("channel", "time_token", "user"):
     q.add_argument(name)
@@ -1606,11 +1639,12 @@ def action(s, args):
     try: data = json.loads(args.data) if args.data else None
     except ValueError: raise CliError("--data is not valid JSON", 2)
     options = {"params": extra or None, "headers": kv(args.header) or None}
+    if "ai-pg/" in route: check_support(data)
     if mode == "live":
         if method == "POST" and args.data is None:
             raise CliError("this read requires --data JSON", 2)
         return out(call(s, method, path, read=True, json=data, **options))
-    if method in ("GET", "HEAD"):  # dry-run GETs are browser-navigation URLs
+    if method in ("GET", "HEAD") and not STATE_GET.search(path):  # dry-run GETs are browser-navigation URLs
         browser_only()
         preview(method, (WEB if path.startswith("/api/auth/") else API) + path, **options)
     else:
@@ -1624,12 +1658,13 @@ def action(s, args):
             if args.form or files:
                 call(s, method, path, data=kv(args.form), files=files or None, **options)
             else:
-                call(s, method, path, json=data, **options)
+                body = call(s, method, path, json=data, **options)
+                if method == "GET": return out(body)  # the chatbot GET: its answer carries the chat id
     done("")
 
 
 for _n, (_m, _r, _mode) in ACTIONS.items():
-    _q = add(_n, action, f"{_m} {_r}" + ("" if _mode == "live" else " [browser navigation: preview only]" if _m in ("GET", "HEAD") else " [write, never run in verification: previews unless --confirm]"))
+    _q = add(_n, action, f"{_m} {_r}" + ("" if _mode == "live" else " [opens a support chat: previews unless --confirm]" if STATE_GET.search("/" + _r) else " [browser navigation: preview only]" if _m in ("GET", "HEAD") else " [write, never run in verification: previews unless --confirm]"))
     _q.add_argument("ids", nargs="*", help="values for the {} parts of the route, in order")
     _q.add_argument("--param", action="append", default=[], metavar="KEY=VALUE", help="query parameter (repeatable)")
     body_args(_q, False, "JSON request body")
@@ -1667,6 +1702,7 @@ TASK_GROUPS = (
     ("Chats", (("inbox [--unread] [-n N]", "my chats with the unread counter; role = seller (my listing) or buyer; ids for chat/reply"),
                ("chat CONVERSATION_ID [-n N]", "read a conversation by ID; omit -n unless a message count is requested"), ("unread", "unread message counter only"),
                ("reply CONVERSATION_ID \"TEXT\"", "send one message, max 300 chars (quote the text)"),
+               ("support \"QUERY\" [--chat CHAT_ID]", "ask Wallapop support's chat (max 255 chars) and print the reply; ticket subject 1-30 and description 60-240 chars"),
                ("archive|unarchive CONVERSATION_ID", "archive or restore a chat"), ("block|unblock USER_ID", "block a user (USER_ID = inbox with_id)"))),
     ("My listings", (("listings [--sold] [-n N]", "list my active listings; use listings --sold for sold listings"),
                      ("listing show ITEM_ID", "detail plus views and favourites"), ("listing buyers ITEM_ID", "see who asked about this listing"),
@@ -1688,7 +1724,7 @@ p.description = "Wallapop for agents and scripts: the web app's own API with you
     "\nWrites (reply, listing edit/reserve/sold/delete, favorite, block, review-create...) only preview: add --confirm to execute.\n"
     f"Advanced commands ({len(HELP)}): `wallapop api --help`; run one as `wallapop api NAME` (or plain `wallapop NAME`). Arguments: `wallapop COMMAND --help`.")
 
-LOCAL_COMMANDS = {"selftest", "doctor", "drift", "inbox", "seller", "pending-reviews", "listing", "dispute", "dispute-accept", "dispute-escalate"}  # no route of their own (tasks compose mapped routes), so absent from docs/inventory.tsv
+LOCAL_COMMANDS = {"selftest", "doctor", "drift", "inbox", "seller", "pending-reviews", "listing", "dispute", "dispute-accept", "dispute-escalate", "support"}  # no route of their own (tasks compose mapped routes), so absent from docs/inventory.tsv
 SLUG = {1: "local_error", 2: "usage", 3: "auth", 4: "upstream_error", 5: "halted"}
 NEXT_STEP = {1: "check the input and the endpoint fixture", 2: "fix the arguments: wallapop COMMAND --help", 3: LOGIN_STEP,
              4: "retry once later if it was a read; a write is never retried", 5: "wait for the cool-down (doctor shows it); do not retry"}

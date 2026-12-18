@@ -40,6 +40,6 @@
         "datetime": "[REDACTED]"
       }
     ],
-    "note": "This GET was classified as a read during the audit. The 201 and chat identifier may indicate support chat initialization. The current command is preview-only. No support message was submitted."
+    "note": "This GET was classified as a read during the audit. The 201 and chat identifier may indicate support chat initialization. The command is a write: it previews unless --confirm. No support message was submitted."
   }
 }

@@ -317,3 +317,40 @@ def test_hints_aliases_and_fields(cli, capsys, monkeypatch):
     assert run(cli, capsys, monkeypatch, "--json", "listing", "list", "--amount", "1", "--fields", "id")[1]["data"] == [{"id": "a"}]
     code, env = run(cli, capsys, monkeypatch, "--json", "listings", "--fields", "idd")
     assert code == 2 and "Did you mean 'id'?" in env["error"]["next_step"]
+
+
+def test_support_previews_both_requests_and_sends_nothing(cli, capsys, monkeypatch):
+    code, env = run(cli, capsys, monkeypatch, "--json", "support", "hello support")
+    reqs = env["data"]["requests"]
+    assert (code, env["outcome"], cli.calls) == (0, "preview", [])
+    assert [(r["method"], r["url"].split("?")[0].split(".com")[1]) for r in reqs] == [("GET", "/api/v3/ai-pg/chatbot"), ("POST", "/api/v3/ai-pg/chatbot/{chat_id}/message/query")]
+    assert reqs[1]["body"] == {"query": "hello support"} and "platform=WEB" in reqs[0]["url"]
+
+
+def test_support_confirm_opens_the_chat_then_sends_and_prints_the_reply(cli, capsys, monkeypatch):
+    routes(cli, {"message/query": [{"chat_id": "c1", "author": "bot", "text": "an answer"}], "ai-pg/chatbot": [{"chat_id": "c1", "author": "bot", "text": "hi", "links": [], "actions": []}]})
+    code, env = run(cli, capsys, monkeypatch, "--json", "support", "hello support", "--confirm")
+    assert code == 0 and env["data"][0]["text"] == "an answer" and env["chat_id"] == "c1"
+    assert [(m, u.split("?")[0].split(".com")[1]) for m, u in cli.calls if "ai-pg" in u] == [("GET", "/api/v3/ai-pg/chatbot"), ("POST", "/api/v3/ai-pg/chatbot/c1/message/query")]
+    cli.calls.clear()
+    code, env = run(cli, capsys, monkeypatch, "--json", "support", "again", "--chat", "c1", "--confirm")
+    assert code == 0 and [m for m, u in cli.calls if "ai-pg" in u] == ["POST"]
+
+
+@pytest.mark.parametrize("argv", [("support", "x" * 256), ("support", "   "), ("support", "q", "--chat", "a/b"),
+                                  ("ask-support-chatbot", "c1", "--data", '{"query":"%s"}' % ("x" * 256)),
+                                  ("create-support-ticket", "c1", "--data", '{"subject":"%s","description":"%s"}' % ("s" * 31, "d" * 100)),
+                                  ("create-support-ticket", "c1", "--data", '{"subject":"ok","description":"too short"}'),
+                                  ("create-support-ticket", "c1", "--data", '{"subject":"ok","description":"%s"}' % ("d" * 241))])
+def test_support_limits_exit_2_before_any_request(cli, capsys, monkeypatch, argv):
+    code, env = run(cli, capsys, monkeypatch, "--json", *argv, "--confirm")
+    assert (code, env["outcome"], cli.calls) == (2, "usage", [])
+
+
+def test_support_limits_accept_the_boundaries(cli, capsys, monkeypatch):
+    for body in ('{"query":"%s"}' % ("x" * 255), '{"query":"x"}'):
+        assert run(cli, capsys, monkeypatch, "--json", "ask-support-chatbot", "c1", "--data", body)[0] == 0
+    body = '{"subject":"%s","description":"%s"}'
+    for sub, desc in ((1, 60), (30, 240)):
+        assert run(cli, capsys, monkeypatch, "--json", "create-support-ticket", "c1", "--data", body % ("s" * sub, "d" * desc))[0] == 0
+    assert cli.calls == []

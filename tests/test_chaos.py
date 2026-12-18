@@ -73,12 +73,15 @@ def test_version_file_drift_is_exit_4(cli, capsys, monkeypatch, tmp_path, versio
     assert [url for _, url in cli.calls if "federated" in url] == []  # the login stopped at the version read
 
 
-def test_support_chatbot_history_is_a_preview_never_a_request(cli, capsys, monkeypatch):
-    # incident 24/11: the browser-navigation GET answered 201 and opened a support conversation on the real account
+def test_support_chatbot_get_is_a_write_and_signout_stays_browser_only(cli, capsys, monkeypatch):
+    # incident 24/11: the GET answered 201 and opened a support conversation on the real account, so it previews unless --confirm
     code, env = run(cli, capsys, monkeypatch, "--json", "ai-pg-chatbot")
     assert (code, env["outcome"], cli.calls) == (0, "preview", [])
     code, env = run(cli, capsys, monkeypatch, "--json", "ai-pg-chatbot", "--confirm")
-    assert cli.calls == [] and env["outcome"] in ("preview", "usage")
+    assert code == 0 and [m for m, _ in cli.calls] == ["GET"] and env["data"] == {}
+    cli.calls.clear()
+    code, env = run(cli, capsys, monkeypatch, "--json", "auth-go-to-signout", "--confirm")
+    assert cli.calls == [] and (code, env["outcome"]) == (2, "usage")
 
 
 def test_login_keeps_the_renewed_session_cookie_in_the_file(cli, capsys, monkeypatch, tmp_path):

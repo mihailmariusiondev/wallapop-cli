@@ -71,7 +71,8 @@ MA_HOST = {"classifieds": "classifieds", "contact": "contact", "personalisation"
            "authentication": "authentication", "addetail": "addetail", "aisearchapi": "aisearchapi", "backoffice": "backoffice", "moderation": "moderation",
            "userverifications": "userverifications", "taxdirective": "taxdirective", "www": "monolith"}
 NEVER_LIVE = re.compile(r"payment/start|start_3ds|go-to-signout|logout|authorize|facebook|registerDevice|auto-logins|/logins")
-WP_FLOW_GET = re.compile(r"^api/v3/ai-pg/chatbot$|/(?:start_user_interaction|setup_intent_secret|zendesk/auth)(?:/|$)")
+WP_STATE_GET = re.compile(r"^api/v3/ai-pg/chatbot$")  # opens a support chat: a write (previews unless --confirm), not a browser navigation
+WP_FLOW_GET = re.compile(r"/(?:start_user_interaction|setup_intent_secret|zendesk/auth)(?:/|$)")
 WP_READ_POST = {
     "api/v3/catalog-management/search",
     "api/v3/categories/suggester",
@@ -204,7 +205,7 @@ def main():
         cmds = idx.get((m, route)) if site == "wp" else idx.get((m, svc, route))
         if (m, svc, route) in UNPROVEN:
             out.append((m, svc, route, "-", "-", src, "unmapped:" + UNPROVEN[(m, svc, route)])); continue
-        mode = "dry-run" if (m not in ("GET", "HEAD") or NEVER_LIVE.search(route) or site == "wp" and WP_FLOW_GET.search(route)) else "live"
+        mode = "dry-run" if (m not in ("GET", "HEAD") or NEVER_LIVE.search(route) or site == "wp" and (WP_FLOW_GET.search(route) or WP_STATE_GET.search(route))) else "live"
         if site == "wp" and m == "POST" and route in WP_READ_POST:
             mode = "live"
         if cmds:
