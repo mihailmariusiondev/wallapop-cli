@@ -27,7 +27,7 @@ Counts: 368 site routes in 368 inventory rows (195 reads executable, 173 writes 
 | Sales and shipments as seller, tracking, cancel | `sales-ongoing`, `deliveries`, `delivery`, `accept-seller-delivery-request`, `update-seller-delivery-request`, `delivery-cancel`, `bff-sales-as-seller` | done |
 | Purchases and shipments as buyer | `deliveries --buyer`, `bff-sales-as-buyer`, `purchases`, `delivery-received`, `charge-cancel` | done |
 | Disputes and claims | `dispute`, `dispute-accept`, `dispute-escalate`, `open-delivery-dispute`, `create-claim`, `claim-status`, `upload-dispute-evidence` | done, writes unproven |
-| Reviews: write and pending | `review-create`, `pending-reviews`, `reviews`, `reviews-patch` | done, writes unproven; `reviews-patch` added now |
+| Reviews: write and pending | `review-create`, `pending-reviews`, `reviews`, `reviews-patch` | done, writes unproven; `reviews-patch` added now; `pending-reviews` checks `reviews-sales` per sale, `review-create` resolves item and chat ids to the sale |
 | Wallet: balance, history, payout, top-up | `wallet`, `balance-history`, `payout`, `create-wallet-top-up`, `payments-top-ups` | done |
 | Cards, bank account, Bizum, invoices, billing data, fiscal (DAC7) data | `payment-cards`, `add-payment-card`, `bank-account`, `add-payout-bank-account`, `payments-bizum-phones`, `billing-info`, `fiscal-data`, `request-invoice-document` | done; adding a card or a bank account is a browser step (Stripe, 3-D Secure): impossible without one, preview only |
 | Shipping addresses, carrier offices, delivery schedule | `delivery-addresses-main`, `add-delivery-address`, `update-delivery-address`, `add-carrier-office-address`, `update-delivery-schedule` | done |

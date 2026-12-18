@@ -112,10 +112,10 @@ Sales and shipping:
       contest it, Wallapop decides (60-1000 chars)
   reviews [--user USER_ID]
       reviews I received, or another user's
-  pending-reviews
-      finished sales still waiting for my review
+  pending-reviews [--days N]
+      sales I still have to review, with their SALE_ID
   review-create SALE_ID --stars 1-5 [--comment T]
-      review the other party of a sale
+      review the other party; SALE_ID from pending-reviews (an item or chat id of the sale also works)
 
 Maintenance:
   drift [--live]
@@ -222,7 +222,7 @@ Reads with recorded successful examples validate the response before rendering i
 ## Endpoint commands by area
 
 - Profile details use `me`, `me-stats` and `me-extra-info`. Public profiles use `user`, `user-reviews` (review summary) and `user-items`.
-- Active listings use `listings`, sold listings use `listings --sold`, and counters use `counters ITEM_ID`. `reviews` reads my received reviews (`--user USER_ID` for another account; it looks up my ID with one `/users/me` read) and `user-items-review` reads sales still waiting for a review.
+- Active listings use `listings`, sold listings use `listings --sold`, and counters use `counters ITEM_ID`. `reviews` reads my received reviews (`--user USER_ID` for another account; it looks up my ID with one `/users/me` read) and `user-items-review` is the legacy review list, always empty now. `pending-reviews [--days N]` lists my sales and purchases still waiting for my review (checks `reviews-sales` for each sale of the last N days). Its `sale_id` is the SALE_ID of `review-create SALE_ID --stars N`; the delivery request ID of `delivery` or `dispute` is not a sale ID, and `review-create` also takes the item ID or chat ID of the sale and refuses any other ID with this hint. The sale ID is also the `id` of the rows of `bff-sales-as-seller` and `bff-sales-as-buyer`.
 - The listing wizard uses `upload-next-step`, `upload-draft-photo`, `item-form-components` and `create-item`. `item-edit` and `item-form-components` provide inputs for the full replacement sent by `edit ITEM_ID --data JSON`. Pass an explicit `--order` to `photo-add`.
 - Seller shipments use `deliveries` and buyer shipments use `bff-delivery-deliveries-ongoing-as-buyer`. Use `delivery REQUEST_ID` or `delivery TRANSACTION_ID --by transaction` for tracking details.
 - Archived chats use `bff-messaging-archived`. `translate --data JSON` takes the conversation ID and message IDs and timestamps shown in its fixture. `reply CONVERSATION_ID "TEXT"` previews one message of up to 300 characters offline. On execution it reads the chat and `me` for the channel and participants. The older `reply CONVERSATION_ID CHANNEL FROM_USER TO_USER TEXT` skips those reads. Sending needs `--confirm`; read the conversation separately to verify delivery.

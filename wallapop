@@ -840,10 +840,38 @@ def reviews(s, args):
     out(get(s, "/bff/sales/reviews/user-profile", user_id=uid, page=args.page, order_by=args.order))
 
 
+def sales(s):
+    """My finished sales and purchases, newest first (the first page of each list the web's review prompts come from)."""
+    rows = [{**x, "role": role} for role in ("seller", "buyer") for x in get(s, f"/bff/sales/as_{role}").get("sales") or []]
+    return sorted(rows, key=lambda x: x.get("finished_at") or 0, reverse=True)
+
+
+def sale_keys(x):
+    item = fields(x.get("item"))
+    return {x.get("id"), x.get("item_id"), x.get("item_id_hash"), item.get("id"), item.get("hash"), *(x.get("item_ids") or [])} - {None}
+
+
+def resolve_sale(s, ident):
+    """A sale id passes; an item id or a chat id resolves to the one sale of that item. Anything else (a delivery request id) is refused with the way to the sale id."""
+    rows = sales(s)
+    found = {x["id"]: x for x in rows if ident in sale_keys(x)}
+    if not found:  # maybe a chat id: its item is the key
+        try: item = fields(get(s, f"/bff/messaging/conversation/{ident}", max_messages=1).get("item"))
+        except CliError as e:
+            if e.code != 4 or e.http is None: raise  # an id that is no chat answers 404, or even 500; drift and network errors are not that
+            item = {}
+        found = {x["id"]: x for x in rows if ({item.get("id"), item.get("hash")} - {None}) & sale_keys(x)}
+    if len(found) > 1: raise CliError(f"{ident} matches {len(found)} sales", 2, hint="pass one sale id: " + ", ".join(found))
+    if not found: raise CliError(f"{ident} is not a sale id, nor the item or chat of one of my sales", 2, hint="the sale id is the `sale_id` of `wallapop pending-reviews` (or `id` in `wallapop api bff-sales-as-seller|bff-sales-as-buyer`); delivery request ids are not sale ids")
+    return next(iter(found.values()))
+
+
 def review_create(s, args):
-    """Preview POST /api/v3/reviews. The web sends twenty rating points per star."""
-    call(s, "POST", "/api/v3/reviews", json={"id": str(uuid.uuid4()), "sale_id": args.sale_id, "comment": args.comment, "rating": args.stars * 20})
-    done("")
+    """Preview POST /api/v3/reviews. The web sends twenty rating points per star. ID: a sale id, or the item or chat of one of my sales (resolved with two reads, also in the preview)."""
+    sale = resolve_sale(s, args.sale_id)
+    note(f"[sale] {sale['id']} {sale['role']} {fields(sale.get('item')).get('title', '')!r}")
+    call(s, "POST", "/api/v3/reviews", json={"id": str(uuid.uuid4()), "sale_id": sale["id"], "comment": args.comment, "rating": args.stars * 20})
+    done("", sale_id=sale["id"])
 
 
 # --- my listings ----------------------------------------------------------------------------------
@@ -890,7 +918,25 @@ def listing_edit(s, args):
 
 
 def pending_reviews(s, args):
-    out(get(s, "/api/v3/user/items/review")["data"])
+    """Task: sales of the last --days days that I have not reviewed yet. The web decides it the same way: api/v3/reviews/sales/ID lists the reviews of a sale
+    (404 when none can exist, e.g. sold outside Wallapop) and I am pending while none is mine. The old api/v3/user/items/review stays [] for the web's prompts."""
+    cutoff = (time.time() - args.days * 86400) * 1000
+    todo = [x for x in sales(s) if x.get("user") and (x.get("finished_at") or 0) >= cutoff]
+    cap = (max_requests() - 3) // 2  # a check and a name lookup per sale, after the two lists and /me
+    me = get(s, "/api/v3/users/me")["id"] if todo else None
+    rows = []
+    for x in todo[:cap]:
+        try: reviews = get(s, f"/api/v3/reviews/sales/{x['id']}")
+        except CliError as e:
+            if e.http == 404: continue
+            raise
+        if me in {r.get("from_user_id") for r in reviews}: continue
+        who = fields(get(s, f"/bff/sales/{x['id']}/create-review").get("to_user"))
+        item = fields(x.get("item"))
+        rows.append({"sale_id": x["id"], "role": x["role"], "type": x.get("type"), "item_id": item.get("hash") or x.get("item_id"), "item": item.get("title"),
+                     "with": who.get("name"), "with_id": who.get("user_id") or fields(x["user"]).get("hash"), "finished": when(x["finished_at"]), "status": x.get("transaction_status")})
+    out(rows, [f"{r['sale_id']}  {r['finished']}  {r['role']:<6} {r['type']:<8} {str(r['with'])[:18]:<18} | {str(r['item'])[:40]}" for r in rows] + [f"{len(rows)} sales to review, {len(todo) - min(len(todo), cap)} not checked"],
+        unchecked=len(todo) - min(len(todo), cap))
 
 
 def counters(s, args):
@@ -1452,7 +1498,7 @@ paging(add("user-items", user_items, "any user's listings")).add_argument("id")
 add("user-reviews", user_reviews_summary, "any user's review summary").add_argument("id")
 q = add("delivery-for", delivery_for, "shipping transaction between a user and an item"); q.add_argument("--user", required=True); q.add_argument("--item", required=True)
 q = add("reviews", reviews, "reviews received (mine, or --user ID)"); q.add_argument("--user", help="user id (default: my account)"); q.add_argument("--page", type=int, default=0); q.add_argument("--order", default="creation_desc")
-q = add("review-create", review_create, "review the other party of a finished sale (real person: --dry-run first)"); q.add_argument("sale_id"); q.add_argument("--stars", type=int, choices=range(1, 6), required=True); q.add_argument("--comment", default="")
+q = add("review-create", review_create, "review the other party of a finished sale (real person: --dry-run first)"); q.add_argument("sale_id", metavar="ID", help="sale id (see pending-reviews), or the item id or chat id of that sale"); q.add_argument("--stars", type=int, choices=range(1, 6), required=True); q.add_argument("--comment", default="")
 paging(add("listings", listings, "my active listings (--sold: my sold ones)"), 50).add_argument("--sold", action="store_true", help="my sold listings instead")
 add("counters", counters, "views / favourites / conversations of one of my listings").add_argument("id")
 add("buyers", buyers, "users who chatted about one of my listings").add_argument("id")
@@ -1596,7 +1642,7 @@ for _n, (_m, _r, _mode) in ACTIONS.items():
 # --- task layer: the front door. Composites and the `listing` group; everything above stays reachable as `wallapop api NAME` or plain `wallapop NAME`.
 paging(add("inbox", inbox, "my chats, newest first, with the account's unread counter; role = seller (my listing) or buyer", parent=sub)).add_argument("--unread", action="store_true", help="only chats with unread messages")
 q = add("seller", seller, "a seller's profile, review summary and newest listings", parent=sub); q.add_argument("id"); q.add_argument("-n", "--limit", "--amount", "--count", "--max", type=limit, default=10, help="listings to show (1-500, default 10)")
-add("pending-reviews", pending_reviews, "finished sales still waiting for my review", parent=sub)
+add("pending-reviews", pending_reviews, "finished sales (as seller or buyer) still waiting for my review, with the sale id review-create takes", parent=sub).add_argument("--days", type=int, default=30, help="only sales finished in the last N days (default 30; a run checks at most 8 sales, --all 98)")
 lsub = sub.add_parser("listing", description="one of my listings: show, buyers, edit, reserve, unreserve, sold, pause, resume, renew, delete, photo-add, photo-delete, create").add_subparsers(dest="verb", required=True, metavar="VERB")
 add("show", listing_show, "a listing's detail plus views and favourites", parent=lsub).add_argument("id")
 add("buyers", buyers, "users who chatted about one of my listings", parent=lsub).add_argument("id")
@@ -1633,7 +1679,7 @@ TASK_GROUPS = (
                             ("delivery REQUEST_ID [--by transaction]", "tracking of one shipment"),
                             ("dispute REQUEST_ID", "a buyer's dispute: status, claim, return deadline"), ("dispute-accept DISPUTE_ID", "accept it (agree to the return)"),
                             ("dispute-escalate DISPUTE_ID \"REASON\"", "contest it, Wallapop decides (60-1000 chars)"), ("reviews [--user USER_ID]", "reviews I received, or another user's"),
-                            ("pending-reviews", "finished sales still waiting for my review"), ("review-create SALE_ID --stars 1-5 [--comment T]", "review the other party of a sale"))),
+                            ("pending-reviews [--days N]", "sales I still have to review, with their SALE_ID"), ("review-create SALE_ID --stars 1-5 [--comment T]", "review the other party; SALE_ID from pending-reviews (an item or chat id of the sale also works)"))),
     ("Maintenance", (("drift [--live]", "has the site changed since the saved fixtures"),
                      ("selftest [--live]", "check all read tasks with fixtures or with the live site"))),
 )

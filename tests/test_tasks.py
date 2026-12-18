@@ -1,5 +1,6 @@
 """Task layer (the front door): help, the `api` layer, composites on fixtures, write tasks previewing without sending."""
 import json
+import time
 
 import pytest
 
@@ -202,14 +203,61 @@ def test_listings_sold_and_deliveries_buyer_paths(cli, capsys, monkeypatch):
     assert urls[0].endswith("/api/v3/user/items/sold") and urls[1].endswith("/as_buyer") and urls[2].endswith("/as_seller")
 
 
-def test_listings_and_pending_reviews_return_the_rows_directly(cli, capsys, monkeypatch):
-    routes(cli, {"/user/items/review": {"data": [{"id": "r1"}]}, "/user/items": {"data": [{"id": "a"}]}})
+def test_listings_return_the_rows_directly(cli, capsys, monkeypatch):
+    routes(cli, {"/user/items": {"data": [{"id": "a"}]}})
     assert run(cli, capsys, monkeypatch, "--json", "listings")[1]["data"] == [{"id": "a"}]
-    assert run(cli, capsys, monkeypatch, "--json", "pending-reviews")[1]["data"] == [{"id": "r1"}]
+
+
+NOW = int(time.time() * 1000)
+SALES = {"sales": [
+    {"id": "sale-open", "type": "SHIPPING", "item_id": "111", "item": {"id": "111", "hash": "itemopen", "title": "Open"}, "user": {"hash": "buyer1"}, "finished_at": NOW, "transaction_status": "SUCCEEDED"},
+    {"id": "sale-done", "type": "SHIPPING", "item_id": "222", "item": {"id": "222", "hash": "itemdone", "title": "Done"}, "user": {"hash": "buyer2"}, "finished_at": NOW - 1},
+    {"id": "sale-outside", "type": "SOLD_OUTSIDE", "item_id": "333", "item": {"id": "333", "hash": "itemout", "title": "Out"}, "user": None, "finished_at": NOW - 2},
+    {"id": "sale-old", "type": "SHIPPING", "item_id": "444", "item": {"id": "444", "hash": "itemold", "title": "Old"}, "user": {"hash": "buyer3"}, "finished_at": NOW - 90 * 86400000}]}
+BOUGHT = {"sales": [{"id": "buy-open", "type": "F2F", "item_id": "555", "item": {"id": "555", "hash": "itembuy", "title": "Bought"}, "user": {"hash": "seller1"}, "finished_at": NOW - 3}]}
+
+
+def sales_routes(cli):
+    chat = fixture_body(cli, "chat.json")
+    """Sale 'sale-done' already carries my review, 'sale-outside' answers 404 (nothing to review), the other two are open."""
+    def reply(method, url):
+        if "/reviews/sales/sale-outside" in url: return Resp(404)
+        for key, body in {"/as_seller": SALES, "/as_buyer": BOUGHT, "/users/me": {"id": "me-1"},
+                          "/reviews/sales/sale-done": [{"id": "r1", "from_user_id": "me-1"}], "/reviews/sales/": [{"id": "r2", "from_user_id": "them"}],
+                          "/create-review": {"to_user": {"user_id": "u1", "name": "Pat X."}},
+                          "/conversation/chat-1": {**chat, "item": {**chat["item"], "id": "111", "hash": "itemopen"}}}.items():
+            if key in url: return Resp(200, body)
+        return Resp(500)  # any other id (a delivery request, say) is no chat
+    cli.reply = reply
+
+
+def test_pending_reviews_lists_open_sales_of_both_sides_with_the_sale_id(cli, capsys, monkeypatch):
+    sales_routes(cli)
+    code, env = run(cli, capsys, monkeypatch, "--json", "pending-reviews")
+    assert code == 0 and env["unchecked"] == 0
+    assert [(r["sale_id"], r["role"], r["type"], r["item_id"], r["with"], r["with_id"]) for r in env["data"]] == [
+        ("sale-open", "seller", "SHIPPING", "itemopen", "Pat X.", "u1"), ("buy-open", "buyer", "F2F", "itembuy", "Pat X.", "u1")]
+    assert all(m == "GET" for m, _ in cli.calls)
+
+
+@pytest.mark.parametrize("ident", ["sale-open", "111", "itemopen", "chat-1"])
+def test_review_create_resolves_sale_item_and_chat_ids_without_writing(cli, capsys, monkeypatch, ident):
+    sales_routes(cli)
+    code, env = run(cli, capsys, monkeypatch, "--json", "review-create", ident, "--stars", "4")
+    body = env["data"]["requests"][0]["body"]
+    assert (code, env["outcome"], body["sale_id"], body["rating"]) == (0, "preview", "sale-open", 80)
+    assert all(m == "GET" for m, _ in cli.calls)  # the preview only reads
+
+
+def test_review_create_refuses_a_non_sale_id_with_the_way_to_the_sale_id(cli, capsys, monkeypatch):
+    sales_routes(cli)
+    code, env = run(cli, capsys, monkeypatch, "--json", "review-create", "delivery-request-9", "--stars", "5")
+    assert (code, env["outcome"]) == (2, "usage") and "pending-reviews" in env["error"]["hint"] and env["data"] is None
+    assert all(m == "GET" for m, _ in cli.calls)
 
 
 def test_write_tasks_with_confirm_flag_absent_send_nothing(cli, capsys, monkeypatch):
-    for argv in (["favorite", "it1"], ["block", "u1"], ["archive", "c1"], ["saved-search-add", "bicicleta"], ["review-create", "s1", "--stars", "5"]):
+    for argv in (["favorite", "it1"], ["block", "u1"], ["archive", "c1"], ["saved-search-add", "bicicleta"]):
         code, env = run(cli, capsys, monkeypatch, "--json", *argv)
         assert (code, env["outcome"]) == (0, "preview"), argv
     assert cli.calls == []
