@@ -287,6 +287,17 @@ def halt(r, what):
                    f"wait until {datetime.fromtimestamp(time.time() + secs):%Y-%m-%d %H:%M:%S}; check wallapop --json doctor")
 
 
+ERROR_HEADERS = re.compile(r"^(content-type|content-length|retry-after|www-authenticate|server|cf-ray|x-[\w-]*(error|request|correlation|trace)[\w-]*)$", re.I)
+
+
+def http_detail(r):
+    """`HTTP 400` plus Wallapop's redacted answer; an empty body says so and lists the response headers that can explain it (an allow-list: Set-Cookie never prints)."""
+    body = redact_body(r.text, 500).strip()
+    if body: return f"HTTP {r.status_code} {body}"
+    headers = ", ".join(f"{k}: {redact_text(v)[:80]}" for k, v in r.headers.items() if ERROR_HEADERS.match(k))
+    return f"HTTP {r.status_code} with an empty body (response headers: {headers or 'none relevant'})"
+
+
 def call(s, method, path, read=False, raw=False, **kw):
     """One API call. Every non-GET (read=False) only previews offline unless --confirm. Never retried. Non-2xx -> CliError."""
     write = method not in ("GET", "HEAD") and not read or method == "GET" and bool(STATE_GET.search(path.split("?")[0]))
@@ -311,7 +322,7 @@ def call(s, method, path, read=False, raw=False, **kw):
             what += ": not available for this account or listing"
         blocked(r, what)
     if not 200 <= r.status_code < 300:
-        raise CliError(f"{what}: HTTP {r.status_code} {redact_body(r.text, 200)}", 3 if r.status_code == 401 else 4, r.status_code)
+        raise CliError(f"{what}: {http_detail(r)}", 3 if r.status_code == 401 else 4, r.status_code)
     schema = None if write else response_schema(method, path)
     if raw and not schema:
         return r
@@ -921,7 +932,8 @@ def listing_edit(s, args):
     if "price_amount" in attrs: attrs["price_amount"] = float(attrs["price_amount"])
     ship, loc = it.get("shipping") or {}, it["location"]
     delivery = {"allowed_by_user": bool(ship.get("user_allows_shipping")), "cost_configuration_id": ship.get("cost_configuration_id")}
-    if (kg := ((it.get("type_attributes") or {}).get("up_to_kg") or {}).get("value")) is not None: delivery["max_weight_kg"] = kg
+    if (kg := ((it.get("type_attributes") or {}).get("up_to_kg") or {}).get("value")) is not None:
+        delivery["max_weight_kg"] = int(w) if (w := float(kg)).is_integer() else w  # the edit view answers a string ("20.0"); the web sends the number of its weight tier
     body = {"attributes": attrs, "category_leaf_id": leaf, "apply_discount": False, "location": {"latitude": loc["latitude"], "longitude": loc["longitude"], "approximated": False},
             "delivery": delivery, "pictures": [{"id": im["id"], "order": i} for i, im in enumerate(it.get("images") or [])]}
     write_result(call(s, "PUT", path, json=body, headers=UPLOAD_V2))

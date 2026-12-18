@@ -7,7 +7,7 @@ import pytest
 from test_cli import Resp, cli, fixture_body, run  # noqa: F401  (cli is a fixture)
 
 EDIT_VIEW = {"id": "it1", "taxonomy": [{"id": "100"}, {"id": "12485"}], "location": {"latitude": 40.4, "longitude": -3.7},
-             "shipping": {"user_allows_shipping": True, "cost_configuration_id": "cc1"}, "type_attributes": {"up_to_kg": {"value": 2}},
+             "shipping": {"user_allows_shipping": True, "cost_configuration_id": "cc1"}, "type_attributes": {"up_to_kg": {"value": "2.0"}},  # the edit view answers a string
              "images": [{"id": "p1"}, {"id": "p2"}]}
 FORM = {"components": [{"id": "photos", "type": "custom", "data": {"type": "photo", "photos": []}},
                        {"id": "title", "type": "text_input", "data": {"value": "Old title"}},
@@ -137,6 +137,7 @@ def test_listing_edit_builds_full_update_before_sending(cli, capsys, monkeypatch
     assert body["attributes"] == {"title": "Old title", "description": "Old text", "condition": "good", "price_amount": 45.0}
     assert body["category_leaf_id"] == "12485" and body["pictures"] == [{"id": "p1", "order": 0}, {"id": "p2", "order": 1}]
     assert body["delivery"] == {"allowed_by_user": True, "cost_configuration_id": "cc1", "max_weight_kg": 2}
+    assert type(body["delivery"]["max_weight_kg"]) is int  # Wallapop answered HTTP 400 (empty body) to the string "2.0" on 18/12/2026
     assert body["location"]["approximated"] is False
     routes(cli, {"/edit": EDIT_VIEW, "/upload/components": {"components": FORM["components"][:2]}})
     with pytest.raises(cli.CliError, match="price_amount"):
@@ -354,3 +355,18 @@ def test_support_limits_accept_the_boundaries(cli, capsys, monkeypatch):
     for sub, desc in ((1, 60), (30, 240)):
         assert run(cli, capsys, monkeypatch, "--json", "create-support-ticket", "c1", "--data", body % ("s" * sub, "d" * desc))[0] == 0
     assert cli.calls == []
+
+
+def test_4xx_shows_wallapops_body_or_says_it_was_empty(cli, capsys, monkeypatch):
+    cli.reply = lambda *_: Resp(400, {"errors": [{"field": "delivery.max_weight_kg", "message": "must be a number"}]})
+    code, env = run(cli, capsys, monkeypatch, "--json", "--confirm", "edit", "it1", "--data", "{}")
+    assert code == 4 and "delivery.max_weight_kg" in env["error"]["message"] and "HTTP 400" in env["error"]["message"]
+
+    def empty(method, url):
+        r = Resp(400, headers={"Content-Length": "0", "X-B3-TraceId": "abc", "Set-Cookie": "session=SECRET"})
+        r.text = ""
+        return r
+    cli.reply = empty
+    code, env = run(cli, capsys, monkeypatch, "--json", "--confirm", "edit", "it1", "--data", "{}")
+    message = env["error"]["message"]
+    assert code == 4 and "HTTP 400 with an empty body" in message and "X-B3-TraceId: abc" in message and "SECRET" not in message
