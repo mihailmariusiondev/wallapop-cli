@@ -1,0 +1,15 @@
+{
+  "verification": "live",
+  "status": 200,
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/users/{}/chat-type"
+  },
+  "content_type": "application/json",
+  "body": {
+    "chatbot_enabled": false,
+    "phone_required": true
+  },
+  "source": "chunk-ADJCHITT.js:3:9006"
+}

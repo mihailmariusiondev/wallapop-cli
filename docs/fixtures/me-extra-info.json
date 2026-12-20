@@ -1,0 +1,30 @@
+{
+  "verification": "live",
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "response_rate": "[REDACTED]",
+    "scoring_stars": 100.0,
+    "rating_average": 5.0,
+    "validations": {
+      "email": true,
+      "mobile": true,
+      "facebook": false,
+      "google_plus": false,
+      "linkedin": false,
+      "gender": false,
+      "location": false,
+      "picture": false,
+      "level": "[REDACTED]",
+      "birthday": false,
+      "kyc": false
+    },
+    "activity_level": "[REDACTED]"
+  },
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/users/me/extra-info"
+  },
+  "source": "chunk-ZMLN6CWH.js:3:541"
+}

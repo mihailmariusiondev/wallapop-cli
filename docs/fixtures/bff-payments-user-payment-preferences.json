@@ -1,0 +1,24 @@
+{
+  "verification": "live",
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "preferences": {
+      "id": "[REDACTED]",
+      "use_wallet": true,
+      "payment_method": "[REDACTED]",
+      "wallet_blocked": false
+    },
+    "defaults": {
+      "use_wallet": true,
+      "payment_method": null,
+      "wallet_blocked": false
+    }
+  },
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/bff/payments/user_payment_preferences"
+  },
+  "source": "chunk-IYXXLNZ7.js:3:810"
+}

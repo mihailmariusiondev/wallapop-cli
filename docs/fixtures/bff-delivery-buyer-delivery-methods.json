@@ -1,0 +1,72 @@
+{
+  "verification": "live",
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/bff/delivery/buyer/delivery-methods",
+    "query": {
+      "item_hash": "[REDACTED]"
+    }
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "delivery_methods": [
+      {
+        "method": "CARRIER_OFFICE",
+        "icon": "[REDACTED]",
+        "carrier": "[REDACTED]",
+        "carrier_name": null,
+        "delivery_times": {
+          "from": 3,
+          "to": 7
+        },
+        "last_address_used": null,
+        "badge": {
+          "is_visible": false,
+          "text": null
+        },
+        "is_selected": false,
+        "center_map_location": null
+      },
+      {
+        "method": "BUYER_ADDRESS",
+        "icon": "[REDACTED]",
+        "carrier": null,
+        "carrier_name": null,
+        "delivery_times": {
+          "from": 3,
+          "to": 7
+        },
+        "last_address_used": {
+          "id": "[REDACTED]",
+          "label": "[REDACTED]"
+        },
+        "badge": {
+          "is_visible": false,
+          "text": null
+        },
+        "is_selected": true,
+        "center_map_location": null
+      },
+      {
+        "method": "FACE_TO_FACE",
+        "icon": "[REDACTED]",
+        "carrier": null,
+        "carrier_name": null,
+        "delivery_times": null,
+        "last_address_used": null,
+        "badge": {
+          "is_visible": false,
+          "text": null
+        },
+        "is_selected": false,
+        "center_map_location": null
+      }
+    ],
+    "default": {
+      "index": 2
+    }
+  },
+  "source": "chunk-FIWWDTOY.js:3:722"
+}

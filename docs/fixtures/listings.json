@@ -1,0 +1,607 @@
+{
+  "verification": "live",
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/user/items",
+    "query": {}
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "data": [
+      {
+        "id": "[REDACTED]",
+        "title": "[REDACTED]",
+        "category_id": "[REDACTED]",
+        "slug": "[REDACTED]",
+        "created_date": 1705961600000,
+        "modified_date": 1711232000000,
+        "images": [
+          {
+            "id": "[REDACTED]",
+            "average_color": "[REDACTED]",
+            "urls": {
+              "small": "[REDACTED]",
+              "medium": "[REDACTED]",
+              "big": "[REDACTED]"
+            }
+          }
+        ],
+        "price": {
+          "amount": "[REDACTED]",
+          "currency": "EUR"
+        },
+        "shipping_cost_configuration_id": "[REDACTED]",
+        "is_refurbished": {
+          "flag": false
+        },
+        "limit_status": "[REDACTED]"
+      },
+      {
+        "id": "[REDACTED]",
+        "title": "[REDACTED]",
+        "category_id": "[REDACTED]",
+        "slug": "[REDACTED]",
+        "created_date": 1706739200000,
+        "modified_date": 1711059200000,
+        "images": [
+          {
+            "id": "[REDACTED]",
+            "average_color": "[REDACTED]",
+            "urls": {
+              "small": "[REDACTED]",
+              "medium": "[REDACTED]",
+              "big": "[REDACTED]"
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "average_color": "[REDACTED]",
+            "urls": {
+              "small": "[REDACTED]",
+              "medium": "[REDACTED]",
+              "big": "[REDACTED]"
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "average_color": "[REDACTED]",
+            "urls": {
+              "small": "[REDACTED]",
+              "medium": "[REDACTED]",
+              "big": "[REDACTED]"
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "average_color": "[REDACTED]",
+            "urls": {
+              "small": "[REDACTED]",
+              "medium": "[REDACTED]",
+              "big": "[REDACTED]"
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "average_color": "[REDACTED]",
+            "urls": {
+              "small": "[REDACTED]",
+              "medium": "[REDACTED]",
+              "big": "[REDACTED]"
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "average_color": "[REDACTED]",
+            "urls": {
+              "small": "[REDACTED]",
+              "medium": "[REDACTED]",
+              "big": "[REDACTED]"
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "average_color": "[REDACTED]",
+            "urls": {
+              "small": "[REDACTED]",
+              "medium": "[REDACTED]",
+              "big": "[REDACTED]"
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "average_color": "[REDACTED]",
+            "urls": {
+              "small": "[REDACTED]",
+              "medium": "[REDACTED]",
+              "big": "[REDACTED]"
+            }
+          }
+        ],
+        "price": {
+          "amount": "[REDACTED]",
+          "currency": "EUR"
+        },
+        "shipping_cost_configuration_id": "[REDACTED]",
+        "is_refurbished": {
+          "flag": false
+        },
+        "limit_status": "[REDACTED]"
+      },
+      {
+        "id": "[REDACTED]",
+        "title": "[REDACTED]",
+        "category_id": "[REDACTED]",
+        "slug": "[REDACTED]",
+        "created_date": 1706912000000,
+        "modified_date": 1710972800000,
+        "images": [
+          {
+            "id": "[REDACTED]",
+            "average_color": "[REDACTED]",
+            "urls": {
+              "small": "[REDACTED]",
+              "medium": "[REDACTED]",
+              "big": "[REDACTED]"
+            }
+          }
+        ],
+        "price": {
+          "amount": "[REDACTED]",
+          "currency": "EUR"
+        },
+        "shipping_cost_configuration_id": "[REDACTED]",
+        "is_refurbished": {
+          "flag": false
+        },
+        "limit_status": "[REDACTED]"
+      },
+      {
+        "id": "[REDACTED]",
+        "title": "[REDACTED]",
+        "category_id": "[REDACTED]",
+        "slug": "[REDACTED]",
+        "created_date": 1706825600000,
+        "modified_date": 1710886400000,
+        "images": [
+          {
+            "id": "[REDACTED]",
+            "average_color": "[REDACTED]",
+            "urls": {
+              "small": "[REDACTED]",
+              "medium": "[REDACTED]",
+              "big": "[REDACTED]"
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "average_color": "[REDACTED]",
+            "urls": {
+              "small": "[REDACTED]",
+              "medium": "[REDACTED]",
+              "big": "[REDACTED]"
+            }
+          }
+        ],
+        "price": {
+          "amount": "[REDACTED]",
+          "currency": "EUR"
+        },
+        "shipping_cost_configuration_id": "[REDACTED]",
+        "is_refurbished": {
+          "flag": false
+        },
+        "limit_status": "[REDACTED]"
+      },
+      {
+        "id": "[REDACTED]",
+        "title": "[REDACTED]",
+        "category_id": "[REDACTED]",
+        "slug": "[REDACTED]",
+        "created_date": 1706566400000,
+        "modified_date": 1710800000000,
+        "images": [
+          {
+            "id": "[REDACTED]",
+            "average_color": "[REDACTED]",
+            "urls": {
+              "small": "[REDACTED]",
+              "medium": "[REDACTED]",
+              "big": "[REDACTED]"
+            }
+          }
+        ],
+        "price": {
+          "amount": "[REDACTED]",
+          "currency": "EUR"
+        },
+        "shipping_cost_configuration_id": "[REDACTED]",
+        "is_refurbished": {
+          "flag": false
+        },
+        "limit_status": "[REDACTED]"
+      },
+      {
+        "id": "[REDACTED]",
+        "title": "[REDACTED]",
+        "category_id": "[REDACTED]",
+        "slug": "[REDACTED]",
+        "created_date": 1706480000000,
+        "modified_date": 1710713600000,
+        "images": [
+          {
+            "id": "[REDACTED]",
+            "average_color": "[REDACTED]",
+            "urls": {
+              "small": "[REDACTED]",
+              "medium": "[REDACTED]",
+              "big": "[REDACTED]"
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "average_color": "[REDACTED]",
+            "urls": {
+              "small": "[REDACTED]",
+              "medium": "[REDACTED]",
+              "big": "[REDACTED]"
+            }
+          }
+        ],
+        "price": {
+          "amount": "[REDACTED]",
+          "currency": "EUR"
+        },
+        "shipping_cost_configuration_id": "[REDACTED]",
+        "is_refurbished": {
+          "flag": false
+        },
+        "limit_status": "[REDACTED]"
+      },
+      {
+        "id": "[REDACTED]",
+        "title": "[REDACTED]",
+        "category_id": "[REDACTED]",
+        "slug": "[REDACTED]",
+        "created_date": 1704579200000,
+        "modified_date": 1710627200000,
+        "images": [
+          {
+            "id": "[REDACTED]",
+            "average_color": "[REDACTED]",
+            "urls": {
+              "small": "[REDACTED]",
+              "medium": "[REDACTED]",
+              "big": "[REDACTED]"
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "average_color": "[REDACTED]",
+            "urls": {
+              "small": "[REDACTED]",
+              "medium": "[REDACTED]",
+              "big": "[REDACTED]"
+            }
+          }
+        ],
+        "price": {
+          "amount": "[REDACTED]",
+          "currency": "EUR"
+        },
+        "is_refurbished": {
+          "flag": false
+        },
+        "limit_status": "[REDACTED]"
+      },
+      {
+        "id": "[REDACTED]",
+        "title": "[REDACTED]",
+        "category_id": "[REDACTED]",
+        "slug": "[REDACTED]",
+        "created_date": 1704406400000,
+        "modified_date": 1710540800000,
+        "images": [
+          {
+            "id": "[REDACTED]",
+            "average_color": "[REDACTED]",
+            "urls": {
+              "small": "[REDACTED]",
+              "medium": "[REDACTED]",
+              "big": "[REDACTED]"
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "average_color": "[REDACTED]",
+            "urls": {
+              "small": "[REDACTED]",
+              "medium": "[REDACTED]",
+              "big": "[REDACTED]"
+            }
+          }
+        ],
+        "price": {
+          "amount": "[REDACTED]",
+          "currency": "EUR"
+        },
+        "shipping_cost_configuration_id": "[REDACTED]",
+        "is_refurbished": {
+          "flag": false
+        },
+        "limit_status": "[REDACTED]"
+      },
+      {
+        "id": "[REDACTED]",
+        "title": "[REDACTED]",
+        "category_id": "[REDACTED]",
+        "slug": "[REDACTED]",
+        "created_date": 1704233600000,
+        "modified_date": 1710454400000,
+        "images": [
+          {
+            "id": "[REDACTED]",
+            "average_color": "[REDACTED]",
+            "urls": {
+              "small": "[REDACTED]",
+              "medium": "[REDACTED]",
+              "big": "[REDACTED]"
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "average_color": "[REDACTED]",
+            "urls": {
+              "small": "[REDACTED]",
+              "medium": "[REDACTED]",
+              "big": "[REDACTED]"
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "average_color": "[REDACTED]",
+            "urls": {
+              "small": "[REDACTED]",
+              "medium": "[REDACTED]",
+              "big": "[REDACTED]"
+            }
+          }
+        ],
+        "price": {
+          "amount": "[REDACTED]",
+          "currency": "EUR"
+        },
+        "shipping_cost_configuration_id": "[REDACTED]",
+        "is_refurbished": {
+          "flag": false
+        },
+        "limit_status": "[REDACTED]"
+      },
+      {
+        "id": "[REDACTED]",
+        "title": "[REDACTED]",
+        "category_id": "[REDACTED]",
+        "slug": "[REDACTED]",
+        "created_date": 1704665600000,
+        "modified_date": 1710368000000,
+        "images": [
+          {
+            "id": "[REDACTED]",
+            "average_color": "[REDACTED]",
+            "urls": {
+              "small": "[REDACTED]",
+              "medium": "[REDACTED]",
+              "big": "[REDACTED]"
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "average_color": "[REDACTED]",
+            "urls": {
+              "small": "[REDACTED]",
+              "medium": "[REDACTED]",
+              "big": "[REDACTED]"
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "average_color": "[REDACTED]",
+            "urls": {
+              "small": "[REDACTED]",
+              "medium": "[REDACTED]",
+              "big": "[REDACTED]"
+            }
+          }
+        ],
+        "price": {
+          "amount": "[REDACTED]",
+          "currency": "EUR"
+        },
+        "shipping_cost_configuration_id": "[REDACTED]",
+        "is_refurbished": {
+          "flag": false
+        },
+        "limit_status": "[REDACTED]"
+      },
+      {
+        "id": "[REDACTED]",
+        "title": "[REDACTED]",
+        "category_id": "[REDACTED]",
+        "slug": "[REDACTED]",
+        "created_date": 1705529600000,
+        "modified_date": 1710281600000,
+        "images": [
+          {
+            "id": "[REDACTED]",
+            "average_color": "[REDACTED]",
+            "urls": {
+              "small": "[REDACTED]",
+              "medium": "[REDACTED]",
+              "big": "[REDACTED]"
+            }
+          }
+        ],
+        "price": {
+          "amount": "[REDACTED]",
+          "currency": "EUR"
+        },
+        "shipping_cost_configuration_id": "[REDACTED]",
+        "is_refurbished": {
+          "flag": false
+        },
+        "limit_status": "[REDACTED]"
+      },
+      {
+        "id": "[REDACTED]",
+        "title": "[REDACTED]",
+        "category_id": "[REDACTED]",
+        "slug": "[REDACTED]",
+        "created_date": 1704492800000,
+        "modified_date": 1710195200000,
+        "images": [
+          {
+            "id": "[REDACTED]",
+            "average_color": "[REDACTED]",
+            "urls": {
+              "small": "[REDACTED]",
+              "medium": "[REDACTED]",
+              "big": "[REDACTED]"
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "average_color": "[REDACTED]",
+            "urls": {
+              "small": "[REDACTED]",
+              "medium": "[REDACTED]",
+              "big": "[REDACTED]"
+            }
+          }
+        ],
+        "price": {
+          "amount": "[REDACTED]",
+          "currency": "EUR"
+        },
+        "shipping_cost_configuration_id": "[REDACTED]",
+        "is_refurbished": {
+          "flag": false
+        },
+        "limit_status": "[REDACTED]"
+      },
+      {
+        "id": "[REDACTED]",
+        "title": "[REDACTED]",
+        "category_id": "[REDACTED]",
+        "slug": "[REDACTED]",
+        "created_date": 1705875200000,
+        "modified_date": 1710108800000,
+        "images": [
+          {
+            "id": "[REDACTED]",
+            "average_color": "[REDACTED]",
+            "urls": {
+              "small": "[REDACTED]",
+              "medium": "[REDACTED]",
+              "big": "[REDACTED]"
+            }
+          }
+        ],
+        "price": {
+          "amount": "[REDACTED]",
+          "currency": "EUR"
+        },
+        "shipping_cost_configuration_id": "[REDACTED]",
+        "is_refurbished": {
+          "flag": false
+        },
+        "limit_status": "[REDACTED]"
+      },
+      {
+        "id": "[REDACTED]",
+        "title": "[REDACTED]",
+        "category_id": "[REDACTED]",
+        "slug": "[REDACTED]",
+        "created_date": 1706998400000,
+        "modified_date": 1710022400000,
+        "images": [
+          {
+            "id": "[REDACTED]",
+            "average_color": "[REDACTED]",
+            "urls": {
+              "small": "[REDACTED]",
+              "medium": "[REDACTED]",
+              "big": "[REDACTED]"
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "average_color": "[REDACTED]",
+            "urls": {
+              "small": "[REDACTED]",
+              "medium": "[REDACTED]",
+              "big": "[REDACTED]"
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "average_color": "[REDACTED]",
+            "urls": {
+              "small": "[REDACTED]",
+              "medium": "[REDACTED]",
+              "big": "[REDACTED]"
+            }
+          }
+        ],
+        "price": {
+          "amount": "[REDACTED]",
+          "currency": "EUR"
+        },
+        "shipping_cost_configuration_id": "[REDACTED]",
+        "is_refurbished": {
+          "flag": false
+        },
+        "limit_status": "[REDACTED]"
+      },
+      {
+        "id": "[REDACTED]",
+        "title": "[REDACTED]",
+        "category_id": "[REDACTED]",
+        "slug": "[REDACTED]",
+        "created_date": 1705616000000,
+        "modified_date": 1709936000000,
+        "images": [
+          {
+            "id": "[REDACTED]",
+            "average_color": "[REDACTED]",
+            "urls": {
+              "small": "[REDACTED]",
+              "medium": "[REDACTED]",
+              "big": "[REDACTED]"
+            }
+          },
+          {
+            "id": "[REDACTED]",
+            "average_color": "[REDACTED]",
+            "urls": {
+              "small": "[REDACTED]",
+              "medium": "[REDACTED]",
+              "big": "[REDACTED]"
+            }
+          }
+        ],
+        "price": {
+          "amount": "[REDACTED]",
+          "currency": "EUR"
+        },
+        "shipping_cost_configuration_id": "[REDACTED]",
+        "is_refurbished": {
+          "flag": false
+        },
+        "limit_status": "[REDACTED]"
+      }
+    ],
+    "meta": {}
+  },
+  "source": "chunk-L7UV5TLD.js:3:610"
+}

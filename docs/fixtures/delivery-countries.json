@@ -1,0 +1,76 @@
+{
+  "verification": "live",
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "countries": [
+      {
+        "iso_code": "[REDACTED]",
+        "label": "[REDACTED]",
+        "address_restrictions": {
+          "name": "[REDACTED]",
+          "street": "[REDACTED]",
+          "flat_and_floor": 5,
+          "postal_code": {
+            "patterns": [
+              {
+                "validation_regex": "[REDACTED]",
+                "length": 5
+              }
+            ],
+            "ime_type": "[REDACTED]"
+          }
+        }
+      },
+      {
+        "iso_code": "[REDACTED]",
+        "label": "[REDACTED]",
+        "address_restrictions": {
+          "name": "[REDACTED]",
+          "street": "[REDACTED]",
+          "flat_and_floor": 5,
+          "postal_code": {
+            "patterns": [
+              {
+                "validation_regex": "[REDACTED]",
+                "length": 5
+              }
+            ],
+            "ime_type": "[REDACTED]"
+          }
+        }
+      },
+      {
+        "iso_code": "[REDACTED]",
+        "label": "[REDACTED]",
+        "address_restrictions": {
+          "name": "[REDACTED]",
+          "street": "[REDACTED]",
+          "flat_and_floor": 15,
+          "postal_code": {
+            "patterns": [
+              {
+                "validation_regex": "[REDACTED]",
+                "length": 8
+              },
+              {
+                "validation_regex": "[REDACTED]",
+                "length": 7
+              }
+            ],
+            "ime_type": "[REDACTED]"
+          }
+        }
+      }
+    ],
+    "default": {
+      "iso_code": "[REDACTED]"
+    }
+  },
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/delivery/countries"
+  },
+  "source": "chunk-NW3CPNA7.js:4:251"
+}

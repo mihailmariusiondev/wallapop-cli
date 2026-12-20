@@ -1,0 +1,551 @@
+{
+  "verification": "live",
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/visibility/view/bump/selection",
+    "query": {
+      "itemIds": "[REDACTED]"
+    }
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "ui_components": {
+      "selection_screen": {
+        "header": {
+          "title": "[REDACTED]",
+          "help_button": "[REDACTED]"
+        },
+        "durations_section": {
+          "title": "[REDACTED]"
+        },
+        "visibility_section": {
+          "title": "[REDACTED]"
+        },
+        "footer": {
+          "cta_button": "[REDACTED]",
+          "remove_button": "[REDACTED]"
+        }
+      },
+      "checkout_screen": {
+        "header": {
+          "title": "[REDACTED]"
+        },
+        "body": {
+          "summary_total": "[REDACTED]",
+          "payment_title": "[REDACTED]"
+        },
+        "footer": {
+          "cta_button": "[REDACTED]"
+        }
+      }
+    },
+    "data": {
+      "tracking": {
+        "discount_source": "[REDACTED]",
+        "loyalty_status": "[REDACTED]",
+        "user_total_points": 2185
+      },
+      "items": [
+        {
+          "item_id": "[REDACTED]",
+          "category_id": "[REDACTED]",
+          "default_duration_id": "[REDACTED]",
+          "durations": [
+            {
+              "duration_id": "[REDACTED]",
+              "label": "[REDACTED]",
+              "tracking": {
+                "duration_days": 2
+              },
+              "default_configuration_id": "[REDACTED]",
+              "configurations": [
+                {
+                  "tracking": {
+                    "bump_type": "[REDACTED]",
+                    "bump_price": 2.49
+                  },
+                  "configuration_id": "[REDACTED]",
+                  "price": {
+                    "amount": "[REDACTED]",
+                    "currency": "EUR"
+                  },
+                  "visuals": {
+                    "label_price": "[REDACTED]",
+                    "bump_title": "[REDACTED]",
+                    "bump_title_short": "[REDACTED]",
+                    "summary_title": "[REDACTED]",
+                    "image_url": "[REDACTED]",
+                    "label_badge": "",
+                    "label_tag": "",
+                    "description": [
+                      "[REDACTED]"
+                    ]
+                  },
+                  "discount": {
+                    "tracking": {
+                      "points_to_spend": 830,
+                      "subsidized_amount": "[REDACTED]",
+                      "discount_type": "[REDACTED]",
+                      "discounted_bump_price": 0.0,
+                      "discount_percentage": 100
+                    },
+                    "subsidized_price": {
+                      "amount": "[REDACTED]",
+                      "currency": "EUR"
+                    },
+                    "visuals": {
+                      "label_subsidized_price": "[REDACTED]",
+                      "selected": {
+                        "title": "[REDACTED]",
+                        "description": "[REDACTED]"
+                      },
+                      "unselected": {
+                        "title": "[REDACTED]",
+                        "description": "[REDACTED]"
+                      },
+                      "checkout": {
+                        "title": "[REDACTED]",
+                        "description": "[REDACTED]"
+                      }
+                    }
+                  }
+                },
+                {
+                  "tracking": {
+                    "bump_type": "[REDACTED]",
+                    "bump_price": 4.99
+                  },
+                  "configuration_id": "[REDACTED]",
+                  "price": {
+                    "amount": "[REDACTED]",
+                    "currency": "EUR"
+                  },
+                  "visuals": {
+                    "label_price": "[REDACTED]",
+                    "bump_title": "[REDACTED]",
+                    "bump_title_short": "[REDACTED]",
+                    "summary_title": "[REDACTED]",
+                    "image_url": "[REDACTED]",
+                    "label_badge": "",
+                    "label_tag": "",
+                    "description": [
+                      "[REDACTED]"
+                    ]
+                  },
+                  "discount": {
+                    "tracking": {
+                      "points_to_spend": 1664,
+                      "subsidized_amount": "[REDACTED]",
+                      "discount_type": "[REDACTED]",
+                      "discounted_bump_price": 0.0,
+                      "discount_percentage": 100
+                    },
+                    "subsidized_price": {
+                      "amount": "[REDACTED]",
+                      "currency": "EUR"
+                    },
+                    "visuals": {
+                      "label_subsidized_price": "[REDACTED]",
+                      "selected": {
+                        "title": "[REDACTED]",
+                        "description": "[REDACTED]"
+                      },
+                      "unselected": {
+                        "title": "[REDACTED]",
+                        "description": "[REDACTED]"
+                      },
+                      "checkout": {
+                        "title": "[REDACTED]",
+                        "description": "[REDACTED]"
+                      }
+                    }
+                  }
+                },
+                {
+                  "tracking": {
+                    "bump_type": "[REDACTED]",
+                    "bump_price": 7.99
+                  },
+                  "configuration_id": "[REDACTED]",
+                  "price": {
+                    "amount": "[REDACTED]",
+                    "currency": "EUR"
+                  },
+                  "visuals": {
+                    "label_price": "[REDACTED]",
+                    "bump_title": "[REDACTED]",
+                    "bump_title_short": "[REDACTED]",
+                    "summary_title": "[REDACTED]",
+                    "image_url": "[REDACTED]",
+                    "label_badge": "",
+                    "label_tag": "[REDACTED]",
+                    "description": [
+                      "[REDACTED]"
+                    ]
+                  },
+                  "discount": {
+                    "tracking": {
+                      "points_to_spend": 2185,
+                      "subsidized_amount": "[REDACTED]",
+                      "discount_type": "[REDACTED]",
+                      "discounted_bump_price": 1.44,
+                      "discount_percentage": 81
+                    },
+                    "subsidized_price": {
+                      "amount": "[REDACTED]",
+                      "currency": "EUR"
+                    },
+                    "visuals": {
+                      "label_subsidized_price": "[REDACTED]",
+                      "selected": {
+                        "title": "[REDACTED]",
+                        "description": "[REDACTED]"
+                      },
+                      "unselected": {
+                        "title": "[REDACTED]",
+                        "description": "[REDACTED]"
+                      },
+                      "checkout": {
+                        "title": "[REDACTED]",
+                        "description": "[REDACTED]"
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "duration_id": "[REDACTED]",
+              "label": "[REDACTED]",
+              "tracking": {
+                "duration_days": 7
+              },
+              "default_configuration_id": "[REDACTED]",
+              "configurations": [
+                {
+                  "tracking": {
+                    "bump_type": "[REDACTED]",
+                    "bump_price": 4.99
+                  },
+                  "configuration_id": "[REDACTED]",
+                  "price": {
+                    "amount": "[REDACTED]",
+                    "currency": "EUR"
+                  },
+                  "visuals": {
+                    "label_price": "[REDACTED]",
+                    "bump_title": "[REDACTED]",
+                    "bump_title_short": "[REDACTED]",
+                    "summary_title": "[REDACTED]",
+                    "image_url": "[REDACTED]",
+                    "label_badge": "",
+                    "label_tag": "",
+                    "description": [
+                      "[REDACTED]"
+                    ]
+                  },
+                  "discount": {
+                    "tracking": {
+                      "points_to_spend": 1664,
+                      "subsidized_amount": "[REDACTED]",
+                      "discount_type": "[REDACTED]",
+                      "discounted_bump_price": 0.0,
+                      "discount_percentage": 100
+                    },
+                    "subsidized_price": {
+                      "amount": "[REDACTED]",
+                      "currency": "EUR"
+                    },
+                    "visuals": {
+                      "label_subsidized_price": "[REDACTED]",
+                      "selected": {
+                        "title": "[REDACTED]",
+                        "description": "[REDACTED]"
+                      },
+                      "unselected": {
+                        "title": "[REDACTED]",
+                        "description": "[REDACTED]"
+                      },
+                      "checkout": {
+                        "title": "[REDACTED]",
+                        "description": "[REDACTED]"
+                      }
+                    }
+                  }
+                },
+                {
+                  "tracking": {
+                    "bump_type": "[REDACTED]",
+                    "bump_price": 7.99
+                  },
+                  "configuration_id": "[REDACTED]",
+                  "price": {
+                    "amount": "[REDACTED]",
+                    "currency": "EUR"
+                  },
+                  "visuals": {
+                    "label_price": "[REDACTED]",
+                    "bump_title": "[REDACTED]",
+                    "bump_title_short": "[REDACTED]",
+                    "summary_title": "[REDACTED]",
+                    "image_url": "[REDACTED]",
+                    "label_badge": "[REDACTED]",
+                    "label_tag": "",
+                    "description": [
+                      "[REDACTED]"
+                    ]
+                  },
+                  "discount": {
+                    "tracking": {
+                      "points_to_spend": 2185,
+                      "subsidized_amount": "[REDACTED]",
+                      "discount_type": "[REDACTED]",
+                      "discounted_bump_price": 1.44,
+                      "discount_percentage": 81
+                    },
+                    "subsidized_price": {
+                      "amount": "[REDACTED]",
+                      "currency": "EUR"
+                    },
+                    "visuals": {
+                      "label_subsidized_price": "[REDACTED]",
+                      "selected": {
+                        "title": "[REDACTED]",
+                        "description": "[REDACTED]"
+                      },
+                      "unselected": {
+                        "title": "[REDACTED]",
+                        "description": "[REDACTED]"
+                      },
+                      "checkout": {
+                        "title": "[REDACTED]",
+                        "description": "[REDACTED]"
+                      }
+                    }
+                  }
+                },
+                {
+                  "tracking": {
+                    "bump_type": "[REDACTED]",
+                    "bump_price": 16.99
+                  },
+                  "configuration_id": "[REDACTED]",
+                  "price": {
+                    "amount": "[REDACTED]",
+                    "currency": "EUR"
+                  },
+                  "visuals": {
+                    "label_price": "[REDACTED]",
+                    "bump_title": "[REDACTED]",
+                    "bump_title_short": "[REDACTED]",
+                    "summary_title": "[REDACTED]",
+                    "image_url": "[REDACTED]",
+                    "label_badge": "",
+                    "label_tag": "[REDACTED]",
+                    "description": [
+                      "[REDACTED]"
+                    ]
+                  },
+                  "discount": {
+                    "tracking": {
+                      "points_to_spend": 2185,
+                      "subsidized_amount": "[REDACTED]",
+                      "discount_type": "[REDACTED]",
+                      "discounted_bump_price": 10.44,
+                      "discount_percentage": 38
+                    },
+                    "subsidized_price": {
+                      "amount": "[REDACTED]",
+                      "currency": "EUR"
+                    },
+                    "visuals": {
+                      "label_subsidized_price": "[REDACTED]",
+                      "selected": {
+                        "title": "[REDACTED]",
+                        "description": "[REDACTED]"
+                      },
+                      "unselected": {
+                        "title": "[REDACTED]",
+                        "description": "[REDACTED]"
+                      },
+                      "checkout": {
+                        "title": "[REDACTED]",
+                        "description": "[REDACTED]"
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "duration_id": "[REDACTED]",
+              "label": "[REDACTED]",
+              "tracking": {
+                "duration_days": 15
+              },
+              "default_configuration_id": "[REDACTED]",
+              "configurations": [
+                {
+                  "tracking": {
+                    "bump_type": "[REDACTED]",
+                    "bump_price": 9.99
+                  },
+                  "configuration_id": "[REDACTED]",
+                  "price": {
+                    "amount": "[REDACTED]",
+                    "currency": "EUR"
+                  },
+                  "visuals": {
+                    "label_price": "[REDACTED]",
+                    "bump_title": "[REDACTED]",
+                    "bump_title_short": "[REDACTED]",
+                    "summary_title": "[REDACTED]",
+                    "image_url": "[REDACTED]",
+                    "label_badge": "",
+                    "label_tag": "",
+                    "description": [
+                      "[REDACTED]"
+                    ]
+                  },
+                  "discount": {
+                    "tracking": {
+                      "points_to_spend": 2185,
+                      "subsidized_amount": "[REDACTED]",
+                      "discount_type": "[REDACTED]",
+                      "discounted_bump_price": 3.44,
+                      "discount_percentage": 65
+                    },
+                    "subsidized_price": {
+                      "amount": "[REDACTED]",
+                      "currency": "EUR"
+                    },
+                    "visuals": {
+                      "label_subsidized_price": "[REDACTED]",
+                      "selected": {
+                        "title": "[REDACTED]",
+                        "description": "[REDACTED]"
+                      },
+                      "unselected": {
+                        "title": "[REDACTED]",
+                        "description": "[REDACTED]"
+                      },
+                      "checkout": {
+                        "title": "[REDACTED]",
+                        "description": "[REDACTED]"
+                      }
+                    }
+                  }
+                },
+                {
+                  "tracking": {
+                    "bump_type": "[REDACTED]",
+                    "bump_price": 12.99
+                  },
+                  "configuration_id": "[REDACTED]",
+                  "price": {
+                    "amount": "[REDACTED]",
+                    "currency": "EUR"
+                  },
+                  "visuals": {
+                    "label_price": "[REDACTED]",
+                    "bump_title": "[REDACTED]",
+                    "bump_title_short": "[REDACTED]",
+                    "summary_title": "[REDACTED]",
+                    "image_url": "[REDACTED]",
+                    "label_badge": "",
+                    "label_tag": "",
+                    "description": [
+                      "[REDACTED]"
+                    ]
+                  },
+                  "discount": {
+                    "tracking": {
+                      "points_to_spend": 2185,
+                      "subsidized_amount": "[REDACTED]",
+                      "discount_type": "[REDACTED]",
+                      "discounted_bump_price": 6.44,
+                      "discount_percentage": 50
+                    },
+                    "subsidized_price": {
+                      "amount": "[REDACTED]",
+                      "currency": "EUR"
+                    },
+                    "visuals": {
+                      "label_subsidized_price": "[REDACTED]",
+                      "selected": {
+                        "title": "[REDACTED]",
+                        "description": "[REDACTED]"
+                      },
+                      "unselected": {
+                        "title": "[REDACTED]",
+                        "description": "[REDACTED]"
+                      },
+                      "checkout": {
+                        "title": "[REDACTED]",
+                        "description": "[REDACTED]"
+                      }
+                    }
+                  }
+                },
+                {
+                  "tracking": {
+                    "bump_type": "[REDACTED]",
+                    "bump_price": 29.99
+                  },
+                  "configuration_id": "[REDACTED]",
+                  "price": {
+                    "amount": "[REDACTED]",
+                    "currency": "EUR"
+                  },
+                  "visuals": {
+                    "label_price": "[REDACTED]",
+                    "bump_title": "[REDACTED]",
+                    "bump_title_short": "[REDACTED]",
+                    "summary_title": "[REDACTED]",
+                    "image_url": "[REDACTED]",
+                    "label_badge": "",
+                    "label_tag": "[REDACTED]",
+                    "description": [
+                      "[REDACTED]"
+                    ]
+                  },
+                  "discount": {
+                    "tracking": {
+                      "points_to_spend": 2185,
+                      "subsidized_amount": "[REDACTED]",
+                      "discount_type": "[REDACTED]",
+                      "discounted_bump_price": 23.44,
+                      "discount_percentage": 21
+                    },
+                    "subsidized_price": {
+                      "amount": "[REDACTED]",
+                      "currency": "EUR"
+                    },
+                    "visuals": {
+                      "label_subsidized_price": "[REDACTED]",
+                      "selected": {
+                        "title": "[REDACTED]",
+                        "description": "[REDACTED]"
+                      },
+                      "unselected": {
+                        "title": "[REDACTED]",
+                        "description": "[REDACTED]"
+                      },
+                      "checkout": {
+                        "title": "[REDACTED]",
+                        "description": "[REDACTED]"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "source": "chunk-NNU4DZIF.js:17:9751"
+}

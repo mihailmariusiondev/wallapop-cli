@@ -1,0 +1,30 @@
+{
+  "verification": "live",
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "ratings": [
+      {
+        "type": "reviews",
+        "value": 0
+      }
+    ],
+    "counters": [
+      {
+        "type": "publish",
+        "value": 0
+      },
+      {
+        "type": "buys",
+        "value": 0
+      }
+    ],
+    "rating_average": 0
+  },
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/users/{}/stats"
+  },
+  "source": "2zgjep-wwtrds.js:2:10573"
+}

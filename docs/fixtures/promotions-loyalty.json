@@ -1,0 +1,341 @@
+{
+  "verification": "live",
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "total_points": {
+      "amount": "[REDACTED]"
+    },
+    "sections": [
+      {
+        "show_logo": true,
+        "title": {
+          "text": "[REDACTED]",
+          "color": "[REDACTED]",
+          "style": "[REDACTED]"
+        },
+        "amount": {
+          "text": "[REDACTED]",
+          "color": "[REDACTED]",
+          "style": "[REDACTED]"
+        },
+        "subtitle": {
+          "text": "[REDACTED]",
+          "color": "[REDACTED]",
+          "style": "[REDACTED]"
+        },
+        "description": {
+          "text": "[REDACTED]",
+          "color": "[REDACTED]",
+          "style": "[REDACTED]"
+        },
+        "type": "points_banner"
+      },
+      {
+        "type": "campaign_banner"
+      },
+      {
+        "data": [
+          {
+            "card_type": "[REDACTED]",
+            "data": {
+              "cta": {
+                "title": {
+                  "text": "[REDACTED]",
+                  "color": "[REDACTED]",
+                  "style": "[REDACTED]"
+                },
+                "link": "[REDACTED]",
+                "icon": {
+                  "key": "[REDACTED]",
+                  "color": "[REDACTED]"
+                }
+              },
+              "chevron": {
+                "key": "[REDACTED]",
+                "color": "[REDACTED]"
+              }
+            }
+          },
+          {
+            "card_type": "[REDACTED]",
+            "data": {
+              "cta": {
+                "title": {
+                  "text": "[REDACTED]",
+                  "color": "[REDACTED]",
+                  "style": "[REDACTED]"
+                },
+                "link": "[REDACTED]",
+                "icon": {
+                  "key": "[REDACTED]",
+                  "color": "[REDACTED]"
+                }
+              },
+              "chevron": {
+                "key": "[REDACTED]",
+                "color": "[REDACTED]"
+              }
+            }
+          }
+        ],
+        "type": "cards_list",
+        "section_title": {
+          "text": "[REDACTED]",
+          "color": "[REDACTED]",
+          "style": "[REDACTED]"
+        }
+      },
+      {
+        "data": [
+          {
+            "history_type": "[REDACTED]",
+            "data": {
+              "title": {
+                "text": "[REDACTED]",
+                "color": "[REDACTED]",
+                "style": "[REDACTED]"
+              },
+              "subtitle": {
+                "text": "[REDACTED]",
+                "color": "[REDACTED]",
+                "style": "[REDACTED]"
+              },
+              "icon": {
+                "key": "[REDACTED]",
+                "color": "[REDACTED]"
+              },
+              "amount": {
+                "text": "[REDACTED]",
+                "color": "[REDACTED]",
+                "style": "[REDACTED]"
+              },
+              "expiration": {
+                "text": "[REDACTED]",
+                "color": "[REDACTED]",
+                "style": "[REDACTED]"
+              },
+              "item_ids": []
+            }
+          },
+          {
+            "history_type": "[REDACTED]",
+            "data": {
+              "title": {
+                "text": "[REDACTED]",
+                "color": "[REDACTED]",
+                "style": "[REDACTED]"
+              },
+              "subtitle": {
+                "text": "[REDACTED]",
+                "color": "[REDACTED]",
+                "style": "[REDACTED]"
+              },
+              "icon": {
+                "key": "[REDACTED]",
+                "color": "[REDACTED]"
+              },
+              "amount": {
+                "text": "[REDACTED]",
+                "color": "[REDACTED]",
+                "style": "[REDACTED]"
+              },
+              "expiration": {
+                "text": "[REDACTED]",
+                "color": "[REDACTED]",
+                "style": "[REDACTED]"
+              },
+              "item_ids": []
+            }
+          },
+          {
+            "history_type": "[REDACTED]",
+            "data": {
+              "title": {
+                "text": "[REDACTED]",
+                "color": "[REDACTED]",
+                "style": "[REDACTED]"
+              },
+              "subtitle": {
+                "text": "[REDACTED]",
+                "color": "[REDACTED]",
+                "style": "[REDACTED]"
+              },
+              "icon": {
+                "key": "[REDACTED]",
+                "color": "[REDACTED]"
+              },
+              "amount": {
+                "text": "[REDACTED]",
+                "color": "[REDACTED]",
+                "style": "[REDACTED]"
+              },
+              "expiration": {
+                "text": "[REDACTED]",
+                "color": "[REDACTED]",
+                "style": "[REDACTED]"
+              },
+              "item_ids": []
+            }
+          },
+          {
+            "history_type": "[REDACTED]",
+            "data": {
+              "title": {
+                "text": "[REDACTED]",
+                "color": "[REDACTED]",
+                "style": "[REDACTED]"
+              },
+              "subtitle": {
+                "text": "[REDACTED]",
+                "color": "[REDACTED]",
+                "style": "[REDACTED]"
+              },
+              "icon": {
+                "key": "[REDACTED]",
+                "color": "[REDACTED]"
+              },
+              "amount": {
+                "text": "[REDACTED]",
+                "color": "[REDACTED]",
+                "style": "[REDACTED]"
+              },
+              "expiration": {
+                "text": "[REDACTED]",
+                "color": "[REDACTED]",
+                "style": "[REDACTED]"
+              },
+              "item_ids": []
+            }
+          },
+          {
+            "history_type": "[REDACTED]",
+            "data": {
+              "title": {
+                "text": "[REDACTED]",
+                "color": "[REDACTED]",
+                "style": "[REDACTED]"
+              },
+              "subtitle": {
+                "text": "[REDACTED]",
+                "color": "[REDACTED]",
+                "style": "[REDACTED]"
+              },
+              "icon": {
+                "key": "[REDACTED]",
+                "color": "[REDACTED]"
+              },
+              "amount": {
+                "text": "[REDACTED]",
+                "color": "[REDACTED]",
+                "style": "[REDACTED]"
+              },
+              "expiration": {
+                "text": "[REDACTED]",
+                "color": "[REDACTED]",
+                "style": "[REDACTED]"
+              },
+              "item_ids": []
+            }
+          },
+          {
+            "history_type": "[REDACTED]",
+            "data": {
+              "cta": {
+                "title": {
+                  "text": "[REDACTED]",
+                  "color": "[REDACTED]",
+                  "style": "[REDACTED]"
+                },
+                "link": "[REDACTED]"
+              }
+            }
+          }
+        ],
+        "is_full_screen": false,
+        "type": "history",
+        "section_title": {
+          "text": "[REDACTED]",
+          "color": "[REDACTED]",
+          "style": "[REDACTED]"
+        }
+      },
+      {
+        "chevron": {
+          "key": "[REDACTED]",
+          "color": "[REDACTED]"
+        },
+        "cta": {
+          "title": {
+            "text": "[REDACTED]",
+            "color": "[REDACTED]",
+            "style": "[REDACTED]"
+          },
+          "link": "[REDACTED]"
+        },
+        "data": [
+          {
+            "title": {
+              "text": "[REDACTED]",
+              "color": "[REDACTED]",
+              "style": "[REDACTED]"
+            },
+            "description": {
+              "text": "[REDACTED]",
+              "color": "[REDACTED]",
+              "style": "[REDACTED]"
+            }
+          },
+          {
+            "title": {
+              "text": "[REDACTED]",
+              "color": "[REDACTED]",
+              "style": "[REDACTED]"
+            },
+            "description": {
+              "text": "[REDACTED]",
+              "color": "[REDACTED]",
+              "style": "[REDACTED]"
+            }
+          },
+          {
+            "title": {
+              "text": "[REDACTED]",
+              "color": "[REDACTED]",
+              "style": "[REDACTED]"
+            },
+            "description": {
+              "text": "[REDACTED]",
+              "color": "[REDACTED]",
+              "style": "[REDACTED]"
+            }
+          },
+          {
+            "title": {
+              "text": "[REDACTED]",
+              "color": "[REDACTED]",
+              "style": "[REDACTED]"
+            },
+            "description": {
+              "text": "[REDACTED]",
+              "color": "[REDACTED]",
+              "style": "[REDACTED]"
+            }
+          }
+        ],
+        "type": "faq",
+        "section_title": {
+          "text": "[REDACTED]",
+          "color": "[REDACTED]",
+          "style": "[REDACTED]"
+        }
+      }
+    ]
+  },
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/promotions/loyalty"
+  },
+  "source": "chunk-7N3AQMWN.js:3:308"
+}

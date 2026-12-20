@@ -1,0 +1,38 @@
+{
+  "verification": "live",
+  "status": 200,
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/delivery/carrier-drop-off-mode/request/{}"
+  },
+  "content_type": "application/json",
+  "body": {
+    "drop_off_modes": [
+      {
+        "drop_off_mode": "[REDACTED]",
+        "icon": "[REDACTED]",
+        "post_office_details": {
+          "carrier": "[REDACTED]",
+          "last_address_used": null,
+          "selection_required": false
+        },
+        "home_pickup_details": null,
+        "click_and_collect_details": null,
+        "delivery_type": "[REDACTED]",
+        "seller_costs": {
+          "amount": "[REDACTED]",
+          "currency": "EUR"
+        },
+        "accept_relative_url": "[REDACTED]",
+        "tentative_schedule": null,
+        "restrictions": "[REDACTED]",
+        "badge": {
+          "is_visible": false,
+          "text": null
+        }
+      }
+    ]
+  },
+  "source": "chunk-3YQL556W.js:3:1631"
+}

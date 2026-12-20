@@ -1,0 +1,63 @@
+{
+  "verification": "live",
+  "request": {
+    "method": "POST",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/instant-messaging/conversations/translate",
+    "query": {},
+    "body": {
+      "conversation_id": "[REDACTED]",
+      "first_message_id": "[REDACTED]",
+      "last_message_id": "[REDACTED]",
+      "first_message_timestamp": 1709072000000,
+      "last_message_timestamp": 1711836800000
+    }
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "messages": [
+      {
+        "id": "[REDACTED]",
+        "from_self": false,
+        "text": "[REDACTED]",
+        "timestamp": 1709072000000,
+        "status": "read",
+        "type": "text",
+        "translation": "[REDACTED]",
+        "time_token": "[REDACTED]"
+      },
+      {
+        "id": "[REDACTED]",
+        "from_self": false,
+        "text": "[REDACTED]",
+        "timestamp": 1709158400000,
+        "status": "read",
+        "type": "text",
+        "translation": "[REDACTED]",
+        "time_token": "[REDACTED]"
+      },
+      {
+        "id": "[REDACTED]",
+        "from_self": false,
+        "text": "[REDACTED]",
+        "timestamp": 1711750400000,
+        "status": "read",
+        "type": "text",
+        "translation": "[REDACTED]",
+        "time_token": "[REDACTED]"
+      },
+      {
+        "id": "[REDACTED]",
+        "from_self": false,
+        "text": "[REDACTED]",
+        "timestamp": 1711836800000,
+        "status": "read",
+        "type": "text",
+        "translation": "[REDACTED]",
+        "time_token": "[REDACTED]"
+      }
+    ]
+  },
+  "source": "chunk-ADJCHITT.js:3:7540"
+}

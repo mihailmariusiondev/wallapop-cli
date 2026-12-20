@@ -1,0 +1,29 @@
+{
+  "verification": "live",
+  "status": 200,
+  "content_type": "application/json",
+  "body": [
+    {
+      "id": "[REDACTED]",
+      "name": "[REDACTED]"
+    },
+    {
+      "id": "[REDACTED]",
+      "name": "[REDACTED]"
+    },
+    {
+      "id": "[REDACTED]",
+      "name": "[REDACTED]"
+    },
+    {
+      "id": "[REDACTED]",
+      "name": "[REDACTED]"
+    }
+  ],
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/payments/products"
+  },
+  "source": "chunk-HV3YOAIC.js:3:12453"
+}

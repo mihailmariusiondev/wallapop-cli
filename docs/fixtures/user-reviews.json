@@ -1,0 +1,32 @@
+{
+  "verification": "live",
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "total_reviews": 21,
+    "average": 5.0,
+    "breakdown": {
+      "[REDACTED KEY 0]": {
+        "percentage": 0
+      },
+      "[REDACTED KEY 1]": {
+        "percentage": 0
+      },
+      "[REDACTED KEY 2]": {
+        "percentage": 0
+      },
+      "[REDACTED KEY 3]": {
+        "percentage": 5
+      },
+      "[REDACTED KEY 4]": {
+        "percentage": 95
+      }
+    }
+  },
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/users/{}/reviews/summary"
+  },
+  "source": "endpoints.txt:36 (Chrome capture)"
+}

@@ -1,0 +1,23 @@
+{
+  "verification": "not executed by rule",
+  "request": {
+    "method": "POST",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/instant-messaging/conversation",
+    "body": {
+      "item_hash_id": "example-item-id"
+    }
+  },
+  "expected_cli_preview": {
+    "ok": true,
+    "dry_run": true
+  },
+  "expected_upstream_response": {
+    "body": {
+      "conversation_id": "string",
+      "item_id": "string",
+      "other_user_id": "string"
+    }
+  },
+  "source": "chunk-C37YZUGU.js:3:15448"
+}

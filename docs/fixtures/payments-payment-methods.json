@@ -1,0 +1,27 @@
+{
+  "verification": "live",
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "payment_methods": [
+      {
+        "method": "paypal"
+      },
+      {
+        "method": "[REDACTED]"
+      },
+      {
+        "method": "klarna"
+      },
+      {
+        "method": "wallet"
+      }
+    ]
+  },
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/payments/payment-methods"
+  },
+  "source": "chunk-KODF6ZFY.js:3:1297"
+}

@@ -1,0 +1,21 @@
+{
+  "verification": "live",
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "config": [
+      {
+        "id": "[REDACTED]",
+        "title": "[REDACTED]",
+        "subtitle": "[REDACTED]",
+        "enabled": true
+      }
+    ]
+  },
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/upload/me/config"
+  },
+  "source": "chunk-76RD36ZI.js:3:3956"
+}

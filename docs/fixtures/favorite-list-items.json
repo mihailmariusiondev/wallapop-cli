@@ -1,0 +1,10 @@
+{
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/favorite-lists/{}"
+  },
+  "verification": "blocked read",
+  "reason": "The account's favourite-list collection was empty.",
+  "source": "chunk-BPMGZHFJ.js:3:864"
+}

@@ -1,0 +1,15 @@
+{
+  "verification": "not executed by rule",
+  "request": {
+    "method": "PUT",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/mfa/example-id"
+  },
+  "expected_cli_preview": {
+    "ok": true,
+    "dry_run": true
+  },
+  "expected_upstream_response": null,
+  "response_evidence": "The frontend source reviewed does not establish the successful response shape.",
+  "source": "33ivmmox90_ax.js:2:21235"
+}

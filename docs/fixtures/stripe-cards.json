@@ -1,0 +1,21 @@
+{
+  "verification": "live",
+  "status": 200,
+  "content_type": "application/json",
+  "body": [
+    {
+      "id": "[REDACTED]",
+      "brand": "[REDACTED]",
+      "expiration_month": 10,
+      "expiration_year": 2022,
+      "last_digits": "[REDACTED]",
+      "invoices_default": false
+    }
+  ],
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/payments/c2b/stripe/payment_methods/cards"
+  },
+  "source": "chunk-OYTEKVCW.js:10:1881"
+}

@@ -1,0 +1,17 @@
+{
+  "verification": "live",
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/delivery/local/is_allowed",
+    "query": {
+      "item_id": "[REDACTED]"
+    }
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "decision": true
+  },
+  "source": "chunk-QUUKIZWW.js:3:1250"
+}

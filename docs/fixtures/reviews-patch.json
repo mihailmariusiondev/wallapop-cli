@@ -1,0 +1,15 @@
+{
+  "verification": "not executed by rule",
+  "request": {
+    "method": "PATCH",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/reviews/example-id"
+  },
+  "expected_cli_preview": {
+    "ok": true,
+    "dry_run": true
+  },
+  "expected_upstream_response": null,
+  "response_evidence": "The frontend source reviewed does not establish the successful response shape.",
+  "source": "077l-_4gljkba.js:2:11518"
+}

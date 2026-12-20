@@ -1,0 +1,49 @@
+{
+  "verification": "live",
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "categories_with_shipping_not_allowed": [
+      100,
+      14000,
+      200,
+      13200,
+      21000
+    ],
+    "subcategories_with_shipping_not_allowed": [
+      10119,
+      10120,
+      10138,
+      10140,
+      10142,
+      10264,
+      10295,
+      10297,
+      10298,
+      10319,
+      10324,
+      10325,
+      10326,
+      10327,
+      10356,
+      24223,
+      24224,
+      24225,
+      24232,
+      24246,
+      24263,
+      24275,
+      24277
+    ],
+    "price_range_allowed": {
+      "min_price": 1.0,
+      "max_price": 2500.0
+    }
+  },
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/bff/delivery/rules"
+  },
+  "source": "chunk-YJUIPG3B.js:13:4353"
+}

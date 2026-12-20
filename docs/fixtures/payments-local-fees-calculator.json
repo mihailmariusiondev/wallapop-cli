@@ -1,0 +1,46 @@
+{
+  "verification": "live",
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/payments/local/fees/calculator",
+    "query": {
+      "amount": "[REDACTED]",
+      "currency": "EUR",
+      "item_id": "[REDACTED]"
+    }
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "card": {
+      "amount": "[REDACTED]",
+      "currency": "EUR"
+    },
+    "apple_pay": {
+      "amount": "[REDACTED]",
+      "currency": "EUR"
+    },
+    "google_pay": {
+      "amount": "[REDACTED]",
+      "currency": "EUR"
+    },
+    "wallet": {
+      "amount": "[REDACTED]",
+      "currency": "EUR"
+    },
+    "wallet_and_card": {
+      "amount": "[REDACTED]",
+      "currency": "EUR"
+    },
+    "wallet_and_apple_pay": {
+      "amount": "[REDACTED]",
+      "currency": "EUR"
+    },
+    "wallet_and_google_pay": {
+      "amount": "[REDACTED]",
+      "currency": "EUR"
+    }
+  },
+  "source": "chunk-QUUKIZWW.js:3:1083"
+}

@@ -1,0 +1,40 @@
+# Changelog
+
+## Unreleased
+
+- Add `offer CONVERSATION_ID` (or `--offer-id ID`): a buyer's offer in a chat with its price, state and the actions the site offers. The id comes from the offer message's button, as in the seller's web chat (delivery chat details answer NO_ACTION to the seller and stay the fallback). `--accept`, `--decline` (`PATCH offers/ID/status` ACCEPTED or DECLINED) and `--counter EUR` (`PATCH offers/ID/offer-price`, the web's counter-offer) are writes: they preview offline unless `--confirm`. `chat` rows of system messages carry their other fields under `extra`.
+- Live requests are refused outside a mise install (`cli-session`'s installed-copy check runs in the request pacer, which every network call goes through). New dependency `cli-session`.
+
+- Fix `listing edit` (and its full-update body): Wallapop now answers HTTP 400 with an empty body when `delivery.max_weight_kg` is the string the edit view returns (`"20.0"`); the body now carries the number the web app sends (`20`). Any 4xx/5xx now prints Wallapop's redacted answer (500 characters), and an empty one says so with the status and the response headers that can explain it (content type and length, `Retry-After`, `X-*` trace/error/request ids, `Server`, `CF-Ray`; never `Set-Cookie`).
+- Add `support "QUERY" [--chat CHAT_ID]`: opens Wallapop's support chat (`GET ai-pg/chatbot?platform=WEB`, which creates the chat), sends the query (`POST .../message/query`) and prints the reply; a write, so it previews unless `--confirm`. Wallapop's text limits are checked offline (exit 2, nothing sent): query 1-255, ticket subject 1-30, ticket description 60-240 (also for `ask-support-chatbot` and `create-support-ticket` bodies). The `ai-pg-chatbot` GET is no longer a browser-only navigation: it runs with `--confirm`.
+- `pending-reviews` lists the sales I still have to review, as seller and buyer, with `sale_id`, item, counterpart and type (it read the legacy `api/v3/user/items/review`, which stays empty for the web's review prompts; it now checks `reviews-sales` of each sale of the last `--days`, default 30). `review-create` takes that sale id, or the item or chat id of the sale, and refuses any other id (for example a delivery request id, which Wallapop answered with HTTP 409 "sale not found") with a hint to `pending-reviews`; its preview now reads the sales lists.
+- Cap the page walks at 20 requests per run (`search`, `user-items`, `favorites`, `listings`, `seller`), 200 with the new `--all` (which ignores `--limit`); the run stops with `next_cursor`. `--dry-run` on those commands prints the estimated request count and sends nothing. The page size stays the server's own; no capture records the web's.
+- Add the 27 routes the current web bundle calls and the inventory lacked: user stats, seller info and reviews of any user, one review (read, translation, edit), the home discover feed, item-detail components, recommendations, the delivery bundle of a seller, offer routing, subscription type, ads configuration, loyalty campaign, MFA approve/reject, personalization, the price-suggestion dismissal and the purchasable charge/info/car-warranty calls (`wallapop api --help`). `docs/COVERAGE.md` lists every site page against its command.
+- A missing or refused session is replaced once, by itself, from the user's Chrome profile files (no browser, no CDP) and the login repeats; the User-Agent is the user's own Chrome (`WALLAPOP_USER_AGENT` overrides); the login hint says to open Wallapop once in the user's Chrome.
+- The session renews by use. Each login keeps the fresh 30-day session cookie the website returns in the cookie file (`WALLAPOP_COOKIE_FILE`, default `$XDG_DATA_HOME/wallapop-cli/cookies.txt`, 0600; first run copies Chrome's cookies there), so Chrome is only the one-time bootstrap and a session used at least monthly never expires. A password login is not done over plain HTTP: Wallapop's login page needs a browser.
+- Add `dispute REQUEST_ID` (a buyer's dispute on one of my shipments: status, claim, return parcel and deadline), `dispute-accept DISPUTE_ID` and `dispute-escalate DISPUTE_ID REASON`. Accept a null `analytics` in transaction-tracking actions.
+- Report a write answered with HTTP 429 or a challenge as `write_unverified`, exit 4 (cool-down still stored), never as `halted` with `write_happened: false`. A PubNub 403 on a publish, which Wallapop's web app counts as sent, is `write_unverified` with no cool-down.
+- Add offline and paced live self-tests for read tasks, with automatic ID discovery.
+- Validate recorded read schemas during normal use. Required-field drift exits 4 and names the command and field. Optional changes warn by default. The explicit flag is now `--soft-drift`. Use `--strict-drift` to fail on optional changes too.
+- Check Wallapop PRO eligibility before listing pause. Ineligible accounts receive `not_available` before any write. Listing resume uses the native activation request and explains an HTTP 403.
+- Accept an omitted search section title represented by JSON null. Stop automatic pagination at an empty page and preserve its continuation cursor.
+- Renew the in-process API bearer using its expiry claim. Space requests from the end of the preceding call and support a higher minimum gap for verification.
+
+- `listings` and `pending-reviews` return their rows directly in `data` (was `data.data`). `chats`, `chat` and `unread` are byte-identical (checked against 2.1.0 on the fixtures with the exact invocations of existing scripts).
+- Breaking change: removed 14 command names from both the advanced and legacy entry points. Transport and interface commands removed: `auth-federated-session`, `auth-session`, `bottom-bar`, `mark-online`, `message-token`, `personalization-experiment`, `pro-awareness`, `refresh-access-token`, `register-device`, `subscriptions-pro-awareness-modal` and `update-payment-browser-info`. Use `doctor --live` to check the website session.
+- Removed the payment SDK setup commands `payments-c2b-stripe-customer-session-key` and `payments-cards-tokenizer-information` from both entry points.
+- Use `listings --sold` in place of the duplicate `user-items-sold`. The output and paging arguments are identical.
+- `listing edit` and the two-argument `reply` preview offline. The preview marks fields resolved from Wallapop at execution with `data.deferred`.
+
+## 2.1.0 (2026-11-29)
+
+- Task layer as the front door: `wallapop --help` lists only task commands grouped by job (start, find and buy, chats, my listings, sales and shipping).
+- New task commands: `inbox` (chats plus the unread counter, `role` seller or buyer), `seller USER_ID`, `pending-reviews`, and the `listing` group (`show`, `buyers`, `edit --price/--title/--description`, `reserve`, `unreserve`, `sold`, `pause`, `resume`, `renew`, `delete`, `photo-add`, `photo-delete`, `create`).
+- `reply CONVERSATION_ID "TEXT"` reads the chat and your profile for the channel and both users; the five-argument form still works.
+- `listings --sold` and `deliveries --buyer`.
+- Advanced layer: `wallapop api --help` lists every endpoint command; `wallapop api NAME` runs one. Every old command name still works at the top level.
+- Agent eval in `evals/` (task list, runner, results). MIT licence, security policy.
+
+## 2.0.0 (2026-11-28)
+
+- Family contract: JSON envelope v2, documented exit table, every write previews unless `--confirm`, shared request pacing and cool-down on 403/429/challenge, offline `doctor` and `drift`, packaging and offline test suite.

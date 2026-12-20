@@ -1,0 +1,21 @@
+{
+  "verification": "live",
+  "status": 200,
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/delivery/buyer/requests/{}/checkout_status",
+    "query": {
+      "is_payment_pending": "[REDACTED]"
+    }
+  },
+  "content_type": "application/json",
+  "body": {
+    "request_id": "[REDACTED]",
+    "request_status": "[REDACTED]",
+    "payment_status": "[REDACTED]",
+    "item_hash": "[REDACTED]",
+    "charge_user_id": "[REDACTED]"
+  },
+  "source": "chunk-BHS43VA6.js:3:1807"
+}

@@ -1,0 +1,22 @@
+{
+  "verification": "blocked read",
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/bff/delivery/self_service/dispute/form",
+    "query": {
+      "dispute_issue_id": "{dispute_issue_id}",
+      "transaction_id": "{transaction_id}"
+    }
+  },
+  "status": 400,
+  "content_type": "application/json",
+  "body": {
+    "timestamp": "[REDACTED]",
+    "status": 400,
+    "error": "[REDACTED]",
+    "path": "[REDACTED]"
+  },
+  "reason": "No accessible dispute issue and matching transaction were available.",
+  "source": "chunk-3OAKPI6B.js:3:7849"
+}

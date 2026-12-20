@@ -1,0 +1,30 @@
+{
+  "verification": "live",
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "views": [
+      {
+        "name": "example",
+        "images": [
+          {
+            "placement": "example",
+            "url": "example",
+            "sizes": []
+          },
+          {
+            "placement": "example",
+            "url": "example",
+            "sizes": []
+          }
+        ]
+      }
+    ]
+  },
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/ads/configuration/user/{}"
+  },
+  "source": "3l7f4v7gbt2s1.js:2:37519"
+}

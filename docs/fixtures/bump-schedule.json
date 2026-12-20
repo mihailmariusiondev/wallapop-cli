@@ -1,0 +1,24 @@
+{
+  "verification": "not executed by rule",
+  "request": {
+    "method": "POST",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/visibility/bumps/schedule",
+    "body": [
+      {
+        "id": "00000000-0000-4000-8000-000000000001",
+        "item_id": "ZZID",
+        "start_date": 1,
+        "end_date": 1,
+        "bump_type": "city_bump"
+      }
+    ]
+  },
+  "expected_cli_preview": {
+    "ok": true,
+    "dry_run": true
+  },
+  "expected_upstream_response": null,
+  "response_evidence": "The frontend source reviewed does not establish the successful response shape.",
+  "source": "chunk-AC77OICK.js:3:8459"
+}

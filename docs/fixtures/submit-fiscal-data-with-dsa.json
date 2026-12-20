@@ -1,0 +1,29 @@
+{
+  "verification": "not executed by rule",
+  "request": {
+    "method": "PUT",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/fiscal/data/with-dsa",
+    "multipart": {
+      "data": "{\"fiscal_data\": \"[REDACTED]\"}",
+      "front": {
+        "filename": "example.jpg",
+        "content_type": "image/jpeg",
+        "content": "<file bytes>"
+      },
+      "back": {
+        "filename": "example.jpg",
+        "content_type": "image/jpeg",
+        "content": "<file bytes>"
+      }
+    }
+  },
+  "expected_cli_preview": {
+    "ok": true,
+    "dry_run": true
+  },
+  "expected_upstream_response": null,
+  "request_body_evidence": "Multipart field names verified. The serialized fiscal data object's fields were not established.",
+  "response_evidence": "The frontend source reviewed does not establish the successful response shape.",
+  "source": "chunk-SBU4UGN7.js:3:3803"
+}

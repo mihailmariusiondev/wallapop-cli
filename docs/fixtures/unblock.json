@@ -1,0 +1,20 @@
+{
+  "verification": "not executed by rule",
+  "request": {
+    "method": "DELETE",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/instant-messaging/privacy/user",
+    "body": {
+      "unblock_user_hashes": [
+        "ZZID"
+      ]
+    }
+  },
+  "expected_cli_preview": {
+    "ok": true,
+    "dry_run": true
+  },
+  "expected_upstream_response": null,
+  "response_evidence": "The frontend source reviewed does not establish the successful response shape.",
+  "source": "chunk-PTXACCIB.js:3 unblockUser: httpClient.request('delete', baseUrl+BLOCK_USER_ENDPOINT, {body})"
+}

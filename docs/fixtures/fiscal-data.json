@@ -1,0 +1,46 @@
+{
+  "verification": "live",
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "data": {
+      "persona_type": "[REDACTED]",
+      "natural_persona_information": {
+        "personal_identification": {
+          "name": "[REDACTED]",
+          "surname": "",
+          "native_city": "",
+          "native_country": ""
+        },
+        "main_residence_address": {
+          "country": "",
+          "street": "[REDACTED]",
+          "building_identifier": "",
+          "city": ""
+        },
+        "legal_identification": {
+          "tin_country": "",
+          "tin_code": ""
+        },
+        "dsa_information": {
+          "phone_number": "[REDACTED]",
+          "email": "[REDACTED]",
+          "self_certification_provided": false,
+          "iban": "[REDACTED]"
+        }
+      }
+    },
+    "declaration_check": false,
+    "required_data_confirmation": false,
+    "disabled_sections": {
+      "natural_persona_information": [],
+      "legal_persona_information": []
+    }
+  },
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/fiscal/data"
+  },
+  "source": "chunk-SBU4UGN7.js:3:3545"
+}

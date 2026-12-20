@@ -1,0 +1,115 @@
+{
+  "verification": "live",
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/bff/delivery/transaction-tracking",
+    "query": {
+      "transactionId": "[REDACTED]"
+    }
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "title": "[REDACTED]",
+    "top_action": null,
+    "shipping_status": {
+      "title": "[REDACTED]",
+      "description": "[REDACTED]",
+      "animation": {
+        "url": "[REDACTED]",
+        "mode": "loop"
+      },
+      "actions": [
+        {
+          "title": "[REDACTED]",
+          "style": "[REDACTED]",
+          "state": "enabled",
+          "action": {
+            "action_type": "[REDACTED]",
+            "payload": {
+              "link_url": "[REDACTED]"
+            },
+            "analytics": {
+              "user_id": "[REDACTED]",
+              "request_id": "[REDACTED]",
+              "source": "Tracer",
+              "item_id": "[REDACTED]",
+              "user_type": "[REDACTED]"
+            }
+          },
+          "icon": null
+        }
+      ]
+    },
+    "transaction_status_info": [
+      {
+        "icon": {
+          "url": "[REDACTED]",
+          "thumbnail_url": "[REDACTED]",
+          "style": "[REDACTED]"
+        },
+        "description": "[REDACTED]",
+        "action_icon": "[REDACTED]",
+        "action": {
+          "action_type": "[REDACTED]",
+          "payload": {
+            "title": "",
+            "link_url": "[REDACTED]",
+            "banner": null
+          },
+          "analytics": {
+            "user_id": "[REDACTED]",
+            "request_id": "[REDACTED]",
+            "source": "[REDACTED]",
+            "item_id": "[REDACTED]",
+            "user_type": "[REDACTED]"
+          }
+        }
+      },
+      {
+        "icon": {
+          "url": "[REDACTED]",
+          "thumbnail_url": "[REDACTED]",
+          "style": "[REDACTED]"
+        },
+        "description": "[REDACTED]",
+        "action_icon": "[REDACTED]",
+        "action": {
+          "action_type": "[REDACTED]",
+          "payload": {
+            "title": "[REDACTED]",
+            "link_url": "[REDACTED]",
+            "banner": {
+              "title": "[REDACTED]",
+              "tracking_code": "[REDACTED]",
+              "description": "[REDACTED]"
+            }
+          },
+          "analytics": null
+        }
+      },
+      {
+        "icon": {
+          "url": "[REDACTED]",
+          "thumbnail_url": "[REDACTED]",
+          "style": "[REDACTED]"
+        },
+        "description": "[REDACTED]",
+        "action_icon": "[REDACTED]",
+        "action": null
+      }
+    ],
+    "recommendation": null,
+    "analytics": {
+      "seller_country": "[REDACTED]",
+      "buyer_country": "[REDACTED]",
+      "item_id": "[REDACTED]",
+      "user_type": "[REDACTED]",
+      "purchase_status": "[REDACTED]"
+    },
+    "banner": null,
+    "timeline": null
+  },
+  "source": "chunk-OS7QH34F.js:3:1299"
+}

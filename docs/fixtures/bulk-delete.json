@@ -1,0 +1,25 @@
+{
+  "verification": "not executed by rule",
+  "request": {
+    "method": "DELETE",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/items",
+    "body": {
+      "ids": [
+        "ZZID"
+      ]
+    }
+  },
+  "expected_cli_preview": {
+    "ok": true,
+    "dry_run": true
+  },
+  "expected_upstream_response": {
+    "body": {
+      "failedIds": [
+        "item ID"
+      ]
+    }
+  },
+  "source": "chunk-ZUZSSCSE.js:3:5464"
+}

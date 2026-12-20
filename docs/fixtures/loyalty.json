@@ -1,0 +1,17 @@
+{
+  "verification": "live",
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "summary": {
+      "amount": "[REDACTED]"
+    },
+    "opt_in": true
+  },
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/promotions/loyalty/profile"
+  },
+  "source": "chunk-7N3AQMWN.js:3:277"
+}

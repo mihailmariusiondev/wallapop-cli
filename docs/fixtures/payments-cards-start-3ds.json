@@ -1,0 +1,15 @@
+{
+  "verification": "not executed by rule",
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/payments/cards/start_3ds/example-id"
+  },
+  "expected_cli_preview": {
+    "ok": true,
+    "dry_run": true
+  },
+  "expected_upstream_response": null,
+  "response_evidence": "The frontend source reviewed does not establish the successful response shape.",
+  "source": "chunk-CSUGA66M.js:3 getCardValidationExternalUrl: browser navigation URL, 3-D Secure start"
+}

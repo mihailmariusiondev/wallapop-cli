@@ -1,0 +1,60 @@
+{
+  "verification": "live",
+  "status": 200,
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/delivery/cancellation_reasons/request",
+    "query": {
+      "request_id": "[REDACTED]"
+    }
+  },
+  "content_type": "application/json",
+  "body": {
+    "request_id": "[REDACTED]",
+    "transaction_id": null,
+    "item_hash": "[REDACTED]",
+    "user_type": "[REDACTED]",
+    "handover_mode": "[REDACTED]",
+    "delivery_mode": "[REDACTED]",
+    "cancellation_reasons": [
+      {
+        "key": "[REDACTED]",
+        "description": "[REDACTED]"
+      },
+      {
+        "key": "[REDACTED]",
+        "description": "[REDACTED]"
+      },
+      {
+        "key": "[REDACTED]",
+        "description": "[REDACTED]"
+      },
+      {
+        "key": "[REDACTED]",
+        "description": "[REDACTED]"
+      },
+      {
+        "key": "[REDACTED]",
+        "description": "[REDACTED]"
+      },
+      {
+        "key": "[REDACTED]",
+        "description": "[REDACTED]"
+      },
+      {
+        "key": "[REDACTED]",
+        "description": "[REDACTED]"
+      },
+      {
+        "key": "[REDACTED]",
+        "description": "[REDACTED]"
+      }
+    ],
+    "bundle_id": "[REDACTED]",
+    "item_hashes": [
+      "[REDACTED]"
+    ]
+  },
+  "source": "chunk-UTM76EPC.js:3:1089"
+}

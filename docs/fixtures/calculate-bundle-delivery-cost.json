@@ -1,0 +1,72 @@
+{
+  "verification": "live",
+  "request": {
+    "method": "POST",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/delivery/buyer/calculator/costs",
+    "query": {},
+    "body": {
+      "items": [
+        "[REDACTED]"
+      ],
+      "origin": "[REDACTED]",
+      "handover_mode": "[REDACTED]"
+    }
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "buyer_cost": {
+      "product_prices": {
+        "products": [
+          {
+            "id": "[REDACTED]",
+            "price": {
+              "amount": "[REDACTED]",
+              "currency": "EUR"
+            }
+          }
+        ],
+        "total": {
+          "amount": "[REDACTED]",
+          "currency": "EUR"
+        }
+      },
+      "delivery_cost": {
+        "amount": "[REDACTED]",
+        "currency": "EUR"
+      },
+      "fees": {
+        "amount": "[REDACTED]",
+        "currency": "EUR"
+      },
+      "total": {
+        "amount": "[REDACTED]",
+        "currency": "EUR"
+      }
+    },
+    "original_buyer_cost": {
+      "delivery_cost": null,
+      "fees": null,
+      "total": null
+    },
+    "promocode": null,
+    "flags": {
+      "promocode_enabled": false
+    },
+    "loyalty": {
+      "banner": null,
+      "summary": null,
+      "analytics": {
+        "available_discount": {
+          "amount": "[REDACTED]",
+          "currency": "EUR"
+        },
+        "available_points_to_redeem": 0,
+        "type": "NONE"
+      }
+    },
+    "purchasable_addons": []
+  },
+  "source": "chunk-OXCAC5XD.js:3:2693"
+}

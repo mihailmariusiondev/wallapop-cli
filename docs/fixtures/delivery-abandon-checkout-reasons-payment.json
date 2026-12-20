@@ -1,0 +1,39 @@
+{
+  "verification": "live",
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "reasons": [
+      {
+        "key": "[REDACTED]",
+        "description": "[REDACTED]"
+      },
+      {
+        "key": "[REDACTED]",
+        "description": "[REDACTED]"
+      },
+      {
+        "key": "[REDACTED]",
+        "description": "[REDACTED]"
+      },
+      {
+        "key": "[REDACTED]",
+        "description": "[REDACTED]"
+      },
+      {
+        "key": "[REDACTED]",
+        "description": "[REDACTED]"
+      },
+      {
+        "key": "[REDACTED]",
+        "description": "[REDACTED]"
+      }
+    ]
+  },
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/delivery/abandon_checkout_reasons/payment"
+  },
+  "source": "chunk-3YJASGDB.js:3:1399"
+}

@@ -1,0 +1,17 @@
+{
+  "verification": "live",
+  "status": 200,
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/payments/charges/{}/interaction-routing"
+  },
+  "content_type": "application/json",
+  "body": {
+    "charge_user_id": "[REDACTED]",
+    "status": "SUCCEEDED",
+    "charged_with": "[REDACTED]",
+    "interaction_url": null
+  },
+  "source": "chunk-V6VRDSYM.js:3:558"
+}

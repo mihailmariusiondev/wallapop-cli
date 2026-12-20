@@ -1,0 +1,15 @@
+{
+  "verification": "live",
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "count": 0,
+    "items": []
+  },
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/users/{}/latest-car"
+  },
+  "source": "chunk-ZUZSSCSE.js:3:9332"
+}

@@ -1,0 +1,18 @@
+{
+  "verification": "live",
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "data": [],
+    "meta": {
+      "recommended": "example",
+      "experiment": null
+    }
+  },
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/recommendations/{}"
+  },
+  "source": "3l7f4v7gbt2s1.js:9:61668"
+}

@@ -1,0 +1,33 @@
+{
+  "verification": "live",
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "item_hash": "[REDACTED]",
+    "title": "[REDACTED]",
+    "slug": "[REDACTED]",
+    "price": {
+      "amount": "[REDACTED]",
+      "currency": "EUR"
+    },
+    "category_id": "[REDACTED]",
+    "seller_user_hash": "[REDACTED]",
+    "seller_country": "[REDACTED]",
+    "picture_url": "[REDACTED]",
+    "shipping_cost_configuration_id": "[REDACTED]",
+    "delivery_type": "[REDACTED]",
+    "sale_conditions": null,
+    "[REDACTED KEY 11]": {
+      "allowed": true,
+      "payment_methods": [
+        "[REDACTED]"
+      ]
+    }
+  },
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/delivery/buyer/requests/items/{}/details"
+  },
+  "source": "chunk-BHS43VA6.js:3:1756"
+}

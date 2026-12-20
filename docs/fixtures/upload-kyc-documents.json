@@ -1,0 +1,17 @@
+{
+  "verification": "not executed by rule",
+  "request": {
+    "method": "POST",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/payments/kyc/documents"
+  },
+  "expected_cli_preview": {
+    "ok": true,
+    "dry_run": true
+  },
+  "expected_upstream_response": {
+    "body": "text"
+  },
+  "request_body_evidence": "The frontend forwards form input. The exact body was not established.",
+  "source": "chunk-SLGKTRS2.js:3:2529"
+}

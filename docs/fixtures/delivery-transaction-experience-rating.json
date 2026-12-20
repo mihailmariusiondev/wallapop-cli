@@ -1,0 +1,74 @@
+{
+  "verification": "live",
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/delivery/transaction/experience-rating",
+    "query": {
+      "transactionId": "[REDACTED]"
+    }
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "navigation_title": "[REDACTED]",
+    "surveys": [
+      {
+        "id": "[REDACTED]",
+        "type": "overall_rating",
+        "payload": {
+          "image": "[REDACTED]",
+          "title": "[REDACTED]",
+          "description": "[REDACTED]"
+        }
+      },
+      {
+        "id": "[REDACTED]",
+        "type": "detailed_rating",
+        "payload": {
+          "title": "[REDACTED]",
+          "description": "[REDACTED]",
+          "questions": [
+            {
+              "question_id": "[REDACTED]",
+              "text": "[REDACTED]"
+            },
+            {
+              "question_id": "[REDACTED]",
+              "text": "[REDACTED]"
+            },
+            {
+              "question_id": "[REDACTED]",
+              "text": "[REDACTED]"
+            },
+            {
+              "question_id": "[REDACTED]",
+              "text": "[REDACTED]"
+            },
+            {
+              "question_id": "[REDACTED]",
+              "text": "[REDACTED]"
+            },
+            {
+              "question_id": "[REDACTED]",
+              "text": "[REDACTED]"
+            },
+            {
+              "question_id": "[REDACTED]",
+              "text": "[REDACTED]"
+            }
+          ]
+        }
+      },
+      {
+        "id": "[REDACTED]",
+        "type": "open_answer",
+        "payload": {
+          "title": "[REDACTED]",
+          "description": "[REDACTED]"
+        }
+      }
+    ]
+  },
+  "source": "chunk-ZPBHRJIG.js:3:3045"
+}

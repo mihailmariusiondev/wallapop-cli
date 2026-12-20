@@ -1,0 +1,10 @@
+{
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/payments/billing-info/invoice/document/{}"
+  },
+  "verification": "blocked read",
+  "reason": "The subscription-invoice collection was empty.",
+  "source": "chunk-KW4GOTGC.js:3:528"
+}

@@ -1,0 +1,10 @@
+{
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/delivery/dispute/issues/{}"
+  },
+  "verification": "blocked read",
+  "reason": "No accessible dispute issue ID was available.",
+  "source": "chunk-BOCJ4PVA.js:3:4958"
+}

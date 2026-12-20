@@ -1,0 +1,510 @@
+{
+  "verification": "live",
+  "status": 200,
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/bff/delivery/carrier-offices/dropoff",
+    "query": {
+      "latitude": "[REDACTED]",
+      "longitude": "[REDACTED]",
+      "radiusKm": 10,
+      "requestId": "[REDACTED]"
+    }
+  },
+  "content_type": "application/json",
+  "body": {
+    "offices": [
+      {
+        "carrier": "[REDACTED]",
+        "carrier_office_id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "street": "[REDACTED]",
+        "city": "[REDACTED]",
+        "country": "ES",
+        "postal_code": "[REDACTED]",
+        "longitude": "[REDACTED]",
+        "latitude": "[REDACTED]",
+        "opening_hours": [
+          "[REDACTED]",
+          "[REDACTED]",
+          "[REDACTED]"
+        ],
+        "delivery_cost": null,
+        "carrier_icon": "[REDACTED]",
+        "office_type": {
+          "type": "shops",
+          "text": "[REDACTED]",
+          "icon": "[REDACTED]"
+        },
+        "delivery_times": null
+      },
+      {
+        "carrier": "[REDACTED]",
+        "carrier_office_id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "street": "[REDACTED]",
+        "city": "[REDACTED]",
+        "country": "ES",
+        "postal_code": "[REDACTED]",
+        "longitude": "[REDACTED]",
+        "latitude": "[REDACTED]",
+        "opening_hours": [
+          "[REDACTED]",
+          "[REDACTED]",
+          "[REDACTED]"
+        ],
+        "delivery_cost": null,
+        "carrier_icon": "[REDACTED]",
+        "office_type": {
+          "type": "shops",
+          "text": "[REDACTED]",
+          "icon": "[REDACTED]"
+        },
+        "delivery_times": null
+      },
+      {
+        "carrier": "[REDACTED]",
+        "carrier_office_id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "street": "[REDACTED]",
+        "city": "[REDACTED]",
+        "country": "ES",
+        "postal_code": "[REDACTED]",
+        "longitude": "[REDACTED]",
+        "latitude": "[REDACTED]",
+        "opening_hours": [
+          "[REDACTED]",
+          "[REDACTED]",
+          "[REDACTED]"
+        ],
+        "delivery_cost": null,
+        "carrier_icon": "[REDACTED]",
+        "office_type": {
+          "type": "shops",
+          "text": "[REDACTED]",
+          "icon": "[REDACTED]"
+        },
+        "delivery_times": null
+      },
+      {
+        "carrier": "[REDACTED]",
+        "carrier_office_id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "street": "[REDACTED]",
+        "city": "[REDACTED]",
+        "country": "ES",
+        "postal_code": "[REDACTED]",
+        "longitude": "[REDACTED]",
+        "latitude": "[REDACTED]",
+        "opening_hours": [
+          "[REDACTED]",
+          "[REDACTED]",
+          "[REDACTED]",
+          "[REDACTED]",
+          "[REDACTED]",
+          "[REDACTED]",
+          "[REDACTED]"
+        ],
+        "delivery_cost": null,
+        "carrier_icon": "[REDACTED]",
+        "office_type": {
+          "type": "shops",
+          "text": "[REDACTED]",
+          "icon": "[REDACTED]"
+        },
+        "delivery_times": null
+      },
+      {
+        "carrier": "[REDACTED]",
+        "carrier_office_id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "street": "[REDACTED]",
+        "city": "[REDACTED]",
+        "country": "ES",
+        "postal_code": "[REDACTED]",
+        "longitude": "[REDACTED]",
+        "latitude": "[REDACTED]",
+        "opening_hours": [
+          "[REDACTED]",
+          "[REDACTED]",
+          "[REDACTED]"
+        ],
+        "delivery_cost": null,
+        "carrier_icon": "[REDACTED]",
+        "office_type": {
+          "type": "shops",
+          "text": "[REDACTED]",
+          "icon": "[REDACTED]"
+        },
+        "delivery_times": null
+      },
+      {
+        "carrier": "[REDACTED]",
+        "carrier_office_id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "street": "[REDACTED]",
+        "city": "[REDACTED]",
+        "country": "ES",
+        "postal_code": "[REDACTED]",
+        "longitude": "[REDACTED]",
+        "latitude": "[REDACTED]",
+        "opening_hours": [
+          "[REDACTED]",
+          "[REDACTED]",
+          "[REDACTED]"
+        ],
+        "delivery_cost": null,
+        "carrier_icon": "[REDACTED]",
+        "office_type": {
+          "type": "shops",
+          "text": "[REDACTED]",
+          "icon": "[REDACTED]"
+        },
+        "delivery_times": null
+      },
+      {
+        "carrier": "[REDACTED]",
+        "carrier_office_id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "street": "[REDACTED]",
+        "city": "[REDACTED]",
+        "country": "ES",
+        "postal_code": "[REDACTED]",
+        "longitude": "[REDACTED]",
+        "latitude": "[REDACTED]",
+        "opening_hours": [
+          "[REDACTED]",
+          "[REDACTED]",
+          "[REDACTED]"
+        ],
+        "delivery_cost": null,
+        "carrier_icon": "[REDACTED]",
+        "office_type": {
+          "type": "shops",
+          "text": "[REDACTED]",
+          "icon": "[REDACTED]"
+        },
+        "delivery_times": null
+      },
+      {
+        "carrier": "[REDACTED]",
+        "carrier_office_id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "street": "[REDACTED]",
+        "city": "[REDACTED]",
+        "country": "ES",
+        "postal_code": "[REDACTED]",
+        "longitude": "[REDACTED]",
+        "latitude": "[REDACTED]",
+        "opening_hours": [
+          "[REDACTED]",
+          "[REDACTED]",
+          "[REDACTED]"
+        ],
+        "delivery_cost": null,
+        "carrier_icon": "[REDACTED]",
+        "office_type": {
+          "type": "shops",
+          "text": "[REDACTED]",
+          "icon": "[REDACTED]"
+        },
+        "delivery_times": null
+      },
+      {
+        "carrier": "[REDACTED]",
+        "carrier_office_id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "street": "[REDACTED]",
+        "city": "[REDACTED]",
+        "country": "ES",
+        "postal_code": "[REDACTED]",
+        "longitude": "[REDACTED]",
+        "latitude": "[REDACTED]",
+        "opening_hours": [
+          "[REDACTED]",
+          "[REDACTED]",
+          "[REDACTED]"
+        ],
+        "delivery_cost": null,
+        "carrier_icon": "[REDACTED]",
+        "office_type": {
+          "type": "shops",
+          "text": "[REDACTED]",
+          "icon": "[REDACTED]"
+        },
+        "delivery_times": null
+      },
+      {
+        "carrier": "[REDACTED]",
+        "carrier_office_id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "street": "[REDACTED]",
+        "city": "[REDACTED]",
+        "country": "ES",
+        "postal_code": "[REDACTED]",
+        "longitude": "[REDACTED]",
+        "latitude": "[REDACTED]",
+        "opening_hours": [
+          "[REDACTED]",
+          "[REDACTED]",
+          "[REDACTED]"
+        ],
+        "delivery_cost": null,
+        "carrier_icon": "[REDACTED]",
+        "office_type": {
+          "type": "shops",
+          "text": "[REDACTED]",
+          "icon": "[REDACTED]"
+        },
+        "delivery_times": null
+      },
+      {
+        "carrier": "[REDACTED]",
+        "carrier_office_id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "street": "[REDACTED]",
+        "city": "[REDACTED]",
+        "country": "ES",
+        "postal_code": "[REDACTED]",
+        "longitude": "[REDACTED]",
+        "latitude": "[REDACTED]",
+        "opening_hours": [
+          "[REDACTED]",
+          "[REDACTED]",
+          "[REDACTED]"
+        ],
+        "delivery_cost": null,
+        "carrier_icon": "[REDACTED]",
+        "office_type": {
+          "type": "shops",
+          "text": "[REDACTED]",
+          "icon": "[REDACTED]"
+        },
+        "delivery_times": null
+      },
+      {
+        "carrier": "[REDACTED]",
+        "carrier_office_id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "street": "[REDACTED]",
+        "city": "[REDACTED]",
+        "country": "ES",
+        "postal_code": "[REDACTED]",
+        "longitude": "[REDACTED]",
+        "latitude": "[REDACTED]",
+        "opening_hours": [
+          "[REDACTED]",
+          "[REDACTED]",
+          "[REDACTED]"
+        ],
+        "delivery_cost": null,
+        "carrier_icon": "[REDACTED]",
+        "office_type": {
+          "type": "shops",
+          "text": "[REDACTED]",
+          "icon": "[REDACTED]"
+        },
+        "delivery_times": null
+      },
+      {
+        "carrier": "[REDACTED]",
+        "carrier_office_id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "street": "[REDACTED]",
+        "city": "[REDACTED]",
+        "country": "ES",
+        "postal_code": "[REDACTED]",
+        "longitude": "[REDACTED]",
+        "latitude": "[REDACTED]",
+        "opening_hours": [
+          "[REDACTED]",
+          "[REDACTED]",
+          "[REDACTED]"
+        ],
+        "delivery_cost": null,
+        "carrier_icon": "[REDACTED]",
+        "office_type": {
+          "type": "shops",
+          "text": "[REDACTED]",
+          "icon": "[REDACTED]"
+        },
+        "delivery_times": null
+      },
+      {
+        "carrier": "[REDACTED]",
+        "carrier_office_id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "street": "[REDACTED]",
+        "city": "[REDACTED]",
+        "country": "ES",
+        "postal_code": "[REDACTED]",
+        "longitude": "[REDACTED]",
+        "latitude": "[REDACTED]",
+        "opening_hours": [
+          "[REDACTED]",
+          "[REDACTED]",
+          "[REDACTED]"
+        ],
+        "delivery_cost": null,
+        "carrier_icon": "[REDACTED]",
+        "office_type": {
+          "type": "shops",
+          "text": "[REDACTED]",
+          "icon": "[REDACTED]"
+        },
+        "delivery_times": null
+      },
+      {
+        "carrier": "[REDACTED]",
+        "carrier_office_id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "street": "[REDACTED]",
+        "city": "[REDACTED]",
+        "country": "ES",
+        "postal_code": "[REDACTED]",
+        "longitude": "[REDACTED]",
+        "latitude": "[REDACTED]",
+        "opening_hours": [
+          "[REDACTED]",
+          "[REDACTED]",
+          "[REDACTED]"
+        ],
+        "delivery_cost": null,
+        "carrier_icon": "[REDACTED]",
+        "office_type": {
+          "type": "shops",
+          "text": "[REDACTED]",
+          "icon": "[REDACTED]"
+        },
+        "delivery_times": null
+      },
+      {
+        "carrier": "[REDACTED]",
+        "carrier_office_id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "street": "[REDACTED]",
+        "city": "[REDACTED]",
+        "country": "ES",
+        "postal_code": "[REDACTED]",
+        "longitude": "[REDACTED]",
+        "latitude": "[REDACTED]",
+        "opening_hours": [
+          "[REDACTED]",
+          "[REDACTED]",
+          "[REDACTED]"
+        ],
+        "delivery_cost": null,
+        "carrier_icon": "[REDACTED]",
+        "office_type": {
+          "type": "shops",
+          "text": "[REDACTED]",
+          "icon": "[REDACTED]"
+        },
+        "delivery_times": null
+      },
+      {
+        "carrier": "[REDACTED]",
+        "carrier_office_id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "street": "[REDACTED]",
+        "city": "[REDACTED]",
+        "country": "ES",
+        "postal_code": "[REDACTED]",
+        "longitude": "[REDACTED]",
+        "latitude": "[REDACTED]",
+        "opening_hours": [
+          "[REDACTED]",
+          "[REDACTED]",
+          "[REDACTED]"
+        ],
+        "delivery_cost": null,
+        "carrier_icon": "[REDACTED]",
+        "office_type": {
+          "type": "shops",
+          "text": "[REDACTED]",
+          "icon": "[REDACTED]"
+        },
+        "delivery_times": null
+      },
+      {
+        "carrier": "[REDACTED]",
+        "carrier_office_id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "street": "[REDACTED]",
+        "city": "[REDACTED]",
+        "country": "ES",
+        "postal_code": "[REDACTED]",
+        "longitude": "[REDACTED]",
+        "latitude": "[REDACTED]",
+        "opening_hours": [
+          "[REDACTED]",
+          "[REDACTED]",
+          "[REDACTED]"
+        ],
+        "delivery_cost": null,
+        "carrier_icon": "[REDACTED]",
+        "office_type": {
+          "type": "shops",
+          "text": "[REDACTED]",
+          "icon": "[REDACTED]"
+        },
+        "delivery_times": null
+      },
+      {
+        "carrier": "[REDACTED]",
+        "carrier_office_id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "street": "[REDACTED]",
+        "city": "[REDACTED]",
+        "country": "ES",
+        "postal_code": "[REDACTED]",
+        "longitude": "[REDACTED]",
+        "latitude": "[REDACTED]",
+        "opening_hours": [
+          "[REDACTED]",
+          "[REDACTED]",
+          "[REDACTED]"
+        ],
+        "delivery_cost": null,
+        "carrier_icon": "[REDACTED]",
+        "office_type": {
+          "type": "shops",
+          "text": "[REDACTED]",
+          "icon": "[REDACTED]"
+        },
+        "delivery_times": null
+      },
+      {
+        "carrier": "[REDACTED]",
+        "carrier_office_id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "street": "[REDACTED]",
+        "city": "[REDACTED]",
+        "country": "ES",
+        "postal_code": "[REDACTED]",
+        "longitude": "[REDACTED]",
+        "latitude": "[REDACTED]",
+        "opening_hours": [
+          "[REDACTED]",
+          "[REDACTED]",
+          "[REDACTED]",
+          "[REDACTED]",
+          "[REDACTED]",
+          "[REDACTED]",
+          "[REDACTED]"
+        ],
+        "delivery_cost": null,
+        "carrier_icon": "[REDACTED]",
+        "office_type": {
+          "type": "shops",
+          "text": "[REDACTED]",
+          "icon": "[REDACTED]"
+        },
+        "delivery_times": null
+      }
+    ],
+    "filters": []
+  },
+  "source": "chunk-WNOTLP4F.js:3:2516"
+}

@@ -1,0 +1,14 @@
+{
+  "verification": "live",
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "type": "unknown"
+  },
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/users/{}/type"
+  },
+  "source": "chunk-6TR72QIK.js:3:476"
+}

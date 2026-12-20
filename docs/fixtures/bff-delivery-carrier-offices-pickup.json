@@ -1,0 +1,642 @@
+{
+  "verification": "live",
+  "status": 200,
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/bff/delivery/carrier-offices/pickup",
+    "query": {
+      "latitude": "[REDACTED]",
+      "longitude": "[REDACTED]",
+      "radiusKm": 10,
+      "itemId": "[REDACTED]"
+    }
+  },
+  "content_type": "application/json",
+  "body": {
+    "offices": [
+      {
+        "carrier": "[REDACTED]",
+        "carrier_office_id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "street": "[REDACTED]",
+        "city": "[REDACTED]",
+        "country": "ES",
+        "postal_code": "[REDACTED]",
+        "longitude": "[REDACTED]",
+        "latitude": "[REDACTED]",
+        "opening_hours": [
+          "[REDACTED]",
+          "[REDACTED]",
+          "[REDACTED]"
+        ],
+        "delivery_cost": {
+          "amount": "[REDACTED]",
+          "currency": "EUR"
+        },
+        "carrier_icon": "[REDACTED]",
+        "office_type": {
+          "type": "office",
+          "text": "[REDACTED]",
+          "icon": "[REDACTED]"
+        },
+        "delivery_times": {
+          "from": 3,
+          "to": 7,
+          "text": "[REDACTED]"
+        }
+      },
+      {
+        "carrier": "[REDACTED]",
+        "carrier_office_id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "street": "[REDACTED]",
+        "city": "[REDACTED]",
+        "country": "ES",
+        "postal_code": "[REDACTED]",
+        "longitude": "[REDACTED]",
+        "latitude": "[REDACTED]",
+        "opening_hours": [
+          "[REDACTED]",
+          "[REDACTED]",
+          "[REDACTED]"
+        ],
+        "delivery_cost": {
+          "amount": "[REDACTED]",
+          "currency": "EUR"
+        },
+        "carrier_icon": "[REDACTED]",
+        "office_type": {
+          "type": "office",
+          "text": "[REDACTED]",
+          "icon": "[REDACTED]"
+        },
+        "delivery_times": {
+          "from": 3,
+          "to": 7,
+          "text": "[REDACTED]"
+        }
+      },
+      {
+        "carrier": "[REDACTED]",
+        "carrier_office_id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "street": "[REDACTED]",
+        "city": "[REDACTED]",
+        "country": "ES",
+        "postal_code": "[REDACTED]",
+        "longitude": "[REDACTED]",
+        "latitude": "[REDACTED]",
+        "opening_hours": [
+          "[REDACTED]",
+          "[REDACTED]",
+          "[REDACTED]"
+        ],
+        "delivery_cost": {
+          "amount": "[REDACTED]",
+          "currency": "EUR"
+        },
+        "carrier_icon": "[REDACTED]",
+        "office_type": {
+          "type": "office",
+          "text": "[REDACTED]",
+          "icon": "[REDACTED]"
+        },
+        "delivery_times": {
+          "from": 3,
+          "to": 7,
+          "text": "[REDACTED]"
+        }
+      },
+      {
+        "carrier": "[REDACTED]",
+        "carrier_office_id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "street": "[REDACTED]",
+        "city": "[REDACTED]",
+        "country": "ES",
+        "postal_code": "[REDACTED]",
+        "longitude": "[REDACTED]",
+        "latitude": "[REDACTED]",
+        "opening_hours": [
+          "[REDACTED]",
+          "[REDACTED]",
+          "[REDACTED]"
+        ],
+        "delivery_cost": {
+          "amount": "[REDACTED]",
+          "currency": "EUR"
+        },
+        "carrier_icon": "[REDACTED]",
+        "office_type": {
+          "type": "office",
+          "text": "[REDACTED]",
+          "icon": "[REDACTED]"
+        },
+        "delivery_times": {
+          "from": 3,
+          "to": 7,
+          "text": "[REDACTED]"
+        }
+      },
+      {
+        "carrier": "[REDACTED]",
+        "carrier_office_id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "street": "[REDACTED]",
+        "city": "[REDACTED]",
+        "country": "ES",
+        "postal_code": "[REDACTED]",
+        "longitude": "[REDACTED]",
+        "latitude": "[REDACTED]",
+        "opening_hours": [
+          "[REDACTED]",
+          "[REDACTED]",
+          "[REDACTED]"
+        ],
+        "delivery_cost": {
+          "amount": "[REDACTED]",
+          "currency": "EUR"
+        },
+        "carrier_icon": "[REDACTED]",
+        "office_type": {
+          "type": "office",
+          "text": "[REDACTED]",
+          "icon": "[REDACTED]"
+        },
+        "delivery_times": {
+          "from": 3,
+          "to": 7,
+          "text": "[REDACTED]"
+        }
+      },
+      {
+        "carrier": "[REDACTED]",
+        "carrier_office_id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "street": "[REDACTED]",
+        "city": "[REDACTED]",
+        "country": "ES",
+        "postal_code": "[REDACTED]",
+        "longitude": "[REDACTED]",
+        "latitude": "[REDACTED]",
+        "opening_hours": [
+          "[REDACTED]",
+          "[REDACTED]",
+          "[REDACTED]"
+        ],
+        "delivery_cost": {
+          "amount": "[REDACTED]",
+          "currency": "EUR"
+        },
+        "carrier_icon": "[REDACTED]",
+        "office_type": {
+          "type": "office",
+          "text": "[REDACTED]",
+          "icon": "[REDACTED]"
+        },
+        "delivery_times": {
+          "from": 3,
+          "to": 7,
+          "text": "[REDACTED]"
+        }
+      },
+      {
+        "carrier": "[REDACTED]",
+        "carrier_office_id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "street": "[REDACTED]",
+        "city": "[REDACTED]",
+        "country": "ES",
+        "postal_code": "[REDACTED]",
+        "longitude": "[REDACTED]",
+        "latitude": "[REDACTED]",
+        "opening_hours": [
+          "[REDACTED]",
+          "[REDACTED]",
+          "[REDACTED]"
+        ],
+        "delivery_cost": {
+          "amount": "[REDACTED]",
+          "currency": "EUR"
+        },
+        "carrier_icon": "[REDACTED]",
+        "office_type": {
+          "type": "office",
+          "text": "[REDACTED]",
+          "icon": "[REDACTED]"
+        },
+        "delivery_times": {
+          "from": 3,
+          "to": 7,
+          "text": "[REDACTED]"
+        }
+      },
+      {
+        "carrier": "[REDACTED]",
+        "carrier_office_id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "street": "[REDACTED]",
+        "city": "[REDACTED]",
+        "country": "ES",
+        "postal_code": "[REDACTED]",
+        "longitude": "[REDACTED]",
+        "latitude": "[REDACTED]",
+        "opening_hours": [
+          "[REDACTED]",
+          "[REDACTED]",
+          "[REDACTED]"
+        ],
+        "delivery_cost": {
+          "amount": "[REDACTED]",
+          "currency": "EUR"
+        },
+        "carrier_icon": "[REDACTED]",
+        "office_type": {
+          "type": "office",
+          "text": "[REDACTED]",
+          "icon": "[REDACTED]"
+        },
+        "delivery_times": {
+          "from": 3,
+          "to": 7,
+          "text": "[REDACTED]"
+        }
+      },
+      {
+        "carrier": "[REDACTED]",
+        "carrier_office_id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "street": "[REDACTED]",
+        "city": "[REDACTED]",
+        "country": "ES",
+        "postal_code": "[REDACTED]",
+        "longitude": "[REDACTED]",
+        "latitude": "[REDACTED]",
+        "opening_hours": [
+          "[REDACTED]",
+          "[REDACTED]",
+          "[REDACTED]"
+        ],
+        "delivery_cost": {
+          "amount": "[REDACTED]",
+          "currency": "EUR"
+        },
+        "carrier_icon": "[REDACTED]",
+        "office_type": {
+          "type": "office",
+          "text": "[REDACTED]",
+          "icon": "[REDACTED]"
+        },
+        "delivery_times": {
+          "from": 3,
+          "to": 7,
+          "text": "[REDACTED]"
+        }
+      },
+      {
+        "carrier": "[REDACTED]",
+        "carrier_office_id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "street": "[REDACTED]",
+        "city": "[REDACTED]",
+        "country": "ES",
+        "postal_code": "[REDACTED]",
+        "longitude": "[REDACTED]",
+        "latitude": "[REDACTED]",
+        "opening_hours": [
+          "[REDACTED]",
+          "[REDACTED]",
+          "[REDACTED]"
+        ],
+        "delivery_cost": {
+          "amount": "[REDACTED]",
+          "currency": "EUR"
+        },
+        "carrier_icon": "[REDACTED]",
+        "office_type": {
+          "type": "office",
+          "text": "[REDACTED]",
+          "icon": "[REDACTED]"
+        },
+        "delivery_times": {
+          "from": 3,
+          "to": 7,
+          "text": "[REDACTED]"
+        }
+      },
+      {
+        "carrier": "[REDACTED]",
+        "carrier_office_id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "street": "[REDACTED]",
+        "city": "[REDACTED]",
+        "country": "ES",
+        "postal_code": "[REDACTED]",
+        "longitude": "[REDACTED]",
+        "latitude": "[REDACTED]",
+        "opening_hours": [
+          "[REDACTED]",
+          "[REDACTED]",
+          "[REDACTED]"
+        ],
+        "delivery_cost": {
+          "amount": "[REDACTED]",
+          "currency": "EUR"
+        },
+        "carrier_icon": "[REDACTED]",
+        "office_type": {
+          "type": "office",
+          "text": "[REDACTED]",
+          "icon": "[REDACTED]"
+        },
+        "delivery_times": {
+          "from": 3,
+          "to": 7,
+          "text": "[REDACTED]"
+        }
+      },
+      {
+        "carrier": "[REDACTED]",
+        "carrier_office_id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "street": "[REDACTED]",
+        "city": "[REDACTED]",
+        "country": "ES",
+        "postal_code": "[REDACTED]",
+        "longitude": "[REDACTED]",
+        "latitude": "[REDACTED]",
+        "opening_hours": [
+          "[REDACTED]",
+          "[REDACTED]",
+          "[REDACTED]"
+        ],
+        "delivery_cost": {
+          "amount": "[REDACTED]",
+          "currency": "EUR"
+        },
+        "carrier_icon": "[REDACTED]",
+        "office_type": {
+          "type": "office",
+          "text": "[REDACTED]",
+          "icon": "[REDACTED]"
+        },
+        "delivery_times": {
+          "from": 3,
+          "to": 7,
+          "text": "[REDACTED]"
+        }
+      },
+      {
+        "carrier": "[REDACTED]",
+        "carrier_office_id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "street": "[REDACTED]",
+        "city": "[REDACTED]",
+        "country": "ES",
+        "postal_code": "[REDACTED]",
+        "longitude": "[REDACTED]",
+        "latitude": "[REDACTED]",
+        "opening_hours": [
+          "[REDACTED]",
+          "[REDACTED]",
+          "[REDACTED]"
+        ],
+        "delivery_cost": {
+          "amount": "[REDACTED]",
+          "currency": "EUR"
+        },
+        "carrier_icon": "[REDACTED]",
+        "office_type": {
+          "type": "office",
+          "text": "[REDACTED]",
+          "icon": "[REDACTED]"
+        },
+        "delivery_times": {
+          "from": 3,
+          "to": 7,
+          "text": "[REDACTED]"
+        }
+      },
+      {
+        "carrier": "[REDACTED]",
+        "carrier_office_id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "street": "[REDACTED]",
+        "city": "[REDACTED]",
+        "country": "ES",
+        "postal_code": "[REDACTED]",
+        "longitude": "[REDACTED]",
+        "latitude": "[REDACTED]",
+        "opening_hours": [
+          "[REDACTED]",
+          "[REDACTED]",
+          "[REDACTED]"
+        ],
+        "delivery_cost": {
+          "amount": "[REDACTED]",
+          "currency": "EUR"
+        },
+        "carrier_icon": "[REDACTED]",
+        "office_type": {
+          "type": "office",
+          "text": "[REDACTED]",
+          "icon": "[REDACTED]"
+        },
+        "delivery_times": {
+          "from": 3,
+          "to": 7,
+          "text": "[REDACTED]"
+        }
+      },
+      {
+        "carrier": "[REDACTED]",
+        "carrier_office_id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "street": "[REDACTED]",
+        "city": "[REDACTED]",
+        "country": "ES",
+        "postal_code": "[REDACTED]",
+        "longitude": "[REDACTED]",
+        "latitude": "[REDACTED]",
+        "opening_hours": [
+          "[REDACTED]",
+          "[REDACTED]",
+          "[REDACTED]"
+        ],
+        "delivery_cost": {
+          "amount": "[REDACTED]",
+          "currency": "EUR"
+        },
+        "carrier_icon": "[REDACTED]",
+        "office_type": {
+          "type": "office",
+          "text": "[REDACTED]",
+          "icon": "[REDACTED]"
+        },
+        "delivery_times": {
+          "from": 3,
+          "to": 7,
+          "text": "[REDACTED]"
+        }
+      },
+      {
+        "carrier": "[REDACTED]",
+        "carrier_office_id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "street": "[REDACTED]",
+        "city": "[REDACTED]",
+        "country": "ES",
+        "postal_code": "[REDACTED]",
+        "longitude": "[REDACTED]",
+        "latitude": "[REDACTED]",
+        "opening_hours": [
+          "[REDACTED]",
+          "[REDACTED]",
+          "[REDACTED]"
+        ],
+        "delivery_cost": {
+          "amount": "[REDACTED]",
+          "currency": "EUR"
+        },
+        "carrier_icon": "[REDACTED]",
+        "office_type": {
+          "type": "office",
+          "text": "[REDACTED]",
+          "icon": "[REDACTED]"
+        },
+        "delivery_times": {
+          "from": 3,
+          "to": 7,
+          "text": "[REDACTED]"
+        }
+      },
+      {
+        "carrier": "[REDACTED]",
+        "carrier_office_id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "street": "[REDACTED]",
+        "city": "[REDACTED]",
+        "country": "ES",
+        "postal_code": "[REDACTED]",
+        "longitude": "[REDACTED]",
+        "latitude": "[REDACTED]",
+        "opening_hours": [
+          "[REDACTED]",
+          "[REDACTED]",
+          "[REDACTED]"
+        ],
+        "delivery_cost": {
+          "amount": "[REDACTED]",
+          "currency": "EUR"
+        },
+        "carrier_icon": "[REDACTED]",
+        "office_type": {
+          "type": "office",
+          "text": "[REDACTED]",
+          "icon": "[REDACTED]"
+        },
+        "delivery_times": {
+          "from": 3,
+          "to": 7,
+          "text": "[REDACTED]"
+        }
+      },
+      {
+        "carrier": "[REDACTED]",
+        "carrier_office_id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "street": "[REDACTED]",
+        "city": "[REDACTED]",
+        "country": "ES",
+        "postal_code": "[REDACTED]",
+        "longitude": "[REDACTED]",
+        "latitude": "[REDACTED]",
+        "opening_hours": [
+          "[REDACTED]",
+          "[REDACTED]",
+          "[REDACTED]"
+        ],
+        "delivery_cost": {
+          "amount": "[REDACTED]",
+          "currency": "EUR"
+        },
+        "carrier_icon": "[REDACTED]",
+        "office_type": {
+          "type": "office",
+          "text": "[REDACTED]",
+          "icon": "[REDACTED]"
+        },
+        "delivery_times": {
+          "from": 3,
+          "to": 7,
+          "text": "[REDACTED]"
+        }
+      },
+      {
+        "carrier": "[REDACTED]",
+        "carrier_office_id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "street": "[REDACTED]",
+        "city": "[REDACTED]",
+        "country": "ES",
+        "postal_code": "[REDACTED]",
+        "longitude": "[REDACTED]",
+        "latitude": "[REDACTED]",
+        "opening_hours": [
+          "[REDACTED]",
+          "[REDACTED]",
+          "[REDACTED]"
+        ],
+        "delivery_cost": {
+          "amount": "[REDACTED]",
+          "currency": "EUR"
+        },
+        "carrier_icon": "[REDACTED]",
+        "office_type": {
+          "type": "office",
+          "text": "[REDACTED]",
+          "icon": "[REDACTED]"
+        },
+        "delivery_times": {
+          "from": 3,
+          "to": 7,
+          "text": "[REDACTED]"
+        }
+      },
+      {
+        "carrier": "[REDACTED]",
+        "carrier_office_id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "street": "[REDACTED]",
+        "city": "[REDACTED]",
+        "country": "ES",
+        "postal_code": "[REDACTED]",
+        "longitude": "[REDACTED]",
+        "latitude": "[REDACTED]",
+        "opening_hours": [
+          "[REDACTED]",
+          "[REDACTED]",
+          "[REDACTED]"
+        ],
+        "delivery_cost": {
+          "amount": "[REDACTED]",
+          "currency": "EUR"
+        },
+        "carrier_icon": "[REDACTED]",
+        "office_type": {
+          "type": "office",
+          "text": "[REDACTED]",
+          "icon": "[REDACTED]"
+        },
+        "delivery_times": {
+          "from": 3,
+          "to": 7,
+          "text": "[REDACTED]"
+        }
+      }
+    ],
+    "filters": []
+  },
+  "source": "chunk-WNOTLP4F.js:3:2389"
+}

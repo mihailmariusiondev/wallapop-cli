@@ -1,0 +1,17 @@
+{
+  "verification": "live",
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "inflow_status": "[REDACTED]",
+    "outflow_status": "[REDACTED]",
+    "user_kyc_status": "[REDACTED]",
+    "document_refused_reason_type": null
+  },
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/payments/user/flows/status"
+  },
+  "source": "chunk-DJCCVWDD.js:3:292"
+}

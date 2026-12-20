@@ -1,0 +1,14 @@
+{
+  "verification": "live",
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "unread_counter": 0
+  },
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/instant-messaging/messages/unread"
+  },
+  "source": "chunk-VV6ZWNA5.js:3:556"
+}

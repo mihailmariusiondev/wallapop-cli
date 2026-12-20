@@ -1,0 +1,16 @@
+{
+  "verification": "live",
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/protool/calls",
+    "query": {
+      "until": 1719008000000,
+      "hidden": "[REDACTED]"
+    }
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": [],
+  "source": "chunk-ZMRUAG24.js:9:3239"
+}

@@ -1,0 +1,63 @@
+{
+  "verification": "live",
+  "status": 200,
+  "content_type": "application/json",
+  "body": [
+    {
+      "type": "edit",
+      "allowed": true
+    },
+    {
+      "type": "delete",
+      "allowed": true
+    },
+    {
+      "type": "mark_sold",
+      "allowed": true
+    },
+    {
+      "type": "reserve",
+      "allowed": true
+    },
+    {
+      "type": "share",
+      "allowed": true
+    },
+    {
+      "type": "pay",
+      "allowed": false,
+      "cause": "[REDACTED]"
+    },
+    {
+      "type": "reactivate",
+      "allowed": false,
+      "cause": "[REDACTED]"
+    },
+    {
+      "type": "report",
+      "allowed": false,
+      "cause": "[REDACTED]"
+    },
+    {
+      "type": "chat",
+      "allowed": false,
+      "cause": "[REDACTED]"
+    },
+    {
+      "type": "favorite",
+      "allowed": false,
+      "cause": "[REDACTED]"
+    },
+    {
+      "type": "inactivate",
+      "allowed": false,
+      "cause": "[REDACTED]"
+    }
+  ],
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/items/{}/actions-allowed"
+  },
+  "source": "chunk-ZUZSSCSE.js:3:9783"
+}

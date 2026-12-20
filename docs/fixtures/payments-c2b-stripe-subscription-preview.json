@@ -1,0 +1,13 @@
+{
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/payments/c2b/stripe/subscription/{}/preview",
+    "query": {
+      "newPlanId": "{new_plan_id}"
+    }
+  },
+  "verification": "blocked read",
+  "reason": "Requires a current eligible subscription and target plan. The account supplied no current subscription.",
+  "source": "chunk-XR7YBPGG.js:3:4887"
+}

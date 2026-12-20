@@ -1,0 +1,18 @@
+{
+  "verification": "live",
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "items": [],
+    "pagination": null,
+    "allowed_actions": {
+      "offer_allowed": false
+    }
+  },
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/delivery/bundle/users/{}/items"
+  },
+  "source": "3ts1prps_cbdq.js:2:1884"
+}

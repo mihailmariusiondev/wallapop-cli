@@ -1,0 +1,2244 @@
+{
+  "verification": "live",
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "categories": [
+      {
+        "id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "path": "",
+        "vertical_id": "[REDACTED]",
+        "icon": "[REDACTED]",
+        "attributes": {
+          "brand": {
+            "title": "[REDACTED]",
+            "order": 0
+          },
+          "model": {
+            "title": "[REDACTED]",
+            "order": 1
+          },
+          "version": {
+            "title": "[REDACTED]",
+            "order": 2
+          },
+          "color": {
+            "title": "[REDACTED]",
+            "order": 3
+          },
+          "warranty": {
+            "title": "[REDACTED]",
+            "order": 4
+          },
+          "license_plate": {
+            "title": "[REDACTED]",
+            "order": 5
+          },
+          "year": {
+            "title": "[REDACTED]",
+            "order": 6
+          },
+          "seats": {
+            "title": "[REDACTED]",
+            "order": 7
+          },
+          "doors": {
+            "title": "[REDACTED]",
+            "order": 8
+          },
+          "km": {
+            "title": "[REDACTED]",
+            "order": 9
+          },
+          "horse_power": {
+            "title": "[REDACTED]",
+            "order": 10
+          },
+          "financed_price": {
+            "title": "[REDACTED]",
+            "order": 11
+          }
+        },
+        "[REDACTED KEY 6]": {
+          "image_url": "[REDACTED]",
+          "title_color": "[REDACTED]",
+          "background_color": "[REDACTED]"
+        },
+        "[REDACTED KEY 7]": [],
+        "category_leaf_selection_mandatory": false
+      },
+      {
+        "id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "path": "",
+        "vertical_id": "[REDACTED]",
+        "icon": "[REDACTED]",
+        "attributes": {
+          "engine_displacement": {
+            "title": "[REDACTED]",
+            "order": 0
+          },
+          "year": {
+            "title": "[REDACTED]",
+            "order": 1
+          },
+          "km": {
+            "title": "[REDACTED]",
+            "order": 2
+          },
+          "brand": {
+            "title": "[REDACTED]",
+            "order": 3
+          },
+          "model": {
+            "title": "[REDACTED]",
+            "order": 4
+          },
+          "horse_power": {
+            "title": "[REDACTED]",
+            "order": 5
+          }
+        },
+        "[REDACTED KEY 6]": {
+          "image_url": "[REDACTED]",
+          "title_color": "[REDACTED]",
+          "background_color": "[REDACTED]"
+        },
+        "[REDACTED KEY 7]": [],
+        "category_leaf_selection_mandatory": false
+      },
+      {
+        "id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "path": "",
+        "vertical_id": "[REDACTED]",
+        "icon": "[REDACTED]",
+        "attributes": {},
+        "[REDACTED KEY 6]": {
+          "image_url": "[REDACTED]",
+          "title_color": "[REDACTED]",
+          "background_color": "[REDACTED]"
+        },
+        "[REDACTED KEY 7]": [
+          {
+            "parent_id": "[REDACTED]",
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "path": "",
+            "attributes": {},
+            "[REDACTED KEY 5]": {
+              "image_url": "[REDACTED]",
+              "title_color": "[REDACTED]",
+              "background_color": "[REDACTED]"
+            },
+            "[REDACTED KEY 6]": [
+              {
+                "parent_id": "[REDACTED]",
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "path": "[REDACTED]",
+                "attributes": {},
+                "[REDACTED KEY 5]": {
+                  "title_color": "[REDACTED]",
+                  "background_color": "[REDACTED]"
+                },
+                "[REDACTED KEY 6]": []
+              },
+              {
+                "parent_id": "[REDACTED]",
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "path": "[REDACTED]",
+                "attributes": {},
+                "[REDACTED KEY 5]": {
+                  "title_color": "[REDACTED]",
+                  "background_color": "[REDACTED]"
+                },
+                "[REDACTED KEY 6]": []
+              }
+            ]
+          },
+          {
+            "parent_id": "[REDACTED]",
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "path": "",
+            "attributes": {},
+            "[REDACTED KEY 5]": {
+              "image_url": "[REDACTED]",
+              "title_color": "[REDACTED]",
+              "background_color": "[REDACTED]"
+            },
+            "[REDACTED KEY 6]": []
+          }
+        ],
+        "category_leaf_selection_mandatory": false
+      },
+      {
+        "id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "path": "",
+        "vertical_id": "[REDACTED]",
+        "icon": "[REDACTED]",
+        "attributes": {
+          "subcategory": {
+            "title": "[REDACTED]",
+            "order": 0
+          },
+          "subcategory_lv2": {
+            "title": "[REDACTED]",
+            "order": 1
+          },
+          "brand": {
+            "title": "[REDACTED]",
+            "order": 1
+          },
+          "size": {
+            "title": "[REDACTED]",
+            "order": 3
+          },
+          "color": {
+            "title": "[REDACTED]",
+            "order": 4
+          }
+        },
+        "[REDACTED KEY 6]": {
+          "image_url": "[REDACTED]",
+          "title_color": "[REDACTED]",
+          "background_color": "[REDACTED]"
+        },
+        "[REDACTED KEY 7]": [
+          {
+            "parent_id": "[REDACTED]",
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "path": "",
+            "attributes": {
+              "excluded": []
+            },
+            "[REDACTED KEY 5]": {
+              "title_color": "[REDACTED]",
+              "background_color": "[REDACTED]"
+            },
+            "[REDACTED KEY 6]": [
+              {
+                "parent_id": "[REDACTED]",
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "path": "[REDACTED]",
+                "attributes": {
+                  "excluded": []
+                },
+                "[REDACTED KEY 5]": {
+                  "title_color": "[REDACTED]",
+                  "background_color": "[REDACTED]"
+                },
+                "[REDACTED KEY 6]": [
+                  {
+                    "parent_id": "[REDACTED]",
+                    "id": "[REDACTED]",
+                    "name": "[REDACTED]",
+                    "path": "[REDACTED]",
+                    "attributes": {
+                      "excluded": []
+                    },
+                    "[REDACTED KEY 5]": {
+                      "title_color": "[REDACTED]",
+                      "background_color": "[REDACTED]"
+                    },
+                    "[REDACTED KEY 6]": [
+                      {
+                        "parent_id": "[REDACTED]",
+                        "id": "[REDACTED]",
+                        "name": "[REDACTED]",
+                        "path": "[REDACTED]",
+                        "attributes": {
+                          "excluded": []
+                        },
+                        "[REDACTED KEY 5]": {
+                          "title_color": "[REDACTED]",
+                          "background_color": "[REDACTED]"
+                        },
+                        "[REDACTED KEY 6]": []
+                      },
+                      {
+                        "parent_id": "[REDACTED]",
+                        "id": "[REDACTED]",
+                        "name": "[REDACTED]",
+                        "path": "[REDACTED]",
+                        "attributes": {
+                          "excluded": []
+                        },
+                        "[REDACTED KEY 5]": {
+                          "title_color": "[REDACTED]",
+                          "background_color": "[REDACTED]"
+                        },
+                        "[REDACTED KEY 6]": []
+                      }
+                    ]
+                  },
+                  {
+                    "parent_id": "[REDACTED]",
+                    "id": "[REDACTED]",
+                    "name": "[REDACTED]",
+                    "path": "[REDACTED]",
+                    "attributes": {
+                      "excluded": []
+                    },
+                    "[REDACTED KEY 5]": {
+                      "title_color": "[REDACTED]",
+                      "background_color": "[REDACTED]"
+                    },
+                    "[REDACTED KEY 6]": []
+                  }
+                ]
+              },
+              {
+                "parent_id": "[REDACTED]",
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "path": "[REDACTED]",
+                "attributes": {
+                  "excluded": []
+                },
+                "[REDACTED KEY 5]": {
+                  "title_color": "[REDACTED]",
+                  "background_color": "[REDACTED]"
+                },
+                "[REDACTED KEY 6]": [
+                  {
+                    "parent_id": "[REDACTED]",
+                    "id": "[REDACTED]",
+                    "name": "[REDACTED]",
+                    "path": "[REDACTED]",
+                    "attributes": {
+                      "excluded": []
+                    },
+                    "[REDACTED KEY 5]": {
+                      "title_color": "[REDACTED]",
+                      "background_color": "[REDACTED]"
+                    },
+                    "[REDACTED KEY 6]": [
+                      {
+                        "parent_id": "[REDACTED]",
+                        "id": "[REDACTED]",
+                        "name": "[REDACTED]",
+                        "path": "[REDACTED]",
+                        "attributes": {
+                          "excluded": []
+                        },
+                        "[REDACTED KEY 5]": {
+                          "title_color": "[REDACTED]",
+                          "background_color": "[REDACTED]"
+                        },
+                        "[REDACTED KEY 6]": []
+                      },
+                      {
+                        "parent_id": "[REDACTED]",
+                        "id": "[REDACTED]",
+                        "name": "[REDACTED]",
+                        "path": "[REDACTED]",
+                        "attributes": {
+                          "excluded": []
+                        },
+                        "[REDACTED KEY 5]": {
+                          "title_color": "[REDACTED]",
+                          "background_color": "[REDACTED]"
+                        },
+                        "[REDACTED KEY 6]": []
+                      }
+                    ]
+                  },
+                  {
+                    "parent_id": "[REDACTED]",
+                    "id": "[REDACTED]",
+                    "name": "[REDACTED]",
+                    "path": "[REDACTED]",
+                    "attributes": {
+                      "excluded": []
+                    },
+                    "[REDACTED KEY 5]": {
+                      "title_color": "[REDACTED]",
+                      "background_color": "[REDACTED]"
+                    },
+                    "[REDACTED KEY 6]": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "parent_id": "[REDACTED]",
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "path": "",
+            "attributes": {
+              "excluded": []
+            },
+            "[REDACTED KEY 5]": {
+              "title_color": "[REDACTED]",
+              "background_color": "[REDACTED]"
+            },
+            "[REDACTED KEY 6]": [
+              {
+                "parent_id": "[REDACTED]",
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "path": "[REDACTED]",
+                "attributes": {
+                  "excluded": []
+                },
+                "[REDACTED KEY 5]": {
+                  "title_color": "[REDACTED]",
+                  "background_color": "[REDACTED]"
+                },
+                "[REDACTED KEY 6]": [
+                  {
+                    "parent_id": "[REDACTED]",
+                    "id": "[REDACTED]",
+                    "name": "[REDACTED]",
+                    "path": "[REDACTED]",
+                    "attributes": {
+                      "excluded": []
+                    },
+                    "[REDACTED KEY 5]": {
+                      "title_color": "[REDACTED]",
+                      "background_color": "[REDACTED]"
+                    },
+                    "[REDACTED KEY 6]": [
+                      {
+                        "parent_id": "[REDACTED]",
+                        "id": "[REDACTED]",
+                        "name": "[REDACTED]",
+                        "path": "[REDACTED]",
+                        "attributes": {
+                          "excluded": []
+                        },
+                        "[REDACTED KEY 5]": {
+                          "title_color": "[REDACTED]",
+                          "background_color": "[REDACTED]"
+                        },
+                        "[REDACTED KEY 6]": []
+                      },
+                      {
+                        "parent_id": "[REDACTED]",
+                        "id": "[REDACTED]",
+                        "name": "[REDACTED]",
+                        "path": "[REDACTED]",
+                        "attributes": {
+                          "excluded": []
+                        },
+                        "[REDACTED KEY 5]": {
+                          "title_color": "[REDACTED]",
+                          "background_color": "[REDACTED]"
+                        },
+                        "[REDACTED KEY 6]": []
+                      }
+                    ]
+                  },
+                  {
+                    "parent_id": "[REDACTED]",
+                    "id": "[REDACTED]",
+                    "name": "[REDACTED]",
+                    "path": "[REDACTED]",
+                    "attributes": {
+                      "excluded": []
+                    },
+                    "[REDACTED KEY 5]": {
+                      "title_color": "[REDACTED]",
+                      "background_color": "[REDACTED]"
+                    },
+                    "[REDACTED KEY 6]": []
+                  }
+                ]
+              },
+              {
+                "parent_id": "[REDACTED]",
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "path": "[REDACTED]",
+                "attributes": {
+                  "excluded": []
+                },
+                "[REDACTED KEY 5]": {
+                  "title_color": "[REDACTED]",
+                  "background_color": "[REDACTED]"
+                },
+                "[REDACTED KEY 6]": [
+                  {
+                    "parent_id": "[REDACTED]",
+                    "id": "[REDACTED]",
+                    "name": "[REDACTED]",
+                    "path": "[REDACTED]",
+                    "attributes": {
+                      "excluded": []
+                    },
+                    "[REDACTED KEY 5]": {
+                      "title_color": "[REDACTED]",
+                      "background_color": "[REDACTED]"
+                    },
+                    "[REDACTED KEY 6]": []
+                  },
+                  {
+                    "parent_id": "[REDACTED]",
+                    "id": "[REDACTED]",
+                    "name": "[REDACTED]",
+                    "path": "[REDACTED]",
+                    "attributes": {
+                      "excluded": []
+                    },
+                    "[REDACTED KEY 5]": {
+                      "title_color": "[REDACTED]",
+                      "background_color": "[REDACTED]"
+                    },
+                    "[REDACTED KEY 6]": [
+                      {
+                        "parent_id": "[REDACTED]",
+                        "id": "[REDACTED]",
+                        "name": "[REDACTED]",
+                        "path": "[REDACTED]",
+                        "attributes": {
+                          "excluded": []
+                        },
+                        "[REDACTED KEY 5]": {
+                          "title_color": "[REDACTED]",
+                          "background_color": "[REDACTED]"
+                        },
+                        "[REDACTED KEY 6]": []
+                      },
+                      {
+                        "parent_id": "[REDACTED]",
+                        "id": "[REDACTED]",
+                        "name": "[REDACTED]",
+                        "path": "[REDACTED]",
+                        "attributes": {
+                          "excluded": []
+                        },
+                        "[REDACTED KEY 5]": {
+                          "title_color": "[REDACTED]",
+                          "background_color": "[REDACTED]"
+                        },
+                        "[REDACTED KEY 6]": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "parent_id": "[REDACTED]",
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "path": "",
+            "attributes": {},
+            "[REDACTED KEY 5]": {
+              "image_url": "[REDACTED]",
+              "title_color": "[REDACTED]",
+              "background_color": "[REDACTED]"
+            },
+            "[REDACTED KEY 6]": [
+              {
+                "parent_id": "[REDACTED]",
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "path": "[REDACTED]",
+                "attributes": {},
+                "[REDACTED KEY 5]": {
+                  "image_url": "[REDACTED]",
+                  "title_color": "[REDACTED]",
+                  "background_color": "[REDACTED]"
+                },
+                "[REDACTED KEY 6]": [
+                  {
+                    "parent_id": "[REDACTED]",
+                    "id": "[REDACTED]",
+                    "name": "[REDACTED]",
+                    "path": "[REDACTED]",
+                    "attributes": {
+                      "excluded": [
+                        "[REDACTED]"
+                      ]
+                    },
+                    "[REDACTED KEY 5]": {
+                      "title_color": "[REDACTED]",
+                      "background_color": "[REDACTED]"
+                    },
+                    "[REDACTED KEY 6]": []
+                  },
+                  {
+                    "parent_id": "[REDACTED]",
+                    "id": "[REDACTED]",
+                    "name": "[REDACTED]",
+                    "path": "[REDACTED]",
+                    "attributes": {
+                      "excluded": [
+                        "[REDACTED]"
+                      ]
+                    },
+                    "[REDACTED KEY 5]": {
+                      "title_color": "[REDACTED]",
+                      "background_color": "[REDACTED]"
+                    },
+                    "[REDACTED KEY 6]": []
+                  }
+                ]
+              },
+              {
+                "parent_id": "[REDACTED]",
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "path": "[REDACTED]",
+                "attributes": {
+                  "excluded": [
+                    "[REDACTED]"
+                  ]
+                },
+                "[REDACTED KEY 5]": {
+                  "title_color": "[REDACTED]",
+                  "background_color": "[REDACTED]"
+                },
+                "[REDACTED KEY 6]": []
+              }
+            ]
+          },
+          {
+            "parent_id": "[REDACTED]",
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "path": "",
+            "attributes": {},
+            "[REDACTED KEY 5]": {
+              "image_url": "[REDACTED]",
+              "title_color": "[REDACTED]",
+              "background_color": "[REDACTED]"
+            },
+            "[REDACTED KEY 6]": [
+              {
+                "parent_id": "[REDACTED]",
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "path": "[REDACTED]",
+                "attributes": {
+                  "excluded": [
+                    "[REDACTED]"
+                  ]
+                },
+                "[REDACTED KEY 5]": {
+                  "title_color": "[REDACTED]",
+                  "background_color": "[REDACTED]"
+                },
+                "[REDACTED KEY 6]": []
+              },
+              {
+                "parent_id": "[REDACTED]",
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "path": "[REDACTED]",
+                "attributes": {
+                  "excluded": [
+                    "[REDACTED]"
+                  ]
+                },
+                "[REDACTED KEY 5]": {
+                  "title_color": "[REDACTED]",
+                  "background_color": "[REDACTED]"
+                },
+                "[REDACTED KEY 6]": []
+              },
+              {
+                "parent_id": "[REDACTED]",
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "path": "[REDACTED]",
+                "attributes": {
+                  "excluded": []
+                },
+                "[REDACTED KEY 5]": {
+                  "title_color": "[REDACTED]",
+                  "background_color": "[REDACTED]"
+                },
+                "[REDACTED KEY 6]": [
+                  {
+                    "parent_id": "[REDACTED]",
+                    "id": "[REDACTED]",
+                    "name": "[REDACTED]",
+                    "path": "[REDACTED]",
+                    "attributes": {
+                      "excluded": [
+                        "[REDACTED]"
+                      ]
+                    },
+                    "[REDACTED KEY 5]": {
+                      "title_color": "[REDACTED]",
+                      "background_color": "[REDACTED]"
+                    },
+                    "[REDACTED KEY 6]": []
+                  },
+                  {
+                    "parent_id": "[REDACTED]",
+                    "id": "[REDACTED]",
+                    "name": "[REDACTED]",
+                    "path": "[REDACTED]",
+                    "attributes": {
+                      "excluded": [
+                        "[REDACTED]"
+                      ]
+                    },
+                    "[REDACTED KEY 5]": {
+                      "title_color": "[REDACTED]",
+                      "background_color": "[REDACTED]"
+                    },
+                    "[REDACTED KEY 6]": []
+                  },
+                  {
+                    "parent_id": "[REDACTED]",
+                    "id": "[REDACTED]",
+                    "name": "[REDACTED]",
+                    "path": "[REDACTED]",
+                    "attributes": {
+                      "excluded": []
+                    },
+                    "[REDACTED KEY 5]": {
+                      "title_color": "[REDACTED]",
+                      "background_color": "[REDACTED]"
+                    },
+                    "[REDACTED KEY 6]": [
+                      {
+                        "parent_id": "[REDACTED]",
+                        "id": "[REDACTED]",
+                        "name": "[REDACTED]",
+                        "path": "[REDACTED]",
+                        "attributes": {
+                          "excluded": [
+                            "[REDACTED]"
+                          ]
+                        },
+                        "[REDACTED KEY 5]": {
+                          "title_color": "[REDACTED]",
+                          "background_color": "[REDACTED]"
+                        },
+                        "[REDACTED KEY 6]": []
+                      },
+                      {
+                        "parent_id": "[REDACTED]",
+                        "id": "[REDACTED]",
+                        "name": "[REDACTED]",
+                        "path": "[REDACTED]",
+                        "attributes": {
+                          "excluded": [
+                            "[REDACTED]"
+                          ]
+                        },
+                        "[REDACTED KEY 5]": {
+                          "title_color": "[REDACTED]",
+                          "background_color": "[REDACTED]"
+                        },
+                        "[REDACTED KEY 6]": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "category_leaf_selection_mandatory": true
+      },
+      {
+        "id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "path": "",
+        "vertical_id": "[REDACTED]",
+        "icon": "[REDACTED]",
+        "attributes": {
+          "operation": {
+            "title": "[REDACTED]",
+            "order": 0
+          },
+          "type": {
+            "title": "[REDACTED]",
+            "order": 1
+          },
+          "location": {
+            "title": "[REDACTED]",
+            "order": 2
+          },
+          "condition": {
+            "title": "[REDACTED]",
+            "order": 3
+          },
+          "surface": {
+            "title": "[REDACTED]",
+            "order": 4
+          },
+          "rooms": {
+            "title": "[REDACTED]",
+            "order": 5
+          },
+          "bathrooms": {
+            "title": "[REDACTED]",
+            "order": 6
+          },
+          "garage": {
+            "title": "[REDACTED]",
+            "order": 7
+          },
+          "terrace": {
+            "title": "[REDACTED]",
+            "order": 8
+          },
+          "elevator": {
+            "title": "[REDACTED]",
+            "order": 9
+          },
+          "pool": {
+            "title": "[REDACTED]",
+            "order": 10
+          },
+          "garden": {
+            "title": "[REDACTED]",
+            "order": 11
+          },
+          "description": {
+            "title": "[REDACTED]",
+            "order": 12
+          }
+        },
+        "[REDACTED KEY 6]": {
+          "image_url": "[REDACTED]",
+          "title_color": "[REDACTED]",
+          "background_color": "[REDACTED]"
+        },
+        "[REDACTED KEY 7]": [],
+        "category_leaf_selection_mandatory": false
+      },
+      {
+        "id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "path": "",
+        "vertical_id": "[REDACTED]",
+        "icon": "[REDACTED]",
+        "attributes": {
+          "subcategory": {
+            "title": "[REDACTED]",
+            "order": 0
+          },
+          "subcategory_lv2": {
+            "title": "[REDACTED]",
+            "order": 1
+          },
+          "brand": {
+            "title": "[REDACTED]",
+            "order": 2
+          },
+          "model": {
+            "title": "[REDACTED]",
+            "order": 3
+          },
+          "is_refurbished": {
+            "title": "[REDACTED]",
+            "order": 4
+          },
+          "color": {
+            "title": "[REDACTED]",
+            "order": 5
+          },
+          "storage_capacity": {
+            "title": "[REDACTED]",
+            "order": 6
+          },
+          "excluded": []
+        },
+        "[REDACTED KEY 6]": {
+          "image_url": "[REDACTED]",
+          "title_color": "[REDACTED]",
+          "background_color": "[REDACTED]"
+        },
+        "[REDACTED KEY 7]": [
+          {
+            "parent_id": "[REDACTED]",
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "path": "",
+            "attributes": {
+              "excluded": [
+                "[REDACTED]",
+                "[REDACTED]"
+              ]
+            },
+            "[REDACTED KEY 5]": {
+              "image_url": "[REDACTED]",
+              "title_color": "[REDACTED]",
+              "background_color": "[REDACTED]"
+            },
+            "[REDACTED KEY 6]": [
+              {
+                "parent_id": "[REDACTED]",
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "path": "[REDACTED]",
+                "attributes": {
+                  "excluded": [
+                    "[REDACTED]",
+                    "[REDACTED]"
+                  ]
+                },
+                "[REDACTED KEY 5]": {
+                  "title_color": "[REDACTED]",
+                  "background_color": "[REDACTED]"
+                },
+                "[REDACTED KEY 6]": []
+              },
+              {
+                "parent_id": "[REDACTED]",
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "path": "[REDACTED]",
+                "attributes": {
+                  "excluded": [
+                    "[REDACTED]",
+                    "[REDACTED]"
+                  ]
+                },
+                "[REDACTED KEY 5]": {
+                  "title_color": "[REDACTED]",
+                  "background_color": "[REDACTED]"
+                },
+                "[REDACTED KEY 6]": []
+              },
+              {
+                "parent_id": "[REDACTED]",
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "path": "[REDACTED]",
+                "attributes": {
+                  "excluded": [
+                    "[REDACTED]",
+                    "[REDACTED]"
+                  ]
+                },
+                "[REDACTED KEY 5]": {
+                  "title_color": "[REDACTED]",
+                  "background_color": "[REDACTED]"
+                },
+                "[REDACTED KEY 6]": [
+                  {
+                    "parent_id": "[REDACTED]",
+                    "id": "[REDACTED]",
+                    "name": "[REDACTED]",
+                    "path": "[REDACTED]",
+                    "attributes": {
+                      "excluded": [
+                        "[REDACTED]",
+                        "[REDACTED]"
+                      ]
+                    },
+                    "[REDACTED KEY 5]": {
+                      "title_color": "[REDACTED]",
+                      "background_color": "[REDACTED]"
+                    },
+                    "[REDACTED KEY 6]": []
+                  },
+                  {
+                    "parent_id": "[REDACTED]",
+                    "id": "[REDACTED]",
+                    "name": "[REDACTED]",
+                    "path": "[REDACTED]",
+                    "attributes": {
+                      "excluded": [
+                        "[REDACTED]",
+                        "[REDACTED]"
+                      ]
+                    },
+                    "[REDACTED KEY 5]": {
+                      "title_color": "[REDACTED]",
+                      "background_color": "[REDACTED]"
+                    },
+                    "[REDACTED KEY 6]": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "parent_id": "[REDACTED]",
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "path": "",
+            "attributes": {
+              "excluded": [
+                "[REDACTED]",
+                "[REDACTED]"
+              ]
+            },
+            "[REDACTED KEY 5]": {
+              "title_color": "[REDACTED]",
+              "background_color": "[REDACTED]"
+            },
+            "[REDACTED KEY 6]": [
+              {
+                "parent_id": "[REDACTED]",
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "path": "[REDACTED]",
+                "attributes": {
+                  "excluded": [
+                    "[REDACTED]",
+                    "[REDACTED]"
+                  ]
+                },
+                "[REDACTED KEY 5]": {
+                  "title_color": "[REDACTED]",
+                  "background_color": "[REDACTED]"
+                },
+                "[REDACTED KEY 6]": []
+              },
+              {
+                "parent_id": "[REDACTED]",
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "path": "[REDACTED]",
+                "attributes": {
+                  "excluded": [
+                    "[REDACTED]",
+                    "[REDACTED]"
+                  ]
+                },
+                "[REDACTED KEY 5]": {
+                  "title_color": "[REDACTED]",
+                  "background_color": "[REDACTED]"
+                },
+                "[REDACTED KEY 6]": []
+              },
+              {
+                "parent_id": "[REDACTED]",
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "path": "[REDACTED]",
+                "attributes": {
+                  "excluded": [
+                    "[REDACTED]",
+                    "[REDACTED]"
+                  ]
+                },
+                "[REDACTED KEY 5]": {
+                  "image_url": "[REDACTED]",
+                  "title_color": "[REDACTED]",
+                  "background_color": "[REDACTED]"
+                },
+                "[REDACTED KEY 6]": [
+                  {
+                    "parent_id": "[REDACTED]",
+                    "id": "[REDACTED]",
+                    "name": "[REDACTED]",
+                    "path": "[REDACTED]",
+                    "attributes": {
+                      "excluded": [
+                        "[REDACTED]",
+                        "[REDACTED]"
+                      ]
+                    },
+                    "[REDACTED KEY 5]": {
+                      "title_color": "[REDACTED]",
+                      "background_color": "[REDACTED]"
+                    },
+                    "[REDACTED KEY 6]": []
+                  },
+                  {
+                    "parent_id": "[REDACTED]",
+                    "id": "[REDACTED]",
+                    "name": "[REDACTED]",
+                    "path": "[REDACTED]",
+                    "attributes": {
+                      "excluded": [
+                        "[REDACTED]",
+                        "[REDACTED]"
+                      ]
+                    },
+                    "[REDACTED KEY 5]": {
+                      "title_color": "[REDACTED]",
+                      "background_color": "[REDACTED]"
+                    },
+                    "[REDACTED KEY 6]": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "parent_id": "[REDACTED]",
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "path": "",
+            "attributes": {
+              "excluded": [
+                "[REDACTED]"
+              ]
+            },
+            "[REDACTED KEY 5]": {
+              "title_color": "[REDACTED]",
+              "background_color": "[REDACTED]"
+            },
+            "[REDACTED KEY 6]": [
+              {
+                "parent_id": "[REDACTED]",
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "path": "[REDACTED]",
+                "attributes": {},
+                "[REDACTED KEY 5]": {
+                  "image_url": "[REDACTED]",
+                  "title_color": "[REDACTED]",
+                  "background_color": "[REDACTED]"
+                },
+                "[REDACTED KEY 6]": []
+              },
+              {
+                "parent_id": "[REDACTED]",
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "path": "[REDACTED]",
+                "attributes": {
+                  "excluded": [
+                    "[REDACTED]",
+                    "[REDACTED]"
+                  ]
+                },
+                "[REDACTED KEY 5]": {
+                  "image_url": "[REDACTED]",
+                  "title_color": "[REDACTED]",
+                  "background_color": "[REDACTED]"
+                },
+                "[REDACTED KEY 6]": []
+              },
+              {
+                "parent_id": "[REDACTED]",
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "path": "[REDACTED]",
+                "attributes": {
+                  "excluded": [
+                    "[REDACTED]",
+                    "[REDACTED]"
+                  ]
+                },
+                "[REDACTED KEY 5]": {
+                  "title_color": "[REDACTED]",
+                  "background_color": "[REDACTED]"
+                },
+                "[REDACTED KEY 6]": []
+              },
+              {
+                "parent_id": "[REDACTED]",
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "path": "[REDACTED]",
+                "attributes": {
+                  "excluded": [
+                    "[REDACTED]",
+                    "[REDACTED]"
+                  ]
+                },
+                "[REDACTED KEY 5]": {
+                  "image_url": "[REDACTED]",
+                  "title_color": "[REDACTED]",
+                  "background_color": "[REDACTED]"
+                },
+                "[REDACTED KEY 6]": [
+                  {
+                    "parent_id": "[REDACTED]",
+                    "id": "[REDACTED]",
+                    "name": "[REDACTED]",
+                    "path": "[REDACTED]",
+                    "attributes": {
+                      "excluded": [
+                        "[REDACTED]",
+                        "[REDACTED]"
+                      ]
+                    },
+                    "[REDACTED KEY 5]": {
+                      "title_color": "[REDACTED]",
+                      "background_color": "[REDACTED]"
+                    },
+                    "[REDACTED KEY 6]": []
+                  },
+                  {
+                    "parent_id": "[REDACTED]",
+                    "id": "[REDACTED]",
+                    "name": "[REDACTED]",
+                    "path": "[REDACTED]",
+                    "attributes": {
+                      "excluded": [
+                        "[REDACTED]",
+                        "[REDACTED]"
+                      ]
+                    },
+                    "[REDACTED KEY 5]": {
+                      "title_color": "[REDACTED]",
+                      "background_color": "[REDACTED]"
+                    },
+                    "[REDACTED KEY 6]": []
+                  },
+                  {
+                    "parent_id": "[REDACTED]",
+                    "id": "[REDACTED]",
+                    "name": "[REDACTED]",
+                    "path": "[REDACTED]",
+                    "attributes": {
+                      "excluded": [
+                        "[REDACTED]",
+                        "[REDACTED]"
+                      ]
+                    },
+                    "[REDACTED KEY 5]": {
+                      "image_url": "[REDACTED]",
+                      "title_color": "[REDACTED]",
+                      "background_color": "[REDACTED]"
+                    },
+                    "[REDACTED KEY 6]": []
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "category_leaf_selection_mandatory": true
+      },
+      {
+        "id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "path": "",
+        "vertical_id": "[REDACTED]",
+        "icon": "[REDACTED]",
+        "attributes": {
+          "subcategory": {
+            "title": "[REDACTED]",
+            "order": 0
+          },
+          "subcategory_lv2": {
+            "title": "[REDACTED]",
+            "order": 1
+          },
+          "height_cm": {
+            "title": "[REDACTED]",
+            "order": 2
+          },
+          "width_cm": {
+            "title": "[REDACTED]",
+            "order": 3
+          },
+          "length_cm": {
+            "title": "[REDACTED]",
+            "order": 4
+          }
+        },
+        "[REDACTED KEY 6]": {
+          "image_url": "[REDACTED]",
+          "title_color": "[REDACTED]",
+          "background_color": "[REDACTED]"
+        },
+        "[REDACTED KEY 7]": [
+          {
+            "parent_id": "[REDACTED]",
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "path": "",
+            "attributes": {},
+            "[REDACTED KEY 5]": {
+              "image_url": "[REDACTED]",
+              "title_color": "[REDACTED]",
+              "background_color": "[REDACTED]"
+            },
+            "[REDACTED KEY 6]": [
+              {
+                "parent_id": "[REDACTED]",
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "path": "[REDACTED]",
+                "attributes": {
+                  "excluded": []
+                },
+                "[REDACTED KEY 5]": {
+                  "title_color": "[REDACTED]",
+                  "background_color": "[REDACTED]"
+                },
+                "[REDACTED KEY 6]": [
+                  {
+                    "parent_id": "[REDACTED]",
+                    "id": "[REDACTED]",
+                    "name": "[REDACTED]",
+                    "path": "[REDACTED]",
+                    "attributes": {},
+                    "[REDACTED KEY 5]": {
+                      "title_color": "[REDACTED]",
+                      "background_color": "[REDACTED]"
+                    },
+                    "[REDACTED KEY 6]": []
+                  },
+                  {
+                    "parent_id": "[REDACTED]",
+                    "id": "[REDACTED]",
+                    "name": "[REDACTED]",
+                    "path": "[REDACTED]",
+                    "attributes": {},
+                    "[REDACTED KEY 5]": {
+                      "title_color": "[REDACTED]",
+                      "background_color": "[REDACTED]"
+                    },
+                    "[REDACTED KEY 6]": []
+                  },
+                  {
+                    "parent_id": "[REDACTED]",
+                    "id": "[REDACTED]",
+                    "name": "[REDACTED]",
+                    "path": "[REDACTED]",
+                    "attributes": {
+                      "excluded": []
+                    },
+                    "[REDACTED KEY 5]": {
+                      "title_color": "[REDACTED]",
+                      "background_color": "[REDACTED]"
+                    },
+                    "[REDACTED KEY 6]": []
+                  }
+                ]
+              },
+              {
+                "parent_id": "[REDACTED]",
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "path": "[REDACTED]",
+                "attributes": {
+                  "excluded": []
+                },
+                "[REDACTED KEY 5]": {
+                  "title_color": "[REDACTED]",
+                  "background_color": "[REDACTED]"
+                },
+                "[REDACTED KEY 6]": [
+                  {
+                    "parent_id": "[REDACTED]",
+                    "id": "[REDACTED]",
+                    "name": "[REDACTED]",
+                    "path": "[REDACTED]",
+                    "attributes": {
+                      "excluded": []
+                    },
+                    "[REDACTED KEY 5]": {
+                      "title_color": "[REDACTED]",
+                      "background_color": "[REDACTED]"
+                    },
+                    "[REDACTED KEY 6]": []
+                  },
+                  {
+                    "parent_id": "[REDACTED]",
+                    "id": "[REDACTED]",
+                    "name": "[REDACTED]",
+                    "path": "[REDACTED]",
+                    "attributes": {
+                      "excluded": []
+                    },
+                    "[REDACTED KEY 5]": {
+                      "title_color": "[REDACTED]",
+                      "background_color": "[REDACTED]"
+                    },
+                    "[REDACTED KEY 6]": []
+                  }
+                ]
+              },
+              {
+                "parent_id": "[REDACTED]",
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "path": "[REDACTED]",
+                "attributes": {},
+                "[REDACTED KEY 5]": {
+                  "image_url": "[REDACTED]",
+                  "title_color": "[REDACTED]",
+                  "background_color": "[REDACTED]"
+                },
+                "[REDACTED KEY 6]": [
+                  {
+                    "parent_id": "[REDACTED]",
+                    "id": "[REDACTED]",
+                    "name": "[REDACTED]",
+                    "path": "[REDACTED]",
+                    "attributes": {},
+                    "[REDACTED KEY 5]": {
+                      "title_color": "[REDACTED]",
+                      "background_color": "[REDACTED]"
+                    },
+                    "[REDACTED KEY 6]": []
+                  },
+                  {
+                    "parent_id": "[REDACTED]",
+                    "id": "[REDACTED]",
+                    "name": "[REDACTED]",
+                    "path": "[REDACTED]",
+                    "attributes": {},
+                    "[REDACTED KEY 5]": {
+                      "title_color": "[REDACTED]",
+                      "background_color": "[REDACTED]"
+                    },
+                    "[REDACTED KEY 6]": []
+                  },
+                  {
+                    "parent_id": "[REDACTED]",
+                    "id": "[REDACTED]",
+                    "name": "[REDACTED]",
+                    "path": "[REDACTED]",
+                    "attributes": {
+                      "excluded": []
+                    },
+                    "[REDACTED KEY 5]": {
+                      "title_color": "[REDACTED]",
+                      "background_color": "[REDACTED]"
+                    },
+                    "[REDACTED KEY 6]": []
+                  }
+                ]
+              },
+              {
+                "parent_id": "[REDACTED]",
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "path": "[REDACTED]",
+                "attributes": {
+                  "excluded": []
+                },
+                "[REDACTED KEY 5]": {
+                  "title_color": "[REDACTED]",
+                  "background_color": "[REDACTED]"
+                },
+                "[REDACTED KEY 6]": []
+              }
+            ]
+          },
+          {
+            "parent_id": "[REDACTED]",
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "path": "",
+            "attributes": {},
+            "[REDACTED KEY 5]": {
+              "image_url": "[REDACTED]",
+              "title_color": "[REDACTED]",
+              "background_color": "[REDACTED]"
+            },
+            "[REDACTED KEY 6]": [
+              {
+                "parent_id": "[REDACTED]",
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "path": "[REDACTED]",
+                "attributes": {
+                  "excluded": []
+                },
+                "[REDACTED KEY 5]": {
+                  "title_color": "[REDACTED]",
+                  "background_color": "[REDACTED]"
+                },
+                "[REDACTED KEY 6]": []
+              },
+              {
+                "parent_id": "[REDACTED]",
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "path": "[REDACTED]",
+                "attributes": {
+                  "excluded": []
+                },
+                "[REDACTED KEY 5]": {
+                  "title_color": "[REDACTED]",
+                  "background_color": "[REDACTED]"
+                },
+                "[REDACTED KEY 6]": []
+              },
+              {
+                "parent_id": "[REDACTED]",
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "path": "[REDACTED]",
+                "attributes": {},
+                "[REDACTED KEY 5]": {
+                  "title_color": "[REDACTED]",
+                  "background_color": "[REDACTED]"
+                },
+                "[REDACTED KEY 6]": []
+              }
+            ]
+          },
+          {
+            "parent_id": "[REDACTED]",
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "path": "",
+            "attributes": {
+              "excluded": []
+            },
+            "[REDACTED KEY 5]": {
+              "title_color": "[REDACTED]",
+              "background_color": "[REDACTED]"
+            },
+            "[REDACTED KEY 6]": [
+              {
+                "parent_id": "[REDACTED]",
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "path": "[REDACTED]",
+                "attributes": {
+                  "excluded": []
+                },
+                "[REDACTED KEY 5]": {
+                  "title_color": "[REDACTED]",
+                  "background_color": "[REDACTED]"
+                },
+                "[REDACTED KEY 6]": []
+              },
+              {
+                "parent_id": "[REDACTED]",
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "path": "[REDACTED]",
+                "attributes": {
+                  "excluded": []
+                },
+                "[REDACTED KEY 5]": {
+                  "title_color": "[REDACTED]",
+                  "background_color": "[REDACTED]"
+                },
+                "[REDACTED KEY 6]": []
+              }
+            ]
+          }
+        ],
+        "category_leaf_selection_mandatory": true
+      },
+      {
+        "id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "path": "",
+        "vertical_id": "[REDACTED]",
+        "icon": "[REDACTED]",
+        "attributes": {
+          "subcategory": {
+            "title": "[REDACTED]",
+            "order": 0
+          },
+          "height_cm": {
+            "title": "[REDACTED]",
+            "order": 1
+          },
+          "width_cm": {
+            "title": "[REDACTED]",
+            "order": 2
+          },
+          "length_cm": {
+            "title": "[REDACTED]",
+            "order": 3
+          }
+        },
+        "[REDACTED KEY 6]": {
+          "image_url": "[REDACTED]",
+          "title_color": "[REDACTED]",
+          "background_color": "[REDACTED]"
+        },
+        "[REDACTED KEY 7]": [
+          {
+            "parent_id": "[REDACTED]",
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "path": "",
+            "attributes": {},
+            "[REDACTED KEY 5]": {
+              "image_url": "[REDACTED]",
+              "title_color": "[REDACTED]",
+              "background_color": "[REDACTED]"
+            },
+            "[REDACTED KEY 6]": []
+          },
+          {
+            "parent_id": "[REDACTED]",
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "path": "",
+            "attributes": {},
+            "[REDACTED KEY 5]": {
+              "image_url": "[REDACTED]",
+              "title_color": "[REDACTED]",
+              "background_color": "[REDACTED]"
+            },
+            "[REDACTED KEY 6]": []
+          }
+        ],
+        "category_leaf_selection_mandatory": false
+      },
+      {
+        "id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "path": "",
+        "vertical_id": "[REDACTED]",
+        "icon": "[REDACTED]",
+        "attributes": {
+          "subcategory": {
+            "title": "[REDACTED]",
+            "order": 0
+          },
+          "subcategory_lv2": {
+            "title": "[REDACTED]",
+            "order": 1
+          },
+          "isbn": {
+            "title": "[REDACTED]",
+            "order": 2
+          },
+          "author": {
+            "title": "[REDACTED]",
+            "order": 3
+          },
+          "publisher": {
+            "title": "[REDACTED]",
+            "order": 4
+          },
+          "language": {
+            "title": "[REDACTED]",
+            "order": 5
+          },
+          "book_format": {
+            "title": "[REDACTED]",
+            "order": 6
+          },
+          "is_pack": {
+            "title": "[REDACTED]",
+            "order": 7
+          }
+        },
+        "[REDACTED KEY 6]": {
+          "image_url": "[REDACTED]",
+          "title_color": "[REDACTED]",
+          "background_color": "[REDACTED]"
+        },
+        "[REDACTED KEY 7]": [
+          {
+            "parent_id": "[REDACTED]",
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "path": "",
+            "attributes": {
+              "excluded": [
+                "[REDACTED]"
+              ]
+            },
+            "[REDACTED KEY 5]": {
+              "title_color": "[REDACTED]",
+              "background_color": "[REDACTED]"
+            },
+            "[REDACTED KEY 6]": [
+              {
+                "parent_id": "[REDACTED]",
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "path": "[REDACTED]",
+                "attributes": {
+                  "excluded": [
+                    "[REDACTED]"
+                  ]
+                },
+                "[REDACTED KEY 5]": {
+                  "image_url": "[REDACTED]",
+                  "title_color": "[REDACTED]",
+                  "background_color": "[REDACTED]"
+                },
+                "[REDACTED KEY 6]": [
+                  {
+                    "parent_id": "[REDACTED]",
+                    "id": "[REDACTED]",
+                    "name": "[REDACTED]",
+                    "path": "[REDACTED]",
+                    "attributes": {
+                      "excluded": [
+                        "[REDACTED]"
+                      ]
+                    },
+                    "[REDACTED KEY 5]": {
+                      "title_color": "[REDACTED]",
+                      "background_color": "[REDACTED]"
+                    },
+                    "[REDACTED KEY 6]": [
+                      {
+                        "parent_id": "[REDACTED]",
+                        "id": "[REDACTED]",
+                        "name": "[REDACTED]",
+                        "path": "[REDACTED]",
+                        "attributes": {
+                          "excluded": [
+                            "[REDACTED]"
+                          ]
+                        },
+                        "[REDACTED KEY 5]": {
+                          "title_color": "[REDACTED]",
+                          "background_color": "[REDACTED]"
+                        },
+                        "[REDACTED KEY 6]": []
+                      },
+                      {
+                        "parent_id": "[REDACTED]",
+                        "id": "[REDACTED]",
+                        "name": "[REDACTED]",
+                        "path": "[REDACTED]",
+                        "attributes": {
+                          "excluded": [
+                            "[REDACTED]"
+                          ]
+                        },
+                        "[REDACTED KEY 5]": {
+                          "title_color": "[REDACTED]",
+                          "background_color": "[REDACTED]"
+                        },
+                        "[REDACTED KEY 6]": []
+                      }
+                    ]
+                  },
+                  {
+                    "parent_id": "[REDACTED]",
+                    "id": "[REDACTED]",
+                    "name": "[REDACTED]",
+                    "path": "[REDACTED]",
+                    "attributes": {
+                      "excluded": [
+                        "[REDACTED]"
+                      ]
+                    },
+                    "[REDACTED KEY 5]": {
+                      "title_color": "[REDACTED]",
+                      "background_color": "[REDACTED]"
+                    },
+                    "[REDACTED KEY 6]": [
+                      {
+                        "parent_id": "[REDACTED]",
+                        "id": "[REDACTED]",
+                        "name": "[REDACTED]",
+                        "path": "[REDACTED]",
+                        "attributes": {
+                          "excluded": [
+                            "[REDACTED]"
+                          ]
+                        },
+                        "[REDACTED KEY 5]": {
+                          "title_color": "[REDACTED]",
+                          "background_color": "[REDACTED]"
+                        },
+                        "[REDACTED KEY 6]": []
+                      },
+                      {
+                        "parent_id": "[REDACTED]",
+                        "id": "[REDACTED]",
+                        "name": "[REDACTED]",
+                        "path": "[REDACTED]",
+                        "attributes": {
+                          "excluded": [
+                            "[REDACTED]"
+                          ]
+                        },
+                        "[REDACTED KEY 5]": {
+                          "title_color": "[REDACTED]",
+                          "background_color": "[REDACTED]"
+                        },
+                        "[REDACTED KEY 6]": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "parent_id": "[REDACTED]",
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "path": "[REDACTED]",
+                "attributes": {
+                  "excluded": [
+                    "[REDACTED]"
+                  ]
+                },
+                "[REDACTED KEY 5]": {
+                  "image_url": "[REDACTED]",
+                  "title_color": "[REDACTED]",
+                  "background_color": "[REDACTED]"
+                },
+                "[REDACTED KEY 6]": [
+                  {
+                    "parent_id": "[REDACTED]",
+                    "id": "[REDACTED]",
+                    "name": "[REDACTED]",
+                    "path": "[REDACTED]",
+                    "attributes": {
+                      "excluded": [
+                        "[REDACTED]"
+                      ]
+                    },
+                    "[REDACTED KEY 5]": {
+                      "title_color": "[REDACTED]",
+                      "background_color": "[REDACTED]"
+                    },
+                    "[REDACTED KEY 6]": []
+                  },
+                  {
+                    "parent_id": "[REDACTED]",
+                    "id": "[REDACTED]",
+                    "name": "[REDACTED]",
+                    "path": "[REDACTED]",
+                    "attributes": {
+                      "excluded": [
+                        "[REDACTED]"
+                      ]
+                    },
+                    "[REDACTED KEY 5]": {
+                      "title_color": "[REDACTED]",
+                      "background_color": "[REDACTED]"
+                    },
+                    "[REDACTED KEY 6]": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "parent_id": "[REDACTED]",
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "path": "",
+            "attributes": {
+              "excluded": [
+                "[REDACTED]",
+                "[REDACTED]"
+              ]
+            },
+            "[REDACTED KEY 5]": {
+              "title_color": "[REDACTED]",
+              "background_color": "[REDACTED]"
+            },
+            "[REDACTED KEY 6]": [
+              {
+                "parent_id": "[REDACTED]",
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "path": "[REDACTED]",
+                "attributes": {
+                  "excluded": [
+                    "[REDACTED]",
+                    "[REDACTED]"
+                  ]
+                },
+                "[REDACTED KEY 5]": {
+                  "image_url": "[REDACTED]",
+                  "title_color": "[REDACTED]",
+                  "background_color": "[REDACTED]"
+                },
+                "[REDACTED KEY 6]": []
+              },
+              {
+                "parent_id": "[REDACTED]",
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "path": "[REDACTED]",
+                "attributes": {
+                  "excluded": [
+                    "[REDACTED]",
+                    "[REDACTED]"
+                  ]
+                },
+                "[REDACTED KEY 5]": {
+                  "image_url": "[REDACTED]",
+                  "title_color": "[REDACTED]",
+                  "background_color": "[REDACTED]"
+                },
+                "[REDACTED KEY 6]": [
+                  {
+                    "parent_id": "[REDACTED]",
+                    "id": "[REDACTED]",
+                    "name": "[REDACTED]",
+                    "path": "[REDACTED]",
+                    "attributes": {
+                      "excluded": [
+                        "[REDACTED]",
+                        "[REDACTED]"
+                      ]
+                    },
+                    "[REDACTED KEY 5]": {
+                      "title_color": "[REDACTED]",
+                      "background_color": "[REDACTED]"
+                    },
+                    "[REDACTED KEY 6]": []
+                  },
+                  {
+                    "parent_id": "[REDACTED]",
+                    "id": "[REDACTED]",
+                    "name": "[REDACTED]",
+                    "path": "[REDACTED]",
+                    "attributes": {
+                      "excluded": [
+                        "[REDACTED]",
+                        "[REDACTED]"
+                      ]
+                    },
+                    "[REDACTED KEY 5]": {
+                      "title_color": "[REDACTED]",
+                      "background_color": "[REDACTED]"
+                    },
+                    "[REDACTED KEY 6]": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "parent_id": "[REDACTED]",
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "path": "",
+            "attributes": {
+              "excluded": [
+                "[REDACTED]",
+                "[REDACTED]"
+              ]
+            },
+            "[REDACTED KEY 5]": {
+              "title_color": "[REDACTED]",
+              "background_color": "[REDACTED]"
+            },
+            "[REDACTED KEY 6]": [
+              {
+                "parent_id": "[REDACTED]",
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "path": "[REDACTED]",
+                "attributes": {
+                  "excluded": [
+                    "[REDACTED]",
+                    "[REDACTED]"
+                  ]
+                },
+                "[REDACTED KEY 5]": {
+                  "image_url": "[REDACTED]",
+                  "title_color": "[REDACTED]",
+                  "background_color": "[REDACTED]"
+                },
+                "[REDACTED KEY 6]": [
+                  {
+                    "parent_id": "[REDACTED]",
+                    "id": "[REDACTED]",
+                    "name": "[REDACTED]",
+                    "path": "[REDACTED]",
+                    "attributes": {
+                      "excluded": [
+                        "[REDACTED]",
+                        "[REDACTED]"
+                      ]
+                    },
+                    "[REDACTED KEY 5]": {
+                      "title_color": "[REDACTED]",
+                      "background_color": "[REDACTED]"
+                    },
+                    "[REDACTED KEY 6]": []
+                  },
+                  {
+                    "parent_id": "[REDACTED]",
+                    "id": "[REDACTED]",
+                    "name": "[REDACTED]",
+                    "path": "[REDACTED]",
+                    "attributes": {
+                      "excluded": [
+                        "[REDACTED]",
+                        "[REDACTED]"
+                      ]
+                    },
+                    "[REDACTED KEY 5]": {
+                      "title_color": "[REDACTED]",
+                      "background_color": "[REDACTED]"
+                    },
+                    "[REDACTED KEY 6]": []
+                  }
+                ]
+              },
+              {
+                "parent_id": "[REDACTED]",
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "path": "[REDACTED]",
+                "attributes": {
+                  "excluded": [
+                    "[REDACTED]",
+                    "[REDACTED]"
+                  ]
+                },
+                "[REDACTED KEY 5]": {
+                  "title_color": "[REDACTED]",
+                  "background_color": "[REDACTED]"
+                },
+                "[REDACTED KEY 6]": []
+              },
+              {
+                "parent_id": "[REDACTED]",
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "path": "[REDACTED]",
+                "attributes": {
+                  "excluded": [
+                    "[REDACTED]",
+                    "[REDACTED]"
+                  ]
+                },
+                "[REDACTED KEY 5]": {
+                  "image_url": "[REDACTED]",
+                  "title_color": "[REDACTED]",
+                  "background_color": "[REDACTED]"
+                },
+                "[REDACTED KEY 6]": [
+                  {
+                    "parent_id": "[REDACTED]",
+                    "id": "[REDACTED]",
+                    "name": "[REDACTED]",
+                    "path": "[REDACTED]",
+                    "attributes": {
+                      "excluded": [
+                        "[REDACTED]",
+                        "[REDACTED]"
+                      ]
+                    },
+                    "[REDACTED KEY 5]": {
+                      "title_color": "[REDACTED]",
+                      "background_color": "[REDACTED]"
+                    },
+                    "[REDACTED KEY 6]": []
+                  },
+                  {
+                    "parent_id": "[REDACTED]",
+                    "id": "[REDACTED]",
+                    "name": "[REDACTED]",
+                    "path": "[REDACTED]",
+                    "attributes": {
+                      "excluded": [
+                        "[REDACTED]",
+                        "[REDACTED]"
+                      ]
+                    },
+                    "[REDACTED KEY 5]": {
+                      "title_color": "[REDACTED]",
+                      "background_color": "[REDACTED]"
+                    },
+                    "[REDACTED KEY 6]": [
+                      {
+                        "parent_id": "[REDACTED]",
+                        "id": "[REDACTED]",
+                        "name": "[REDACTED]",
+                        "path": "[REDACTED]",
+                        "attributes": {
+                          "excluded": [
+                            "[REDACTED]",
+                            "[REDACTED]"
+                          ]
+                        },
+                        "[REDACTED KEY 5]": {
+                          "title_color": "[REDACTED]",
+                          "background_color": "[REDACTED]"
+                        },
+                        "[REDACTED KEY 6]": []
+                      },
+                      {
+                        "parent_id": "[REDACTED]",
+                        "id": "[REDACTED]",
+                        "name": "[REDACTED]",
+                        "path": "[REDACTED]",
+                        "attributes": {
+                          "excluded": [
+                            "[REDACTED]",
+                            "[REDACTED]"
+                          ]
+                        },
+                        "[REDACTED KEY 5]": {
+                          "title_color": "[REDACTED]",
+                          "background_color": "[REDACTED]"
+                        },
+                        "[REDACTED KEY 6]": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "category_leaf_selection_mandatory": true
+      },
+      {
+        "id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "path": "",
+        "vertical_id": "[REDACTED]",
+        "icon": "[REDACTED]",
+        "attributes": {
+          "subcategory": {
+            "title": "[REDACTED]",
+            "order": 0
+          }
+        },
+        "[REDACTED KEY 6]": {
+          "image_url": "[REDACTED]",
+          "title_color": "[REDACTED]",
+          "background_color": "[REDACTED]"
+        },
+        "[REDACTED KEY 7]": [
+          {
+            "parent_id": "[REDACTED]",
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "path": "",
+            "attributes": {},
+            "[REDACTED KEY 5]": {
+              "image_url": "[REDACTED]",
+              "title_color": "[REDACTED]",
+              "background_color": "[REDACTED]"
+            },
+            "[REDACTED KEY 6]": []
+          },
+          {
+            "parent_id": "[REDACTED]",
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "path": "",
+            "attributes": {},
+            "[REDACTED KEY 5]": {
+              "image_url": "[REDACTED]",
+              "title_color": "[REDACTED]",
+              "background_color": "[REDACTED]"
+            },
+            "[REDACTED KEY 6]": []
+          }
+        ],
+        "category_leaf_selection_mandatory": false
+      },
+      {
+        "id": "[REDACTED]",
+        "name": "[REDACTED]",
+        "path": "",
+        "vertical_id": "[REDACTED]",
+        "icon": "[REDACTED]",
+        "attributes": {
+          "subcategory": {
+            "title": "[REDACTED]",
+            "order": 0
+          },
+          "subcategory_lv2": {
+            "title": "[REDACTED]",
+            "order": 1
+          }
+        },
+        "[REDACTED KEY 6]": {
+          "image_url": "[REDACTED]",
+          "title_color": "[REDACTED]",
+          "background_color": "[REDACTED]"
+        },
+        "[REDACTED KEY 7]": [
+          {
+            "parent_id": "[REDACTED]",
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "path": "",
+            "attributes": {},
+            "[REDACTED KEY 5]": {
+              "image_url": "[REDACTED]",
+              "title_color": "[REDACTED]",
+              "background_color": "[REDACTED]"
+            },
+            "[REDACTED KEY 6]": [
+              {
+                "parent_id": "[REDACTED]",
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "path": "[REDACTED]",
+                "attributes": {},
+                "[REDACTED KEY 5]": {
+                  "title_color": "[REDACTED]",
+                  "background_color": "[REDACTED]"
+                },
+                "[REDACTED KEY 6]": []
+              },
+              {
+                "parent_id": "[REDACTED]",
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "path": "[REDACTED]",
+                "attributes": {},
+                "[REDACTED KEY 5]": {
+                  "title_color": "[REDACTED]",
+                  "background_color": "[REDACTED]"
+                },
+                "[REDACTED KEY 6]": []
+              }
+            ]
+          },
+          {
+            "parent_id": "[REDACTED]",
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "path": "",
+            "attributes": {},
+            "[REDACTED KEY 5]": {
+              "image_url": "[REDACTED]",
+              "title_color": "[REDACTED]",
+              "background_color": "[REDACTED]"
+            },
+            "[REDACTED KEY 6]": [
+              {
+                "parent_id": "[REDACTED]",
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "path": "[REDACTED]",
+                "attributes": {},
+                "[REDACTED KEY 5]": {
+                  "title_color": "[REDACTED]",
+                  "background_color": "[REDACTED]"
+                },
+                "[REDACTED KEY 6]": []
+              },
+              {
+                "parent_id": "[REDACTED]",
+                "id": "[REDACTED]",
+                "name": "[REDACTED]",
+                "path": "[REDACTED]",
+                "attributes": {},
+                "[REDACTED KEY 5]": {
+                  "title_color": "[REDACTED]",
+                  "background_color": "[REDACTED]"
+                },
+                "[REDACTED KEY 6]": []
+              }
+            ]
+          },
+          {
+            "parent_id": "[REDACTED]",
+            "id": "[REDACTED]",
+            "name": "[REDACTED]",
+            "path": "",
+            "attributes": {},
+            "[REDACTED KEY 5]": {
+              "image_url": "[REDACTED]",
+              "title_color": "[REDACTED]",
+              "background_color": "[REDACTED]"
+            },
+            "[REDACTED KEY 6]": []
+          }
+        ],
+        "category_leaf_selection_mandatory": false
+      }
+    ]
+  },
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/categories"
+  },
+  "source": "chunk-HMFQHXL6.js:3:1057"
+}

@@ -1,0 +1,13 @@
+{
+  "verification": "live",
+  "status": 404,
+  "content_type": "application/json",
+  "body": null,
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/users/{}/seller-info"
+  },
+  "source": "27g_u02z2_9fa.js:2:19816",
+  "note": "answered for an account without the feature (not a professional seller / no subscription)"
+}

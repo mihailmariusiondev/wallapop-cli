@@ -1,0 +1,22 @@
+{
+  "verification": "blocked read",
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/searchalerts/savedsearch/search",
+    "query": {
+      "hashed_filters": "{hashed_filters}"
+    }
+  },
+  "status": 400,
+  "content_type": "application/problem+json",
+  "body": {
+    "type": "[REDACTED]",
+    "title": "[REDACTED]",
+    "status": 400,
+    "detail": "[REDACTED]",
+    "instance": "[REDACTED]"
+  },
+  "reason": "The empty saved-search collection supplied no hashed filters.",
+  "source": "chunk-HJEAWXOK.js:3:1496"
+}

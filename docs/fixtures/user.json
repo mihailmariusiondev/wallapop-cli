@@ -1,0 +1,54 @@
+{
+  "verification": "live",
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "id": "[REDACTED]",
+    "micro_name": "[REDACTED]",
+    "type": "normal",
+    "image": {
+      "id": "[REDACTED]",
+      "original_width": 256,
+      "original_height": 256,
+      "average_hex_color": "[REDACTED]",
+      "urls_by_size": {
+        "small": "[REDACTED]",
+        "xmall": "[REDACTED]",
+        "original": "[REDACTED]",
+        "large": "[REDACTED]",
+        "xlarge": "[REDACTED]",
+        "medium": "[REDACTED]"
+      }
+    },
+    "location": {
+      "approximated_latitude": "[REDACTED]",
+      "approximated_longitude": "[REDACTED]",
+      "full_address": "[REDACTED]",
+      "city": "[REDACTED]",
+      "zip": "[REDACTED]",
+      "country_code": "[REDACTED]",
+      "approxRadius": 1,
+      "approximated_location": true,
+      "title": "[REDACTED]"
+    },
+    "gender": "[REDACTED]",
+    "preferences": {},
+    "financing": false,
+    "web_slug": "[REDACTED]",
+    "url_share": "[REDACTED]",
+    "register_date": 1700000000000,
+    "featured": false,
+    "listing_protected": false,
+    "is_top_profile": true,
+    "seller_type": {
+      "type": "Private",
+      "verified": true
+    }
+  },
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/users/{}"
+  },
+  "source": "chunk-AY2SHWDF.js:3:1305"
+}

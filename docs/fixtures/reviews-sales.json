@@ -1,0 +1,20 @@
+{
+  "verification": "live",
+  "status": 200,
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/reviews/sales/{}",
+    "query": {
+      "from_user_id": "[REDACTED]"
+    }
+  },
+  "content_type": "application/json",
+  "body": [
+    {
+      "id": "[REDACTED]",
+      "from_user_id": "[REDACTED]"
+    }
+  ],
+  "source": "chunk-WVOYHPYA.js:3:5312"
+}

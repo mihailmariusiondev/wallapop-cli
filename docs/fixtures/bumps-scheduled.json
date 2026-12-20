@@ -1,0 +1,16 @@
+{
+  "verification": "negative answer",
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/visibility/bumps/scheduled",
+    "query": {}
+  },
+  "status": 422,
+  "content_type": "application/json",
+  "body": {
+    "message": "[REDACTED]"
+  },
+  "reason": "Live 28 November: HTTP 422 'Not authorized for scheduled bumps'. The account has no Pro entitlement; the endpoint's own answer.",
+  "source": "chunk-AC77OICK.js:3:8362"
+}

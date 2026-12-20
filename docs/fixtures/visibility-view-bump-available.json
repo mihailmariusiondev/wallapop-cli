@@ -1,0 +1,451 @@
+{
+  "verification": "live",
+  "status": 200,
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/visibility/view/bump/available",
+    "query": {
+      "itemIds": "[REDACTED]"
+    }
+  },
+  "content_type": "application/json",
+  "body": {
+    "content": {
+      "titles": {
+        "view": "[REDACTED]",
+        "more_info": "[REDACTED]",
+        "purchase_button": "[REDACTED]",
+        "bump_types": "[REDACTED]",
+        "bump_durations": "[REDACTED]",
+        "remove": "[REDACTED]"
+      },
+      "bumps_view_mode": "[REDACTED]",
+      "bump_type_order": [
+        "[REDACTED]",
+        "[REDACTED]",
+        "[REDACTED]"
+      ],
+      "bump_type_durations": [
+        2,
+        7,
+        15
+      ],
+      "bump_default_duration": 7,
+      "loyalty_summary": {
+        "status": "enough_points",
+        "discount_type": "[REDACTED]",
+        "banner_not_applied": {
+          "title": "[REDACTED]",
+          "description": "[REDACTED]"
+        },
+        "user_total_points": 2185
+      }
+    },
+    "items": [
+      {
+        "item_id": "[REDACTED]",
+        "bumps": [
+          {
+            "product": {
+              "configuration_id": "[REDACTED]",
+              "type": "zonebump",
+              "duration_days": 2,
+              "price": {
+                "amount": "[REDACTED]",
+                "currency": "EUR"
+              },
+              "original_price": {
+                "amount": "[REDACTED]",
+                "currency": "EUR"
+              },
+              "loyalty": {
+                "discount": {
+                  "amount": "[REDACTED]",
+                  "currency": "EUR"
+                },
+                "points": 830
+              }
+            },
+            "content": {
+              "bump_title": "[REDACTED]",
+              "summary_title": "[REDACTED]",
+              "description": [
+                "[REDACTED]"
+              ],
+              "image": "[REDACTED]",
+              "default": false,
+              "loyalty": {
+                "discount": {
+                  "title": "[REDACTED]",
+                  "description": "[REDACTED]"
+                },
+                "summary": {
+                  "title": "[REDACTED]",
+                  "description": "[REDACTED]"
+                }
+              }
+            }
+          },
+          {
+            "product": {
+              "configuration_id": "[REDACTED]",
+              "type": "citybump",
+              "duration_days": 2,
+              "price": {
+                "amount": "[REDACTED]",
+                "currency": "EUR"
+              },
+              "original_price": {
+                "amount": "[REDACTED]",
+                "currency": "EUR"
+              },
+              "loyalty": {
+                "discount": {
+                  "amount": "[REDACTED]",
+                  "currency": "EUR"
+                },
+                "points": 1664
+              }
+            },
+            "content": {
+              "bump_title": "[REDACTED]",
+              "summary_title": "[REDACTED]",
+              "description": [
+                "[REDACTED]"
+              ],
+              "image": "[REDACTED]",
+              "default": true,
+              "custom_content": {
+                "link": "[REDACTED]",
+                "text": ""
+              },
+              "loyalty": {
+                "discount": {
+                  "title": "[REDACTED]",
+                  "description": "[REDACTED]"
+                },
+                "summary": {
+                  "title": "[REDACTED]",
+                  "description": "[REDACTED]"
+                }
+              }
+            }
+          },
+          {
+            "product": {
+              "configuration_id": "[REDACTED]",
+              "type": "countrybump",
+              "duration_days": 2,
+              "price": {
+                "amount": "[REDACTED]",
+                "currency": "EUR"
+              },
+              "original_price": {
+                "amount": "[REDACTED]",
+                "currency": "EUR"
+              },
+              "loyalty": {
+                "discount": {
+                  "amount": "[REDACTED]",
+                  "currency": "EUR"
+                },
+                "points": 2185
+              }
+            },
+            "content": {
+              "bump_title": "[REDACTED]",
+              "summary_title": "[REDACTED]",
+              "description": [
+                "[REDACTED]"
+              ],
+              "image": "[REDACTED]",
+              "default": false,
+              "custom_content": {
+                "link": "[REDACTED]",
+                "text": ""
+              },
+              "loyalty": {
+                "discount": {
+                  "title": "[REDACTED]",
+                  "description": "[REDACTED]"
+                },
+                "summary": {
+                  "title": "[REDACTED]",
+                  "description": "[REDACTED]"
+                }
+              }
+            }
+          },
+          {
+            "product": {
+              "configuration_id": "[REDACTED]",
+              "type": "zonebump",
+              "duration_days": 7,
+              "price": {
+                "amount": "[REDACTED]",
+                "currency": "EUR"
+              },
+              "original_price": {
+                "amount": "[REDACTED]",
+                "currency": "EUR"
+              },
+              "loyalty": {
+                "discount": {
+                  "amount": "[REDACTED]",
+                  "currency": "EUR"
+                },
+                "points": 1664
+              }
+            },
+            "content": {
+              "bump_title": "[REDACTED]",
+              "summary_title": "[REDACTED]",
+              "description": [
+                "[REDACTED]"
+              ],
+              "image": "[REDACTED]",
+              "default": false,
+              "loyalty": {
+                "discount": {
+                  "title": "[REDACTED]",
+                  "description": "[REDACTED]"
+                },
+                "summary": {
+                  "title": "[REDACTED]",
+                  "description": "[REDACTED]"
+                }
+              }
+            }
+          },
+          {
+            "product": {
+              "configuration_id": "[REDACTED]",
+              "type": "citybump",
+              "duration_days": 7,
+              "price": {
+                "amount": "[REDACTED]",
+                "currency": "EUR"
+              },
+              "original_price": {
+                "amount": "[REDACTED]",
+                "currency": "EUR"
+              },
+              "loyalty": {
+                "discount": {
+                  "amount": "[REDACTED]",
+                  "currency": "EUR"
+                },
+                "points": 2185
+              }
+            },
+            "content": {
+              "bump_title": "[REDACTED]",
+              "summary_title": "[REDACTED]",
+              "description": [
+                "[REDACTED]"
+              ],
+              "image": "[REDACTED]",
+              "default": true,
+              "badge": {
+                "type": "default",
+                "text": "[REDACTED]"
+              },
+              "custom_content": {
+                "link": "[REDACTED]",
+                "text": ""
+              },
+              "loyalty": {
+                "discount": {
+                  "title": "[REDACTED]",
+                  "description": "[REDACTED]"
+                },
+                "summary": {
+                  "title": "[REDACTED]",
+                  "description": "[REDACTED]"
+                }
+              }
+            }
+          },
+          {
+            "product": {
+              "configuration_id": "[REDACTED]",
+              "type": "countrybump",
+              "duration_days": 7,
+              "price": {
+                "amount": "[REDACTED]",
+                "currency": "EUR"
+              },
+              "original_price": {
+                "amount": "[REDACTED]",
+                "currency": "EUR"
+              },
+              "loyalty": {
+                "discount": {
+                  "amount": "[REDACTED]",
+                  "currency": "EUR"
+                },
+                "points": 2185
+              }
+            },
+            "content": {
+              "bump_title": "[REDACTED]",
+              "summary_title": "[REDACTED]",
+              "description": [
+                "[REDACTED]"
+              ],
+              "image": "[REDACTED]",
+              "default": false,
+              "custom_content": {
+                "link": "[REDACTED]",
+                "text": ""
+              },
+              "loyalty": {
+                "discount": {
+                  "title": "[REDACTED]",
+                  "description": "[REDACTED]"
+                },
+                "summary": {
+                  "title": "[REDACTED]",
+                  "description": "[REDACTED]"
+                }
+              }
+            }
+          },
+          {
+            "product": {
+              "configuration_id": "[REDACTED]",
+              "type": "zonebump",
+              "duration_days": 15,
+              "price": {
+                "amount": "[REDACTED]",
+                "currency": "EUR"
+              },
+              "original_price": {
+                "amount": "[REDACTED]",
+                "currency": "EUR"
+              },
+              "loyalty": {
+                "discount": {
+                  "amount": "[REDACTED]",
+                  "currency": "EUR"
+                },
+                "points": 2185
+              }
+            },
+            "content": {
+              "bump_title": "[REDACTED]",
+              "summary_title": "[REDACTED]",
+              "description": [
+                "[REDACTED]"
+              ],
+              "image": "[REDACTED]",
+              "default": false,
+              "loyalty": {
+                "discount": {
+                  "title": "[REDACTED]",
+                  "description": "[REDACTED]"
+                },
+                "summary": {
+                  "title": "[REDACTED]",
+                  "description": "[REDACTED]"
+                }
+              }
+            }
+          },
+          {
+            "product": {
+              "configuration_id": "[REDACTED]",
+              "type": "citybump",
+              "duration_days": 15,
+              "price": {
+                "amount": "[REDACTED]",
+                "currency": "EUR"
+              },
+              "original_price": {
+                "amount": "[REDACTED]",
+                "currency": "EUR"
+              },
+              "loyalty": {
+                "discount": {
+                  "amount": "[REDACTED]",
+                  "currency": "EUR"
+                },
+                "points": 2185
+              }
+            },
+            "content": {
+              "bump_title": "[REDACTED]",
+              "summary_title": "[REDACTED]",
+              "description": [
+                "[REDACTED]"
+              ],
+              "image": "[REDACTED]",
+              "default": true,
+              "custom_content": {
+                "link": "[REDACTED]",
+                "text": ""
+              },
+              "loyalty": {
+                "discount": {
+                  "title": "[REDACTED]",
+                  "description": "[REDACTED]"
+                },
+                "summary": {
+                  "title": "[REDACTED]",
+                  "description": "[REDACTED]"
+                }
+              }
+            }
+          },
+          {
+            "product": {
+              "configuration_id": "[REDACTED]",
+              "type": "countrybump",
+              "duration_days": 15,
+              "price": {
+                "amount": "[REDACTED]",
+                "currency": "EUR"
+              },
+              "original_price": {
+                "amount": "[REDACTED]",
+                "currency": "EUR"
+              },
+              "loyalty": {
+                "discount": {
+                  "amount": "[REDACTED]",
+                  "currency": "EUR"
+                },
+                "points": 2185
+              }
+            },
+            "content": {
+              "bump_title": "[REDACTED]",
+              "summary_title": "[REDACTED]",
+              "description": [
+                "[REDACTED]"
+              ],
+              "image": "[REDACTED]",
+              "default": false,
+              "custom_content": {
+                "link": "[REDACTED]",
+                "text": ""
+              },
+              "loyalty": {
+                "discount": {
+                  "title": "[REDACTED]",
+                  "description": "[REDACTED]"
+                },
+                "summary": {
+                  "title": "[REDACTED]",
+                  "description": "[REDACTED]"
+                }
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "source": "chunk-XGIFQ52D.js:3:7974"
+}

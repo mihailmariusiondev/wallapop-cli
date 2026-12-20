@@ -1,0 +1,19 @@
+{
+  "verification": "live",
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "components": [
+      {
+        "id": "example",
+        "type": "tag_cloud"
+      }
+    ]
+  },
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/item-detail/components"
+  },
+  "source": "3l7f4v7gbt2s1.js:2:4348"
+}

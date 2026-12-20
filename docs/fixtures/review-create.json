@@ -1,0 +1,21 @@
+{
+  "verification": "not executed by rule",
+  "request": {
+    "method": "POST",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/reviews",
+    "body": {
+      "id": "780a9c3f-6310-43de-9a9c-f973fccc8f21",
+      "sale_id": "ZZID",
+      "comment": "",
+      "rating": 20
+    }
+  },
+  "expected_cli_preview": {
+    "ok": true,
+    "dry_run": true
+  },
+  "expected_upstream_response": null,
+  "response_evidence": "The frontend source reviewed does not establish the successful response shape.",
+  "source": "chunk-WVOYHPYA.js:3:5612"
+}

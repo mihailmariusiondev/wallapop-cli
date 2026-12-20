@@ -1,0 +1,810 @@
+{
+  "verification": "live",
+  "status": 200,
+  "content_type": "application/json",
+  "body": [
+    {
+      "id": "[REDACTED]",
+      "rating": 100,
+      "rating_over_five": 5,
+      "comment": {
+        "original": "[REDACTED]",
+        "is_translatable": true
+      },
+      "published": "[REDACTED]",
+      "sale": {
+        "type": "item",
+        "title": "[REDACTED]",
+        "description": "[REDACTED]",
+        "picture_url": "[REDACTED]",
+        "url": "[REDACTED]",
+        "number_of_items": 1,
+        "items": [
+          {
+            "item_id": "[REDACTED]",
+            "title": "[REDACTED]",
+            "picture_url": "[REDACTED]",
+            "url": "[REDACTED]"
+          }
+        ]
+      },
+      "user": {
+        "name": "[REDACTED]",
+        "picture_url": "[REDACTED]",
+        "joined": "[REDACTED]",
+        "url": "[REDACTED]",
+        "badge_type": null
+      },
+      "analytics": {
+        "user_id": "[REDACTED]",
+        "item_id": "[REDACTED]"
+      },
+      "edit": {
+        "status": "NOT_ALLOWED"
+      }
+    },
+    {
+      "id": "[REDACTED]",
+      "rating": 100,
+      "rating_over_five": 5,
+      "comment": {
+        "original": "[REDACTED]",
+        "is_translatable": true
+      },
+      "published": "[REDACTED]",
+      "sale": {
+        "type": "item",
+        "title": "[REDACTED]",
+        "description": "[REDACTED]",
+        "picture_url": "[REDACTED]",
+        "url": "[REDACTED]",
+        "number_of_items": 1,
+        "items": [
+          {
+            "item_id": "[REDACTED]",
+            "title": "[REDACTED]",
+            "picture_url": "[REDACTED]",
+            "url": "[REDACTED]"
+          }
+        ]
+      },
+      "user": {
+        "name": "[REDACTED]",
+        "picture_url": "[REDACTED]",
+        "joined": "[REDACTED]",
+        "url": "[REDACTED]",
+        "badge_type": null
+      },
+      "analytics": {
+        "user_id": "[REDACTED]",
+        "item_id": "[REDACTED]"
+      },
+      "edit": {
+        "status": "NOT_ALLOWED"
+      }
+    },
+    {
+      "id": "[REDACTED]",
+      "rating": 100,
+      "rating_over_five": 5,
+      "comment": {
+        "original": "[REDACTED]",
+        "is_translatable": true
+      },
+      "published": "[REDACTED]",
+      "sale": {
+        "type": "item",
+        "title": "[REDACTED]",
+        "description": "[REDACTED]",
+        "picture_url": "[REDACTED]",
+        "url": "[REDACTED]",
+        "number_of_items": 1,
+        "items": [
+          {
+            "item_id": "[REDACTED]",
+            "title": "[REDACTED]",
+            "picture_url": "[REDACTED]",
+            "url": "[REDACTED]"
+          }
+        ]
+      },
+      "user": {
+        "name": "[REDACTED]",
+        "picture_url": "[REDACTED]",
+        "joined": "[REDACTED]",
+        "url": "[REDACTED]",
+        "badge_type": null
+      },
+      "analytics": {
+        "user_id": "[REDACTED]",
+        "item_id": "[REDACTED]"
+      },
+      "edit": {
+        "status": "NOT_ALLOWED"
+      }
+    },
+    {
+      "id": "[REDACTED]",
+      "rating": 100,
+      "rating_over_five": 5,
+      "comment": {
+        "original": "[REDACTED]",
+        "is_translatable": true
+      },
+      "published": "[REDACTED]",
+      "sale": {
+        "type": "item",
+        "title": "[REDACTED]",
+        "description": "[REDACTED]",
+        "picture_url": "[REDACTED]",
+        "url": "[REDACTED]",
+        "number_of_items": 1,
+        "items": [
+          {
+            "item_id": "[REDACTED]",
+            "title": "[REDACTED]",
+            "picture_url": "[REDACTED]",
+            "url": "[REDACTED]"
+          }
+        ]
+      },
+      "user": {
+        "name": "[REDACTED]",
+        "picture_url": "[REDACTED]",
+        "joined": "[REDACTED]",
+        "url": "[REDACTED]",
+        "badge_type": null
+      },
+      "analytics": {
+        "user_id": "[REDACTED]",
+        "item_id": "[REDACTED]"
+      },
+      "edit": {
+        "status": "NOT_ALLOWED"
+      }
+    },
+    {
+      "id": "[REDACTED]",
+      "rating": 100,
+      "rating_over_five": 5,
+      "comment": {
+        "original": "[REDACTED]",
+        "is_translatable": true
+      },
+      "published": "[REDACTED]",
+      "sale": {
+        "type": "item",
+        "title": "[REDACTED]",
+        "description": "[REDACTED]",
+        "picture_url": "[REDACTED]",
+        "url": "[REDACTED]",
+        "number_of_items": 1,
+        "items": [
+          {
+            "item_id": "[REDACTED]",
+            "title": "[REDACTED]",
+            "picture_url": "[REDACTED]",
+            "url": "[REDACTED]"
+          }
+        ]
+      },
+      "user": {
+        "name": "[REDACTED]",
+        "picture_url": "[REDACTED]",
+        "joined": "[REDACTED]",
+        "url": "[REDACTED]",
+        "badge_type": null
+      },
+      "analytics": {
+        "user_id": "[REDACTED]",
+        "item_id": "[REDACTED]"
+      },
+      "edit": {
+        "status": "NOT_ALLOWED"
+      }
+    },
+    {
+      "id": "[REDACTED]",
+      "rating": 100,
+      "rating_over_five": 5,
+      "comment": {
+        "original": "",
+        "is_translatable": false
+      },
+      "published": "[REDACTED]",
+      "sale": {
+        "type": "item",
+        "title": "[REDACTED]",
+        "description": "[REDACTED]",
+        "picture_url": "[REDACTED]",
+        "url": "[REDACTED]",
+        "number_of_items": 1,
+        "items": [
+          {
+            "item_id": "[REDACTED]",
+            "title": "[REDACTED]",
+            "picture_url": "[REDACTED]",
+            "url": "[REDACTED]"
+          }
+        ]
+      },
+      "user": {
+        "name": "[REDACTED]",
+        "picture_url": "[REDACTED]",
+        "joined": "[REDACTED]",
+        "url": "[REDACTED]",
+        "badge_type": null
+      },
+      "analytics": {
+        "user_id": "[REDACTED]",
+        "item_id": "[REDACTED]"
+      },
+      "edit": {
+        "status": "NOT_ALLOWED"
+      }
+    },
+    {
+      "id": "[REDACTED]",
+      "rating": 100,
+      "rating_over_five": 5,
+      "comment": {
+        "original": "[REDACTED]",
+        "is_translatable": true
+      },
+      "published": "[REDACTED]",
+      "sale": {
+        "type": "item",
+        "title": "[REDACTED]",
+        "description": "[REDACTED]",
+        "picture_url": "[REDACTED]",
+        "url": "[REDACTED]",
+        "number_of_items": 1,
+        "items": [
+          {
+            "item_id": "[REDACTED]",
+            "title": "[REDACTED]",
+            "picture_url": "[REDACTED]",
+            "url": "[REDACTED]"
+          }
+        ]
+      },
+      "user": {
+        "name": "[REDACTED]",
+        "picture_url": "[REDACTED]",
+        "joined": "[REDACTED]",
+        "url": "[REDACTED]",
+        "badge_type": "[REDACTED]"
+      },
+      "analytics": {
+        "user_id": "[REDACTED]",
+        "item_id": "[REDACTED]"
+      },
+      "edit": {
+        "status": "NOT_ALLOWED"
+      }
+    },
+    {
+      "id": "[REDACTED]",
+      "rating": 100,
+      "rating_over_five": 5,
+      "comment": {
+        "original": "[REDACTED]",
+        "is_translatable": true
+      },
+      "published": "[REDACTED]",
+      "sale": {
+        "type": "item",
+        "title": "[REDACTED]",
+        "description": "[REDACTED]",
+        "picture_url": "[REDACTED]",
+        "url": "[REDACTED]",
+        "number_of_items": 1,
+        "items": [
+          {
+            "item_id": "[REDACTED]",
+            "title": "[REDACTED]",
+            "picture_url": "[REDACTED]",
+            "url": "[REDACTED]"
+          }
+        ]
+      },
+      "user": {
+        "name": "[REDACTED]",
+        "picture_url": "[REDACTED]",
+        "joined": "[REDACTED]",
+        "url": "[REDACTED]",
+        "badge_type": null
+      },
+      "analytics": {
+        "user_id": "[REDACTED]",
+        "item_id": "[REDACTED]"
+      },
+      "edit": {
+        "status": "NOT_ALLOWED"
+      }
+    },
+    {
+      "id": "[REDACTED]",
+      "rating": 100,
+      "rating_over_five": 5,
+      "comment": {
+        "original": "[REDACTED]",
+        "is_translatable": true
+      },
+      "published": "[REDACTED]",
+      "sale": {
+        "type": "item",
+        "title": "[REDACTED]",
+        "description": "[REDACTED]",
+        "picture_url": "[REDACTED]",
+        "url": "[REDACTED]",
+        "number_of_items": 1,
+        "items": [
+          {
+            "item_id": "[REDACTED]",
+            "title": "[REDACTED]",
+            "picture_url": "[REDACTED]",
+            "url": "[REDACTED]"
+          }
+        ]
+      },
+      "user": {
+        "name": "[REDACTED]",
+        "picture_url": "[REDACTED]",
+        "joined": "[REDACTED]",
+        "url": "[REDACTED]",
+        "badge_type": null
+      },
+      "analytics": {
+        "user_id": "[REDACTED]",
+        "item_id": "[REDACTED]"
+      },
+      "edit": {
+        "status": "NOT_ALLOWED"
+      }
+    },
+    {
+      "id": "[REDACTED]",
+      "rating": 100,
+      "rating_over_five": 5,
+      "comment": null,
+      "published": "[REDACTED]",
+      "sale": {
+        "type": "item",
+        "title": "[REDACTED]",
+        "description": "[REDACTED]",
+        "picture_url": "[REDACTED]",
+        "url": null,
+        "number_of_items": 1,
+        "items": []
+      },
+      "user": {
+        "name": "[REDACTED]",
+        "picture_url": "[REDACTED]",
+        "joined": "[REDACTED]",
+        "url": "[REDACTED]",
+        "badge_type": null
+      },
+      "analytics": {
+        "user_id": "[REDACTED]",
+        "item_id": "[REDACTED]"
+      },
+      "edit": {
+        "status": "NOT_ALLOWED"
+      }
+    },
+    {
+      "id": "[REDACTED]",
+      "rating": 100,
+      "rating_over_five": 5,
+      "comment": {
+        "original": "[REDACTED]",
+        "is_translatable": true
+      },
+      "published": "[REDACTED]",
+      "sale": {
+        "type": "item",
+        "title": "[REDACTED]",
+        "description": "[REDACTED]",
+        "picture_url": "[REDACTED]",
+        "url": "[REDACTED]",
+        "number_of_items": 1,
+        "items": [
+          {
+            "item_id": "[REDACTED]",
+            "title": "[REDACTED]",
+            "picture_url": "[REDACTED]",
+            "url": "[REDACTED]"
+          }
+        ]
+      },
+      "user": {
+        "name": "[REDACTED]",
+        "picture_url": "[REDACTED]",
+        "joined": "[REDACTED]",
+        "url": "[REDACTED]",
+        "badge_type": null
+      },
+      "analytics": {
+        "user_id": "[REDACTED]",
+        "item_id": "[REDACTED]"
+      },
+      "edit": {
+        "status": "NOT_ALLOWED"
+      }
+    },
+    {
+      "id": "[REDACTED]",
+      "rating": 100,
+      "rating_over_five": 5,
+      "comment": {
+        "original": "[REDACTED]",
+        "is_translatable": true
+      },
+      "published": "[REDACTED]",
+      "sale": {
+        "type": "item",
+        "title": "[REDACTED]",
+        "description": "[REDACTED]",
+        "picture_url": "[REDACTED]",
+        "url": "[REDACTED]",
+        "number_of_items": 1,
+        "items": [
+          {
+            "item_id": "[REDACTED]",
+            "title": "[REDACTED]",
+            "picture_url": "[REDACTED]",
+            "url": "[REDACTED]"
+          }
+        ]
+      },
+      "user": {
+        "name": "[REDACTED]",
+        "picture_url": "[REDACTED]",
+        "joined": "[REDACTED]",
+        "url": "[REDACTED]",
+        "badge_type": null
+      },
+      "analytics": {
+        "user_id": "[REDACTED]",
+        "item_id": "[REDACTED]"
+      },
+      "edit": {
+        "status": "NOT_ALLOWED"
+      }
+    },
+    {
+      "id": "[REDACTED]",
+      "rating": 100,
+      "rating_over_five": 5,
+      "comment": {
+        "original": "[REDACTED]",
+        "is_translatable": true
+      },
+      "published": "[REDACTED]",
+      "sale": {
+        "type": "item",
+        "title": "[REDACTED]",
+        "description": "[REDACTED]",
+        "picture_url": "[REDACTED]",
+        "url": null,
+        "number_of_items": 0,
+        "items": []
+      },
+      "user": {
+        "name": "[REDACTED]",
+        "picture_url": "[REDACTED]",
+        "joined": "[REDACTED]",
+        "url": null,
+        "badge_type": null
+      },
+      "analytics": {},
+      "edit": {
+        "status": "NOT_ALLOWED"
+      }
+    },
+    {
+      "id": "[REDACTED]",
+      "rating": 100,
+      "rating_over_five": 5,
+      "comment": null,
+      "published": "[REDACTED]",
+      "sale": {
+        "type": "item",
+        "title": "[REDACTED]",
+        "description": "[REDACTED]",
+        "picture_url": "[REDACTED]",
+        "url": "[REDACTED]",
+        "number_of_items": 1,
+        "items": [
+          {
+            "item_id": "[REDACTED]",
+            "title": "[REDACTED]",
+            "picture_url": "[REDACTED]",
+            "url": "[REDACTED]"
+          }
+        ]
+      },
+      "user": {
+        "name": "[REDACTED]",
+        "picture_url": "[REDACTED]",
+        "joined": "[REDACTED]",
+        "url": "[REDACTED]",
+        "badge_type": null
+      },
+      "analytics": {
+        "user_id": "[REDACTED]",
+        "item_id": "[REDACTED]"
+      },
+      "edit": {
+        "status": "NOT_ALLOWED"
+      }
+    },
+    {
+      "id": "[REDACTED]",
+      "rating": 100,
+      "rating_over_five": 5,
+      "comment": {
+        "original": "[REDACTED]",
+        "is_translatable": true
+      },
+      "published": "[REDACTED]",
+      "sale": {
+        "type": "item",
+        "title": "[REDACTED]",
+        "description": "[REDACTED]",
+        "picture_url": "[REDACTED]",
+        "url": "[REDACTED]",
+        "number_of_items": 1,
+        "items": [
+          {
+            "item_id": "[REDACTED]",
+            "title": "[REDACTED]",
+            "picture_url": "[REDACTED]",
+            "url": "[REDACTED]"
+          }
+        ]
+      },
+      "user": {
+        "name": "[REDACTED]",
+        "picture_url": "[REDACTED]",
+        "joined": "[REDACTED]",
+        "url": "[REDACTED]",
+        "badge_type": null
+      },
+      "analytics": {
+        "user_id": "[REDACTED]",
+        "item_id": "[REDACTED]"
+      },
+      "edit": {
+        "status": "NOT_ALLOWED"
+      }
+    },
+    {
+      "id": "[REDACTED]",
+      "rating": 80,
+      "rating_over_five": 4,
+      "comment": null,
+      "published": "[REDACTED]",
+      "sale": {
+        "type": "item",
+        "title": "[REDACTED]",
+        "description": "[REDACTED]",
+        "picture_url": "[REDACTED]",
+        "url": null,
+        "number_of_items": 1,
+        "items": []
+      },
+      "user": {
+        "name": "[REDACTED]",
+        "picture_url": "[REDACTED]",
+        "joined": "[REDACTED]",
+        "url": "[REDACTED]",
+        "badge_type": null
+      },
+      "analytics": {
+        "user_id": "[REDACTED]",
+        "item_id": "[REDACTED]"
+      },
+      "edit": {
+        "status": "NOT_ALLOWED"
+      }
+    },
+    {
+      "id": "[REDACTED]",
+      "rating": 100,
+      "rating_over_five": 5,
+      "comment": {
+        "original": "[REDACTED]",
+        "is_translatable": true
+      },
+      "published": "[REDACTED]",
+      "sale": {
+        "type": "item",
+        "title": "[REDACTED]",
+        "description": "[REDACTED]",
+        "picture_url": "[REDACTED]",
+        "url": "[REDACTED]",
+        "number_of_items": 1,
+        "items": [
+          {
+            "item_id": "[REDACTED]",
+            "title": "[REDACTED]",
+            "picture_url": "[REDACTED]",
+            "url": "[REDACTED]"
+          }
+        ]
+      },
+      "user": {
+        "name": "[REDACTED]",
+        "picture_url": "[REDACTED]",
+        "joined": "[REDACTED]",
+        "url": "[REDACTED]",
+        "badge_type": null
+      },
+      "analytics": {
+        "user_id": "[REDACTED]",
+        "item_id": "[REDACTED]"
+      },
+      "edit": {
+        "status": "NOT_ALLOWED"
+      }
+    },
+    {
+      "id": "[REDACTED]",
+      "rating": 100,
+      "rating_over_five": 5,
+      "comment": {
+        "original": "[REDACTED]",
+        "is_translatable": true
+      },
+      "published": "[REDACTED]",
+      "sale": {
+        "type": "item",
+        "title": "[REDACTED]",
+        "description": "[REDACTED]",
+        "picture_url": "[REDACTED]",
+        "url": "[REDACTED]",
+        "number_of_items": 1,
+        "items": [
+          {
+            "item_id": "[REDACTED]",
+            "title": "[REDACTED]",
+            "picture_url": "[REDACTED]",
+            "url": "[REDACTED]"
+          }
+        ]
+      },
+      "user": {
+        "name": "[REDACTED]",
+        "picture_url": "[REDACTED]",
+        "joined": "[REDACTED]",
+        "url": "[REDACTED]",
+        "badge_type": null
+      },
+      "analytics": {
+        "user_id": "[REDACTED]",
+        "item_id": "[REDACTED]"
+      },
+      "edit": {
+        "status": "NOT_ALLOWED"
+      }
+    },
+    {
+      "id": "[REDACTED]",
+      "rating": 100,
+      "rating_over_five": 5,
+      "comment": {
+        "original": "[REDACTED]",
+        "is_translatable": true
+      },
+      "published": "[REDACTED]",
+      "sale": {
+        "type": "item",
+        "title": "[REDACTED]",
+        "description": "[REDACTED]",
+        "picture_url": "[REDACTED]",
+        "url": "[REDACTED]",
+        "number_of_items": 1,
+        "items": [
+          {
+            "item_id": "[REDACTED]",
+            "title": "[REDACTED]",
+            "picture_url": "[REDACTED]",
+            "url": "[REDACTED]"
+          }
+        ]
+      },
+      "user": {
+        "name": "[REDACTED]",
+        "picture_url": "[REDACTED]",
+        "joined": "[REDACTED]",
+        "url": "[REDACTED]",
+        "badge_type": null
+      },
+      "analytics": {
+        "user_id": "[REDACTED]",
+        "item_id": "[REDACTED]"
+      },
+      "edit": {
+        "status": "NOT_ALLOWED"
+      }
+    },
+    {
+      "id": "[REDACTED]",
+      "rating": 100,
+      "rating_over_five": 5,
+      "comment": {
+        "original": "[REDACTED]",
+        "is_translatable": true
+      },
+      "published": "[REDACTED]",
+      "sale": {
+        "type": "item",
+        "title": "[REDACTED]",
+        "description": "[REDACTED]",
+        "picture_url": "[REDACTED]",
+        "url": "[REDACTED]",
+        "number_of_items": 1,
+        "items": [
+          {
+            "item_id": "[REDACTED]",
+            "title": "[REDACTED]",
+            "picture_url": "[REDACTED]",
+            "url": "[REDACTED]"
+          }
+        ]
+      },
+      "user": {
+        "name": "[REDACTED]",
+        "picture_url": "[REDACTED]",
+        "joined": "[REDACTED]",
+        "url": "[REDACTED]",
+        "badge_type": null
+      },
+      "analytics": {
+        "user_id": "[REDACTED]",
+        "item_id": "[REDACTED]"
+      },
+      "edit": {
+        "status": "NOT_ALLOWED"
+      }
+    },
+    {
+      "id": "[REDACTED]",
+      "rating": 100,
+      "rating_over_five": 5,
+      "comment": null,
+      "published": "[REDACTED]",
+      "sale": {
+        "type": "item",
+        "title": "[REDACTED]",
+        "description": "[REDACTED]",
+        "picture_url": "[REDACTED]",
+        "url": null,
+        "number_of_items": 1,
+        "items": []
+      },
+      "user": {
+        "name": "[REDACTED]",
+        "picture_url": "[REDACTED]",
+        "joined": "[REDACTED]",
+        "url": "[REDACTED]",
+        "badge_type": null
+      },
+      "analytics": {
+        "user_id": "[REDACTED]",
+        "item_id": "[REDACTED]"
+      },
+      "edit": {
+        "status": "NOT_ALLOWED"
+      }
+    }
+  ],
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/bff/sales/reviews/user-profile"
+  },
+  "source": "endpoints.txt:47 (Chrome capture)"
+}

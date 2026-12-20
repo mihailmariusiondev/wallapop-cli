@@ -1,0 +1,93 @@
+{
+  "verification": "live",
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "weight_tiers": [
+      {
+        "min_weight_in_kg": 0,
+        "max_weight_in_kg": 1,
+        "min_cost": {
+          "amount": "[REDACTED]",
+          "currency": "EUR"
+        },
+        "max_cost": {
+          "amount": "[REDACTED]",
+          "currency": "EUR"
+        },
+        "suggested": false
+      },
+      {
+        "min_weight_in_kg": 1,
+        "max_weight_in_kg": 2,
+        "min_cost": {
+          "amount": "[REDACTED]",
+          "currency": "EUR"
+        },
+        "max_cost": {
+          "amount": "[REDACTED]",
+          "currency": "EUR"
+        },
+        "suggested": false
+      },
+      {
+        "min_weight_in_kg": 2,
+        "max_weight_in_kg": 5,
+        "min_cost": {
+          "amount": "[REDACTED]",
+          "currency": "EUR"
+        },
+        "max_cost": {
+          "amount": "[REDACTED]",
+          "currency": "EUR"
+        },
+        "suggested": false
+      },
+      {
+        "min_weight_in_kg": 5,
+        "max_weight_in_kg": 10,
+        "min_cost": {
+          "amount": "[REDACTED]",
+          "currency": "EUR"
+        },
+        "max_cost": {
+          "amount": "[REDACTED]",
+          "currency": "EUR"
+        },
+        "suggested": false
+      },
+      {
+        "min_weight_in_kg": 10,
+        "max_weight_in_kg": 20,
+        "min_cost": {
+          "amount": "[REDACTED]",
+          "currency": "EUR"
+        },
+        "max_cost": {
+          "amount": "[REDACTED]",
+          "currency": "EUR"
+        },
+        "suggested": false
+      },
+      {
+        "min_weight_in_kg": 20,
+        "max_weight_in_kg": 30,
+        "min_cost": {
+          "amount": "[REDACTED]",
+          "currency": "EUR"
+        },
+        "max_cost": {
+          "amount": "[REDACTED]",
+          "currency": "EUR"
+        },
+        "suggested": false
+      }
+    ]
+  },
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/delivery/weight/tiers/with-suggestion"
+  },
+  "source": "chunk-YJUIPG3B.js:12:1478"
+}

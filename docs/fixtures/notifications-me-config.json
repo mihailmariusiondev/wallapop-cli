@@ -1,0 +1,63 @@
+{
+  "verification": "live",
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "notificationGroups": [
+      {
+        "title": "[REDACTED]",
+        "subtitle": "[REDACTED]",
+        "[REDACTED KEY 2]": [
+          {
+            "id": "[REDACTED]",
+            "title": "[REDACTED]",
+            "enabled": true
+          }
+        ]
+      },
+      {
+        "title": "[REDACTED]",
+        "subtitle": "[REDACTED]",
+        "[REDACTED KEY 2]": [
+          {
+            "id": "[REDACTED]",
+            "title": "[REDACTED]",
+            "enabled": true
+          },
+          {
+            "id": "[REDACTED]",
+            "title": "[REDACTED]",
+            "enabled": true
+          },
+          {
+            "id": "[REDACTED]",
+            "title": "[REDACTED]",
+            "enabled": true
+          }
+        ]
+      },
+      {
+        "title": "[REDACTED]",
+        "subtitle": "[REDACTED]",
+        "[REDACTED KEY 2]": [
+          {
+            "id": "[REDACTED]",
+            "title": "[REDACTED]",
+            "enabled": true
+          },
+          {
+            "id": "[REDACTED]",
+            "title": "[REDACTED]",
+            "enabled": true
+          }
+        ]
+      }
+    ]
+  },
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/notifications/me/config"
+  },
+  "source": "chunk-TMOFXHT3.js:3:661"
+}

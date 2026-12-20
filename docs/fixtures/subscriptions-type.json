@@ -1,0 +1,17 @@
+{
+  "verification": "live",
+  "status": 404,
+  "content_type": "application/json",
+  "body": {
+    "status": "NOT_FOUND",
+    "code": "example",
+    "message": "example"
+  },
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/subscriptions/{}/type"
+  },
+  "source": "0aj6eu2dzzng1.js:2:70983",
+  "note": "answered for an account without the feature (not a professional seller / no subscription)"
+}

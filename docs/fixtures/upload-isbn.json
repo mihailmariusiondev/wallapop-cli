@@ -1,0 +1,26 @@
+{
+  "verification": "live",
+  "status": 200,
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/upload/{}/isbn/{}",
+    "path_arguments": [
+      "<client-generated upload ID>",
+      "9780140449136"
+    ]
+  },
+  "content_type": "application/json",
+  "body": {
+    "isbn": "[REDACTED]",
+    "data": {
+      "title": "[REDACTED]",
+      "author": "[REDACTED]",
+      "publisher": "[REDACTED]",
+      "format": "[REDACTED]",
+      "language": "english",
+      "is_digital": false
+    }
+  },
+  "source": "chunk-FTCXXSXU.js:3:4148"
+}

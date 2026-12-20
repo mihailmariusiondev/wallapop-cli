@@ -1,0 +1,86 @@
+{
+  "verification": "live",
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/delivery/transactions",
+    "query": {
+      "user_id": "[REDACTED]",
+      "item_id": "[REDACTED]"
+    }
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "id": "[REDACTED]",
+    "created_at": "[REDACTED]",
+    "request_id": "[REDACTED]",
+    "item_hash_id": "[REDACTED]",
+    "item_price": {
+      "amount": "[REDACTED]",
+      "currency": "EUR"
+    },
+    "buyer_user_hash_id": "[REDACTED]",
+    "buyer_address": {
+      "city": "[REDACTED]",
+      "region": "[REDACTED]",
+      "country": "ES"
+    },
+    "buyer_cost": {
+      "item": {
+        "amount": "[REDACTED]",
+        "currency": "EUR"
+      },
+      "delivery": {
+        "amount": "[REDACTED]",
+        "currency": "EUR"
+      },
+      "fees": {
+        "amount": "[REDACTED]",
+        "currency": "EUR"
+      },
+      "total": {
+        "amount": "[REDACTED]",
+        "currency": "EUR"
+      }
+    },
+    "buyer_cost_promotion": null,
+    "seller_user_hash_id": "[REDACTED]",
+    "seller_address": {
+      "city": "[REDACTED]",
+      "region": "[REDACTED]",
+      "country": "ES"
+    },
+    "seller_revenue": {
+      "item": {
+        "amount": "[REDACTED]",
+        "currency": "EUR"
+      },
+      "delivery_cost": {
+        "amount": "[REDACTED]",
+        "currency": "EUR"
+      },
+      "fees_cost": {
+        "amount": "[REDACTED]",
+        "currency": "EUR"
+      },
+      "total": {
+        "amount": "[REDACTED]",
+        "currency": "EUR"
+      }
+    },
+    "carrier_tag": "[REDACTED]",
+    "status": {
+      "transaction": "[REDACTED]",
+      "payment": "[REDACTED]",
+      "delivery": "[REDACTED]"
+    },
+    "fail_reason": {
+      "transaction": null,
+      "payment": null,
+      "delivery": null
+    },
+    "deliver_to_carrier_deadline_date": "[REDACTED]"
+  },
+  "source": "chunk-ADJCHITT.js:14:6698"
+}

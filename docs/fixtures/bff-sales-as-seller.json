@@ -1,0 +1,720 @@
+{
+  "verification": "live",
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/bff/sales/as_seller",
+    "query": {}
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "next_page": 1,
+    "sales": [
+      {
+        "id": "[REDACTED]",
+        "user_id": "[REDACTED]",
+        "user_id_hash": "[REDACTED]",
+        "item_ids": [
+          "[REDACTED]"
+        ],
+        "item_id": "[REDACTED]",
+        "item_id_hash": "[REDACTED]",
+        "cost_amount": "[REDACTED]",
+        "cost_currency": "[REDACTED]",
+        "type": "SHIPPING",
+        "transaction_status": "[REDACTED]",
+        "transaction_id": "[REDACTED]",
+        "finished_at": 1709417600000,
+        "item": {
+          "id": "[REDACTED]",
+          "hash": "[REDACTED]",
+          "image_url": "[REDACTED]",
+          "title": "[REDACTED]"
+        },
+        "user": {
+          "id": "[REDACTED]",
+          "hash": "[REDACTED]",
+          "image_url": "[REDACTED]"
+        },
+        "bundle": {
+          "size": 1,
+          "image": "[REDACTED]",
+          "title": "[REDACTED]",
+          "price": {
+            "total": {
+              "amount": "[REDACTED]",
+              "currency": "EUR"
+            }
+          }
+        }
+      },
+      {
+        "id": "[REDACTED]",
+        "user_id": "[REDACTED]",
+        "user_id_hash": "[REDACTED]",
+        "item_ids": [
+          "[REDACTED]"
+        ],
+        "item_id": "[REDACTED]",
+        "item_id_hash": "[REDACTED]",
+        "cost_amount": "[REDACTED]",
+        "cost_currency": "[REDACTED]",
+        "type": "SHIPPING",
+        "transaction_status": "[REDACTED]",
+        "transaction_id": "[REDACTED]",
+        "finished_at": 1708726400000,
+        "item": {
+          "id": "[REDACTED]",
+          "hash": "[REDACTED]",
+          "image_url": "[REDACTED]",
+          "title": "[REDACTED]"
+        },
+        "user": {
+          "id": "[REDACTED]",
+          "hash": "[REDACTED]",
+          "image_url": "[REDACTED]"
+        },
+        "bundle": {
+          "size": 1,
+          "image": "[REDACTED]",
+          "title": "[REDACTED]",
+          "price": {
+            "total": {
+              "amount": "[REDACTED]",
+              "currency": "EUR"
+            }
+          }
+        }
+      },
+      {
+        "id": "[REDACTED]",
+        "user_id": "[REDACTED]",
+        "user_id_hash": "[REDACTED]",
+        "item_ids": [
+          "[REDACTED]"
+        ],
+        "item_id": "[REDACTED]",
+        "item_id_hash": "[REDACTED]",
+        "cost_amount": "[REDACTED]",
+        "cost_currency": "[REDACTED]",
+        "type": "SHIPPING",
+        "transaction_status": "[REDACTED]",
+        "transaction_id": "[REDACTED]",
+        "finished_at": 1708467200000,
+        "item": {
+          "id": "[REDACTED]",
+          "hash": "[REDACTED]",
+          "image_url": "[REDACTED]",
+          "title": "[REDACTED]"
+        },
+        "user": {
+          "id": "[REDACTED]",
+          "hash": "[REDACTED]",
+          "image_url": "[REDACTED]"
+        },
+        "bundle": {
+          "size": 1,
+          "image": "[REDACTED]",
+          "title": "[REDACTED]",
+          "price": {
+            "total": {
+              "amount": "[REDACTED]",
+              "currency": "EUR"
+            }
+          }
+        }
+      },
+      {
+        "id": "[REDACTED]",
+        "user_id": "[REDACTED]",
+        "user_id_hash": "[REDACTED]",
+        "item_ids": [
+          "[REDACTED]"
+        ],
+        "item_id": "[REDACTED]",
+        "item_id_hash": "[REDACTED]",
+        "cost_amount": "[REDACTED]",
+        "cost_currency": "[REDACTED]",
+        "type": "SHIPPING",
+        "transaction_status": "[REDACTED]",
+        "transaction_id": "[REDACTED]",
+        "finished_at": 1708208000000,
+        "item": {
+          "id": "[REDACTED]",
+          "hash": "[REDACTED]",
+          "image_url": "[REDACTED]",
+          "title": "[REDACTED]"
+        },
+        "user": {
+          "id": "[REDACTED]",
+          "hash": "[REDACTED]",
+          "image_url": "[REDACTED]"
+        },
+        "bundle": {
+          "size": 1,
+          "image": "[REDACTED]",
+          "title": "[REDACTED]",
+          "price": {
+            "total": {
+              "amount": "[REDACTED]",
+              "currency": "EUR"
+            }
+          }
+        }
+      },
+      {
+        "id": "[REDACTED]",
+        "user_id": "[REDACTED]",
+        "user_id_hash": "[REDACTED]",
+        "item_ids": [
+          "[REDACTED]"
+        ],
+        "item_id": "[REDACTED]",
+        "item_id_hash": "[REDACTED]",
+        "cost_amount": "[REDACTED]",
+        "cost_currency": "[REDACTED]",
+        "type": "F2F",
+        "finished_at": 1707862400000,
+        "item": {
+          "id": "[REDACTED]",
+          "hash": "[REDACTED]",
+          "image_url": "[REDACTED]",
+          "title": "[REDACTED]"
+        },
+        "user": {
+          "id": "[REDACTED]",
+          "hash": "[REDACTED]",
+          "image_url": "[REDACTED]"
+        },
+        "bundle": {
+          "size": 1,
+          "image": "[REDACTED]",
+          "title": "[REDACTED]",
+          "price": {
+            "total": {
+              "amount": "[REDACTED]",
+              "currency": "EUR"
+            }
+          }
+        }
+      },
+      {
+        "id": "[REDACTED]",
+        "user_id": "[REDACTED]",
+        "user_id_hash": "[REDACTED]",
+        "item_ids": [
+          "[REDACTED]"
+        ],
+        "item_id": "[REDACTED]",
+        "item_id_hash": "[REDACTED]",
+        "cost_amount": "[REDACTED]",
+        "cost_currency": "[REDACTED]",
+        "type": "SHIPPING",
+        "transaction_status": "[REDACTED]",
+        "transaction_id": "[REDACTED]",
+        "finished_at": 1707689600000,
+        "item": {
+          "id": "[REDACTED]",
+          "hash": "[REDACTED]",
+          "image_url": "[REDACTED]",
+          "title": "[REDACTED]"
+        },
+        "user": {
+          "id": "[REDACTED]",
+          "hash": "[REDACTED]",
+          "image_url": "[REDACTED]"
+        },
+        "bundle": {
+          "size": 1,
+          "image": "[REDACTED]",
+          "title": "[REDACTED]",
+          "price": {
+            "total": {
+              "amount": "[REDACTED]",
+              "currency": "EUR"
+            }
+          }
+        }
+      },
+      {
+        "id": "[REDACTED]",
+        "item_ids": [
+          "[REDACTED]"
+        ],
+        "item_id": "[REDACTED]",
+        "item_id_hash": "[REDACTED]",
+        "cost_amount": "[REDACTED]",
+        "cost_currency": "[REDACTED]",
+        "type": "SOLD_OUTSIDE",
+        "finished_at": 1707430400000,
+        "item": {
+          "id": "[REDACTED]",
+          "hash": "[REDACTED]",
+          "image_url": "[REDACTED]",
+          "title": "[REDACTED]"
+        },
+        "bundle": {
+          "size": 1,
+          "image": "[REDACTED]",
+          "title": "[REDACTED]",
+          "price": {
+            "total": {
+              "amount": "[REDACTED]",
+              "currency": "EUR"
+            }
+          }
+        }
+      },
+      {
+        "id": "[REDACTED]",
+        "user_id": "[REDACTED]",
+        "user_id_hash": "[REDACTED]",
+        "item_ids": [
+          "[REDACTED]"
+        ],
+        "item_id": "[REDACTED]",
+        "item_id_hash": "[REDACTED]",
+        "cost_amount": "[REDACTED]",
+        "cost_currency": "[REDACTED]",
+        "type": "SHIPPING",
+        "transaction_status": "[REDACTED]",
+        "transaction_id": "[REDACTED]",
+        "finished_at": 1707171200000,
+        "item": {
+          "id": "[REDACTED]",
+          "hash": "[REDACTED]",
+          "image_url": "[REDACTED]",
+          "title": "[REDACTED]"
+        },
+        "user": {
+          "id": "[REDACTED]",
+          "hash": "[REDACTED]",
+          "image_url": "[REDACTED]"
+        },
+        "bundle": {
+          "size": 1,
+          "image": "[REDACTED]",
+          "title": "[REDACTED]",
+          "price": {
+            "total": {
+              "amount": "[REDACTED]",
+              "currency": "EUR"
+            }
+          }
+        }
+      },
+      {
+        "id": "[REDACTED]",
+        "item_ids": [
+          "[REDACTED]"
+        ],
+        "item_id": "[REDACTED]",
+        "item_id_hash": "[REDACTED]",
+        "cost_amount": "[REDACTED]",
+        "cost_currency": "[REDACTED]",
+        "type": "SOLD_OUTSIDE",
+        "finished_at": 1706048000000,
+        "item": {
+          "id": "[REDACTED]",
+          "hash": "[REDACTED]",
+          "image_url": "[REDACTED]",
+          "title": "[REDACTED]"
+        },
+        "bundle": {
+          "size": 1,
+          "image": "[REDACTED]",
+          "title": "[REDACTED]",
+          "price": {
+            "total": {
+              "amount": "[REDACTED]",
+              "currency": "EUR"
+            }
+          }
+        }
+      },
+      {
+        "id": "[REDACTED]",
+        "user_id": "[REDACTED]",
+        "user_id_hash": "[REDACTED]",
+        "item_ids": [
+          "[REDACTED]"
+        ],
+        "item_id": "[REDACTED]",
+        "item_id_hash": "[REDACTED]",
+        "cost_amount": "[REDACTED]",
+        "cost_currency": "[REDACTED]",
+        "type": "SHIPPING",
+        "transaction_status": "[REDACTED]",
+        "transaction_id": "[REDACTED]",
+        "finished_at": 1705270400000,
+        "item": {
+          "id": "[REDACTED]",
+          "hash": "[REDACTED]",
+          "image_url": "[REDACTED]",
+          "title": "[REDACTED]"
+        },
+        "user": {
+          "id": "[REDACTED]",
+          "hash": "[REDACTED]",
+          "image_url": "[REDACTED]"
+        },
+        "bundle": {
+          "size": 1,
+          "image": "[REDACTED]",
+          "title": "[REDACTED]",
+          "price": {
+            "total": {
+              "amount": "[REDACTED]",
+              "currency": "EUR"
+            }
+          }
+        }
+      },
+      {
+        "id": "[REDACTED]",
+        "user_id": "[REDACTED]",
+        "user_id_hash": "[REDACTED]",
+        "item_ids": [
+          "[REDACTED]"
+        ],
+        "item_id": "[REDACTED]",
+        "item_id_hash": "[REDACTED]",
+        "cost_amount": "[REDACTED]",
+        "cost_currency": "[REDACTED]",
+        "type": "F2F",
+        "finished_at": 1705011200000,
+        "item": {
+          "id": "[REDACTED]",
+          "hash": "[REDACTED]",
+          "image_url": "[REDACTED]",
+          "title": "[REDACTED]"
+        },
+        "user": {
+          "id": "[REDACTED]",
+          "hash": "[REDACTED]",
+          "image_url": "[REDACTED]"
+        },
+        "bundle": {
+          "size": 1,
+          "image": "[REDACTED]",
+          "title": "[REDACTED]",
+          "price": {
+            "total": {
+              "amount": "[REDACTED]",
+              "currency": "EUR"
+            }
+          }
+        }
+      },
+      {
+        "id": "[REDACTED]",
+        "item_ids": [
+          "[REDACTED]"
+        ],
+        "item_id": "[REDACTED]",
+        "item_id_hash": "[REDACTED]",
+        "cost_amount": "[REDACTED]",
+        "cost_currency": "[REDACTED]",
+        "type": "SOLD_OUTSIDE",
+        "finished_at": 1704924800000,
+        "item": {
+          "id": "[REDACTED]",
+          "hash": "[REDACTED]",
+          "image_url": "[REDACTED]",
+          "title": "[REDACTED]"
+        },
+        "bundle": {
+          "size": 1,
+          "image": "[REDACTED]",
+          "title": "[REDACTED]",
+          "price": {
+            "total": {
+              "amount": "[REDACTED]",
+              "currency": "EUR"
+            }
+          }
+        }
+      },
+      {
+        "id": "[REDACTED]",
+        "item_ids": [
+          "[REDACTED]"
+        ],
+        "item_id": "[REDACTED]",
+        "item_id_hash": "[REDACTED]",
+        "cost_amount": "[REDACTED]",
+        "cost_currency": "[REDACTED]",
+        "type": "SOLD_OUTSIDE",
+        "finished_at": 1704838400000,
+        "item": {
+          "id": "[REDACTED]",
+          "hash": "[REDACTED]",
+          "image_url": "[REDACTED]",
+          "title": "[REDACTED]"
+        },
+        "bundle": {
+          "size": 1,
+          "image": "[REDACTED]",
+          "title": "[REDACTED]",
+          "price": {
+            "total": {
+              "amount": "[REDACTED]",
+              "currency": "EUR"
+            }
+          }
+        }
+      },
+      {
+        "id": "[REDACTED]",
+        "user_id": "[REDACTED]",
+        "user_id_hash": "[REDACTED]",
+        "item_ids": [
+          "[REDACTED]"
+        ],
+        "item_id": "[REDACTED]",
+        "item_id_hash": "[REDACTED]",
+        "cost_amount": "[REDACTED]",
+        "cost_currency": "[REDACTED]",
+        "type": "SHIPPING",
+        "transaction_status": "[REDACTED]",
+        "transaction_id": "[REDACTED]",
+        "finished_at": 1703888000000,
+        "item": {
+          "id": "[REDACTED]",
+          "hash": "[REDACTED]",
+          "image_url": "[REDACTED]",
+          "title": "[REDACTED]"
+        },
+        "user": {
+          "id": "[REDACTED]",
+          "hash": "[REDACTED]",
+          "image_url": "[REDACTED]"
+        },
+        "bundle": {
+          "size": 1,
+          "image": "[REDACTED]",
+          "title": "[REDACTED]",
+          "price": {
+            "total": {
+              "amount": "[REDACTED]",
+              "currency": "EUR"
+            }
+          }
+        }
+      },
+      {
+        "id": "[REDACTED]",
+        "user_id": "[REDACTED]",
+        "user_id_hash": "[REDACTED]",
+        "item_ids": [
+          "[REDACTED]"
+        ],
+        "item_id": "[REDACTED]",
+        "item_id_hash": "[REDACTED]",
+        "cost_amount": "[REDACTED]",
+        "cost_currency": "[REDACTED]",
+        "type": "SHIPPING",
+        "transaction_status": "[REDACTED]",
+        "transaction_id": "[REDACTED]",
+        "finished_at": 1703628800000,
+        "item": {
+          "id": "[REDACTED]",
+          "hash": "[REDACTED]",
+          "image_url": "[REDACTED]",
+          "title": "[REDACTED]"
+        },
+        "user": {
+          "id": "[REDACTED]",
+          "hash": "[REDACTED]",
+          "image_url": "[REDACTED]"
+        },
+        "bundle": {
+          "size": 1,
+          "image": "[REDACTED]",
+          "title": "[REDACTED]",
+          "price": {
+            "total": {
+              "amount": "[REDACTED]",
+              "currency": "EUR"
+            }
+          }
+        }
+      },
+      {
+        "id": "[REDACTED]",
+        "user_id": "[REDACTED]",
+        "user_id_hash": "[REDACTED]",
+        "item_ids": [
+          "[REDACTED]"
+        ],
+        "item_id": "[REDACTED]",
+        "item_id_hash": "[REDACTED]",
+        "cost_amount": "[REDACTED]",
+        "cost_currency": "[REDACTED]",
+        "type": "F2F",
+        "finished_at": 1703024000000,
+        "item": {
+          "id": "[REDACTED]",
+          "hash": "[REDACTED]",
+          "image_url": "[REDACTED]",
+          "title": "[REDACTED]"
+        },
+        "user": {
+          "id": "[REDACTED]",
+          "hash": "[REDACTED]",
+          "image_url": "[REDACTED]"
+        },
+        "bundle": {
+          "size": 1,
+          "image": "[REDACTED]",
+          "title": "[REDACTED]",
+          "price": {
+            "total": {
+              "amount": "[REDACTED]",
+              "currency": "EUR"
+            }
+          }
+        }
+      },
+      {
+        "id": "[REDACTED]",
+        "user_id": "[REDACTED]",
+        "user_id_hash": "[REDACTED]",
+        "item_ids": [
+          "[REDACTED]"
+        ],
+        "item_id": "[REDACTED]",
+        "item_id_hash": "[REDACTED]",
+        "cost_amount": "[REDACTED]",
+        "cost_currency": "[REDACTED]",
+        "type": "F2F",
+        "finished_at": 1702592000000,
+        "item": {
+          "id": "[REDACTED]",
+          "hash": "[REDACTED]",
+          "image_url": "[REDACTED]",
+          "title": "[REDACTED]"
+        },
+        "user": {
+          "id": "[REDACTED]",
+          "hash": "[REDACTED]",
+          "image_url": "[REDACTED]"
+        },
+        "bundle": {
+          "size": 1,
+          "image": "[REDACTED]",
+          "title": "[REDACTED]",
+          "price": {
+            "total": {
+              "amount": "[REDACTED]",
+              "currency": "EUR"
+            }
+          }
+        }
+      },
+      {
+        "id": "[REDACTED]",
+        "user_id": "[REDACTED]",
+        "user_id_hash": "[REDACTED]",
+        "item_ids": [
+          "[REDACTED]"
+        ],
+        "item_id": "[REDACTED]",
+        "item_id_hash": "[REDACTED]",
+        "cost_amount": "[REDACTED]",
+        "cost_currency": "[REDACTED]",
+        "type": "F2F",
+        "finished_at": 1702332800000,
+        "item": {
+          "id": "[REDACTED]",
+          "hash": "[REDACTED]",
+          "image_url": "[REDACTED]",
+          "title": "[REDACTED]"
+        },
+        "user": {
+          "id": "[REDACTED]",
+          "hash": "[REDACTED]",
+          "image_url": "[REDACTED]"
+        },
+        "bundle": {
+          "size": 1,
+          "image": "[REDACTED]",
+          "title": "[REDACTED]",
+          "price": {
+            "total": {
+              "amount": "[REDACTED]",
+              "currency": "EUR"
+            }
+          }
+        }
+      },
+      {
+        "id": "[REDACTED]",
+        "user_id": "[REDACTED]",
+        "user_id_hash": "[REDACTED]",
+        "item_ids": [
+          "[REDACTED]"
+        ],
+        "item_id": "[REDACTED]",
+        "item_id_hash": "[REDACTED]",
+        "cost_amount": "[REDACTED]",
+        "cost_currency": "[REDACTED]",
+        "type": "F2F",
+        "finished_at": 1701728000000,
+        "item": {
+          "id": "[REDACTED]",
+          "hash": "[REDACTED]",
+          "image_url": "[REDACTED]",
+          "title": "[REDACTED]"
+        },
+        "user": {
+          "id": "[REDACTED]",
+          "hash": "[REDACTED]",
+          "image_url": "[REDACTED]"
+        },
+        "bundle": {
+          "size": 1,
+          "image": "[REDACTED]",
+          "title": "[REDACTED]",
+          "price": {
+            "total": {
+              "amount": "[REDACTED]",
+              "currency": "EUR"
+            }
+          }
+        }
+      },
+      {
+        "id": "[REDACTED]",
+        "item_ids": [
+          "[REDACTED]"
+        ],
+        "item_id": "[REDACTED]",
+        "item_id_hash": "[REDACTED]",
+        "cost_amount": "[REDACTED]",
+        "cost_currency": "[REDACTED]",
+        "type": "SOLD_OUTSIDE",
+        "finished_at": 1701555200000,
+        "item": {
+          "id": "[REDACTED]",
+          "hash": "[REDACTED]",
+          "image_url": "[REDACTED]",
+          "title": "[REDACTED]"
+        },
+        "bundle": {
+          "size": 1,
+          "image": "[REDACTED]",
+          "title": "[REDACTED]",
+          "price": {
+            "total": {
+              "amount": "[REDACTED]",
+              "currency": "EUR"
+            }
+          }
+        }
+      }
+    ]
+  },
+  "source": "chunk-TXD4JZEG.js:3:9477"
+}

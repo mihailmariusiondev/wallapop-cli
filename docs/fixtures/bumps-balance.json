@@ -1,0 +1,16 @@
+{
+  "verification": "negative answer",
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/visibility/bumps/{}/balance",
+    "query": {}
+  },
+  "status": 404,
+  "content_type": "application/json",
+  "body": {
+    "message": "[REDACTED]"
+  },
+  "reason": "Live 28 November: HTTP 404 'Balance not found for user ...' with the own user ID. The account has no bump balance; the endpoint's own answer.",
+  "source": "chunk-AC77OICK.js:3:8307"
+}

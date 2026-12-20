@@ -1,0 +1,16 @@
+{
+  "verification": "negative answer",
+  "status": 404,
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/payments/charges/interaction-routing/retryable"
+  },
+  "content_type": "",
+  "body": null,
+  "source": "chunk-V6VRDSYM.js:3:523",
+  "observed_statuses": [
+    404
+  ],
+  "reason": "HTTP 404 is the answer when no charge is retryable. The web client swallows 404 of this GET as 'none' and rethrows every other status (read from the bundle)."
+}

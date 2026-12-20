@@ -1,0 +1,276 @@
+{
+  "verification": "live",
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "next_page": null,
+    "wallet_balance_amount": "[REDACTED]",
+    "wallet_balance_currency": "[REDACTED]",
+    "balance_history": [
+      {
+        "id": "[REDACTED]",
+        "amount": "[REDACTED]",
+        "currency": "EUR",
+        "type": "TRANSFER_IN",
+        "item": {
+          "id": "[REDACTED]",
+          "user_id": "[REDACTED]",
+          "publish_status": "[REDACTED]",
+          "bought": true,
+          "reserved": false,
+          "publish_date": "[REDACTED]",
+          "price": {
+            "amount": "[REDACTED]",
+            "currency": "EUR"
+          },
+          "category_id": "[REDACTED]",
+          "picture_url": "[REDACTED]",
+          "title": "[REDACTED]"
+        },
+        "items_count": 1,
+        "created_at": 1709331200000,
+        "bank_account": null,
+        "estimated_pay_out_date": null,
+        "user": null
+      },
+      {
+        "id": "[REDACTED]",
+        "amount": "[REDACTED]",
+        "currency": "EUR",
+        "type": "TRANSFER_IN",
+        "item": {
+          "id": "[REDACTED]",
+          "user_id": "[REDACTED]",
+          "publish_status": "[REDACTED]",
+          "bought": true,
+          "reserved": false,
+          "publish_date": "[REDACTED]",
+          "price": {
+            "amount": "[REDACTED]",
+            "currency": "EUR"
+          },
+          "category_id": "[REDACTED]",
+          "picture_url": "[REDACTED]",
+          "title": "[REDACTED]"
+        },
+        "items_count": 1,
+        "created_at": 1708640000000,
+        "bank_account": null,
+        "estimated_pay_out_date": null,
+        "user": null
+      },
+      {
+        "id": "[REDACTED]",
+        "amount": "[REDACTED]",
+        "currency": "EUR",
+        "type": "TRANSFER_IN",
+        "item": {
+          "id": "[REDACTED]",
+          "user_id": "[REDACTED]",
+          "publish_status": "[REDACTED]",
+          "bought": true,
+          "reserved": false,
+          "publish_date": "[REDACTED]",
+          "price": {
+            "amount": "[REDACTED]",
+            "currency": "EUR"
+          },
+          "category_id": "[REDACTED]",
+          "picture_url": "[REDACTED]",
+          "title": "[REDACTED]"
+        },
+        "items_count": 1,
+        "created_at": 1708380800000,
+        "bank_account": null,
+        "estimated_pay_out_date": null,
+        "user": null
+      },
+      {
+        "id": "[REDACTED]",
+        "amount": "[REDACTED]",
+        "currency": "EUR",
+        "type": "TRANSFER_IN",
+        "item": {
+          "id": "[REDACTED]",
+          "user_id": "[REDACTED]",
+          "publish_status": "[REDACTED]",
+          "bought": true,
+          "reserved": false,
+          "publish_date": "[REDACTED]",
+          "price": {
+            "amount": "[REDACTED]",
+            "currency": "EUR"
+          },
+          "category_id": "[REDACTED]",
+          "picture_url": "[REDACTED]",
+          "title": "[REDACTED]"
+        },
+        "items_count": 1,
+        "created_at": 1708121600000,
+        "bank_account": null,
+        "estimated_pay_out_date": null,
+        "user": null
+      },
+      {
+        "id": "[REDACTED]",
+        "amount": "[REDACTED]",
+        "currency": "EUR",
+        "type": "TRANSFER_IN",
+        "item": {
+          "id": "[REDACTED]",
+          "user_id": "[REDACTED]",
+          "publish_status": "[REDACTED]",
+          "bought": true,
+          "reserved": false,
+          "publish_date": "[REDACTED]",
+          "price": {
+            "amount": "[REDACTED]",
+            "currency": "EUR"
+          },
+          "category_id": "[REDACTED]",
+          "picture_url": "[REDACTED]",
+          "title": "[REDACTED]"
+        },
+        "items_count": 1,
+        "created_at": 1707603200000,
+        "bank_account": null,
+        "estimated_pay_out_date": null,
+        "user": null
+      },
+      {
+        "id": "[REDACTED]",
+        "amount": "[REDACTED]",
+        "currency": "EUR",
+        "type": "TRANSFER_REFUND_FROM_BANK",
+        "item": null,
+        "items_count": 0,
+        "created_at": 1707344000000,
+        "bank_account": null,
+        "estimated_pay_out_date": null,
+        "user": null
+      },
+      {
+        "id": "[REDACTED]",
+        "amount": "[REDACTED]",
+        "currency": "EUR",
+        "type": "TRANSFER_IN",
+        "item": {
+          "id": "[REDACTED]",
+          "user_id": "[REDACTED]",
+          "publish_status": "[REDACTED]",
+          "bought": true,
+          "reserved": false,
+          "publish_date": "[REDACTED]",
+          "price": {
+            "amount": "[REDACTED]",
+            "currency": "EUR"
+          },
+          "category_id": "[REDACTED]",
+          "picture_url": "[REDACTED]",
+          "title": "[REDACTED]"
+        },
+        "items_count": 1,
+        "created_at": 1707084800000,
+        "bank_account": null,
+        "estimated_pay_out_date": null,
+        "user": null
+      },
+      {
+        "id": "[REDACTED]",
+        "amount": "[REDACTED]",
+        "currency": "EUR",
+        "type": "TRANSFER_TO_BANK",
+        "item": null,
+        "items_count": 0,
+        "created_at": 1705788800000,
+        "bank_account": "[REDACTED]",
+        "estimated_pay_out_date": null,
+        "user": null
+      },
+      {
+        "id": "[REDACTED]",
+        "amount": "[REDACTED]",
+        "currency": "EUR",
+        "type": "TRANSFER_IN",
+        "item": {
+          "id": "[REDACTED]",
+          "user_id": "[REDACTED]",
+          "publish_status": "[REDACTED]",
+          "bought": true,
+          "reserved": false,
+          "publish_date": "[REDACTED]",
+          "price": {
+            "amount": "[REDACTED]",
+            "currency": "EUR"
+          },
+          "category_id": "[REDACTED]",
+          "picture_url": "[REDACTED]",
+          "title": "[REDACTED]"
+        },
+        "items_count": 1,
+        "created_at": 1705184000000,
+        "bank_account": null,
+        "estimated_pay_out_date": null,
+        "user": null
+      },
+      {
+        "id": "[REDACTED]",
+        "amount": "[REDACTED]",
+        "currency": "EUR",
+        "type": "TRANSFER_IN",
+        "item": {
+          "id": "[REDACTED]",
+          "user_id": "[REDACTED]",
+          "publish_status": "[REDACTED]",
+          "bought": true,
+          "reserved": false,
+          "publish_date": "[REDACTED]",
+          "price": {
+            "amount": "[REDACTED]",
+            "currency": "EUR"
+          },
+          "category_id": "[REDACTED]",
+          "picture_url": "[REDACTED]",
+          "title": "[REDACTED]"
+        },
+        "items_count": 1,
+        "created_at": 1703801600000,
+        "bank_account": null,
+        "estimated_pay_out_date": null,
+        "user": null
+      },
+      {
+        "id": "[REDACTED]",
+        "amount": "[REDACTED]",
+        "currency": "EUR",
+        "type": "TRANSFER_IN",
+        "item": {
+          "id": "[REDACTED]",
+          "user_id": "[REDACTED]",
+          "publish_status": "[REDACTED]",
+          "bought": true,
+          "reserved": false,
+          "publish_date": "[REDACTED]",
+          "price": {
+            "amount": "[REDACTED]",
+            "currency": "EUR"
+          },
+          "category_id": "[REDACTED]",
+          "picture_url": "[REDACTED]",
+          "title": "[REDACTED]"
+        },
+        "items_count": 1,
+        "created_at": 1703542400000,
+        "bank_account": null,
+        "estimated_pay_out_date": null,
+        "user": null
+      }
+    ]
+  },
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/bff/delivery/wallets/balance_history"
+  },
+  "source": "chunk-OWSQFHV6.js:24:1166"
+}

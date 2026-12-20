@@ -1,0 +1,17 @@
+{
+  "verification": "live",
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "type": "individual",
+    "identificationNeeded": false,
+    "dsaVerificationNeeded": false,
+    "isCommercial": false
+  },
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/user/type"
+  },
+  "source": "chunk-6TR72QIK.js:3:441"
+}

@@ -1,0 +1,18 @@
+{
+  "verification": "live",
+  "status": 409,
+  "content_type": "application/json",
+  "body": [
+    {
+      "error_code": "example",
+      "message": "example"
+    }
+  ],
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/bff/delivery/offer-routing"
+  },
+  "source": "3ts1prps_cbdq.js:2:16386",
+  "note": "the route answered for the owner's own item: the server refuses an offer on it"
+}

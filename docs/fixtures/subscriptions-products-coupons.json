@@ -1,0 +1,10 @@
+{
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/subscriptions/products/{}/coupons/{}"
+  },
+  "verification": "blocked read",
+  "reason": "A live catalogue product was available, but the account supplied no eligible coupon code.",
+  "source": "chunk-XR7YBPGG.js:3:3896"
+}

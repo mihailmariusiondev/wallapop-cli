@@ -1,0 +1,18 @@
+{
+  "verification": "negative answer",
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/subscriptions/perks/featured_profile",
+    "query": {}
+  },
+  "status": 404,
+  "content_type": "application/json",
+  "body": {
+    "status": "NOT_FOUND",
+    "code": "badge_not_found",
+    "message": "[REDACTED]"
+  },
+  "reason": "Live 28 November: HTTP 404 code badge_not_found, message 'Badge of the user ... not found'. The account has no featured-profile badge; the endpoint's own answer.",
+  "source": "chunk-XR7YBPGG.js:3:1538"
+}

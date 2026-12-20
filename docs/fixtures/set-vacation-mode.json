@@ -1,0 +1,19 @@
+{
+  "verification": "not executed by rule",
+  "request": {
+    "method": "PUT",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/user/preferences/vacation_mode",
+    "body": {
+      "enabled": true,
+      "deadline": "2026-12-01"
+    }
+  },
+  "expected_cli_preview": {
+    "ok": true,
+    "dry_run": true
+  },
+  "expected_upstream_response": null,
+  "response_evidence": "The frontend source reviewed does not establish the successful response shape.",
+  "source": "chunk-JVSYEA6U.js:3:1816"
+}

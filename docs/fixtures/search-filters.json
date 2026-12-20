@@ -1,0 +1,216 @@
+{
+  "verification": "live",
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "selected_filters": [],
+    "filter_sections": [
+      {
+        "filters": [
+          {
+            "type": "tree",
+            "type_data": {},
+            "search_params": {
+              "root_param": {
+                "param_key": "[REDACTED]",
+                "param_value": null
+              },
+              "node_param": {
+                "param_key": "[REDACTED]",
+                "param_value": null
+              }
+            },
+            "id": "[REDACTED]",
+            "title": "[REDACTED]",
+            "reload_when_changed": true
+          }
+        ]
+      },
+      {
+        "filters": [
+          {
+            "type": "location",
+            "type_data": {},
+            "search_params": {
+              "latitude_param": {
+                "param_key": "[REDACTED]",
+                "param_value": null
+              },
+              "longitude_param": {
+                "param_key": "[REDACTED]",
+                "param_value": null
+              },
+              "distance_param": {
+                "param_key": "[REDACTED]",
+                "param_value": null
+              }
+            },
+            "id": "[REDACTED]",
+            "title": "[REDACTED]",
+            "reload_when_changed": false
+          },
+          {
+            "type": "toggle",
+            "type_data": {
+              "label": "[REDACTED]"
+            },
+            "search_params": {
+              "toggle_param": {
+                "param_key": "[REDACTED]",
+                "param_value": null
+              }
+            },
+            "id": "[REDACTED]",
+            "title": "[REDACTED]",
+            "reload_when_changed": false
+          },
+          {
+            "type": "list",
+            "type_data": {
+              "source": "local",
+              "is_search_enabled": false,
+              "source_data": {
+                "options_structure": "[REDACTED]",
+                "options_data": {
+                  "options": [
+                    {
+                      "id": "[REDACTED]",
+                      "title": "[REDACTED]",
+                      "is_selected": false
+                    },
+                    {
+                      "id": "[REDACTED]",
+                      "title": "[REDACTED]",
+                      "is_selected": false
+                    },
+                    {
+                      "id": "[REDACTED]",
+                      "title": "[REDACTED]",
+                      "is_selected": false
+                    }
+                  ]
+                }
+              },
+              "selection": "[REDACTED]"
+            },
+            "search_params": {
+              "list_param": {
+                "param_key": "[REDACTED]",
+                "param_value": null
+              }
+            },
+            "id": "[REDACTED]",
+            "title": "[REDACTED]",
+            "reload_when_changed": false
+          }
+        ]
+      },
+      {
+        "filters": [
+          {
+            "type": "slider",
+            "type_data": {
+              "unit": "EUR",
+              "format": "[REDACTED]",
+              "steps": [
+                {
+                  "start": 0,
+                  "end": 10,
+                  "increment": 1
+                },
+                {
+                  "start": 10,
+                  "end": 100,
+                  "increment": 5
+                },
+                {
+                  "start": 100,
+                  "end": 1000,
+                  "increment": 50
+                },
+                {
+                  "start": 1000,
+                  "end": 20000,
+                  "increment": 500
+                }
+              ]
+            },
+            "search_params": {
+              "min_param": {
+                "param_key": "[REDACTED]",
+                "param_value": null
+              },
+              "max_param": {
+                "param_key": "[REDACTED]",
+                "param_value": null
+              }
+            },
+            "id": "[REDACTED]",
+            "title": "[REDACTED]",
+            "reload_when_changed": true
+          },
+          {
+            "type": "list",
+            "type_data": {
+              "source": "local",
+              "is_search_enabled": false,
+              "source_data": {
+                "options_structure": "[REDACTED]",
+                "options_data": {
+                  "options": [
+                    {
+                      "id": "[REDACTED]",
+                      "title": "[REDACTED]",
+                      "is_selected": false,
+                      "description": "[REDACTED]"
+                    },
+                    {
+                      "id": "[REDACTED]",
+                      "title": "[REDACTED]",
+                      "is_selected": false,
+                      "description": "[REDACTED]"
+                    },
+                    {
+                      "id": "[REDACTED]",
+                      "title": "[REDACTED]",
+                      "is_selected": false,
+                      "description": "[REDACTED]"
+                    },
+                    {
+                      "id": "[REDACTED]",
+                      "title": "[REDACTED]",
+                      "is_selected": false,
+                      "description": "[REDACTED]"
+                    },
+                    {
+                      "id": "[REDACTED]",
+                      "title": "[REDACTED]",
+                      "is_selected": false,
+                      "description": "[REDACTED]"
+                    }
+                  ]
+                }
+              },
+              "selection": "[REDACTED]"
+            },
+            "search_params": {
+              "list_param": {
+                "param_key": "[REDACTED]",
+                "param_value": null
+              }
+            },
+            "id": "[REDACTED]",
+            "title": "[REDACTED]",
+            "reload_when_changed": false
+          }
+        ]
+      }
+    ]
+  },
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/search/filters/regular-filters"
+  },
+  "source": "endpoints.txt:25 (Chrome capture)"
+}

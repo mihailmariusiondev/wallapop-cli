@@ -1,0 +1,24 @@
+{
+  "verification": "not executed by rule",
+  "request": {
+    "method": "POST",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/items/example-id/picture2",
+    "multipart": {
+      "order": "1",
+      "image": {
+        "filename": "example.jpg",
+        "content_type": "image/jpeg",
+        "content": "<file bytes>"
+      }
+    }
+  },
+  "expected_cli_preview": {
+    "ok": true,
+    "dry_run": true
+  },
+  "expected_upstream_response": {
+    "body": "picture ID string"
+  },
+  "source": "chunk-YJUIPG3B.js:9:6548"
+}

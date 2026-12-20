@@ -1,0 +1,44 @@
+{
+  "verification": "not executed by rule",
+  "request": {
+    "method": "PUT",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/items/example-item-id",
+    "headers": {
+      "Accept": "application/vnd.upload-v2+json"
+    },
+    "body": {
+      "attributes": {
+        "title": "Example listing",
+        "description": "Example description",
+        "price_amount": 20,
+        "condition": "good"
+      },
+      "category_leaf_id": "12485",
+      "apply_discount": false,
+      "location": {
+        "latitude": 40.42,
+        "longitude": -3.70,
+        "approximated": false
+      },
+      "delivery": {
+        "allowed_by_user": false,
+        "max_weight_kg": 1,
+        "cost_configuration_id": null
+      },
+      "pictures": [
+        {
+          "id": "example-picture-id",
+          "order": 0
+        }
+      ]
+    }
+  },
+  "expected_cli_preview": {
+    "ok": true,
+    "dry_run": true
+  },
+  "expected_upstream_response": null,
+  "response_evidence": "The frontend source reviewed does not establish the successful response shape.",
+  "source": "chunk-ZUZSSCSE.js:3:7951"
+}

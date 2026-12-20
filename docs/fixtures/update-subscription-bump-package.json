@@ -1,0 +1,18 @@
+{
+  "verification": "not executed by rule",
+  "request": {
+    "method": "PUT",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/payments/c2b/stripe/subscription/example-id/bumpPackage",
+    "body": {
+      "bump_plan_id": "example-plan-id"
+    }
+  },
+  "expected_cli_preview": {
+    "ok": true,
+    "dry_run": true
+  },
+  "expected_upstream_response": null,
+  "response_evidence": "The frontend source reviewed does not establish the successful response shape.",
+  "source": "chunk-XR7YBPGG.js:3:4699"
+}

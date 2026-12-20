@@ -1,0 +1,46 @@
+{
+  "verification": "live",
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/bff/delivery/self_service/dispute/header",
+    "query": {
+      "transaction_id": "[REDACTED]"
+    }
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "item_id": "[REDACTED]",
+    "item_cost": {
+      "amount": "[REDACTED]",
+      "currency": "EUR"
+    },
+    "item_name": "[REDACTED]",
+    "item_image": "[REDACTED]",
+    "buyer_user_hash": "[REDACTED]",
+    "buyer_user_name": "[REDACTED]",
+    "buyer_user_image": "[REDACTED]",
+    "buyer_country_iso_code": "[REDACTED]",
+    "seller_user_hash": "[REDACTED]",
+    "seller_user_name": "[REDACTED]",
+    "seller_user_image": "[REDACTED]",
+    "seller_country_iso_code": "[REDACTED]",
+    "request_id": "[REDACTED]",
+    "dispute_status": null,
+    "bundle": {
+      "id": "[REDACTED]",
+      "size": 1,
+      "image": "[REDACTED]",
+      "title": "[REDACTED]",
+      "price": {
+        "total": {
+          "amount": "[REDACTED]",
+          "currency": "EUR"
+        }
+      },
+      "items": null
+    }
+  },
+  "source": "chunk-EQPJNK2I.js:5:296"
+}

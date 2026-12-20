@@ -1,0 +1,573 @@
+{
+  "verification": "live",
+  "status": 200,
+  "content_type": "application/json",
+  "body": [
+    {
+      "type": "CONSUMERGOODS",
+      "category_ids": [
+        13100,
+        12461,
+        17000,
+        16000,
+        18000,
+        15000,
+        19000,
+        12465,
+        12900,
+        12467,
+        12463,
+        12579,
+        12545,
+        20000,
+        24200,
+        12485
+      ],
+      "current_limit": 200,
+      "default_tier_id": "[REDACTED]",
+      "market": null,
+      "trial_available": false,
+      "trial_days": 0,
+      "show_benefits_link": true,
+      "tiers": [
+        {
+          "id": "[REDACTED]",
+          "limit": 200,
+          "is_basic": true,
+          "price": 45.0,
+          "currency": "EUR",
+          "discount": null,
+          "perks": [
+            {
+              "name": "[REDACTED]",
+              "quantity": 200
+            },
+            {
+              "name": "[REDACTED]",
+              "quantity": 5,
+              "used": null,
+              "duration_days": 2,
+              "extra": null,
+              "is_editable": false,
+              "perk_id": null,
+              "price": null,
+              "description": "[REDACTED]"
+            }
+          ],
+          "total_price": 45.0,
+          "description": "[REDACTED]"
+        },
+        {
+          "id": "[REDACTED]",
+          "limit": 400,
+          "is_basic": false,
+          "price": 68.0,
+          "currency": "EUR",
+          "discount": null,
+          "perks": [
+            {
+              "name": "[REDACTED]",
+              "quantity": 400
+            },
+            {
+              "name": "[REDACTED]",
+              "quantity": 8,
+              "used": null,
+              "duration_days": 2,
+              "extra": null,
+              "is_editable": false,
+              "perk_id": null,
+              "price": null,
+              "description": "[REDACTED]"
+            }
+          ],
+          "total_price": 68.0,
+          "description": "[REDACTED]"
+        },
+        {
+          "id": "[REDACTED]",
+          "limit": 800,
+          "is_basic": false,
+          "price": 114.0,
+          "currency": "EUR",
+          "discount": null,
+          "perks": [
+            {
+              "name": "[REDACTED]",
+              "quantity": 800
+            },
+            {
+              "name": "[REDACTED]",
+              "quantity": 12,
+              "used": null,
+              "duration_days": 2,
+              "extra": null,
+              "is_editable": false,
+              "perk_id": null,
+              "price": null,
+              "description": "[REDACTED]"
+            }
+          ],
+          "total_price": 114.0,
+          "description": "[REDACTED]"
+        },
+        {
+          "id": "[REDACTED]",
+          "limit": 1200,
+          "is_basic": false,
+          "price": 183.0,
+          "currency": "EUR",
+          "discount": null,
+          "perks": [
+            {
+              "name": "[REDACTED]",
+              "quantity": 1200
+            },
+            {
+              "name": "[REDACTED]",
+              "quantity": 16,
+              "used": null,
+              "duration_days": 2,
+              "extra": null,
+              "is_editable": false,
+              "perk_id": null,
+              "price": null,
+              "description": "[REDACTED]"
+            }
+          ],
+          "total_price": 183.0,
+          "description": "[REDACTED]"
+        },
+        {
+          "id": "[REDACTED]",
+          "limit": 2000,
+          "is_basic": false,
+          "price": 263.0,
+          "currency": "EUR",
+          "discount": null,
+          "perks": [
+            {
+              "name": "[REDACTED]",
+              "quantity": 2000
+            },
+            {
+              "name": "[REDACTED]",
+              "quantity": 20,
+              "used": null,
+              "duration_days": 2,
+              "extra": null,
+              "is_editable": false,
+              "perk_id": null,
+              "price": null,
+              "description": "[REDACTED]"
+            }
+          ],
+          "total_price": 263.0,
+          "description": "[REDACTED]"
+        }
+      ],
+      "is_commercial": false,
+      "contact_info": {
+        "type": "URL",
+        "contact": "[REDACTED]",
+        "limit": 2000
+      },
+      "is_new": false,
+      "bumps_available_to_purchase": false,
+      "show_bump_packs_purchase": false
+    },
+    {
+      "type": "CARS",
+      "category_ids": [
+        100
+      ],
+      "current_limit": 2,
+      "default_tier_id": "[REDACTED]",
+      "market": null,
+      "trial_available": false,
+      "trial_days": 0,
+      "show_benefits_link": false,
+      "tiers": [
+        {
+          "id": "[REDACTED]",
+          "limit": 5,
+          "is_basic": false,
+          "price": 65.0,
+          "currency": "EUR",
+          "discount": null,
+          "perks": [
+            {
+              "name": "[REDACTED]",
+              "quantity": 5
+            }
+          ],
+          "total_price": 65.0,
+          "description": "[REDACTED]"
+        },
+        {
+          "id": "[REDACTED]",
+          "limit": 9,
+          "is_basic": false,
+          "price": 114.0,
+          "currency": "EUR",
+          "discount": null,
+          "perks": [
+            {
+              "name": "[REDACTED]",
+              "quantity": 9
+            }
+          ],
+          "total_price": 114.0,
+          "description": "[REDACTED]"
+        },
+        {
+          "id": "[REDACTED]",
+          "limit": 15,
+          "is_basic": false,
+          "price": 145.0,
+          "currency": "EUR",
+          "discount": null,
+          "perks": [
+            {
+              "name": "[REDACTED]",
+              "quantity": 15
+            }
+          ],
+          "total_price": 145.0,
+          "description": "[REDACTED]"
+        },
+        {
+          "id": "[REDACTED]",
+          "limit": 20,
+          "is_basic": false,
+          "price": 169.0,
+          "currency": "EUR",
+          "discount": null,
+          "perks": [
+            {
+              "name": "[REDACTED]",
+              "quantity": 20
+            }
+          ],
+          "total_price": 169.0,
+          "description": "[REDACTED]"
+        }
+      ],
+      "is_commercial": false,
+      "contact_info": {
+        "type": "URL",
+        "contact": "[REDACTED]",
+        "limit": 20
+      },
+      "is_new": false,
+      "bumps_available_to_purchase": false,
+      "show_bump_packs_purchase": false
+    },
+    {
+      "type": "SERVICESANDJOBS",
+      "category_ids": [
+        13200,
+        21000
+      ],
+      "current_limit": 2,
+      "default_tier_id": "[REDACTED]",
+      "market": null,
+      "trial_available": false,
+      "trial_days": 0,
+      "show_benefits_link": false,
+      "tiers": [
+        {
+          "id": "[REDACTED]",
+          "limit": 20,
+          "is_basic": false,
+          "price": 45.0,
+          "currency": "EUR",
+          "discount": null,
+          "perks": [
+            {
+              "name": "[REDACTED]",
+              "quantity": 20
+            },
+            {
+              "name": "[REDACTED]",
+              "quantity": 2,
+              "used": null,
+              "duration_days": 7,
+              "extra": null,
+              "is_editable": false,
+              "perk_id": null,
+              "price": null,
+              "description": "[REDACTED]"
+            }
+          ],
+          "total_price": 45.0,
+          "description": "[REDACTED]"
+        }
+      ],
+      "is_commercial": false,
+      "contact_info": null,
+      "is_new": false,
+      "bumps_available_to_purchase": false,
+      "show_bump_packs_purchase": false
+    },
+    {
+      "type": "CARPARTS",
+      "category_ids": [
+        12800
+      ],
+      "current_limit": 50,
+      "default_tier_id": "[REDACTED]",
+      "market": null,
+      "trial_available": false,
+      "trial_days": 0,
+      "show_benefits_link": false,
+      "tiers": [
+        {
+          "id": "[REDACTED]",
+          "limit": 100,
+          "is_basic": false,
+          "price": 18.0,
+          "currency": "EUR",
+          "discount": null,
+          "perks": [
+            {
+              "name": "[REDACTED]",
+              "quantity": 100
+            }
+          ],
+          "total_price": 18.0,
+          "description": "[REDACTED]"
+        },
+        {
+          "id": "[REDACTED]",
+          "limit": 200,
+          "is_basic": false,
+          "price": 35.0,
+          "currency": "EUR",
+          "discount": null,
+          "perks": [
+            {
+              "name": "[REDACTED]",
+              "quantity": 200
+            }
+          ],
+          "total_price": 35.0,
+          "description": "[REDACTED]"
+        },
+        {
+          "id": "[REDACTED]",
+          "limit": 500,
+          "is_basic": false,
+          "price": 71.0,
+          "currency": "EUR",
+          "discount": null,
+          "perks": [
+            {
+              "name": "[REDACTED]",
+              "quantity": 500
+            }
+          ],
+          "total_price": 71.0,
+          "description": "[REDACTED]"
+        },
+        {
+          "id": "[REDACTED]",
+          "limit": 2000,
+          "is_basic": false,
+          "price": 129.0,
+          "currency": "EUR",
+          "discount": null,
+          "perks": [
+            {
+              "name": "[REDACTED]",
+              "quantity": 2000
+            }
+          ],
+          "total_price": 129.0,
+          "description": "[REDACTED]"
+        },
+        {
+          "id": "[REDACTED]",
+          "limit": 5000,
+          "is_basic": false,
+          "price": 179.0,
+          "currency": "EUR",
+          "discount": null,
+          "perks": [
+            {
+              "name": "[REDACTED]",
+              "quantity": 5000
+            }
+          ],
+          "total_price": 179.0,
+          "description": "[REDACTED]"
+        }
+      ],
+      "is_commercial": false,
+      "contact_info": null,
+      "is_new": false,
+      "bumps_available_to_purchase": false,
+      "show_bump_packs_purchase": false
+    },
+    {
+      "type": "MOTORBIKES",
+      "category_ids": [
+        14000
+      ],
+      "current_limit": 2,
+      "default_tier_id": "[REDACTED]",
+      "market": null,
+      "trial_available": false,
+      "trial_days": 0,
+      "show_benefits_link": false,
+      "tiers": [
+        {
+          "id": "[REDACTED]",
+          "limit": 5,
+          "is_basic": false,
+          "price": 25.0,
+          "currency": "EUR",
+          "discount": null,
+          "perks": [
+            {
+              "name": "[REDACTED]",
+              "quantity": 5
+            }
+          ],
+          "total_price": 25.0,
+          "description": "[REDACTED]"
+        },
+        {
+          "id": "[REDACTED]",
+          "limit": 15,
+          "is_basic": false,
+          "price": 52.0,
+          "currency": "EUR",
+          "discount": null,
+          "perks": [
+            {
+              "name": "[REDACTED]",
+              "quantity": 15
+            }
+          ],
+          "total_price": 52.0,
+          "description": "[REDACTED]"
+        },
+        {
+          "id": "[REDACTED]",
+          "limit": 40,
+          "is_basic": false,
+          "price": 91.0,
+          "currency": "EUR",
+          "discount": null,
+          "perks": [
+            {
+              "name": "[REDACTED]",
+              "quantity": 40
+            }
+          ],
+          "total_price": 91.0,
+          "description": "[REDACTED]"
+        },
+        {
+          "id": "[REDACTED]",
+          "limit": 80,
+          "is_basic": false,
+          "price": 118.0,
+          "currency": "EUR",
+          "discount": null,
+          "perks": [
+            {
+              "name": "[REDACTED]",
+              "quantity": 80
+            }
+          ],
+          "total_price": 118.0,
+          "description": "[REDACTED]"
+        }
+      ],
+      "is_commercial": false,
+      "contact_info": {
+        "type": "URL",
+        "contact": "[REDACTED]",
+        "limit": 80
+      },
+      "is_new": false,
+      "bumps_available_to_purchase": false,
+      "show_bump_packs_purchase": false
+    },
+    {
+      "type": "REALESTATE",
+      "category_ids": [
+        200
+      ],
+      "current_limit": 2,
+      "default_tier_id": "[REDACTED]",
+      "market": null,
+      "trial_available": false,
+      "trial_days": 0,
+      "show_benefits_link": false,
+      "tiers": [
+        {
+          "id": "[REDACTED]",
+          "limit": 10,
+          "is_basic": false,
+          "price": 21.0,
+          "currency": "EUR",
+          "discount": null,
+          "perks": [
+            {
+              "name": "[REDACTED]",
+              "quantity": 10
+            }
+          ],
+          "total_price": 21.0,
+          "description": "[REDACTED]"
+        },
+        {
+          "id": "[REDACTED]",
+          "limit": 25,
+          "is_basic": false,
+          "price": 39.0,
+          "currency": "EUR",
+          "discount": null,
+          "perks": [
+            {
+              "name": "[REDACTED]",
+              "quantity": 25
+            }
+          ],
+          "total_price": 39.0,
+          "description": "[REDACTED]"
+        },
+        {
+          "id": "[REDACTED]",
+          "limit": 100,
+          "is_basic": false,
+          "price": 55.0,
+          "currency": "EUR",
+          "discount": null,
+          "perks": [
+            {
+              "name": "[REDACTED]",
+              "quantity": 100
+            }
+          ],
+          "total_price": 55.0,
+          "description": "[REDACTED]"
+        }
+      ],
+      "is_commercial": false,
+      "contact_info": null,
+      "is_new": false,
+      "bumps_available_to_purchase": false,
+      "show_bump_packs_purchase": false
+    }
+  ],
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/subscriptions"
+  },
+  "source": "chunk-XR7YBPGG.js:3:1372"
+}

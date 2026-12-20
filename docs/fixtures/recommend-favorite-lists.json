@@ -1,0 +1,15 @@
+{
+  "request": {
+    "method": "POST",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/recommendations/favorite-lists/{}",
+    "body": {
+      "item_ids": [
+        "{item_id}"
+      ]
+    }
+  },
+  "verification": "blocked read",
+  "reason": "The account's favourite-list collection was empty.",
+  "source": "chunk-XKOQMC6O.js:3:4527"
+}

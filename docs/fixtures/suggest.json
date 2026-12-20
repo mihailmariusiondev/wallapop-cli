@@ -1,0 +1,90 @@
+{
+  "verification": "live",
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+    "suggestions": [
+      {
+        "regular_suggestion": {
+          "suggestion": {
+            "text": "[REDACTED]",
+            "highlight": "[REDACTED]",
+            "highlight_positions": [
+              {
+                "from": 9,
+                "to": 14
+              }
+            ],
+            "subtitle": ""
+          }
+        }
+      },
+      {
+        "regular_suggestion": {
+          "suggestion": {
+            "text": "[REDACTED]",
+            "highlight": "[REDACTED]",
+            "highlight_positions": [
+              {
+                "from": 9,
+                "to": 18
+              }
+            ],
+            "subtitle": ""
+          }
+        }
+      },
+      {
+        "regular_suggestion": {
+          "suggestion": {
+            "text": "[REDACTED]",
+            "highlight": "[REDACTED]",
+            "highlight_positions": [
+              {
+                "from": 9,
+                "to": 16
+              }
+            ],
+            "subtitle": ""
+          }
+        }
+      },
+      {
+        "regular_suggestion": {
+          "suggestion": {
+            "text": "[REDACTED]",
+            "highlight": "[REDACTED]",
+            "highlight_positions": [
+              {
+                "from": 9,
+                "to": 23
+              }
+            ],
+            "subtitle": ""
+          }
+        }
+      },
+      {
+        "regular_suggestion": {
+          "suggestion": {
+            "text": "[REDACTED]",
+            "highlight": "[REDACTED]",
+            "highlight_positions": [
+              {
+                "from": 9,
+                "to": 20
+              }
+            ],
+            "subtitle": ""
+          }
+        }
+      }
+    ]
+  },
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/suggesters/nonlocated"
+  },
+  "source": "chunk-WAPB3EE3.js:6:1411"
+}

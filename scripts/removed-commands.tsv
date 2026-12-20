@@ -1,0 +1,15 @@
+command	category	method	route	evidence
+auth-federated-session	a	GET	api/auth/federated-session	Login transport already performed internally by login(); captured session call in chunk-IH47NL5W.js:3.
+auth-session	a	GET	api/auth/session	NextAuth bootstrap returns user and expiry plus transport credentials (recorded HTTP 200); doctor --live checks the same endpoint and me reads the profile.
+bottom-bar	a	GET	api/v3/user/bottom-bar	Recorded HTTP 200 contains only show_pro, a flag for rendering the navigation bar.
+mark-online	a	POST	api/v3/users/me/online	Web presence heartbeat in chunk-RTBDW5BY.js:23:40079.
+message-token	a	GET	api/v3/instant-messaging/token	Recorded HTTP 201 contains the PubNub token and room list; reply and read handle token setup internally.
+payments-c2b-stripe-customer-session-key	a	GET	api/v3/payments/c2b/stripe/customer-session/key	Stripe customer-session SDK setup in chunk-U3EPJL5F.js:30:303 (docs/routes.jsonl), with no account or transaction result.
+payments-cards-tokenizer-information	a	GET	api/v3/payments/cards/tokenizer/information	The HTTP 200 capture at chunk-CSUGA66M.js:3:5007 contained only the tokenizer ID, access key, pre-registration data and card registration URL.
+personalization-experiment	a	GET	api/v3/personalization/experiment	Experiment assignment fetched by initiative in chunk-BT22LSLK.js:3:973; the recorded response is an experiment envelope.
+pro-awareness	a	GET	api/v3/subscriptions/pro-awareness	Recorded HTTP 200 contains only pro_awareness, a navigation promotion flag; subscriptions remains available.
+refresh-access-token	a	POST	api/v3/access/refresh	Transport credential refresh, separate from checking login and reading the user's profile.
+register-device	a	POST	shnm-portlet/api/v1/application.json/registerDevice3	Device registration in the login/refresh flow in chunk-IH47NL5W.js:3.
+subscriptions-pro-awareness-modal	a	GET	api/v3/subscriptions/pro-awareness-modal	Recorded HTTP 200 contains only the promotional modal's show flag and content slot.
+update-payment-browser-info	a	PUT	api/v3/payments/users/client_browser_info	Recorded request sets browser fingerprint fields (screen, timezone, user agent and profiling ID), not payment or account preferences.
+user-items-sold	b	GET	api/v3/user/items/sold	Same listings handler, route, paging arguments, defaults and JSON as listings --sold, which keeps the route and fixture.

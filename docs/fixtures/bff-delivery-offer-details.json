@@ -1,0 +1,21 @@
+{
+  "verification": "blocked read",
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/bff/delivery/offer-details",
+    "query": {
+      "offer_id": "{offer_id}"
+    }
+  },
+  "status": 400,
+  "content_type": "application/json",
+  "body": {
+    "timestamp": "[REDACTED]",
+    "status": 400,
+    "error": "[REDACTED]",
+    "path": "[REDACTED]"
+  },
+  "reason": "The inspected conversations and their item details supplied no usable native offer ID.",
+  "source": "chunk-53IWKNMR.js:3:690"
+}

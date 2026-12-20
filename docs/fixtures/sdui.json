@@ -1,0 +1,212 @@
+{
+  "verification": "live",
+  "status": 200,
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/sdui/{}",
+    "path_arguments": [
+      "selling"
+    ]
+  },
+  "content_type": "application/json",
+  "body": {
+    "main": {
+      "type": "main",
+      "data": {
+        "content": [
+          {
+            "id": "[REDACTED]",
+            "type": "tab_container",
+            "data": {
+              "tabs": [
+                {
+                  "id": "[REDACTED]",
+                  "type": "tab",
+                  "data": {
+                    "label": "[REDACTED]"
+                  },
+                  "style": {
+                    "state": "selected"
+                  },
+                  "callbacks": {
+                    "on_success": null,
+                    "on_failure": {
+                      "data": {
+                        "event_name": "[REDACTED]",
+                        "parameters": {
+                          "screenId": "[REDACTED]",
+                          "errorType": "[REDACTED]"
+                        }
+                      },
+                      "callbacks": null,
+                      "type": "tracking"
+                    }
+                  },
+                  "sub_type": null,
+                  "children": [],
+                  "events": null
+                },
+                {
+                  "id": "[REDACTED]",
+                  "type": "tab",
+                  "data": {
+                    "label": "[REDACTED]"
+                  },
+                  "style": {
+                    "state": "unselected"
+                  },
+                  "callbacks": {
+                    "on_success": null,
+                    "on_failure": {
+                      "data": {
+                        "event_name": "[REDACTED]",
+                        "parameters": {
+                          "screenId": "[REDACTED]",
+                          "errorType": "[REDACTED]"
+                        }
+                      },
+                      "callbacks": null,
+                      "type": "tracking"
+                    }
+                  },
+                  "sub_type": null,
+                  "children": [],
+                  "events": null
+                }
+              ],
+              "content": [
+                {
+                  "type": "spacer",
+                  "data": {
+                    "orientation": "[REDACTED]",
+                    "size": 16
+                  },
+                  "sub_type": "[REDACTED]",
+                  "id": null,
+                  "style": null,
+                  "children": [],
+                  "events": null
+                },
+                {
+                  "id": "[REDACTED]",
+                  "type": "directory",
+                  "data": {
+                    "content": [
+                      {
+                        "type": "empty_state",
+                        "data": {
+                          "illustration_name": "[REDACTED]",
+                          "title": {
+                            "type": "text",
+                            "data": {
+                              "content": "[REDACTED]"
+                            },
+                            "style": {
+                              "typography": "[REDACTED]",
+                              "color": "[REDACTED]",
+                              "max_lines": 0,
+                              "strikethrough": false,
+                              "align": null
+                            },
+                            "id": null,
+                            "sub_type": null,
+                            "children": [],
+                            "events": null
+                          },
+                          "sub_title": {
+                            "type": "text",
+                            "data": {
+                              "content": "[REDACTED]"
+                            },
+                            "style": {
+                              "typography": "[REDACTED]",
+                              "color": "[REDACTED]",
+                              "max_lines": 0,
+                              "strikethrough": false,
+                              "align": null
+                            },
+                            "id": null,
+                            "sub_type": null,
+                            "children": [],
+                            "events": null
+                          },
+                          "button": {
+                            "type": "button",
+                            "data": {
+                              "label": "[REDACTED]",
+                              "icon_name": null
+                            },
+                            "style": {
+                              "type": "primary",
+                              "sub_type": "[REDACTED]",
+                              "state": "enabled",
+                              "size": "[REDACTED]",
+                              "width": null
+                            },
+                            "events": {
+                              "on_click": {
+                                "data": {
+                                  "url": "[REDACTED]"
+                                },
+                                "callbacks": null,
+                                "type": "universal_link"
+                              }
+                            },
+                            "id": "[REDACTED]",
+                            "sub_type": null,
+                            "children": []
+                          }
+                        },
+                        "style": {
+                          "type": "embedded"
+                        },
+                        "id": "[REDACTED]",
+                        "sub_type": null,
+                        "children": [],
+                        "events": null
+                      }
+                    ],
+                    "pagination": null
+                  },
+                  "events": {
+                    "on_load": {
+                      "data": {
+                        "event_name": "[REDACTED]",
+                        "parameters": {
+                          "numberOfTransactions": "[REDACTED]",
+                          "screenId": "[REDACTED]"
+                        }
+                      },
+                      "callbacks": null,
+                      "type": "tracking"
+                    }
+                  },
+                  "style": {
+                    "content_spacing": 12
+                  },
+                  "sub_type": null,
+                  "children": []
+                }
+              ]
+            },
+            "style": {
+              "tabs_size": "[REDACTED]"
+            },
+            "sub_type": null,
+            "children": [],
+            "events": null
+          }
+        ]
+      },
+      "events": null,
+      "id": null,
+      "sub_type": null,
+      "style": null,
+      "children": []
+    },
+    "nav_bar": null,
+    "realtime_subscriptions": []
+  },
+  "source": "chunk-YPIINMOG.js:5:1310"
+}

@@ -1,0 +1,25 @@
+{
+  "verification": "live",
+  "status": 200,
+  "content_type": "application/json",
+  "body": [
+    {
+      "id": "[REDACTED]",
+      "text": "[REDACTED]"
+    },
+    {
+      "id": "[REDACTED]",
+      "text": "[REDACTED]"
+    },
+    {
+      "id": "[REDACTED]",
+      "text": "[REDACTED]"
+    }
+  ],
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/attributes/cars/gearbox/options"
+  },
+  "source": "chunk-3F3WUT7H.js:13 CARS.GEARBOX"
+}

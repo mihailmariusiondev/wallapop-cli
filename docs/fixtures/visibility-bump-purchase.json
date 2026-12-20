@@ -1,0 +1,10 @@
+{
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/visibility/bump/purchase/{}"
+  },
+  "verification": "blocked read",
+  "reason": "The account supplied no paid bump-purchase ID.",
+  "source": "chunk-AC77OICK.js:3:8620"
+}

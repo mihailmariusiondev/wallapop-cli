@@ -1,0 +1,15 @@
+{
+  "request": {
+    "method": "GET",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/claim-forms/{}",
+    "query": {
+      "issue_id": "{issue_id}",
+      "transaction_id": "{transaction_id}",
+      "user_country": "ES"
+    }
+  },
+  "verification": "blocked read",
+  "reason": "No applicable claim or issue ID was available.",
+  "source": "chunk-2DXGPADN.js:3:2051"
+}

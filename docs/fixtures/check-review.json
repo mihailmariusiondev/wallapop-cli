@@ -1,0 +1,17 @@
+{
+  "verification": "negative answer",
+  "status": 404,
+  "request": {
+    "method": "HEAD",
+    "host": "api.wallapop.com",
+    "path": "/api/v3/reviews/{}/{}"
+  },
+  "content_type": "",
+  "body": null,
+  "source": "chunk-WVOYHPYA.js:3:5508",
+  "observed_statuses": [
+    400,
+    404
+  ],
+  "reason": "The web service wraps this HEAD as `2xx = true, any error = false`, so 400 and 404 are its false answer. No web component calls it; the chat's review button uses GET reviews/sales/SALE_ID?from_user_id=, which is the live `reviews-sales` command."
+}
