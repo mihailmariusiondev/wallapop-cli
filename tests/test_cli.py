@@ -131,7 +131,7 @@ def test_doctor_live_is_one_request(cli, capsys, monkeypatch):
 def test_success_envelope_from_offline_doctor(cli, capsys, monkeypatch):
     code, env = run(cli, capsys, monkeypatch, "doctor", "--json")
     assert code == 0 and env["ok"] and env["outcome"] == "ok" and env["schema_version"] == 2 and env["error"] is None
-    assert set(env["data"]["exit_codes"]) == {"0", "1", "2", "3", "4", "5"}
+    assert set(env["data"]["exit_codes"]) == {"0", "1", "2", "3", "4", "5", "6"}
     assert cli.calls == []
 
 

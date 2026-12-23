@@ -272,7 +272,7 @@ def test_reply_blocked_after_publish_is_write_unverified(cli, capsys, monkeypatc
              "/users/me": {"id": "me-1"}, "/instant-messaging/token": {"token": "t"}}
     cli.reply = lambda method, url: Resp(status, headers=headers) if "pndsn.com" in url else next(Resp(200, b) for k, b in table.items() if k in url)
     code, env = run(cli, capsys, monkeypatch, "--json", "--confirm", "reply", "conv-1", "hola")
-    assert (code, env["outcome"]) == (4, "write_unverified") and env["error"]["write_happened"] is None
+    assert (code, env["outcome"]) == (6, "write_unverified") and env["error"]["write_happened"] is None
     assert not env["error"]["retryable"] and "read" in env["error"]["next_step"]
     assert cli.halt_until() > cli.time.time()  # the cool-down is still stored for later commands
     sent = len(cli.calls); cli.STAGES.clear()  # a new process starts with no sent writes
@@ -282,7 +282,7 @@ def test_reply_blocked_after_publish_is_write_unverified(cli, capsys, monkeypatc
 def test_api_write_answered_429_is_write_unverified(cli, capsys, monkeypatch):
     cli.reply = lambda *_: Resp(429, headers={"Retry-After": "60"})
     code, env = run(cli, capsys, monkeypatch, "--json", "--confirm", "listing", "sold", "it1")
-    assert (code, env["outcome"], env["error"]["write_happened"]) == (4, "write_unverified", None) and cli.halt_until() > cli.time.time()
+    assert (code, env["outcome"], env["error"]["write_happened"]) == (6, "write_unverified", None) and cli.halt_until() > cli.time.time()
 
 
 def test_reply_publish_403_is_write_unverified_without_cooldown(cli, capsys, monkeypatch):
@@ -291,7 +291,7 @@ def test_reply_publish_403_is_write_unverified_without_cooldown(cli, capsys, mon
              "/users/me": {"id": "me-1"}, "/instant-messaging/token": {"token": "t"}}
     cli.reply = lambda method, url: Resp(403) if "pndsn.com" in url else next(Resp(200, b) for k, b in table.items() if k in url)
     code, env = run(cli, capsys, monkeypatch, "--json", "--confirm", "reply", "conv-1", "hola")
-    assert (code, env["outcome"], env["error"]["write_happened"], env["error"]["http"]) == (4, "write_unverified", None, 403)
+    assert (code, env["outcome"], env["error"]["write_happened"], env["error"]["http"]) == (6, "write_unverified", None, 403)
     assert cli.halt_until() == 0  # no cool-down: the next reply in a batch is not halted
 
 
@@ -380,14 +380,14 @@ OFFER_CHAT = {"topic_id": "topic-1", "item": {"title": "Example"}, "with_user": 
 
 
 def test_offer_previews_offline_and_checks_flags(cli, capsys, monkeypatch):
-    code, env = run(cli, capsys, monkeypatch, "--json", "offer", "conv-1", "--counter", "6")
-    assert (code, env["outcome"]) == (0, "preview") and cli.calls == [] and env["data"]["deferred"]
+    code, env = run(cli, capsys, monkeypatch, "--json", "offer", "--offer-id", OFFER_ID, "--counter", "6")
+    assert (code, env["outcome"]) == (0, "preview") and cli.calls == []
     req = env["data"]["requests"][0]
-    assert req["method"] == "PATCH" and req["url"].endswith("/offers/{offer_id}/offer-price")
+    assert req["method"] == "PATCH" and req["url"].endswith(f"/offers/{OFFER_ID}/offer-price")
     assert req["body"] == {"offer_price_amount": 6.0, "offer_price_currency": "EUR"}
     code, env = run(cli, capsys, monkeypatch, "--json", "offer", "--offer-id", OFFER_ID, "--decline")
-    assert env["data"]["requests"][-1]["body"] == {"status": "DECLINED"} and "deferred" not in env["data"]
-    for bad in (["conv-1", "--accept", "--decline"], ["conv-1", "--counter", "6.555"], ["conv-1", "--counter", "0"], ["--accept"]):
+    assert env["data"]["requests"][-1]["body"] == {"status": "DECLINED"}
+    for bad in (["conv-1", "--accept", "--decline"], ["conv-1", "--offer-id", OFFER_ID, "--counter", "6.555"], ["conv-1", "--offer-id", OFFER_ID, "--counter", "0"], ["--accept"]):
         assert run(cli, capsys, monkeypatch, "--json", "offer", *bad)[0] == 2
     assert cli.calls == []
 
@@ -405,5 +405,27 @@ def test_offer_finds_the_id_in_the_offer_message_and_answers_it(cli, capsys, mon
         return cli.reply(method.upper(), url)
     monkeypatch.setattr(cli.requests.Session, "request", request)
     cli.CONFIRM = True
-    cli.offer(cli.LazySession(), cli.p.parse_args(["offer", "conv-1", "--accept"]))
+    cli.offer(cli.LazySession(), cli.p.parse_args(["offer", "conv-1", "--offer-id", env["data"]["offer_id"], "--accept"]))
     assert [r for r in sent if r[0] != "GET"] == [("PATCH", f"/api/v3/delivery/offers/{OFFER_ID}/status", {"status": "ACCEPTED"})]
+
+
+@pytest.mark.parametrize("answer", [["--accept"], ["--decline"], ["--counter", "6"]])
+def test_an_offer_is_never_answered_without_the_id_the_user_read(cli, capsys, monkeypatch, answer):
+    """A second offer that arrived after the user read the first one was the one accepted: the id was looked up at execution."""
+    routes(cli, {"/conversation/": OFFER_CHAT, "/offers/": {}})
+    for confirm in ([], ["--confirm"]):
+        code, env = run(cli, capsys, monkeypatch, "--json", "offer", "conv-1", *answer, *confirm)
+        assert (code, env["outcome"], env["error"]["write_happened"]) == (2, "usage", False)
+        assert answer[0] in env["error"]["message"] and "--offer-id" in env["error"]["message"] and "wallapop offer conv-1" in env["error"]["next_step"]
+    assert cli.calls == []
+
+
+@pytest.mark.parametrize("answer", ["timeout", "503"])
+def test_an_offer_answer_without_a_clear_reply_is_unconfirmed_and_sent_once(cli, capsys, monkeypatch, answer):
+    def reply(method, url):
+        if answer == "timeout" and method == "PATCH": raise cli.requests.Timeout()
+        return Resp(503) if method == "PATCH" else Resp(200, {})
+    cli.reply = reply
+    code, env = run(cli, capsys, monkeypatch, "--json", "offer", "--offer-id", OFFER_ID, "--accept", "--confirm")
+    assert (code, env["exit_code"], env["outcome"], env["error"]["write_happened"], env["error"]["retryable"]) == (6, 6, "write_unverified", None, False)
+    assert env["error"]["next_step"].startswith("not confirmed") and [m for m, _ in cli.calls].count("PATCH") == 1

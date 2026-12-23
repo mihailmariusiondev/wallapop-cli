@@ -78,7 +78,8 @@ DRIFT_WARNINGS = []
 PREVIEWS = []  # requests a preview printed, reported by done()
 STAGES = []  # one entry per write request sent: {"request", "landed": True | False (4xx, nothing changed) | None (unknown)}
 EXITS = {0: "ok or offline preview", 1: "local failure (bad local input, unexpected response shape)", 2: "usage", 3: "authentication: no session or an expired one",
-         4: "upstream unavailable or rejected, or a write that may have landed (write_unverified: read it back, never retry)", 5: "blocked: HTTP 403/429 or browser challenge; cool-down stored, every later command halts"}
+         4: "upstream unavailable or rejected", 5: "blocked: HTTP 403/429 or browser challenge; cool-down stored, every later command halts",
+         6: "a write that may have landed (write_unverified: read it back, never retry)"}
 
 
 class CliError(Exception):
@@ -1171,23 +1172,25 @@ def money(v):
 
 def offer(s, args):
     """Task: the newest offer in one chat (or --offer-id): price, status and the actions the site offers. --accept, --decline or --counter EUR
-    answer it as the web's offer screen does (PATCH offers/ID/status ACCEPTED|DECLINED, PATCH offers/ID/offer-price); writes preview unless --confirm."""
+    answer the one in --offer-id as the web's offer screen does (PATCH offers/ID/status ACCEPTED|DECLINED, PATCH offers/ID/offer-price); writes preview unless --confirm."""
     writes = [w for w in (args.accept, args.decline, args.counter is not None) if w]
     if len(writes) > 1: raise CliError("use only one of --accept, --decline, --counter", 2)
     if args.counter is not None and not (0 < args.counter < 1_000_000 and round(args.counter, 2) == args.counter):
         raise CliError("--counter takes a positive price in EUR with at most 2 decimals", 2)
     if not args.id and not args.offer_id: raise CliError("give a CONVERSATION_ID or --offer-id", 2)
     if writes:
-        oid = args.offer_id or (offer_ref(s, args.id)[2] if CONFIRM else "{offer_id}")
-        if not oid: raise CliError("no offer found in this chat", 4, hint="nothing was sent; read the chat with `wallapop chat ID`")
-        path = f"/api/v3/delivery/offers/{urllib.parse.quote(oid, safe='{}')}"
+        oid = args.offer_id
+        if not oid:  # never the newest one at execution: another offer may have arrived since the user read this one
+            flag = "--accept" if args.accept else "--decline" if args.decline else "--counter"
+            raise CliError(f"{flag} needs --offer-id, the offer you read", 2, hint=f"run `wallapop offer {shlex.quote(args.id)}`: it prints the offer_id and the price to answer")
+        path = f"/api/v3/delivery/offers/{urllib.parse.quote(oid, safe='')}"
         if args.counter is not None:
             call(s, "PATCH", path + "/offer-price", json={"offer_price_amount": args.counter, "offer_price_currency": "EUR"})
             what = f"counter-offer {args.counter:g} EUR"
         else:
             call(s, "PATCH", path + "/status", json={"status": "ACCEPTED" if args.accept else "DECLINED"})
             what = "accepted" if args.accept else "declined"
-        return done(f"offer {oid}: {what}", offer_id=oid, **({"deferred": "The offer id is read from the chat at execution."} if oid == "{offer_id}" else {}))
+        return done(f"offer {oid}: {what}", offer_id=oid)
     c, d, oid = (None, None, args.offer_id) if args.offer_id else offer_ref(s, args.id)
     if not oid:
         return out({"offer_id": None, "conversation": args.id, "topic_id": fields(c).get("topic_id"), "call_to_action": fields(d).get("call_to_action")},
@@ -1639,7 +1642,7 @@ add("saved-search-add", saved_search_set, "save a search alert").add_argument("k
 add("saved-search-delete", saved_search_set, "delete a saved search").add_argument("id")
 paging(add("chats", chats, "inbox, newest first, unread flagged"))
 q = add("chat", chat, "messages of one conversation"); q.add_argument("id"); q.add_argument("-n", "--limit", "--amount", "--count", "--max", type=limit, default=100, help="newest N messages (1-500)")
-q = add("offer", offer, "the newest offer in one chat: price, status, actions; --accept, --decline or --counter EUR answer it (writes preview unless --confirm)"); q.add_argument("id", nargs="?", default=""); q.add_argument("--offer-id", help="offer id instead of a chat"); q.add_argument("--raw", action="store_true", help="also print the whole offer-details response")
+q = add("offer", offer, "the newest offer in one chat: price, status, actions; --accept, --decline or --counter EUR answer the one in --offer-id (writes preview unless --confirm)"); q.add_argument("id", nargs="?", default=""); q.add_argument("--offer-id", help="offer id instead of a chat; required to answer one"); q.add_argument("--raw", action="store_true", help="also print the whole offer-details response")
 q.add_argument("--accept", action="store_true", help="accept it: the buyer then has 24 h to buy at that price"); q.add_argument("--decline", action="store_true", help="decline it"); q.add_argument("--counter", type=float, metavar="EUR", help="answer with a new price")
 add("unread", unread, "unread message counter")
 q = add("reply", pn_publish, "send one chat message (max 300 chars): reply CONVERSATION_ID \"TEXT\" previews offline and resolves the channel and users when executing; the older form CONVERSATION CHANNEL FROM_USER TO_USER TEXT supplies them directly")
@@ -1780,7 +1783,7 @@ TASK_GROUPS = (
                       ("saved-searches", "my saved search alerts"), ("saved-search-add WORDS", "save a search alert"), ("saved-search-delete SEARCH_ID", "delete a saved search"))),
     ("Chats", (("inbox [--unread] [-n N]", "my chats with the unread counter; role = seller (my listing) or buyer; ids for chat/reply"),
                ("chat CONVERSATION_ID [-n N]", "read a conversation by ID; omit -n unless a message count is requested"),
-               ("offer CONVERSATION_ID [--accept|--decline|--counter EUR]", "a buyer's offer in a chat: price, status, actions; accept, decline or counter it"), ("unread", "unread message counter only"),
+               ("offer CONVERSATION_ID | --offer-id ID [--accept|--decline|--counter EUR]", "a buyer's offer in a chat: price, status, actions; accept, decline or counter the one you read"), ("unread", "unread message counter only"),
                ("reply CONVERSATION_ID \"TEXT\"", "send one message, max 300 chars (quote the text)"),
                ("support \"QUERY\" [--chat CHAT_ID]", "ask Wallapop support's chat (max 255 chars) and print the reply; ticket subject 1-30 and description 60-240 chars"),
                ("archive|unarchive CONVERSATION_ID", "archive or restore a chat"), ("block|unblock USER_ID", "block a user (USER_ID = inbox with_id)"))),
@@ -1812,13 +1815,13 @@ NEXT_STEP = {1: "check the input and the endpoint fixture", 2: "fix the argument
 
 def fail(e):
     wrote = write_happened()
-    if e.code == 5 and wrote is None:  # blocked after a write was sent: the cool-down stays stored, but the write may have landed
-        e = CliError(f"{e}; the write may have landed", 4, e.http, e.hint)
+    if wrote is None:  # also when blocked after the write was sent (the cool-down stays stored)
+        e = CliError(str(e), 6, e.http, "not confirmed: read the item, chat or offer back before repeating anything, the write may have landed")
     if JSON:
-        code = "write_unverified" if e.code == 4 and wrote is None else e.outcome or SLUG.get(e.code, "error")
+        code = "write_unverified" if wrote is None else e.outcome or SLUG.get(e.code, "error")
         emit(ok=False, outcome=code, exit_code=e.code, error={"code": code, "message": redact_text(str(e)), "retryable": e.code == 4 and not STAGES and e.outcome not in ("drift", "not_available"),
                                                                "write_happened": wrote, "writes": STAGES or None,
-                                                               "next_step": "read the item or chat back to see whether the write landed before anything else" if wrote is None else e.hint or NEXT_STEP.get(e.code),
+                                                               "next_step": e.hint or NEXT_STEP.get(e.code),
                                                                "http": e.http, "hint": e.hint})
     else: print(redact_text(f"error: {e}") + (f"\nhint: {e.hint}" if e.hint else ""), file=sys.stderr)
     return e.code
