@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- An HTML page with HTTP 200 as the answer to a write is `write_unverified`; it counted as done. An unclear last write is no longer hidden by an earlier one that landed (`support`).
 - `offer --accept`, `--decline` and `--counter` need `--offer-id`, the offer you read. Before, they looked up the newest offer of the chat at execution, so one that arrived in between was the one answered.
 - Exit 6 (was 4) for `write_unverified`, a write that was sent and may have landed. `error.write_happened` stays `null`.
 - Add `offer CONVERSATION_ID` (or `--offer-id ID`): a buyer's offer in a chat with its price, state and the actions the site offers. The id comes from the offer message's button, as in the seller's web chat (delivery chat details answer NO_ACTION to the seller and stay the fallback). `--accept`, `--decline` (`PATCH offers/ID/status` ACCEPTED or DECLINED) and `--counter EUR` (`PATCH offers/ID/offer-price`, the web's counter-offer) are writes: they preview offline unless `--confirm`. `chat` rows of system messages carry their other fields under `extra`.

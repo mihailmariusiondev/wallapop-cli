@@ -429,3 +429,41 @@ def test_an_offer_answer_without_a_clear_reply_is_unconfirmed_and_sent_once(cli,
     code, env = run(cli, capsys, monkeypatch, "--json", "offer", "--offer-id", OFFER_ID, "--accept", "--confirm")
     assert (code, env["exit_code"], env["outcome"], env["error"]["write_happened"], env["error"]["retryable"]) == (6, 6, "write_unverified", None, False)
     assert env["error"]["next_step"].startswith("not confirmed") and [m for m, _ in cli.calls].count("PATCH") == 1
+
+
+HTML = "<!DOCTYPE html><html><body>Maintenance</body></html>"
+
+
+def body(text, ctype):
+    r = Resp(200, headers={"content-type": ctype})
+    r.text, r.content = text, text.encode()
+    r.json = lambda: (_ for _ in ()).throw(ValueError("not json"))
+    return r
+
+
+@pytest.mark.parametrize("ctype", ["text/html; charset=utf-8", ""])
+def test_a_write_answered_with_a_page_is_unconfirmed(cli, capsys, monkeypatch, ctype):
+    cli.reply = lambda method, url: body(HTML, ctype) if method == "PATCH" else Resp(200, {})
+    code, env = run(cli, capsys, monkeypatch, "--json", "offer", "--offer-id", OFFER_ID, "--accept", "--confirm")
+    assert (code, env["outcome"]) == (6, "write_unverified") and env["error"]["write_happened"] is None
+
+
+def test_a_write_answered_in_plain_text_is_done(cli, capsys, monkeypatch):
+    cli.reply = lambda method, url: body("OK", "text/plain") if method == "PATCH" else Resp(200, {})
+    code, env = run(cli, capsys, monkeypatch, "--json", "offer", "--offer-id", OFFER_ID, "--accept", "--confirm")
+    assert (code, env["ok"], cli.write_happened()) == (0, True, True)
+
+
+def test_a_reply_answered_with_a_page_is_unconfirmed(cli, capsys, monkeypatch):
+    table = {"/conversation/": {**fixture_body(cli, "chat.json"), "channel": "chan-1", "with_user": {"hash": "them", "name": "Example"}},
+             "/users/me": {"id": "me-1"}, "/instant-messaging/token": {"token": "t"}}
+    cli.reply = lambda method, url: body(HTML, "text/html") if "pndsn.com" in url else next(Resp(200, b) for k, b in table.items() if k in url)
+    code, env = run(cli, capsys, monkeypatch, "--json", "--confirm", "reply", "conv-1", "hola")
+    assert (code, env["outcome"]) == (6, "write_unverified") and env["error"]["write_happened"] is None
+
+
+def test_an_unclear_support_query_is_not_hidden_by_the_chat_that_opened(cli, capsys, monkeypatch):
+    cli.reply = lambda method, url: Resp(503) if method == "POST" else Resp(200, [{"chat_id": "chat-1"}])
+    code, env = run(cli, capsys, monkeypatch, "--json", "--confirm", "support", "where is my parcel")
+    assert [w["landed"] for w in env["error"]["writes"]] == [True, None]
+    assert (code, env["outcome"]) == (6, "write_unverified") and env["error"]["write_happened"] is None

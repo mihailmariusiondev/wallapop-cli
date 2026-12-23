@@ -89,9 +89,9 @@ class CliError(Exception):
 
 
 def write_happened():
-    """True if any write landed, None if one may have landed, False if none did. A later rejection never hides an earlier landed write."""
+    """None if any write may have landed (whatever landed before it), else True if one landed, else False. A later rejection never hides an earlier landed write."""
     states = [x["landed"] for x in STAGES]
-    return True if True in states else None if None in states else False
+    return None if None in states else True in states
 
 
 # --- auth -----------------------------------------------------------------------------------------
@@ -318,7 +318,8 @@ def call(s, method, path, read=False, raw=False, **kw):
             r = s.request(method, base + path, timeout=60, allow_redirects=False, **kw)
         except requests.RequestException as e:
             raise CliError(f"{what}: network error ({type(e).__name__})" + ("; the write may have landed" if write else ""), 4)
-        if write and 200 <= r.status_code < 300: stage["landed"] = True
+        page = write and 200 <= r.status_code < 300 and ("html" in r.headers.get("content-type", "") or re.match(r"\s*<(!doctype )?html", r.text, re.I))  # a block or maintenance page; plain text is a real answer
+        if write and 200 <= r.status_code < 300 and not page: stage["landed"] = True
         elif write and 400 <= r.status_code < 500 and r.status_code not in (408, 429) and r.headers.get("cf-mitigated") != "challenge": stage["landed"] = False  # rejected: nothing changed; a 429 may still have been processed
         if (write and r.status_code == 403 and r.headers.get("cf-mitigated") != "challenge"
                 and path.startswith("/api/v3/items/") and path.endswith(("/activate", "/inactivate"))):
@@ -326,6 +327,7 @@ def call(s, method, path, read=False, raw=False, **kw):
         blocked(r, what)
     if not 200 <= r.status_code < 300:
         raise CliError(f"{what}: {http_detail(r)}", 3 if r.status_code == 401 else 4, r.status_code)
+    if page: raise CliError(f"{what}: HTTP {r.status_code} with a page instead of the API's answer", 4, r.status_code)
     schema = None if write else response_schema(method, path)
     if raw and not schema:
         return r
@@ -1223,8 +1225,9 @@ def pubnub(s, method, url, params, **kw):
         blocked(r, what)  # a 429 or challenge on a sent write stays unknown too
     if r.status_code != 200:
         raise CliError(f"{what} failed: HTTP {r.status_code}", 3 if r.status_code == 401 else 4, r.status_code)
+    data = r.json()  # a page is no acknowledgement: the write stays unknown
     stage["landed"] = True
-    return r.json()
+    return data
 
 
 def reply_args(s, args):
