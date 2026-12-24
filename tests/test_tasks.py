@@ -461,6 +461,27 @@ def test_a_write_answered_with_a_page_is_unconfirmed(cli, capsys, monkeypatch, c
     assert (code, env["outcome"]) == (6, "unconfirmed") and env["error"]["write_happened"] == "unknown"
 
 
+@pytest.mark.parametrize("answer", [Resp(200, headers={"cf-mitigated": "challenge"}), Resp(200, {"error": "not now"}), Resp(302), Resp(204, {"errors": [{"code": "x"}]})])
+def test_only_the_expected_answer_counts_as_done(cli, capsys, monkeypatch, answer):
+    cli.reply = lambda *_: answer
+    code, env = run(cli, capsys, monkeypatch, "--json", "listing", "sold", "it1", "--confirm")
+    assert (code, env["outcome"], env["error"]["writes"][0]["landed"]) == (6, "unconfirmed", None)
+    assert "wallapop listings" in env["error"]["next_step"]
+
+
+def test_a_block_page_on_resume_is_no_clean_refusal(cli, capsys, monkeypatch):
+    page = body(HTML, "text/html"); page.status_code = 403
+    cli.reply = lambda *_: page
+    code, env = run(cli, capsys, monkeypatch, "--json", "listing", "resume", "it1", "--confirm")
+    assert (code, env["outcome"]) == (6, "unconfirmed")
+
+
+def test_an_accepted_write_whose_output_fails_is_not_a_usage_error(cli, capsys, monkeypatch):
+    cli.reply = lambda *_: Resp(200, [{"id": "it1"}])
+    code, env = run(cli, capsys, monkeypatch, "--json", "listing", "sold", "it1", "--fields", "nope", "--confirm")
+    assert (code, env["error"]["write_happened"]) == (6, "unknown")
+
+
 def test_a_write_answered_in_plain_text_is_done(cli, capsys, monkeypatch):
     cli.reply = lambda method, url: body("OK", "text/plain") if method == "PATCH" else Resp(200, {})
     code, env = run(cli, capsys, monkeypatch, "--json", "offer", "--offer-id", OFFER_ID, "--accept", "--confirm")

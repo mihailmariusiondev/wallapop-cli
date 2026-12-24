@@ -261,6 +261,11 @@ def test_every_list_says_whether_it_was_cut(cli, capsys, monkeypatch):
         assert cut(run(cli, capsys, monkeypatch, "--json", name)[1]) == (False, None), name
     cli.reply = lambda *_: Resp(200, [{"id": "a"}], {"x-nextpage": "page=2"})  # a raw read that cannot follow the next page still says so
     assert cut(run(cli, capsys, monkeypatch, "--json", "api", "calls")[1]) == (True, None)
+    reviews = fixture_body(cli, "reviews.json")
+    cli.reply = lambda *_: Resp(200, reviews)
+    assert cut(run(cli, capsys, monkeypatch, "--json", "reviews", "--user", "u1", "--cursor", "2")[1]) == (True, 3) and len(cli.calls) > 0
+    cli.reply = lambda *_: Resp(200, [])
+    assert cut(run(cli, capsys, monkeypatch, "--json", "reviews", "--user", "u1", "--cursor", "3")[1]) == (False, None)
     chats = {**fixture_body(cli, "chats.json"), "next_from": "n2"}
     cli.reply = lambda _, url: Resp(200, {"unread_counter": 0} if url.endswith("/unread") else chats)
     env = run(cli, capsys, monkeypatch, "--json", "inbox")[1]

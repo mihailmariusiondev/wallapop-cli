@@ -4,6 +4,8 @@ Rows that live elsewhere: 401 and network down (test_read_contract::test_auth_an
 (test_cooldown_next_step_and_doctor), required drift (test_required_drift_through_the_cli), write answered 429/403 (test_tasks)."""
 import base64
 import json
+import os
+import signal
 import time
 
 import pytest
@@ -186,6 +188,40 @@ def test_no_cookie_file_and_a_chrome_session_logs_in_from_the_profile_files(cli,
     run(cli, capsys, monkeypatch, "--json", "me")
     assert (tmp_path / "none.txt").exists() is False  # the profile cookie is the one in use: nothing newer to copy
     assert cli.calls and "federated" in cli.calls[-1][1]
+
+
+@pytest.mark.parametrize("stop", ["bug", "interrupt", "sigterm"])
+def test_whatever_stops_the_command_once_the_write_left_is_unconfirmed(cli, capsys, monkeypatch, stop):
+    def reply(method, url):
+        if stop == "sigterm": os.kill(os.getpid(), signal.SIGTERM)
+        raise ZeroDivisionError if stop == "bug" else KeyboardInterrupt
+    cli.reply = reply
+    old = signal.signal(signal.SIGTERM, lambda *_: (_ for _ in ()).throw(RuntimeError("nobody turned SIGTERM into an envelope")))
+    try:
+        code, env = run(cli, capsys, monkeypatch, "--json", "listing", "sold", "it1", "--confirm")
+        assert (code, env["outcome"], env["error"]["write_happened"], len(cli.calls)) == (6, "unconfirmed", "unknown", 1), env
+        cli.STAGES.clear()  # a new process: the same stop in a read wrote nothing
+        code, env = run(cli, capsys, monkeypatch, "--json", "me")
+        assert (code, env["outcome"], env["error"]["write_happened"]) == (1, "local_error", False)
+    finally:
+        signal.signal(signal.SIGTERM, old)
+
+
+def test_the_account_file_never_blocks_a_login_and_an_empty_one_accepts_nobody(cli, capsys, monkeypatch, tmp_path):
+    cookie_file(cli, tmp_path, monkeypatch)
+    accounts(cli, monkeypatch, **{"fake-" + cli.SESSION_COOKIE: "alice"})
+    real = os.replace
+
+    def read_only(src, dst):
+        if str(dst).endswith(".account"): raise PermissionError(13, "Permission denied")
+        real(src, dst)
+    monkeypatch.setattr(cli.os, "replace", read_only)
+    assert run(cli, capsys, monkeypatch, "--json", "me")[0] == 0 and not (tmp_path / "cookies.txt.account").exists()
+    monkeypatch.setattr(cli.os, "replace", real)
+    (tmp_path / "cookies.txt.account").write_text("")
+    _, chrome = accounts(cli, monkeypatch, other="bob")
+    chrome("other")
+    assert run(cli, capsys, monkeypatch, "--json", "me")[0] == 3 and "other" not in (tmp_path / "cookies.txt").read_text()
 
 
 def test_user_agent_is_the_user_chromes_own(cli, tmp_path, monkeypatch):

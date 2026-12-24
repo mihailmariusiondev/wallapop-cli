@@ -4,7 +4,7 @@
 # dependencies = ["requests==2.34.2", "yt-dlp==2026.11.23"]
 # ///
 """Wallapop client for agents: the web app's own API (logged-in session, no browser). Run `wallapop COMMAND --help`; coverage table in COVERAGE.md in the repository."""
-import argparse, base64, difflib, fcntl, io, json, mimetypes, os, random, re, shlex, sys, time, urllib.parse, uuid, warnings
+import argparse, base64, difflib, fcntl, io, json, mimetypes, os, random, re, shlex, signal, sys, time, urllib.parse, uuid, warnings
 from contextlib import ExitStack, contextmanager, nullcontext, redirect_stdout
 from datetime import datetime
 from email.utils import parsedate_to_datetime
@@ -145,14 +145,21 @@ def check_account(s, renewed):
     """A renewal never switches accounts: the account id inside the new bearer (`sub`) must be the one kept next to the cookie file by earlier logins.
     Without a cookie file or that id there is no account on record: the first one is accepted."""
     who, known, record = bearer_claims(s).get("sub"), None, COOKIE_FILE + ".account"
-    if os.path.exists(COOKIE_FILE) and os.path.exists(record):
-        with open(record) as f: known = f.read()
-    if renewed and known and who != known:
+    try:
+        if os.path.exists(COOKIE_FILE):
+            with open(record) as f: known = f.read()
+    except FileNotFoundError: pass
+    except OSError: known = ""  # there is a record and nobody can read it: no renewal can be shown to match
+    if renewed and known is not None and who != known:
         raise CliError("the saved Wallapop session ended, and the user's Chrome is not shown to be signed in to the same account", 3,
                        hint=f"sign in to the saved account in the user's Chrome, then retry; to switch accounts on purpose delete {COOKIE_FILE}")
     if who and who != known:
-        os.makedirs(os.path.dirname(record), mode=0o700, exist_ok=True)
-        with open(record, "w") as f: f.write(who)
+        try:
+            os.makedirs(os.path.dirname(record), mode=0o700, exist_ok=True)
+            with open(record + ".tmp", "w") as f: f.write(who)
+            os.replace(record + ".tmp", record)
+        except OSError as e:  # the login itself works; the next one tries again
+            note(f"could not save the account id ({type(e).__name__}): {record}")
 
 
 def cookie_source():
@@ -199,7 +206,9 @@ def exchange(source=None, jar=None):
     s.cookies.clear()
     s.headers.update({"Authorization": f"Bearer {token}", "X-DeviceID": ck.get("device_id", ""), "X-DeviceOS": "0", "DeviceOS": "0", "X-AppVersion": app["app_version"]})
     check_account(s, renewed=jar is not None)
-    if jar is not None: write_jar(jar)
+    if jar is not None:
+        try: write_jar(jar)
+        except OSError as e: note(f"could not save the renewed session ({type(e).__name__}): {COOKIE_FILE}")
     save_session(cookies, ck)
     return s
 
@@ -323,6 +332,13 @@ def http_detail(r):
     return f"HTTP {r.status_code} with an empty body (response headers: {headers or 'none relevant'})"
 
 
+def says_error(r):
+    """A 2xx whose JSON carries an error proves nothing about the write."""
+    try: body = r.json() if r.content else None
+    except ValueError: return False
+    return isinstance(body, dict) and bool(body.get("error") or body.get("errors"))
+
+
 def call(s, method, path, read=False, raw=False, **kw):
     global MORE
     """One API call. Every non-GET (read=False) only previews offline unless --confirm. Never retried. Non-2xx -> CliError."""
@@ -341,10 +357,13 @@ def call(s, method, path, read=False, raw=False, **kw):
             r = s.request(method, base + path, timeout=60, allow_redirects=False, **kw)
         except requests.RequestException as e:
             raise CliError(f"{what}: network error ({type(e).__name__})" + ("; the write may have landed" if write else ""), 4)
-        page = write and 200 <= r.status_code < 300 and r.text.strip() and ("html" in r.headers.get("content-type", "") or re.match(r"\s*<(!doctype )?html", r.text, re.I))  # a block or maintenance page; plain text is a real answer
-        if write and 200 <= r.status_code < 300 and not page: stage["landed"] = True
-        elif write and 400 <= r.status_code < 500 and r.status_code not in (403, 408, 429) and r.headers.get("cf-mitigated") != "challenge": stage["landed"] = False  # rejected: nothing changed; a 403 or 429 may still have been processed
-        if (write and r.status_code == 403 and r.headers.get("cf-mitigated") != "challenge"
+        challenge = r.headers.get("cf-mitigated") == "challenge"
+        html = write and r.text.strip() and ("html" in r.headers.get("content-type", "") or re.match(r"\s*<(!doctype )?html", r.text, re.I))  # a block or maintenance page; plain text is a real answer
+        page = 200 <= r.status_code < 300 and html
+        error = write and 200 <= r.status_code < 300 and says_error(r)
+        if write and 200 <= r.status_code < 300 and not (page or error or challenge): stage["landed"] = True
+        elif write and 400 <= r.status_code < 500 and r.status_code not in (403, 408, 429) and not challenge: stage["landed"] = False  # rejected: nothing changed; a 403 or 429 may still have been processed
+        if (write and r.status_code == 403 and not (challenge or html)
                 and path.startswith("/api/v3/items/") and path.endswith(("/activate", "/inactivate"))):
             what += ": not available for this account or listing"; stage["landed"] = False  # the site's known refusal
         blocked(r, what)
@@ -352,6 +371,7 @@ def call(s, method, path, read=False, raw=False, **kw):
         raise CliError(f"{what}: {http_detail(r)}", 3 if r.status_code == 401 else 4, r.status_code)
     MORE = bool(r.headers.get("x-nextpage"))
     if page: raise CliError(f"{what}: HTTP {r.status_code} with a page instead of the API's answer", 4, r.status_code)
+    if error: raise CliError(f"{what}: {http_detail(r)}", 4, r.status_code)
     schema = None if write else response_schema(method, path)
     if raw and not schema:
         return r
@@ -890,7 +910,8 @@ def delivery_for(s, args):
 
 def reviews(s, args):
     uid = args.user or get(s, "/api/v3/users/me")["id"]
-    out(get(s, "/bff/sales/reviews/user-profile", user_id=uid, page=args.page, order_by=args.order))
+    rows = get(s, "/bff/sales/reviews/user-profile", user_id=uid, page=args.page, order_by=args.order)
+    out(rows, truncated=bool(rows), next_cursor=args.page + 1 if rows else None)  # the answer names neither total nor page size: only an empty page is the end
 
 
 def sales(s):
@@ -1616,7 +1637,7 @@ add("user", user, "any user's public profile").add_argument("id")
 paging(add("user-items", user_items, "any user's listings")).add_argument("id")
 add("user-reviews", user_reviews_summary, "any user's review summary").add_argument("id")
 q = add("delivery-for", delivery_for, "shipping transaction between a user and an item"); q.add_argument("--user", required=True); q.add_argument("--item", required=True)
-q = add("reviews", reviews, "reviews received (mine, or --user ID)"); q.add_argument("--user", help="user id (default: my account)"); q.add_argument("--page", type=int, default=0); q.add_argument("--order", default="creation_desc")
+q = add("reviews", reviews, "reviews received (mine, or --user ID)"); q.add_argument("--user", help="user id (default: my account)"); q.add_argument("--page", "--cursor", type=int, default=0); q.add_argument("--order", default="creation_desc")
 q = add("review-create", review_create, "review the other party of a finished sale (real person: --dry-run first)"); q.add_argument("sale_id", metavar="ID", help="sale id (see pending-reviews), or the item id or chat id of that sale"); q.add_argument("--stars", type=int, choices=range(1, 6), required=True); q.add_argument("--comment", default="")
 paging(add("listings", listings, "my active listings (--sold: my sold ones)"), 50).add_argument("--sold", action="store_true", help="my sold listings instead")
 add("counters", counters, "views / favourites / conversations of one of my listings").add_argument("id")
@@ -1823,9 +1844,10 @@ NEXT_STEP = {1: "check the input and the endpoint fixture", 2: "fix the argument
 
 def fail(e):
     wrote = write_happened()
+    if STAGES and STAGES[-1]["landed"]: wrote = None  # the last write was accepted and then something failed: nothing shows what it did
     if wrote is None:  # also when blocked after the write was sent (the cool-down stays stored)
         wait = f"{e.hint}; then " if e.code == 5 else ""
-        e = CliError(str(e), 6, e.http, f"not confirmed, the write may have landed: {wait}read it back (`wallapop item ID`, `wallapop chat ID` or `wallapop offer ID`) before repeating anything")
+        e = CliError(str(e), 6, e.http, f"not confirmed, the write may have landed: {wait}read it back (`wallapop item ID`, `wallapop listings` after a create, `wallapop chat ID` or `wallapop offer ID`) before repeating anything")
     if JSON:
         code = "upstream" if wrote is None else e.outcome or SLUG.get(e.code, "error")
         emit(ok=False, outcome="unconfirmed" if wrote is None else code, exit_code=e.code, error={"code": code, "message": redact_text(str(e)), "retryable": e.code == 4 and not STAGES and e.outcome not in ("drift", "not_available"),
@@ -1838,7 +1860,9 @@ def fail(e):
 
 def main():
     global CONFIRM, JSON, STRICT_DRIFT, COMMAND, FIELDS, ALL
+    signal.signal(signal.SIGTERM, signal.default_int_handler)  # a stopped write still gets its envelope
     DRIFT_WARNINGS.clear()
+    STAGES.clear()
     argv = sys.argv[1:]
     JSON = "--json" in argv
     try:
@@ -1865,6 +1889,8 @@ def main():
         return fail(CliError(f"network error: {type(e).__name__}", 4))  # never print the URL: PubNub calls carry an auth token
     except (KeyError, ValueError, TypeError) as e:
         return fail(CliError(f"unexpected response shape or input ({type(e).__name__})", 1, hint="check the endpoint fixture and command help"))
+    except KeyboardInterrupt:
+        return fail(CliError("interrupted", 1, hint="run the command again"))
     except Exception as e:  # no raw traceback: its message can carry a response body
         return fail(CliError(f"unexpected error ({type(e).__name__})", 1))
 

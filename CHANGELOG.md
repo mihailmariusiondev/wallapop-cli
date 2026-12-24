@@ -3,8 +3,10 @@
 ## Unreleased
 
 - A write answered with HTTP 403 is exit 6 like one answered with 429 or a challenge (it was exit 5, `write_happened: false`): the change may have been applied. The cool-down is still stored. The 403 of pause and resume, known to be a refusal, stays exit 5, and so does a cool-down that was already running (nothing was sent).
+- Only the expected answer counts as a done write: an HTTP 200 with the challenge header or a JSON error is unconfirmed, and so is a 403 block page on pause or resume. Once a write left, whatever stops the command is exit 6: a bug, a failing `--fields`, Ctrl+C, SIGTERM. The interrupts print the JSON envelope too (exit 1 when nothing was written).
+- `reviews` says `truncated` and gives `next_cursor` until a page comes empty; `--cursor` is `--page`.
 - Exit 6 is `outcome: "unconfirmed"`, `error.code: "upstream"`, `write_happened: "unknown"` (they were `write_unverified`, `write_unverified` and `null`).
-- A session renewed from Chrome must belong to the account of the saved one (the id inside the API bearer), else exit 3 and the saved session stays. Delete the cookie file to switch accounts on purpose.
+- A session renewed from Chrome must belong to the account of the saved one (the id inside the API bearer), else exit 3 and the saved session stays. Delete the cookie file to switch accounts on purpose. A folder that cannot be written only prints a note.
 - Every list has `truncated` and `next_cursor` beside `data`; `inbox`, `chat` and `seller` carry them inside it.
 - `cli-session` pin moved: a usage error suggests a word only when it is one slip away.
 - An HTML page with HTTP 200 as the answer to a write is `write_unverified`; it counted as done. An unclear last write is no longer hidden by an earlier one that landed (`support`).
