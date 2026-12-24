@@ -454,6 +454,12 @@ def test_a_write_answered_in_plain_text_is_done(cli, capsys, monkeypatch):
     assert (code, env["ok"], cli.write_happened()) == (0, True, True)
 
 
+def test_a_write_answered_with_nothing_labelled_html_is_done(cli, capsys, monkeypatch):
+    cli.reply = lambda method, url: body("", "text/html") if method == "PATCH" else Resp(200, {})
+    code, env = run(cli, capsys, monkeypatch, "--json", "offer", "--offer-id", OFFER_ID, "--accept", "--confirm")
+    assert (code, env["ok"]) == (0, True)
+
+
 def test_a_reply_answered_with_a_page_is_unconfirmed(cli, capsys, monkeypatch):
     table = {"/conversation/": {**fixture_body(cli, "chat.json"), "channel": "chan-1", "with_user": {"hash": "them", "name": "Example"}},
              "/users/me": {"id": "me-1"}, "/instant-messaging/token": {"token": "t"}}

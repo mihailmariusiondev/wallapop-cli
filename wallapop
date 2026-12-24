@@ -318,7 +318,7 @@ def call(s, method, path, read=False, raw=False, **kw):
             r = s.request(method, base + path, timeout=60, allow_redirects=False, **kw)
         except requests.RequestException as e:
             raise CliError(f"{what}: network error ({type(e).__name__})" + ("; the write may have landed" if write else ""), 4)
-        page = write and 200 <= r.status_code < 300 and ("html" in r.headers.get("content-type", "") or re.match(r"\s*<(!doctype )?html", r.text, re.I))  # a block or maintenance page; plain text is a real answer
+        page = write and 200 <= r.status_code < 300 and r.text.strip() and ("html" in r.headers.get("content-type", "") or re.match(r"\s*<(!doctype )?html", r.text, re.I))  # a block or maintenance page; plain text is a real answer
         if write and 200 <= r.status_code < 300 and not page: stage["landed"] = True
         elif write and 400 <= r.status_code < 500 and r.status_code not in (408, 429) and r.headers.get("cf-mitigated") != "challenge": stage["landed"] = False  # rejected: nothing changed; a 429 may still have been processed
         if (write and r.status_code == 403 and r.headers.get("cf-mitigated") != "challenge"
