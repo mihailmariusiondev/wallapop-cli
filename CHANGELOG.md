@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Messages, titles and descriptions are printed as written, also in `--json item`: "card: 128GB" came out as "card: [REDACTED]". Tokens and session values stay hidden.
+- `pending-reviews` says `truncated` when the site has more sales of those days than its first page. `--fields` works on `inbox` and `chat`.
+- A 429, a challenge or a 403 with a block page or text halts for an hour when it brings no `Retry-After` (it was 5 minutes for 429, 1 for the others). The API's own 403, an ordinary refusal, still halts for 60 s. A 401 challenge on a message is unconfirmed, exit 6. A 404 is no longer `retryable`.
+- One warning per field, with its count, instead of one per row. `version.json` is read once a day.
+
 - A write answered with HTTP 403 is exit 6 like one answered with 429 or a challenge (it was exit 5, `write_happened: false`): the change may have been applied. The cool-down is still stored. The 403 of pause and resume, known to be a refusal, stays exit 5, and so does a cool-down that was already running (nothing was sent).
 - Only the expected answer counts as a done write: an HTTP 200 with the challenge header or a JSON error is unconfirmed, and so is a 403 block page on pause or resume. Once a write left, whatever stops the command is exit 6: a bug, a failing `--fields`, Ctrl+C, SIGTERM. The interrupts print the JSON envelope too (exit 1 when nothing was written).
 - `reviews` says `truncated` and gives `next_cursor` until a page comes empty; `--cursor` is `--page`.

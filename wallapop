@@ -193,7 +193,7 @@ def login(source=None):
 def exchange(source=None, jar=None):
     """Federated session exchanges the Chrome session for a short-lived API bearer. `jar`: newer cookies to try; they are saved only once they prove to be the same account's."""
     s, ck = web_session(source if jar is None else ("chrome-session", {c.name: c.value for c in jar if not c.is_expired()}))
-    app = app_version()
+    app = app_version(86400)
     with pace():
         r = s.get(WEB + "/api/auth/federated-session", timeout=20, allow_redirects=False)
         blocked(r, "federated-session")
@@ -231,8 +231,14 @@ def save_session(cookies, ck):
         note(f"could not save the renewed session ({type(e).__name__}): {COOKIE_FILE}")
 
 
-def app_version():
+def app_version(max_age=0):
     """Live web version (version.json, unauthenticated, paced). X-AppVersion is it without dots (8.3288.0 -> 832880), as the web bundle builds it. Recorded for doctor/drift."""
+    saved = os.path.join(STATE, "version.json")
+    if max_age and os.path.exists(saved) and time.time() - os.path.getmtime(saved) < max_age:
+        try:
+            with open(saved) as f: seen = json.load(f)
+            if seen["app_version"]: return seen
+        except (ValueError, KeyError, TypeError): pass  # unreadable: ask again
     with pace():
         try: r = requests.get(VERSION_URL, headers={"User-Agent": UA}, timeout=20, allow_redirects=False)
         except requests.RequestException as e: raise CliError(f"version.json: network error ({type(e).__name__})", 4) from None
@@ -307,16 +313,28 @@ def blocked(r, what):
     if r.status_code in (403, 429) or r.headers.get("cf-mitigated") == "challenge": halt(r, what)
 
 
+def is_page(r):
+    """A block or maintenance page; plain text is a real answer."""
+    return bool(r.text.strip() and ("html" in r.headers.get("content-type", "") or re.match(r"\s*<(!doctype )?html", r.text, re.I)))
+
+
+def is_refusal(r):
+    """The API's own 403, about one action: a JSON object that sends to no captcha, or nothing at all. Any other text ("error code: 1020") is a block."""
+    try: return not r.text.strip() or isinstance(json.loads(r.text), dict) and "captcha" not in r.text.lower()
+    except ValueError: return False
+
+
 def halt(r, what):
-    """Keep Retry-After (seconds or HTTP date; else 300 s for 429, 60 s for 403/challenge) as a cool-down for later processes (no 1 h cap). Nothing is retried."""
+    """Keep Retry-After (seconds or HTTP date; else a minute for the API's own 403, an ordinary refusal, and an hour for a block, as cli-session) as a cool-down for later processes (no 1 h cap). Nothing is retried."""
     ra = r.headers.get("Retry-After", "")
+    challenge = r.headers.get("cf-mitigated") == "challenge"
     try: secs = float(ra)
     except ValueError:
         try: secs = parsedate_to_datetime(ra).timestamp() - time.time()
-        except (TypeError, ValueError): secs = 300 if r.status_code == 429 else 60
+        except (TypeError, ValueError): secs = 60 if r.status_code == 403 and not challenge and is_refusal(r) else 3600
     secs = min(max(secs, 1), 30 * 86400)  # only to keep the timestamp representable; the message shows the raw header next to the applied wait
     with open(os.path.join(STATE, "halt"), "w") as f: f.write(str(time.time() + secs))
-    kind = "browser challenge" if r.headers.get("cf-mitigated") == "challenge" else f"HTTP {r.status_code}"
+    kind = "browser challenge" if challenge else f"HTTP {r.status_code}"
     raise CliError(f"{what}: {kind}; halted for {int(secs)} s (Retry-After {ra or 'absent, default used'})", 5, r.status_code,
                    f"wait until {datetime.fromtimestamp(time.time() + secs):%Y-%m-%d %H:%M:%S}; check wallapop --json doctor")
 
@@ -358,7 +376,7 @@ def call(s, method, path, read=False, raw=False, **kw):
         except requests.RequestException as e:
             raise CliError(f"{what}: network error ({type(e).__name__})" + ("; the write may have landed" if write else ""), 4)
         challenge = r.headers.get("cf-mitigated") == "challenge"
-        html = write and r.text.strip() and ("html" in r.headers.get("content-type", "") or re.match(r"\s*<(!doctype )?html", r.text, re.I))  # a block or maintenance page; plain text is a real answer
+        html = write and is_page(r)
         page = 200 <= r.status_code < 300 and html
         error = write and 200 <= r.status_code < 300 and says_error(r)
         if write and 200 <= r.status_code < 300 and not (page or error or challenge): stage["landed"] = True
@@ -517,9 +535,12 @@ def redact_body(text, limit=None):
     return text[:limit] if limit else text
 
 
+PROSE = {"text", "last", "title", "original", "item", "description", "with", "comments", "keywords"}  # what people wrote: "card: 128GB" is no secret there
+
+
 def redact(value):
     """Redact credential/payment/session fields recursively in everything the CLI prints, without changing the request that is sent."""
-    if isinstance(value, dict): return {k: "[REDACTED]" if SECRET.search(str(k)) else redact(v) for k, v in value.items()}
+    if isinstance(value, dict): return {k: "[REDACTED]" if SECRET.search(str(k)) else JWT.sub("[REDACTED]", v) if k in PROSE and isinstance(v, str) and not v.startswith(("http://", "https://")) else redact(v) for k, v in value.items()}
     if isinstance(value, list): return [redact(v) for v in value]
     if isinstance(value, str): return redact_text(value)
     return value
@@ -533,13 +554,18 @@ def out(data, lines=None, **extra):
     """--json: {"schema_version":2,"ok":true,"outcome":"ok","exit_code":0,"data":...} ; text mode: the human lines. A list also gets `truncated` and `next_cursor` beside `data` (CONTRACT rule 8)."""
     if data is None and PREVIEWS: return done("")  # a flow GET that only previewed
     data = redact(data)
+    if FIELDS and isinstance(data, dict):  # inbox, chat: the rows sit inside the object
+        data = {k: project(v, FIELDS) if k in ("chats", "messages") and v else v for k, v in data.items()}
     if FIELDS and isinstance(data, list) and data and all(isinstance(r, dict) for r in data): data = project(data, FIELDS)
     if isinstance(data, list): extra = {"truncated": bool(extra.get("next_cursor")) or MORE, "next_cursor": None, **extra}
+    groups = {}  # one warning per field, not per row
+    for warning in DRIFT_WARNINGS: groups.setdefault(re.sub(r"\[\d+\]", "[*]", warning), []).append(warning)
+    warnings = [same[0] if len(same) == 1 else f"{key} ({len(same)} times)" for key, same in groups.items()]
     if not JSON:
-        for warning in DRIFT_WARNINGS:
+        for warning in warnings:
             print(redact_text(warning), file=sys.stderr)
-    if JSON: emit(ok=True, outcome="ok", exit_code=0, data=data, **extra, **({"warnings": DRIFT_WARNINGS} if DRIFT_WARNINGS else {}))
-    else: print("\n".join(redact_text(l) for l in lines) if lines is not None else json.dumps(data, ensure_ascii=False, indent=1))
+    if JSON: emit(ok=True, outcome="ok", exit_code=0, data=data, **extra, **({"warnings": warnings} if warnings else {}))
+    else: print("\n".join(JWT.sub("[REDACTED]", l) for l in lines) if lines is not None else json.dumps(data, ensure_ascii=False, indent=1))
 
 
 def project(rows, wanted):
@@ -763,7 +789,7 @@ def doctor(s, args):
             "generated_actions": len(ACTIONS)}
     if state != "present": data["next_step"] = LOGIN_STEP
     if args.live: data["api"] = live_session_check()
-    out(data, [f"{k}: {json.dumps(v, ensure_ascii=False)}" for k, v in data.items()])
+    out(data, [f"{k}: {json.dumps(v, ensure_ascii=False)}" for k, v in redact(data).items()])
 
 
 def live_session_check():
@@ -916,7 +942,13 @@ def reviews(s, args):
 
 def sales(s):
     """My finished sales and purchases, newest first (the first page of each list the web's review prompts come from)."""
-    rows = [{**x, "role": role} for role in ("seller", "buyer") for x in get(s, f"/bff/sales/as_{role}").get("sales") or []]
+    rows = []
+    s.unread_sales = []  # the last date read of each list the site cut
+    for role in ("seller", "buyer"):
+        d = get(s, f"/bff/sales/as_{role}")
+        page = [{**x, "role": role} for x in d.get("sales") or []]
+        if d.get("next_page") and page: s.unread_sales.append(min((x["finished_at"] for x in page if x.get("finished_at")), default=0))
+        rows += page
     return sorted(rows, key=lambda x: x.get("finished_at") or 0, reverse=True)
 
 
@@ -1010,8 +1042,10 @@ def pending_reviews(s, args):
         item = fields(x.get("item"))
         rows.append({"sale_id": x["id"], "role": x["role"], "type": x.get("type"), "item_id": item.get("hash") or x.get("item_id"), "item": item.get("title"),
                      "with": who.get("name"), "with_id": who.get("user_id") or fields(x["user"]).get("hash"), "finished": when(x["finished_at"]), "status": x.get("transaction_status")})
+    older = any(at >= cutoff for at in s.unread_sales)  # the next page may hold sales of these --days too
+    if older: note("the site has more sales of these days than its first page: this list is not whole")
     out(rows, [f"{r['sale_id']}  {r['finished']}  {r['role']:<6} {r['type']:<8} {str(r['with'])[:18]:<18} | {str(r['item'])[:40]}" for r in rows] + [f"{len(rows)} sales to review, {len(todo) - min(len(todo), cap)} not checked"],
-        unchecked=len(todo) - min(len(todo), cap), truncated=len(todo) > cap)
+        unchecked=len(todo) - min(len(todo), cap), truncated=len(todo) > cap or older)
 
 
 def counters(s, args):
@@ -1135,7 +1169,7 @@ def follow(s, args):
 
 def saved_searches(s, args):
     d = get(s, "/api/v3/searchalerts/savedsearch")
-    out(d, [json.dumps(x, ensure_ascii=False) for x in d] + [f"{len(d)} saved searches"])
+    out(d, [json.dumps(x, ensure_ascii=False) for x in redact(d)] + [f"{len(d)} saved searches"])
 
 
 def saved_search_set(s, args):
@@ -1268,7 +1302,7 @@ def pubnub(s, method, url, params, **kw):
         STAGES.append(stage := {"request": what, "landed": None})
         try: r = requests.request(method, url, params=params, timeout=30, allow_redirects=False, **kw)
         except requests.RequestException as e: raise CliError(f"{what}: network error ({type(e).__name__}); the message may have landed", 4) from None
-        if 400 <= r.status_code < 500 and r.status_code not in (403, 408, 429): stage["landed"] = False
+        if 400 <= r.status_code < 500 and r.status_code not in (403, 408, 429) and r.headers.get("cf-mitigated") != "challenge": stage["landed"] = False
         if r.status_code == 403 and r.headers.get("cf-mitigated") != "challenge":  # the web app counts a 403 publish as sent (isPubNubNotAllowedError); 04/12/2026 one landed
             raise CliError(f"{what}: HTTP 403, which Wallapop's web app counts as sent; the message may have landed", 4, 403)
         blocked(r, what)  # a 429 or challenge on a sent write stays unknown too
@@ -1850,7 +1884,7 @@ def fail(e):
         e = CliError(str(e), 6, e.http, f"not confirmed, the write may have landed: {wait}read it back (`wallapop item ID`, `wallapop listings` after a create, `wallapop chat ID` or `wallapop offer ID`) before repeating anything")
     if JSON:
         code = "upstream" if wrote is None else e.outcome or SLUG.get(e.code, "error")
-        emit(ok=False, outcome="unconfirmed" if wrote is None else code, exit_code=e.code, error={"code": code, "message": redact_text(str(e)), "retryable": e.code == 4 and not STAGES and e.outcome not in ("drift", "not_available"),
+        emit(ok=False, outcome="unconfirmed" if wrote is None else code, exit_code=e.code, error={"code": code, "message": redact_text(str(e)), "retryable": e.code == 4 and not STAGES and (e.http == 408 or not 400 <= (e.http or 0) < 500) and e.outcome not in ("drift", "not_available"),
                                                                "write_happened": "unknown" if wrote is None else wrote, "writes": STAGES or None,
                                                                "next_step": e.hint or NEXT_STEP.get(e.code),
                                                                "http": e.http, "hint": e.hint})

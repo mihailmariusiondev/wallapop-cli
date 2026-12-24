@@ -1,5 +1,7 @@
 """Task layer (the front door): help, the `api` layer, composites on fixtures, write tasks previewing without sending."""
 import json
+import os
+import sys
 import time
 
 import pytest
@@ -298,8 +300,85 @@ def test_a_write_answered_403_is_unconfirmed(cli, capsys, monkeypatch, argv):
     assert (code, env["error"]["write_happened"], len(cli.calls)) == (5, False, 1)  # the cool-down was already running: nothing was sent
 
 
+def test_reply_publish_401_challenge_is_unconfirmed_and_halts_an_hour(cli, capsys, monkeypatch):
+    table = {"/conversation/": {**fixture_body(cli, "chat.json"), "channel": "chan-1", "with_user": {"hash": "them", "name": "Example"}},
+             "/users/me": {"id": "me-1"}, "/instant-messaging/token": {"token": "t"}}
+    def reply(method, url):
+        if "pndsn.com" not in url: return next(Resp(200, b) for k, b in table.items() if k in url)
+        r = Resp(401); r.headers = {"cf-mitigated": "challenge"}; return r
+    cli.reply = reply
+    code, env = run(cli, capsys, monkeypatch, "--json", "--confirm", "reply", "conv-1", "hola")
+    assert (code, env["error"]["write_happened"]) == (6, "unknown")
+    assert 3500 < cli.halt_until() - time.time() <= 3600
+
+
+@pytest.mark.parametrize("status,headers,body,seconds", [
+    (429, {}, None, 3600), (403, {"cf-mitigated": "challenge"}, None, 3600),
+    (403, {"content-type": "text/html"}, "<html>blocked</html>", 3600), (403, {}, {"code": "forbidden"}, 60), (403, {}, "", 60),
+    (403, {}, "error code: 1020", 3600), (403, {}, {"url": "https://geo.example.test/captcha/"}, 3600)])
+@pytest.mark.parametrize("argv", [("me",), ("--confirm", "listing", "sold", "it1")])
+def test_a_block_halts_an_hour_and_an_api_refusal_a_minute(cli, capsys, monkeypatch, argv, status, headers, body, seconds):
+    answer = Resp(status, body, headers)
+    answer.text = body if isinstance(body, str) else answer.text
+    cli.reply = lambda *_: answer
+    assert run(cli, capsys, monkeypatch, "--json", *argv)[0] == (6 if "--confirm" in argv else 5)
+    assert seconds - 30 < cli.halt_until() - time.time() <= seconds
+
+
+def test_an_image_address_keeps_no_token(cli):
+    assert cli.redact({"original": "https://cdn.example.test/a.jpg?token=abc123"})["original"] == "https://cdn.example.test/a.jpg?token=[REDACTED]"
+
+
+def test_item_json_prints_the_ad_as_written(cli, capsys, monkeypatch):
+    ad = fixture_body(cli, "item.json")
+    ad["title"]["original"], ad["description"]["original"] = "Micro SD card: 128GB", "Sin session: nueva"
+    cli.reply = lambda method, url: Resp(200, ad)
+    code, env = run(cli, capsys, monkeypatch, "--json", "item", "it1")
+    assert (code, env["data"]["title"]["original"], env["data"]["description"]["original"]) == (0, "Micro SD card: 128GB", "Sin session: nueva")
+
+
+def test_people_s_words_are_not_censored(cli, capsys, monkeypatch):
+    chat = fixture_body(cli, "chat.json")
+    chat["messages"]["messages"][0].update(type="text", text="la micro sd card: 128GB?")
+    cli.reply = lambda method, url: Resp(200, chat)
+    code, env = run(cli, capsys, monkeypatch, "--json", "chat", "conv-1")
+    assert code == 0 and "la micro sd card: 128GB?" in [m["text"] for m in env["data"]["messages"]]
+    assert cli.redact({"token": "abc", "url": "https://x.invalid/?token=abc"}) == {"token": "[REDACTED]", "url": "https://x.invalid/?token=[REDACTED]"}
+    monkeypatch.setattr(sys, "argv", ["wallapop", "chat", "conv-1"])
+    cli.main()
+    assert "la micro sd card: 128GB?" in capsys.readouterr().out
+    code, env = run(cli, capsys, monkeypatch, "--json", "--fields", "text", "chat", "conv-1")
+    assert code == 0 and all(set(m) == {"text"} for m in env["data"]["messages"])
+
+
+def test_the_web_version_is_read_once_a_day(cli, monkeypatch, tmp_path):
+    monkeypatch.setattr(cli, "STATE", str(tmp_path))
+    sent = []
+    monkeypatch.setattr(cli.requests, "get", lambda url, **kw: sent.append(url) or Resp(200, {"version": "8.1.0", "appId": "web"}))
+    assert cli.app_version(86400)["app_version"] == cli.app_version(86400)["app_version"] == "810" and len(sent) == 1
+    os.utime(tmp_path / "version.json", (time.time() - 90000,) * 2)
+    cli.app_version(86400)
+    assert len(sent) == 2
+
+
+def test_a_missing_ad_is_not_worth_a_retry(cli, capsys, monkeypatch):
+    for status, retryable in ((404, False), (502, True)):
+        cli.reply = lambda method, url: Resp(status)
+        code, env = run(cli, capsys, monkeypatch, "--json", "item", "it1")
+        assert (code, env["error"]["retryable"]) == (4, retryable)
+
+
+def test_pending_reviews_says_when_the_sites_first_page_is_not_all(cli, capsys, monkeypatch):
+    sales_routes(cli)
+    whole = cli.reply
+    recent = {"sales": SALES["sales"][:2], "next_page": "p2"}
+    cli.reply = lambda method, url: Resp(200, recent) if "/as_seller" in url else whole(method, url)
+    code, env = run(cli, capsys, monkeypatch, "--json", "pending-reviews")
+    assert code == 0 and env["truncated"] is True and [r["sale_id"] for r in env["data"]] == ["sale-open", "buy-open"]
+
+
 def test_reply_publish_403_is_unconfirmed_without_cooldown(cli, capsys, monkeypatch):
-    """04/12/2026: PubNub answered 403 (no Retry-After: the 60 s default halt), the message landed. The web app counts that 403 as sent."""
+    """04/12/2026: PubNub answered 403 (no Retry-After, so the default halt), the message landed. The web app counts that 403 as sent."""
     table = {"/conversation/": {**fixture_body(cli, "chat.json"), "channel": "chan-1", "with_user": {"hash": "them", "name": "Example"}},
              "/users/me": {"id": "me-1"}, "/instant-messaging/token": {"token": "t"}}
     cli.reply = lambda method, url: Resp(403) if "pndsn.com" in url else next(Resp(200, b) for k, b in table.items() if k in url)
