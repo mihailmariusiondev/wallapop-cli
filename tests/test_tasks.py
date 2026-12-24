@@ -183,7 +183,7 @@ def test_chats_chat_unread_layout_unchanged(cli, capsys, monkeypatch):
     code, env = run(cli, capsys, monkeypatch, "--json", "unread")
     assert env["data"] == {"unread_counter": 2}
     code, env = run(cli, capsys, monkeypatch, "--json", "chat", "c1", "-n", "5")
-    assert set(env["data"]) == {"with", "with_id", "item", "item_id", "channel", "messages"}
+    assert set(env["data"]) == {"with", "with_id", "item", "item_id", "channel", "messages", "truncated", "next_cursor"}
 
 
 def test_seller_and_listing_show_compose_reads(cli, capsys, monkeypatch):
@@ -266,32 +266,45 @@ def test_write_tasks_with_confirm_flag_absent_send_nothing(cli, capsys, monkeypa
 
 
 @pytest.mark.parametrize("status,headers", [(429, {"Retry-After": "60"}), (200, {"cf-mitigated": "challenge"})])
-def test_reply_blocked_after_publish_is_write_unverified(cli, capsys, monkeypatch, status, headers):
+def test_reply_blocked_after_publish_is_unconfirmed(cli, capsys, monkeypatch, status, headers):
     """04/12/2026: PubNub answered the publish with a block-class status, the message landed, and the CLI said halted/write_happened false."""
     table = {"/conversation/": {**fixture_body(cli, "chat.json"), "channel": "chan-1", "with_user": {"hash": "them", "name": "Example"}},
              "/users/me": {"id": "me-1"}, "/instant-messaging/token": {"token": "t"}}
     cli.reply = lambda method, url: Resp(status, headers=headers) if "pndsn.com" in url else next(Resp(200, b) for k, b in table.items() if k in url)
     code, env = run(cli, capsys, monkeypatch, "--json", "--confirm", "reply", "conv-1", "hola")
-    assert (code, env["outcome"]) == (6, "write_unverified") and env["error"]["write_happened"] is None
+    assert (code, env["outcome"]) == (6, "unconfirmed") and env["error"]["write_happened"] == "unknown"
     assert not env["error"]["retryable"] and "read" in env["error"]["next_step"]
     assert cli.halt_until() > cli.time.time()  # the cool-down is still stored for later commands
     sent = len(cli.calls); cli.STAGES.clear()  # a new process starts with no sent writes
     assert run(cli, capsys, monkeypatch, "--json", "--confirm", "reply", "conv-1", "hola")[0] == 5 and len(cli.calls) == sent
 
 
-def test_api_write_answered_429_is_write_unverified(cli, capsys, monkeypatch):
+def test_api_write_answered_429_is_unconfirmed(cli, capsys, monkeypatch):
     cli.reply = lambda *_: Resp(429, headers={"Retry-After": "60"})
     code, env = run(cli, capsys, monkeypatch, "--json", "--confirm", "listing", "sold", "it1")
-    assert (code, env["outcome"], env["error"]["write_happened"]) == (6, "write_unverified", None) and cli.halt_until() > cli.time.time()
+    assert (code, env["outcome"], env["error"]["write_happened"]) == (6, "unconfirmed", "unknown") and cli.halt_until() > cli.time.time()
 
 
-def test_reply_publish_403_is_write_unverified_without_cooldown(cli, capsys, monkeypatch):
+@pytest.mark.parametrize("argv", [("listing", "sold", "it1"), ("offer", "--offer-id", "o1", "--accept"), ("favorite", "it1")])
+def test_a_write_answered_403_is_unconfirmed(cli, capsys, monkeypatch, argv):
+    """A 403 has come back for a change that was applied. Only pause and resume have a 403 known to be a refusal."""
+    cli.reply = lambda *_: Resp(403, headers={"Retry-After": "60"})
+    code, env = run(cli, capsys, monkeypatch, "--json", "--confirm", *argv)
+    error = env["error"]
+    assert (code, env["outcome"], error["code"], error["write_happened"], error["retryable"]) == (6, "unconfirmed", "upstream", "unknown", False)
+    assert "wait until" in error["next_step"] and "wallapop item ID" in error["next_step"] and len(cli.calls) == 1
+    cli.STAGES.clear()  # a new process
+    code, env = run(cli, capsys, monkeypatch, "--json", "--confirm", *argv)
+    assert (code, env["error"]["write_happened"], len(cli.calls)) == (5, False, 1)  # the cool-down was already running: nothing was sent
+
+
+def test_reply_publish_403_is_unconfirmed_without_cooldown(cli, capsys, monkeypatch):
     """04/12/2026: PubNub answered 403 (no Retry-After: the 60 s default halt), the message landed. The web app counts that 403 as sent."""
     table = {"/conversation/": {**fixture_body(cli, "chat.json"), "channel": "chan-1", "with_user": {"hash": "them", "name": "Example"}},
              "/users/me": {"id": "me-1"}, "/instant-messaging/token": {"token": "t"}}
     cli.reply = lambda method, url: Resp(403) if "pndsn.com" in url else next(Resp(200, b) for k, b in table.items() if k in url)
     code, env = run(cli, capsys, monkeypatch, "--json", "--confirm", "reply", "conv-1", "hola")
-    assert (code, env["outcome"], env["error"]["write_happened"], env["error"]["http"]) == (6, "write_unverified", None, 403)
+    assert (code, env["outcome"], env["error"]["write_happened"], env["error"]["http"]) == (6, "unconfirmed", "unknown", 403)
     assert cli.halt_until() == 0  # no cool-down: the next reply in a batch is not halted
 
 
@@ -427,7 +440,7 @@ def test_an_offer_answer_without_a_clear_reply_is_unconfirmed_and_sent_once(cli,
         return Resp(503) if method == "PATCH" else Resp(200, {})
     cli.reply = reply
     code, env = run(cli, capsys, monkeypatch, "--json", "offer", "--offer-id", OFFER_ID, "--accept", "--confirm")
-    assert (code, env["exit_code"], env["outcome"], env["error"]["write_happened"], env["error"]["retryable"]) == (6, 6, "write_unverified", None, False)
+    assert (code, env["exit_code"], env["outcome"], env["error"]["write_happened"], env["error"]["retryable"]) == (6, 6, "unconfirmed", "unknown", False)
     assert env["error"]["next_step"].startswith("not confirmed") and [m for m, _ in cli.calls].count("PATCH") == 1
 
 
@@ -445,7 +458,7 @@ def body(text, ctype):
 def test_a_write_answered_with_a_page_is_unconfirmed(cli, capsys, monkeypatch, ctype):
     cli.reply = lambda method, url: body(HTML, ctype) if method == "PATCH" else Resp(200, {})
     code, env = run(cli, capsys, monkeypatch, "--json", "offer", "--offer-id", OFFER_ID, "--accept", "--confirm")
-    assert (code, env["outcome"]) == (6, "write_unverified") and env["error"]["write_happened"] is None
+    assert (code, env["outcome"]) == (6, "unconfirmed") and env["error"]["write_happened"] == "unknown"
 
 
 def test_a_write_answered_in_plain_text_is_done(cli, capsys, monkeypatch):
@@ -465,11 +478,11 @@ def test_a_reply_answered_with_a_page_is_unconfirmed(cli, capsys, monkeypatch):
              "/users/me": {"id": "me-1"}, "/instant-messaging/token": {"token": "t"}}
     cli.reply = lambda method, url: body(HTML, "text/html") if "pndsn.com" in url else next(Resp(200, b) for k, b in table.items() if k in url)
     code, env = run(cli, capsys, monkeypatch, "--json", "--confirm", "reply", "conv-1", "hola")
-    assert (code, env["outcome"]) == (6, "write_unverified") and env["error"]["write_happened"] is None
+    assert (code, env["outcome"]) == (6, "unconfirmed") and env["error"]["write_happened"] == "unknown"
 
 
 def test_an_unclear_support_query_is_not_hidden_by_the_chat_that_opened(cli, capsys, monkeypatch):
     cli.reply = lambda method, url: Resp(503) if method == "POST" else Resp(200, [{"chat_id": "chat-1"}])
     code, env = run(cli, capsys, monkeypatch, "--json", "--confirm", "support", "where is my parcel")
     assert [w["landed"] for w in env["error"]["writes"]] == [True, None]
-    assert (code, env["outcome"]) == (6, "write_unverified") and env["error"]["write_happened"] is None
+    assert (code, env["outcome"]) == (6, "unconfirmed") and env["error"]["write_happened"] == "unknown"

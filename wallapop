@@ -12,6 +12,7 @@ from functools import cache
 from http.cookiejar import MozillaCookieJar
 import requests
 from cli_session import require_installed
+from cli_session.cli import hint
 
 CONFIG_FILE = os.path.join(os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser("~/.config"), "wallapop-cli/config")
 
@@ -75,11 +76,12 @@ ARGV = []  # the arguments being parsed, for the hint of a usage error
 STRICT_DRIFT = False
 COMMAND = ""
 DRIFT_WARNINGS = []
+MORE = False  # the last answer named a next page (x-nextpage), so a list command that cannot follow it still says it was cut
 PREVIEWS = []  # requests a preview printed, reported by done()
 STAGES = []  # one entry per write request sent: {"request", "landed": True | False (4xx, nothing changed) | None (unknown)}
 EXITS = {0: "ok or offline preview", 1: "local failure (bad local input, unexpected response shape)", 2: "usage", 3: "authentication: no session or an expired one",
          4: "upstream unavailable or rejected", 5: "blocked: HTTP 403/429 or browser challenge; cool-down stored, every later command halts",
-         6: "a write that may have landed (write_unverified: read it back, never retry)"}
+         6: "a write that may have landed (unconfirmed: read it back, never retry)"}
 
 
 class CliError(Exception):
@@ -125,19 +127,32 @@ def write_jar(jar):
     jar.save(tmp, ignore_discard=True, ignore_expires=True); os.replace(tmp, COOKIE_FILE)
 
 
-def renew_from_chrome():
-    """Replace the cookie file with the user's Chrome Wallapop cookies. True only when the profile holds a live session cookie different from the one in use (the same one cannot help)."""
+def chrome_session():
+    """The user's Chrome Wallapop cookies as a jar for COOKIE_FILE, or None: only when the profile holds a live session cookie different from the one in use (the same one cannot help)."""
     try:
         fresh = [c for c in chrome_jar() if c.domain.lstrip(".") in ("wallapop.com", "es.wallapop.com")]
         try: used = cookie_source()[1].get(SESSION_COOKIE)
         except Exception: used = None
-        if not any(c.name == SESSION_COOKIE and not c.is_expired() and c.value != used for c in fresh): return False
+        if not any(c.name == SESSION_COOKIE and not c.is_expired() and c.value != used for c in fresh): return None
         jar = MozillaCookieJar(COOKIE_FILE)
         for c in fresh: jar.set_cookie(c)
-        write_jar(jar)
-        return True
+        return jar
     except Exception:  # no such profile, unreadable store: the caller keeps its own failure
-        return False
+        return None
+
+
+def check_account(s, renewed):
+    """A renewal never switches accounts: the account id inside the new bearer (`sub`) must be the one kept next to the cookie file by earlier logins.
+    Without a cookie file or that id there is no account on record: the first one is accepted."""
+    who, known, record = bearer_claims(s).get("sub"), None, COOKIE_FILE + ".account"
+    if os.path.exists(COOKIE_FILE) and os.path.exists(record):
+        with open(record) as f: known = f.read()
+    if renewed and known and who != known:
+        raise CliError("the saved Wallapop session ended, and the user's Chrome is not shown to be signed in to the same account", 3,
+                       hint=f"sign in to the saved account in the user's Chrome, then retry; to switch accounts on purpose delete {COOKIE_FILE}")
+    if who and who != known:
+        os.makedirs(os.path.dirname(record), mode=0o700, exist_ok=True)
+        with open(record, "w") as f: f.write(who)
 
 
 def cookie_source():
@@ -164,13 +179,13 @@ def login(source=None):
     try:
         return exchange(source)
     except CliError as e:
-        if e.code != 3 or source is not None or not renew_from_chrome(): raise
-        return exchange()
+        if e.code != 3 or source is not None or not (jar := chrome_session()): raise
+        return exchange(jar=jar)
 
 
-def exchange(source=None):
-    """Federated session exchanges the Chrome session for a short-lived API bearer."""
-    s, ck = web_session(source)
+def exchange(source=None, jar=None):
+    """Federated session exchanges the Chrome session for a short-lived API bearer. `jar`: newer cookies to try; they are saved only once they prove to be the same account's."""
+    s, ck = web_session(source if jar is None else ("chrome-session", {c.name: c.value for c in jar if not c.is_expired()}))
     app = app_version()
     with pace():
         r = s.get(WEB + "/api/auth/federated-session", timeout=20, allow_redirects=False)
@@ -180,15 +195,18 @@ def exchange(source=None):
         raise CliError("session expired", 3, r.status_code, LOGIN_STEP)
     if not 200 <= r.status_code < 300:
         raise CliError("Wallapop session endpoint unavailable", 4, r.status_code)
-    save_session(s, ck)
+    cookies = list(s.cookies)
     s.cookies.clear()
     s.headers.update({"Authorization": f"Bearer {token}", "X-DeviceID": ck.get("device_id", ""), "X-DeviceOS": "0", "DeviceOS": "0", "X-AppVersion": app["app_version"]})
+    check_account(s, renewed=jar is not None)
+    if jar is not None: write_jar(jar)
+    save_session(cookies, ck)
     return s
 
 
-def save_session(s, ck):
+def save_session(cookies, ck):
     """The session endpoint hands back a fresh 30-day session cookie on every call. Keep it in COOKIE_FILE (first run: copied from Chrome), so the session renews by use and Chrome is only the one-time bootstrap."""
-    new = next((c for c in s.cookies if c.name == SESSION_COOKIE and c.value != ck[SESSION_COOKIE]), None)
+    new = next((c for c in cookies if c.name == SESSION_COOKIE and c.value != ck[SESSION_COOKIE]), None)
     if not new: return
     try:
         jar = MozillaCookieJar(COOKIE_FILE)
@@ -219,17 +237,21 @@ def app_version():
 
 # --- http / output --------------------------------------------------------------------------------
 
-def bearer_expiry(session):
-    """Read the expiry timestamp of the bearer returned by Wallapop."""
+def bearer_claims(session):
+    """What the bearer returned by Wallapop says about itself ({} when it is no JWT)."""
     token = session.headers.get("Authorization", "").removeprefix("Bearer ").split(".")
     if len(token) != 3:
-        return None
+        return {}
     try:
         payload = json.loads(base64.urlsafe_b64decode(token[1] + "=" * (-len(token[1]) % 4)))
-        expires = payload.get("exp")
-        return expires if type(expires) is int else None
-    except (ValueError, AttributeError):
-        return None
+        return payload if isinstance(payload, dict) else {}
+    except ValueError:
+        return {}
+
+
+def bearer_expiry(session):
+    expires = bearer_claims(session).get("exp")
+    return expires if type(expires) is int else None
 
 
 class LazySession:
@@ -302,6 +324,7 @@ def http_detail(r):
 
 
 def call(s, method, path, read=False, raw=False, **kw):
+    global MORE
     """One API call. Every non-GET (read=False) only previews offline unless --confirm. Never retried. Non-2xx -> CliError."""
     write = method not in ("GET", "HEAD") and not read or method == "GET" and bool(STATE_GET.search(path.split("?")[0]))
     flow = method in ("GET", "HEAD") and FLOW_GET.search(urllib.parse.unquote(path.split("?")[0]))
@@ -320,13 +343,14 @@ def call(s, method, path, read=False, raw=False, **kw):
             raise CliError(f"{what}: network error ({type(e).__name__})" + ("; the write may have landed" if write else ""), 4)
         page = write and 200 <= r.status_code < 300 and r.text.strip() and ("html" in r.headers.get("content-type", "") or re.match(r"\s*<(!doctype )?html", r.text, re.I))  # a block or maintenance page; plain text is a real answer
         if write and 200 <= r.status_code < 300 and not page: stage["landed"] = True
-        elif write and 400 <= r.status_code < 500 and r.status_code not in (408, 429) and r.headers.get("cf-mitigated") != "challenge": stage["landed"] = False  # rejected: nothing changed; a 429 may still have been processed
+        elif write and 400 <= r.status_code < 500 and r.status_code not in (403, 408, 429) and r.headers.get("cf-mitigated") != "challenge": stage["landed"] = False  # rejected: nothing changed; a 403 or 429 may still have been processed
         if (write and r.status_code == 403 and r.headers.get("cf-mitigated") != "challenge"
                 and path.startswith("/api/v3/items/") and path.endswith(("/activate", "/inactivate"))):
-            what += ": not available for this account or listing"
+            what += ": not available for this account or listing"; stage["landed"] = False  # the site's known refusal
         blocked(r, what)
     if not 200 <= r.status_code < 300:
         raise CliError(f"{what}: {http_detail(r)}", 3 if r.status_code == 401 else 4, r.status_code)
+    MORE = bool(r.headers.get("x-nextpage"))
     if page: raise CliError(f"{what}: HTTP {r.status_code} with a page instead of the API's answer", 4, r.status_code)
     schema = None if write else response_schema(method, path)
     if raw and not schema:
@@ -486,10 +510,11 @@ def emit(**body):
 
 
 def out(data, lines=None, **extra):
-    """--json: {"schema_version":2,"ok":true,"outcome":"ok","exit_code":0,"data":...,"next_cursor":..} ; text mode: the human lines."""
+    """--json: {"schema_version":2,"ok":true,"outcome":"ok","exit_code":0,"data":...} ; text mode: the human lines. A list also gets `truncated` and `next_cursor` beside `data` (CONTRACT rule 8)."""
     if data is None and PREVIEWS: return done("")  # a flow GET that only previewed
     data = redact(data)
     if FIELDS and isinstance(data, list) and data and all(isinstance(r, dict) for r in data): data = project(data, FIELDS)
+    if isinstance(data, list): extra = {"truncated": bool(extra.get("next_cursor")) or MORE, "next_cursor": None, **extra}
     if not JSON:
         for warning in DRIFT_WARNINGS:
             print(redact_text(warning), file=sys.stderr)
@@ -722,7 +747,7 @@ def doctor(s, args):
 
 
 def live_session_check():
-    """doctor --live: exactly one GET (the website's session endpoint with the Chrome cookies), no redirects, no retry, no API login."""
+    """doctor --live: one GET (the website's session endpoint with the saved cookies), no redirects. Only a refused session is renewed from Chrome (a login) and read once more."""
     def read():
         r = call(web_session()[0], "GET", "/api/auth/session", raw=True)  # 401 -> exit 3, 403/429/challenge -> 5, other non-2xx -> 4
         try: body = r.json()
@@ -732,7 +757,8 @@ def live_session_check():
         return {"state": "accepted", "http": r.status_code, "expires": body.get("expires")}
     try: return read()
     except CliError as e:
-        if e.code != 3 or not renew_from_chrome(): raise
+        if e.code != 3 or not (jar := chrome_session()): raise
+        exchange(jar=jar)
         return read()
 
 
@@ -848,9 +874,10 @@ def user_items(s, args):
 def seller(s, args):
     """Task: is this seller trustworthy? Profile, review summary and the first page of their listings."""
     uid = urllib.parse.quote(args.id, safe="")
-    items, _ = page_rows(s, f"/api/v3/users/{uid}/items", args.limit, order_by="newest")
+    items, more = page_rows(s, f"/api/v3/users/{uid}/items", args.limit, order_by="newest")
     out({"user": get(s, f"/api/v3/users/{uid}"), "reviews": get(s, f"/api/v3/users/{uid}/reviews/summary"),
-         "items": [{"id": i.get("id"), "title": i.get("title"), "price": fields(i.get("price")).get("amount")} for i in items[:args.limit]]})
+         "items": [{"id": i.get("id"), "title": i.get("title"), "price": fields(i.get("price")).get("amount")} for i in items[:args.limit]],
+         "truncated": bool(more) or len(items) > args.limit, "next_cursor": None})
 
 
 def user_reviews_summary(s, args):
@@ -963,7 +990,7 @@ def pending_reviews(s, args):
         rows.append({"sale_id": x["id"], "role": x["role"], "type": x.get("type"), "item_id": item.get("hash") or x.get("item_id"), "item": item.get("title"),
                      "with": who.get("name"), "with_id": who.get("user_id") or fields(x["user"]).get("hash"), "finished": when(x["finished_at"]), "status": x.get("transaction_status")})
     out(rows, [f"{r['sale_id']}  {r['finished']}  {r['role']:<6} {r['type']:<8} {str(r['with'])[:18]:<18} | {str(r['item'])[:40]}" for r in rows] + [f"{len(rows)} sales to review, {len(todo) - min(len(todo), cap)} not checked"],
-        unchecked=len(todo) - min(len(todo), cap))
+        unchecked=len(todo) - min(len(todo), cap), truncated=len(todo) > cap)
 
 
 def counters(s, args):
@@ -1120,7 +1147,7 @@ def inbox(s, args):
     d = get(s, "/bff/messaging/inbox", **params)
     rows = [r for r in chat_rows(d, role=True) if r["unread"] or not args.unread]
     n = get(s, "/api/v3/instant-messaging/messages/unread")["unread_counter"]
-    out({"unread": n, "chats": rows}, [f"{'*' if r['unread'] else ' '} {r['id']}  {r['last_at']}  {r['role']:<6} {r['with'][:18]:<18} | {r['item'][:40]:<40} | {r['last_from']}: {str(r['last'])[:60]!r}" for r in rows]
+    out({"unread": n, "chats": rows, "truncated": bool(d.get("next_from")), "next_cursor": d.get("next_from") or None}, [f"{'*' if r['unread'] else ' '} {r['id']}  {r['last_at']}  {r['role']:<6} {r['with'][:18]:<18} | {r['item'][:40]:<40} | {r['last_from']}: {str(r['last'])[:60]!r}" for r in rows]
         + [f"{n} unread messages, {len(rows)} chats shown"], next_cursor=d.get("next_from"))
 
 
@@ -1139,7 +1166,8 @@ def chat(s, args):
     name = c["with_user"]["name"]
     rows = [{"id": m.get("id"), "at": when(m["timestamp"]), "from": "me" if m.get("from_self") else (name if m["type"] == "text" else "system"), "type": m["type"], "text": m.get("text") or "", "status": m.get("status"),
              **({"extra": {k: v for k, v in m.items() if k not in ("id", "timestamp", "from_self", "type", "text", "status", "time_token")}} if m["type"] != "text" else {})} for m in msgs]
-    out({"with": name, "with_id": c["with_user"].get("hash"), "item": c["item"]["title"], "item_id": c["item"].get("id") or c["item"].get("hash"), "channel": c.get("channel"), "messages": rows},
+    out({"with": name, "with_id": c["with_user"].get("hash"), "item": c["item"]["title"], "item_id": c["item"].get("id") or c["item"].get("hash"), "channel": c.get("channel"), "messages": rows,
+         "truncated": bool(c["messages"].get("next_from")), "next_cursor": None},
         [f"{name} | {c['item']['title']} | {c['item'].get('status', '')}"] + [f"{r['at']}  {r['from']}: {r['text']}" + ("" if r["type"] == "text" else f"  [{r['type']}]") for r in rows])
 
 
@@ -1212,7 +1240,7 @@ def unread(s, args):
 
 
 def pubnub(s, method, url, params, **kw):
-    """One PubNub write with the messaging token (fetched only when executing). No redirects, never retried; a sent request that fails is write_unverified."""
+    """One PubNub write with the messaging token (fetched only when executing). No redirects, never retried; a sent request that fails is unconfirmed."""
     params["auth"] = get(s, "/api/v3/instant-messaging/token")["token"]
     what = f"{method} {url.split('/')[3]}"
     with pace():
@@ -1505,31 +1533,8 @@ class Parser(argparse.ArgumentParser):
     def error(self, message): raise CliError(f"usage: {message.split(' (choose from')[0]}", 2, hint=hint(p, ARGV, message))
 
 
-def hint(parser, argv, message):
-    """next_step of an argparse error: the full corrected command when a valid word is close to the bad one, else the --help to run.
-    Same function as cli_session.cli.hint (copied, not imported: it stays one stdlib function). shortcut: reads argparse's private _actions."""
-    sub, path = parser, [parser.prog]
-    for tok in argv:
-        for a in sub._actions:
-            if isinstance(a, argparse._SubParsersAction) and tok in a.choices:
-                sub = a.choices[tok]
-                path.append(tok)
-                break
-    bad = re.match(r"unrecognized arguments: (\S+)", message) or re.search(r"invalid choice: '([^']*)'", message)
-    if bad:
-        word = bad[1].split("=")[0]
-        if word.startswith("-"):
-            pool = [s for a in sub._actions for s in a.option_strings]
-        else:
-            pool = re.sub(r"['\"]", "", (re.search(r"choose from (.*)\)", message) or [None, ""])[1]).split(", ")
-        close = difflib.get_close_matches(word, pool, 1, 0.6)
-        if close:
-            return "Did you mean `%s`?" % shlex.join([parser.prog] + [close[0] + t[len(word):] if t.split("=")[0] == word else t for t in argv])
-    return f"Run `{' '.join(path)} --help`."
-
-
 p = Parser(formatter_class=argparse.RawDescriptionHelpFormatter, prog="wallapop", description=__doc__, epilog="Exit codes: " + "; ".join(f"{k} {v}" for k, v in EXITS.items()) + ". Every write previews offline unless --confirm (abbreviated flags are rejected). Pagination: -n/--limit N where listed, --cursor TOKEN (= next_cursor of the previous page); a run sends at most 20 requests, 200 with --all (which ignores --limit); --dry-run prints the estimate.")
-p.add_argument("--json", action="store_true", help='machine output: {"schema_version":2,"ok":true,"outcome":"ok|preview","exit_code":0,"data":..,"error":null,"next_cursor":..}; errors {"ok":false,"outcome":SLUG,"exit_code":N,"data":null,"error":{code:SLUG,message,retryable,write_happened,writes,next_step,http,hint}}; accepted before or after the command')
+p.add_argument("--json", action="store_true", help='machine output: {"schema_version":2,"ok":true,"outcome":"ok|preview","exit_code":0,"data":..,"error":null}, and "truncated" and "next_cursor" with a list; errors {"ok":false,"outcome":SLUG,"exit_code":N,"data":null,"error":{code:SLUG,message,retryable,write_happened,writes,next_step,http,hint}}; accepted before or after the command')
 p.add_argument("--confirm", action="store_true", help="execute writes; without it every non-GET only previews offline (method, URL, body)")
 p.add_argument("--soft-drift", action="store_true", help="warn about optional response fields (default, overrides --strict-drift)")
 p.add_argument("--strict-drift", action="store_true", help="fail on optional response changes as well as required changes")
@@ -1819,11 +1824,12 @@ NEXT_STEP = {1: "check the input and the endpoint fixture", 2: "fix the argument
 def fail(e):
     wrote = write_happened()
     if wrote is None:  # also when blocked after the write was sent (the cool-down stays stored)
-        e = CliError(str(e), 6, e.http, "not confirmed: read the item, chat or offer back before repeating anything, the write may have landed")
+        wait = f"{e.hint}; then " if e.code == 5 else ""
+        e = CliError(str(e), 6, e.http, f"not confirmed, the write may have landed: {wait}read it back (`wallapop item ID`, `wallapop chat ID` or `wallapop offer ID`) before repeating anything")
     if JSON:
-        code = "write_unverified" if wrote is None else e.outcome or SLUG.get(e.code, "error")
-        emit(ok=False, outcome=code, exit_code=e.code, error={"code": code, "message": redact_text(str(e)), "retryable": e.code == 4 and not STAGES and e.outcome not in ("drift", "not_available"),
-                                                               "write_happened": wrote, "writes": STAGES or None,
+        code = "upstream" if wrote is None else e.outcome or SLUG.get(e.code, "error")
+        emit(ok=False, outcome="unconfirmed" if wrote is None else code, exit_code=e.code, error={"code": code, "message": redact_text(str(e)), "retryable": e.code == 4 and not STAGES and e.outcome not in ("drift", "not_available"),
+                                                               "write_happened": "unknown" if wrote is None else wrote, "writes": STAGES or None,
                                                                "next_step": e.hint or NEXT_STEP.get(e.code),
                                                                "http": e.http, "hint": e.hint})
     else: print(redact_text(f"error: {e}") + (f"\nhint: {e.hint}" if e.hint else ""), file=sys.stderr)

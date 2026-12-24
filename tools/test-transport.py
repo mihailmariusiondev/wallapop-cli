@@ -41,4 +41,4 @@ assert code(lambda: call(Fake(Resp(200, {"cf-mitigated": "challenge", "Retry-Aft
 assert env["halt_until"]() - time.time() > 7000
 n = len(sent)
 assert code(lambda: call(Fake(Resp(200)), "GET", "/e")) == 5 and len(sent) == n  # refused under the lock, nothing sent
-print("PASS: write stages, 5xx write_unverified, challenge halt, uncapped Retry-After, halt checked before sending")
+print("PASS: write stages, 5xx unconfirmed, challenge halt, uncapped Retry-After, halt checked before sending")

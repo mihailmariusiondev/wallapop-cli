@@ -136,11 +136,11 @@ positional arguments:
 options:
   -h, --help      show this help message and exit
   --json          machine output: {"schema_version":2,"ok":true,"outcome":"ok|
-                  preview","exit_code":0,"data":..,"error":null,"next_cursor":
-                  ..}; errors {"ok":false,"outcome":SLUG,"exit_code":N,"data":
-                  null,"error":{code:SLUG,message,retryable,write_happened,wri
-                  tes,next_step,http,hint}}; accepted before or after the
-                  command
+                  preview","exit_code":0,"data":..,"error":null}, and
+                  "truncated" and "next_cursor" with a list; errors {"ok":fals
+                  e,"outcome":SLUG,"exit_code":N,"data":null,"error":{code:SLU
+                  G,message,retryable,write_happened,writes,next_step,http,hin
+                  t}}; accepted before or after the command
   --confirm       execute writes; without it every non-GET only previews
                   offline (method, URL, body)
   --soft-drift    warn about optional response fields (default, overrides
@@ -152,7 +152,7 @@ options:
   --dry-run       explicit preview (the default); wins over --confirm
   --version       show program's version number and exit
 
-Exit codes: 0 ok or offline preview; 1 local failure (bad local input, unexpected response shape); 2 usage; 3 authentication: no session or an expired one; 4 upstream unavailable or rejected; 5 blocked: HTTP 403/429 or browser challenge; cool-down stored, every later command halts; 6 a write that may have landed (write_unverified: read it back, never retry). Every write previews offline unless --confirm (abbreviated flags are rejected). Pagination: -n/--limit N where listed, --cursor TOKEN (= next_cursor of the previous page); a run sends at most 20 requests, 200 with --all (which ignores --limit); --dry-run prints the estimate.
+Exit codes: 0 ok or offline preview; 1 local failure (bad local input, unexpected response shape); 2 usage; 3 authentication: no session or an expired one; 4 upstream unavailable or rejected; 5 blocked: HTTP 403/429 or browser challenge; cool-down stored, every later command halts; 6 a write that may have landed (unconfirmed: read it back, never retry). Every write previews offline unless --confirm (abbreviated flags are rejected). Pagination: -n/--limit N where listed, --cursor TOKEN (= next_cursor of the previous page); a run sends at most 20 requests, 200 with --all (which ignores --limit); --dry-run prints the estimate.
 ```
 <!-- command-inventory:end -->
 
@@ -188,9 +188,9 @@ See [config.example](config.example). Here `<tool>` is `wallapop-cli`; none is r
 
 ## Session and output
 
-If the session has expired the CLI re-reads that Chrome profile's files once by itself; if the profile holds no newer session (exit 3), open es.wallapop.com once in that Chrome, logged in. `doctor --live` checks the website session with one read. Other API commands obtain a fresh API bearer as transport setup. Wallapop issued a bearer with 300 seconds between its `iat` and `exp` claims in the live check. A long-running command reads the actual expiry and asks the same federated endpoint for a replacement before expiry. Bearers stay in memory. When Chrome’s underlying session expires, sign in again in the configured profile.
+If the session has expired the CLI re-reads that Chrome profile's files once by itself, and takes the session only when it belongs to the same account as before (the account id of the API bearer, kept in `WALLAPOP_COOKIE_FILE`.account; delete the cookie file to switch accounts on purpose); if the profile holds no newer session (exit 3), open es.wallapop.com once in that Chrome, logged in. `doctor --live` checks the website session with one read. Other API commands obtain a fresh API bearer as transport setup. Wallapop issued a bearer with 300 seconds between its `iat` and `exp` claims in the live check. A long-running command reads the actual expiry and asks the same federated endpoint for a replacement before expiry. Bearers stay in memory. When Chrome’s underlying session expires, sign in again in the configured profile.
 
-`--json`, `--confirm` and `--dry-run` work before or after the command. Family envelope: `{schema_version, ok, outcome, exit_code, data, error}`, plus `next_cursor` on paged reads and `dry_run` on previews. `error` is null on success, otherwise `{code, message, retryable, write_happened, next_step}` plus `http` and `hint`; `code` is the outcome slug (`local_error`, `usage`, `auth`, `upstream_error`, `write_unverified`, `halted`) and `data` is null. `write_happened` is `null` (a write was sent and its result is unknown, even if an earlier one landed), `true` (a write landed) or `false`; `writes[]` lists every write request of the run with its own `landed` value, so a later failure never hides an earlier landed write. Usage errors use the same envelope. `schema_version` is the family contract version, 2 in every CLI (1 had `error.code` equal to the exit code and no `data` or `error` key on some envelopes); a CLI bumps it only when it removes or retypes a documented key, new keys never bump. Callers read `ok`, `outcome`, `exit_code` and ignore unknown keys.
+`--json`, `--confirm` and `--dry-run` work before or after the command. Family envelope: `{schema_version, ok, outcome, exit_code, data, error}`, plus `truncated` and `next_cursor` beside a `data` that is a list (`inbox`, `chat` and `seller` carry them inside `data`) and `dry_run` on previews. `truncated` is true when more rows exist; `next_cursor` is null when the list cannot be resumed. `error` is null on success, otherwise `{code, message, retryable, write_happened, next_step}` plus `http` and `hint`; `code` is the outcome slug (`local_error`, `usage`, `auth`, `upstream_error`, `halted`; exit 6 has outcome `unconfirmed` and code `upstream`) and `data` is null. `write_happened` is `"unknown"` (a write was sent and its result is unknown, even if an earlier one landed), `true` (a write landed) or `false`; `writes[]` lists every write request of the run with its own `landed` value, so a later failure never hides an earlier landed write. Usage errors use the same envelope. `schema_version` is the family contract version, 2 in every CLI (1 had `error.code` equal to the exit code and no `data` or `error` key on some envelopes); a CLI bumps it only when it removes or retypes a documented key, new keys never bump. Callers read `ok`, `outcome`, `exit_code` and ignore unknown keys.
 
 | Exit | Meaning |
 |---|---|
@@ -199,8 +199,8 @@ If the session has expired the CLI re-reads that Chrome profile's files once by 
 | 2 | usage (abbreviated flags such as `--conf` are rejected) |
 | 3 | authentication (no or expired session) |
 | 4 | upstream unavailable or rejected, or `drift` naming a changed response field |
-| 5 | blocked: HTTP 403 or 429 or a Cloudflare challenge, on any request including the session bootstrap; the cool-down halts every later command |
-| 6 | `write_unverified`: a write was sent and then got a 5xx, 408, network error, timeout or HTML page, or a 429 or challenge (the cool-down is still stored), or a PubNub 403 (Wallapop's web app counts that as sent; no cool-down), so it may have landed (read it back, never retry) |
+| 5 | blocked: HTTP 403 or 429 or a Cloudflare challenge, on any request that is not a write, including the session bootstrap; the cool-down halts every later command |
+| 6 | `unconfirmed`: a write was sent and then got a 5xx, 408, network error, timeout or HTML page, or a 403, 429 or challenge (the cool-down is still stored; the 403 of pause and resume is a known refusal, exit 5), or a PubNub 403 (Wallapop's web app counts that as sent; no cool-down), so it may have landed (read it back, never retry) |
 
 This table dates from 28 November 2026. Before it, 1 covered network and upstream errors and halts; `doctor --json` carries the table in `data.exit_codes`.
 
@@ -208,9 +208,9 @@ Some commands format the result for humans or existing consumers. The saved read
 
 ## Doctor, pacing and halts
 
-`wallapop --json doctor` never touches the network or tries to log in. `doctor --live` makes exactly one request, a GET of the website's session endpoint (`es.wallapop.com/api/auth/session`) with the profile's cookies, with no redirect followed, no retry and no API login, and adds `data.api` (`state: accepted`); a session Wallapop does not accept exits 3, 403/429/challenge exits 5. It reports the version, the exit table, `auth_source` (`config` for the export file, `chrome-session` for the Chrome profile, `none` when no session cookie is found), the credential names it reads (never values), the last web version seen, the cookie source (export file or Chrome profile and its cookie database), whether the session cookie is present, expired or missing (read from the cookie store, expiry converted from Chrome's own format), the state directory, any active cool-down, and a `next_step` when you must log in again (`log in to es.wallapop.com in the Chrome profile at WALLAPOP_CHROME_PROFILE`, plus `WALLAPOP_BROWSER_CMD` when set).
+`wallapop --json doctor` never touches the network or tries to log in. `doctor --live` makes exactly one request, a GET of the website's session endpoint (`es.wallapop.com/api/auth/session`) with the profile's cookies, with no redirect followed, and adds `data.api` (`state: accepted`); a session Wallapop does not accept is renewed once from Chrome (a login) and else exits 3, 403/429/challenge exits 5. It reports the version, the exit table, `auth_source` (`config` for the export file, `chrome-session` for the Chrome profile, `none` when no session cookie is found), the credential names it reads (never values), the last web version seen, the cookie source (export file or Chrome profile and its cookie database), whether the session cookie is present, expired or missing (read from the cookie store, expiry converted from Chrome's own format), the state directory, any active cool-down, and a `next_step` when you must log in again (`log in to es.wallapop.com in the Chrome profile at WALLAPOP_CHROME_PROFILE`, plus `WALLAPOP_BROWSER_CMD` when set).
 
-Every request waits for the configured minimum plus up to one random second after the previous one finishes, on a clock shared by all processes (`WALLAPOP_STATE_DIR`). The clock's `flock` is held through the request, and the cool-down is checked while holding it, so queued processes never overlap or slip past a fresh halt. HTTP 429 or 403 or a Cloudflare challenge, on the session bootstrap, an API call or a PubNub publish (except a plain PubNub 403, see exit 6), stops the command with exit 5 (exit 6 `write_unverified` when it answers a write that may have landed) and stores the full `Retry-After` (seconds or HTTP date; default 300 s for 429, 60 s for 403 and challenges; no cap, the error and `doctor` show the end time) as the cool-down. Nothing is retried, writes never follow redirects and are never replayed.
+Every request waits for the configured minimum plus up to one random second after the previous one finishes, on a clock shared by all processes (`WALLAPOP_STATE_DIR`). The clock's `flock` is held through the request, and the cool-down is checked while holding it, so queued processes never overlap or slip past a fresh halt. HTTP 429 or 403 or a Cloudflare challenge, on the session bootstrap, an API call or a PubNub publish (except a plain PubNub 403, see exit 6), stops the command with exit 5 (exit 6 `unconfirmed` when it answers a write that may have landed) and stores the full `Retry-After` (seconds or HTTP date; default 300 s for 429, 60 s for 403 and challenges; no cap, the error and `doctor` show the end time) as the cool-down. Nothing is retried, writes never follow redirects and are never replayed.
 
 PubNub keys: `reply` and `read` publish through PubNub with the publish and subscribe keys the Wallapop web bundle ships to every browser (public client keys, hardcoded in `PUBNUB`); the per-user auth token is fetched only when executing. If Wallapop rotates them, take the new pair from the bundle.
 
@@ -258,4 +258,4 @@ Run `uv run --locked --group dev pytest` for the offline suite with sockets bloc
 
 - Exit 3 `auth`: no session cookie in `WALLAPOP_COOKIE_FILE` or `WALLAPOP_CHROME_PROFILE`, or the session lapsed after a month unused; open es.wallapop.com once in the user's Chrome, logged in (the CLI re-copies the session from its files by itself). A password login over HTTP does not exist: the login page needs a browser.
 - Exit 5 `halted`: Wallapop sent 403/429 or a challenge; wait until the time in the error (`doctor` shows it). Do not delete the `halt` file to force a retry.
-- Exit 6 `write_unverified`: a write may have landed; read the item or chat back, never resend.
+- Exit 6 `unconfirmed`: a write may have landed; read the item or chat back, never resend.

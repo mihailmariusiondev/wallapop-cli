@@ -2,6 +2,7 @@
 session expired, source unreadable, cool-down on disk, drifted version file and a flow GET each end in the documented exit code, never ok.
 Rows that live elsewhere: 401 and network down (test_read_contract::test_auth_and_network_next_step), 403/429/challenge stop
 (test_cooldown_next_step_and_doctor), required drift (test_required_drift_through_the_cli), write answered 429/403 (test_tasks)."""
+import base64
 import json
 import time
 
@@ -110,21 +111,58 @@ def chrome_cookie(cli, value, expires=None):
     return Cookie(0, cli.SESSION_COOKIE, value, None, False, ".wallapop.com", True, True, "/", True, True, stamp, False, None, None, {})
 
 
-def test_a_refused_session_is_replaced_from_the_user_chrome_and_the_login_repeats_once(cli, capsys, monkeypatch, tmp_path):
-    cookie_file(cli, tmp_path, monkeypatch)
+def accounts(cli, monkeypatch, **owners):
+    """The site refuses every session but those of `owners` (session cookie -> account id), whose bearer names the account. Returns the exchanges seen."""
     import http.cookiejar
-    fresh = http.cookiejar.CookieJar(); fresh.set_cookie(chrome_cookie(cli, "newer-session"))
-    monkeypatch.setattr(cli, "chrome_jar", lambda: fresh)
     seen = []
 
-    def reply(method, url):
-        if "version.json" in url:
-            return Resp(body={"version": "8.1.0", "appId": "web"})
-        seen.append(url)
-        return Resp(401)
-    cli.reply = reply
+    def request(self, method, url, **kw):
+        cli.calls.append((method.upper(), url))
+        if "version.json" in url: return Resp(200, {"version": "8.1.0", "appId": "web"})
+        if "federated" in url:
+            seen.append(session := self.cookies.get(cli.SESSION_COOKIE))
+            if session not in owners: return Resp(401)
+            claims = base64.urlsafe_b64encode(json.dumps({"sub": owners[session], "exp": int(time.time()) + 600}).encode()).decode().rstrip("=")
+            self.cookies.set("accessToken", f"header.{claims}.signature", domain=".wallapop.com")
+        return Resp(200, {"id": "me"})
+    monkeypatch.setattr(cli.requests.Session, "request", request)
+
+    def chrome(value):
+        jar = http.cookiejar.CookieJar(); jar.set_cookie(chrome_cookie(cli, value))
+        monkeypatch.setattr(cli, "chrome_jar", lambda: jar)
+    return seen, chrome
+
+
+def test_a_refused_session_is_replaced_from_the_user_chrome_and_the_login_repeats_once(cli, capsys, monkeypatch, tmp_path):
+    cookie_file(cli, tmp_path, monkeypatch)
+    seen, chrome = accounts(cli, monkeypatch, newer="alice")
+    chrome("newer")
+    assert run(cli, capsys, monkeypatch, "--json", "me")[0] == 0 and len(seen) == 2  # no account on record: the first one is accepted
+    assert "newer" in (tmp_path / "cookies.txt").read_text() and (tmp_path / "cookies.txt.account").read_text() == "alice"
+    cookie_file(cli, tmp_path, monkeypatch)
+    seen, chrome = accounts(cli, monkeypatch)
+    chrome("refused-too")
+    code, _ = run(cli, capsys, monkeypatch, "--json", "me")
+    assert code == 3 and len(seen) == 2 and "refused-too" not in (tmp_path / "cookies.txt").read_text()  # one repeat, then the stop
+
+
+def test_a_renewal_never_switches_accounts(cli, capsys, monkeypatch, tmp_path):
+    cookie_file(cli, tmp_path, monkeypatch)
+    mine = "fake-" + cli.SESSION_COOKIE
+    accounts(cli, monkeypatch, **{mine: "alice"})
+    assert run(cli, capsys, monkeypatch, "--json", "me")[0] == 0  # a normal login puts the account on record, without an extra request
+    assert len(cli.calls) == 3
+    _, chrome = accounts(cli, monkeypatch, other="bob", newer="alice")
+    chrome("other")
+    before = (tmp_path / "cookies.txt").read_text()
     code, env = run(cli, capsys, monkeypatch, "--json", "me")
-    assert code == 3 and "newer-session" in (tmp_path / "cookies.txt").read_text() and len(seen) == 2  # one repeat, then the stop
+    assert (code, env["outcome"]) == (3, "auth") and "same account" in env["error"]["message"] and "other" not in json.dumps(env["error"])
+    assert (tmp_path / "cookies.txt").read_text() == before and not [u for _, u in cli.calls[3:] if "/users/me" in u]
+    chrome("newer")
+    assert run(cli, capsys, monkeypatch, "--json", "me")[0] == 0 and "newer" in (tmp_path / "cookies.txt").read_text()
+    (tmp_path / "cookies.txt").unlink()  # the deliberate switch
+    chrome("other")
+    assert run(cli, capsys, monkeypatch, "--json", "me")[0] == 0 and (tmp_path / "cookies.txt.account").read_text() == "bob"
 
 
 def test_the_same_chrome_session_cannot_help_so_it_stays_exit_3_after_one_request(cli, capsys, monkeypatch, tmp_path):

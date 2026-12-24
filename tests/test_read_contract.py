@@ -251,6 +251,27 @@ def test_paginated_listing_preserves_bare_and_wrapped_rows(cli, capsys, monkeypa
     assert code == 0 and result["data"] == rows and result["next_cursor"] == "opaque-next"
 
 
+def test_every_list_says_whether_it_was_cut(cli, capsys, monkeypatch):
+    from test_cli import fixture_body
+    cut = lambda env: (env["truncated"], env["next_cursor"])
+    cli.reply = lambda *_: Resp(200, {"data": [{"id": "a"}]}, {"x-nextpage": "since=c1"})
+    assert cut(run(cli, capsys, monkeypatch, "--json", "listings", "-n", "1")[1]) == (True, "c1")
+    cli.reply = lambda *_: Resp(200, {"data": [{"id": "a"}]})
+    for name in ("listings", "favorites", "favorite-lists"):
+        assert cut(run(cli, capsys, monkeypatch, "--json", name)[1]) == (False, None), name
+    cli.reply = lambda *_: Resp(200, [{"id": "a"}], {"x-nextpage": "page=2"})  # a raw read that cannot follow the next page still says so
+    assert cut(run(cli, capsys, monkeypatch, "--json", "api", "calls")[1]) == (True, None)
+    chats = {**fixture_body(cli, "chats.json"), "next_from": "n2"}
+    cli.reply = lambda _, url: Resp(200, {"unread_counter": 0} if url.endswith("/unread") else chats)
+    env = run(cli, capsys, monkeypatch, "--json", "inbox")[1]
+    assert cut(env["data"]) == (True, "n2") and env["next_cursor"] == "n2"
+    chat = fixture_body(cli, "chat.json")
+    for more in ("older", None):
+        chat["messages"]["next_from"] = more
+        cli.reply = lambda *_: Resp(200, chat)
+        assert cut(run(cli, capsys, monkeypatch, "--json", "chat", "c1")[1]["data"]) == (bool(more), None)
+
+
 def test_delivery_and_chat_preserve_discovered_ids(cli, capsys, monkeypatch):
     from test_cli import fixture_body
 

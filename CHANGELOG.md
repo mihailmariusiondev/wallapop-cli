@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- A write answered with HTTP 403 is exit 6 like one answered with 429 or a challenge (it was exit 5, `write_happened: false`): the change may have been applied. The cool-down is still stored. The 403 of pause and resume, known to be a refusal, stays exit 5, and so does a cool-down that was already running (nothing was sent).
+- Exit 6 is `outcome: "unconfirmed"`, `error.code: "upstream"`, `write_happened: "unknown"` (they were `write_unverified`, `write_unverified` and `null`).
+- A session renewed from Chrome must belong to the account of the saved one (the id inside the API bearer), else exit 3 and the saved session stays. Delete the cookie file to switch accounts on purpose.
+- Every list has `truncated` and `next_cursor` beside `data`; `inbox`, `chat` and `seller` carry them inside it.
+- `cli-session` pin moved: a usage error suggests a word only when it is one slip away.
 - An HTML page with HTTP 200 as the answer to a write is `write_unverified`; it counted as done. An unclear last write is no longer hidden by an earlier one that landed (`support`).
 - `offer --accept`, `--decline` and `--counter` need `--offer-id`, the offer you read. Before, they looked up the newest offer of the chat at execution, so one that arrived in between was the one answered.
 - Exit 6 (was 4) for `write_unverified`, a write that was sent and may have landed. `error.write_happened` stays `null`.
