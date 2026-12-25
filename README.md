@@ -86,8 +86,8 @@ My listings:
       change a listing's price, title or description; offline preview
   listing reserve|unreserve ITEM_ID
       preview with listing reserve ITEM_ID or listing unreserve ITEM_ID
-  listing sold ITEM_ID
-      mark sold outside Wallapop
+  listing sold ITEM_ID [--buyer USER_ID]
+      mark sold outside Wallapop; --buyer: record an in-person sale to that user, to review it later
   listing pause|resume ITEM_ID
       pause with Wallapop PRO or resume an eligible on-hold listing
   listing renew ITEM_ID
@@ -116,7 +116,7 @@ Sales and shipping:
       contest it, Wallapop decides (60-1000 chars)
   reviews [--user USER_ID]
       reviews I received, or another user's
-  pending-reviews [--days N]
+  pending-reviews [--days N] [--all]
       sales I still have to review, with their SALE_ID
   review-create SALE_ID --stars 1-5 [--comment T]
       review the other party; SALE_ID from pending-reviews (an item or chat id of the sale also works)
@@ -222,17 +222,17 @@ The session bootstrap first reads the public `https://web-static.wallapop.com/ve
 
 `wallapop selftest` exercises the task reads against the packaged fixtures with no network. `wallapop selftest --live` runs them sequentially with the authenticated session, discovers item, seller, conversation, listing and shipping request IDs itself, and lists the result per command. A dependent check is `n.a.` when its discovery read succeeds with no matching records. The report only contains statuses and reasons. A failure makes the command exit nonzero. Add `--json` for the same rows in the v2 envelope.
 
-Reads with recorded successful examples validate the response before rendering it, including paged tasks and individual reads in composite commands. A missing, null or wrong-type required field exits 4 with `outcome: "drift"` and names the command and JSON field path. A known optional field that is missing, null, empty or of another type keeps the data and adds a warning by default. New keys are accepted. Use `--strict-drift` to fail on optional changes too, or `--soft-drift` to explicitly retain the default. [Coverage](COVERAGE.md) lists routes awaiting a successful capture. See `scripts/build-response-schemas.py --help` for generation from scrubbed fixtures and private captures.
+Reads with recorded successful examples validate the response before rendering it, including paged tasks and individual reads in composite commands. A missing, null or wrong-type required field exits 4 with `outcome: "drift"` and names the command and JSON field path. A known optional field of another type keeps the data and adds a warning by default; one that is missing, null or empty is normal and says nothing (so a renamed optional field only shows under `--strict-drift`). New keys are accepted. Use `--strict-drift` to fail on optional changes too, absences included, or `--soft-drift` to explicitly retain the default. [Coverage](COVERAGE.md) lists routes awaiting a successful capture. See `scripts/build-response-schemas.py --help` for generation from scrubbed fixtures and private captures.
 
 ## Endpoint commands by area
 
 - Profile details use `me`, `me-stats` and `me-extra-info`. Public profiles use `user`, `user-reviews` (review summary) and `user-items`.
-- Active listings use `listings`, sold listings use `listings --sold`, and counters use `counters ITEM_ID`. `reviews` reads my received reviews (`--user USER_ID` for another account; it looks up my ID with one `/users/me` read) and `user-items-review` is the legacy review list, always empty now. `pending-reviews [--days N]` lists my sales and purchases still waiting for my review (checks `reviews-sales` for each sale of the last N days). Its `sale_id` is the SALE_ID of `review-create SALE_ID --stars N`; the delivery request ID of `delivery` or `dispute` is not a sale ID, and `review-create` also takes the item ID or chat ID of the sale and refuses any other ID with this hint. The sale ID is also the `id` of the rows of `bff-sales-as-seller` and `bff-sales-as-buyer`.
+- Active listings use `listings`, sold listings use `listings --sold`, and counters use `counters ITEM_ID`. `reviews` reads my received reviews (`--user USER_ID` for another account; it looks up my ID with one `/users/me` read) and `user-items-review` is the legacy review list, always empty now. `pending-reviews [--days N] [--all]` lists my sales and purchases still waiting for my review (checks `reviews-sales` for each sale of the last N days: 8 sales a run, 98 with `--all`; `unchecked` counts the rest). Its `sale_id` is the SALE_ID of `review-create SALE_ID --stars N`; the delivery request ID of `delivery` or `dispute` is not a sale ID, and `review-create` also takes the item ID or chat ID of the sale and refuses any other ID with this hint. The sale ID is also the `id` of the rows of `bff-sales-as-seller` and `bff-sales-as-buyer`.
 - The listing wizard uses `upload-next-step`, `upload-draft-photo`, `item-form-components` and `create-item`. `item-edit` and `item-form-components` provide inputs for the full replacement sent by `edit ITEM_ID --data JSON`. Pass an explicit `--order` to `photo-add`.
 - Seller shipments use `deliveries` and buyer shipments use `bff-delivery-deliveries-ongoing-as-buyer`. Use `delivery REQUEST_ID` or `delivery TRANSACTION_ID --by transaction` for tracking details.
 - Archived chats use `bff-messaging-archived`. `translate --data JSON` takes the conversation ID and message IDs and timestamps shown in its fixture. `reply CONVERSATION_ID "TEXT"` previews one message of up to 300 characters offline. On execution it reads the chat and `me` for the channel and participants. The older `reply CONVERSATION_ID CHANNEL FROM_USER TO_USER TEXT` skips those reads. Sending needs `--confirm`; read the conversation separately to verify delivery. `support "QUERY"` writes to Wallapop support instead: it opens the support chat (`ai-pg-chatbot`) and sends the query of up to 255 characters, printing the reply; `--chat CHAT_ID` continues an open chat. The ticket limits (subject 1-30, description 60-240 characters) are checked offline on `create-support-ticket --data` too.
 - `password-change --password-stdin` reads the current and the new password from stdin, one per line; passwords are never arguments and previews mask them.
-- `reserve`, `favorite` and `follow` accept `--clear` to send the inverse boolean to the same endpoint. `sold` marks a listing sold outside Wallapop, while `record-in-person-sale` represents the separate native sale action.
+- `reserve`, `favorite` and `follow` accept `--clear` to send the inverse boolean to the same endpoint. `sold` marks a listing sold outside Wallapop; with `--buyer USER_ID` (an id of `listing buyers ITEM_ID`) it records the web's in-person sale to that user instead, so both sides can be reviewed (`record-in-person-sale` is the same request by hand).
 
 ## Writes preview until `--confirm`
 

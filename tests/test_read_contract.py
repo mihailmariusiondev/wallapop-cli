@@ -91,15 +91,15 @@ def test_required_drift_through_the_cli(cli, capsys, monkeypatch, flags):
     assert not result["error"]["retryable"] and not result["error"]["write_happened"]
 
 
-@pytest.mark.parametrize("optional", [{}, {"blocked": None}, {"blocked": ""},
-                                      {"blocked": []}, {"blocked": {}}, {"blocked": "invalid"}])
-def test_optional_drift_warns_and_preserves_data(cli, capsys, monkeypatch, optional):
+@pytest.mark.parametrize("optional,warns", [({}, False), ({"blocked": None}, False), ({"blocked": ""}, True),
+                                            ({"blocked": []}, True), ({"blocked": {}}, True), ({"blocked": "invalid"}, True)])
+def test_optional_drift_warns_only_on_a_wrong_type(cli, capsys, monkeypatch, optional, warns):
     body = {"amount": 5, "currency": "EUR", "new_provider_field": 42, **optional}
     cli.reply = lambda *_: Resp(200, body)
     code, result = run(cli, capsys, monkeypatch, "--json", "wallet")
     assert code == 0 and result["data"] == body
-    assert any("wallet: GET response at $.blocked:" in w for w in result["warnings"])
-    assert not any("$.new_provider_field" in w for w in result["warnings"])
+    assert any("wallet: GET response at $.blocked:" in w for w in result.get("warnings", [])) is warns
+    assert not any("$.new_provider_field" in w for w in result.get("warnings", []))
 
 
 def test_strict_drift_is_opt_in_and_can_be_overridden(cli, capsys, monkeypatch):
@@ -107,7 +107,7 @@ def test_strict_drift_is_opt_in_and_can_be_overridden(cli, capsys, monkeypatch):
     code, result = run(cli, capsys, monkeypatch, "--json", "--strict-drift", "wallet")
     assert (code, result["outcome"]) == (4, "drift") and "$.blocked" in result["error"]["message"]
     code, result = run(cli, capsys, monkeypatch, "--json", "--strict-drift", "wallet", "--soft-drift")
-    assert code == 0 and any("$.blocked" in w for w in result["warnings"])
+    assert code == 0 and "warnings" not in result
 
 
 def test_optional_wrong_types_do_not_break_task_decoders(cli, capsys, monkeypatch):

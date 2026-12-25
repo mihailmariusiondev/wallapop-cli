@@ -405,7 +405,8 @@ def call(s, method, path, read=False, raw=False, **kw):
             error = drift_error(method, field, detail)
             if STRICT_DRIFT or not optional:
                 raise error
-            DRIFT_WARNINGS.append(str(error))
+            if not detail.startswith("optional field"):  # absent or empty is normal; only a wrong type warns by default
+                DRIFT_WARNINGS.append(str(error))
     if raw:
         return r
     return {"_text": redact_body(body, 500)} if plain else body
@@ -435,10 +436,10 @@ def schema_errors(schema, value, path="$", optional=False):
     kind = {dict: "object", list: "array", str: "string", int: "number",
             float: "number", bool: "boolean", type(None): "null"}.get(type(value))
     kinds = schema.get("type")
-    if kinds and kind not in kinds:
+    if kinds and kind not in kinds and not (optional and value is None):
         yield path, f"expected {' or '.join(kinds)}, got {kind}", optional
         return
-    if optional and (value is None or value == "" or value == [] or value == {}):
+    if optional and value in (None, "", [], {}):
         yield path, "optional field is null or empty", True
         return
     if isinstance(value, dict):
@@ -1078,6 +1079,10 @@ def item_state(s, args):
     path = f"/api/v3/items/{item_id}"
     if command == "delete":
         return write_result(call(s, "DELETE", path))
+    if command == "sold" and args.buyer is not None:  # the web records this sale instead of "sold outside", never both
+        sale_id = str(uuid.uuid4())
+        call(s, "POST", "/api/v3/sales", json={"item_id": item_id, "buyer_user_id": args.buyer, "type": "F2F", "sale_id": sale_id})
+        return done(f"sale {sale_id} recorded; review the buyer with: wallapop review-create {sale_id} --stars N", sale_id=sale_id)
     if CONFIRM and command == "deactivate":
         # The web catalog derives Pro eligibility from the profile's featured flag.
         profile = get(s, "/api/v3/users/me")
@@ -1407,6 +1412,7 @@ def dispute(s, args):
     link = next((x for x in re.findall(r"wallapop://selfservice/dispute\?[^\"']+", json.dumps(track))), None)
     if not link: return out({"dispute": None}, [f"{args.id}: no dispute"])
     q = urllib.parse.parse_qs(link.split("?", 1)[1])
+    if not q.get("d"): raise drift_error("GET", "dispute link", "no dispute id (d=) in it; open this shipment in the app")
     d = get(s, f"/bff/delivery/self_service/disputes/{q['d'][0]}/summary")
     ret = fields(d.get("delivery_return_info"))
     lines = [f"dispute {d.get('id')}  status: {d.get('status')}  opened {d.get('created_at')}"
@@ -1706,10 +1712,12 @@ body_args(q, True, "complete JSON item update; read item-edit and item-form-comp
 q.add_argument("--photo", help="replace the main image in the same update")
 q = add("photo-add", photo_add, "append a photo to one of my listings"); q.add_argument("id"); q.add_argument("file"); q.add_argument("--order", type=int, required=True)
 q = add("photo-delete", photo_delete, "remove a photo (id from `item ID` images[].id)"); q.add_argument("id"); q.add_argument("picture_id")
+BUYER_HELP = "record an in-person sale to this user (an id of `listing buyers ITEM_ID`), so both can be reviewed"
 for c, h in (("reserve", "mark reserved, or clear with --clear"), ("sold", "mark sold outside Wallapop"), ("delete", "delete a listing"),
              ("deactivate", "hide a listing (Wallapop PRO required)"), ("activate", "show an on-hold listing again if eligible"), ("reactivate", "renew an expired listing")):
     q = add(c, item_state, h); q.add_argument("id")
     if c == "reserve": q.add_argument("--clear", action="store_true")
+    if c == "sold": q.add_argument("--buyer", metavar="USER_ID", help=BUYER_HELP)
 add("bulk-delete", bulk_delete, "delete several listings (max 40)").add_argument("ids", nargs="+")
 add("categories", categories, "category tree with ids (for publish --category)")
 q = add("create-item", create_item, "create a listing from its complete JSON payload and main image")
@@ -1845,7 +1853,9 @@ for _n, (_m, _r, _mode) in ACTIONS.items():
 # --- task layer: the front door. Composites and the `listing` group; everything above stays reachable as `wallapop api NAME` or plain `wallapop NAME`.
 paging(add("inbox", inbox, "my chats, newest first, with the account's unread counter; role = seller (my listing) or buyer", parent=sub)).add_argument("--unread", action="store_true", help="only chats with unread messages")
 q = add("seller", seller, "a seller's profile, review summary and newest listings", parent=sub); q.add_argument("id"); q.add_argument("-n", "--limit", "--amount", "--count", "--max", type=limit, default=10, help="listings to show (1-500, default 10)")
-add("pending-reviews", pending_reviews, "finished sales (as seller or buyer) still waiting for my review, with the sale id review-create takes", parent=sub).add_argument("--days", type=int, default=30, help="only sales finished in the last N days (default 30; a run checks at most 8 sales, --all 98)")
+q = add("pending-reviews", pending_reviews, "finished sales (as seller or buyer) still waiting for my review, with the sale id review-create takes", parent=sub)
+q.add_argument("--days", type=int, default=30, help="only sales finished in the last N days (default 30)")
+q.add_argument("--all", "--all-pages", action="store_true", help="check up to 98 sales instead of 8 (up to 200 paced requests)")
 lsub = sub.add_parser("listing", description="one of my listings: show, buyers, edit, reserve, unreserve, sold, pause, resume, renew, delete, photo-add, photo-delete, create").add_subparsers(dest="verb", required=True, metavar="VERB")
 add("show", listing_show, "a listing's detail plus views and favourites", parent=lsub).add_argument("id")
 add("buyers", buyers, "users who chatted about one of my listings", parent=lsub).add_argument("id")
@@ -1854,7 +1864,8 @@ q = add("edit", listing_edit, "change price, title or description; preview the r
 q.add_argument("id"); q.add_argument("--price", type=price, help="new price in EUR"); q.add_argument("--title"); q.add_argument("--description")
 for _v, _c, _h in (("reserve", "reserve", "mark reserved"), ("unreserve", "reserve", "clear the reservation"), ("sold", "sold", "mark sold outside Wallapop"),
                    ("pause", "deactivate", "hide the listing (Wallapop PRO required)"), ("resume", "activate", "show an on-hold listing again if eligible"), ("renew", "reactivate", "renew an expired listing"), ("delete", "delete", "delete the listing")):
-    add(_v, item_state, _h + " (write: previews unless --confirm)", parent=lsub, cmd=_c, clear=_v == "unreserve").add_argument("id")
+    q = add(_v, item_state, _h + " (write: previews unless --confirm)", parent=lsub, cmd=_c, clear=_v == "unreserve"); q.add_argument("id")
+    if _v == "sold": q.add_argument("--buyer", metavar="USER_ID", help=BUYER_HELP)
 q = add("photo-add", photo_add, "append a photo (write: previews unless --confirm)", parent=lsub); q.add_argument("id"); q.add_argument("file"); q.add_argument("--order", type=int, required=True, help="position, 0 = main photo")
 q = add("photo-delete", photo_delete, "remove a photo (PICTURE_ID from `listing show` images[].id; write: previews unless --confirm)", parent=lsub); q.add_argument("id"); q.add_argument("picture_id")
 q = add("create", create_item, "new listing from the main photo and the complete item JSON (fields: fixture docs/fixtures/create-item.json; write: previews unless --confirm)", parent=lsub)
@@ -1876,7 +1887,7 @@ TASK_GROUPS = (
     ("My listings", (("listings [--sold] [-n N]", "list my active listings; use listings --sold for sold listings"),
                      ("listing show ITEM_ID", "detail plus views and favourites"), ("listing buyers ITEM_ID", "see who asked about this listing"),
                      ("listing edit ITEM_ID [--price EUR] [--title T] [--description D]", "change a listing's price, title or description; offline preview"),
-                     ("listing reserve|unreserve ITEM_ID", "preview with listing reserve ITEM_ID or listing unreserve ITEM_ID"), ("listing sold ITEM_ID", "mark sold outside Wallapop"),
+                     ("listing reserve|unreserve ITEM_ID", "preview with listing reserve ITEM_ID or listing unreserve ITEM_ID"), ("listing sold ITEM_ID [--buyer USER_ID]", "mark sold outside Wallapop; --buyer: record an in-person sale to that user, to review it later"),
                      ("listing pause|resume ITEM_ID", "pause with Wallapop PRO or resume an eligible on-hold listing"), ("listing renew ITEM_ID", "renew an expired listing"), ("listing delete ITEM_ID", "delete it"),
                      ("listing photo-add ITEM_ID FILE --order N", "add a photo"), ("listing photo-delete ITEM_ID PICTURE_ID", "remove a photo"),
                      ("listing create FILE --data JSON", "publish a new listing from the complete item JSON"))),
@@ -1884,7 +1895,7 @@ TASK_GROUPS = (
                             ("delivery REQUEST_ID [--by transaction]", "tracking of one shipment"),
                             ("dispute REQUEST_ID", "a buyer's dispute: status, claim, return deadline"), ("dispute-accept DISPUTE_ID", "accept it (agree to the return)"),
                             ("dispute-escalate DISPUTE_ID \"REASON\"", "contest it, Wallapop decides (60-1000 chars)"), ("reviews [--user USER_ID]", "reviews I received, or another user's"),
-                            ("pending-reviews [--days N]", "sales I still have to review, with their SALE_ID"), ("review-create SALE_ID --stars 1-5 [--comment T]", "review the other party; SALE_ID from pending-reviews (an item or chat id of the sale also works)"))),
+                            ("pending-reviews [--days N] [--all]", "sales I still have to review, with their SALE_ID"), ("review-create SALE_ID --stars 1-5 [--comment T]", "review the other party; SALE_ID from pending-reviews (an item or chat id of the sale also works)"))),
     ("Maintenance", (("drift [--live]", "has the site changed since the saved fixtures"),
                      ("selftest [--live]", "check all read tasks with fixtures or with the live site"))),
 )

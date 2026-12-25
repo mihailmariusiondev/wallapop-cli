@@ -6,7 +6,7 @@ import time
 
 import pytest
 
-from test_cli import Resp, cli, fixture_body, run  # noqa: F401  (cli is a fixture)
+from test_cli import DOCS, Resp, cli, fixture_body, run  # noqa: F401  (cli is a fixture)
 
 EDIT_VIEW = {"id": "it1", "taxonomy": [{"id": "100"}, {"id": "12485"}], "location": {"latitude": 40.4, "longitude": -3.7},
              "shipping": {"user_allows_shipping": True, "cost_configuration_id": "cc1"}, "type_attributes": {"up_to_kg": {"value": "2.0"}},  # the edit view answers a string
@@ -581,3 +581,59 @@ def test_an_unclear_support_query_is_not_hidden_by_the_chat_that_opened(cli, cap
     code, env = run(cli, capsys, monkeypatch, "--json", "--confirm", "support", "where is my parcel")
     assert [w["landed"] for w in env["error"]["writes"]] == [True, None]
     assert (code, env["outcome"]) == (6, "unconfirmed") and env["error"]["write_happened"] == "unknown"
+
+
+def test_pending_reviews_all_checks_every_sale(cli, capsys, monkeypatch):
+    one = fixture_body(cli, "bff-sales-as-seller.json")["sales"][0]
+    many = {"sales": [{**one, "id": f"sale-{n}", "user": {"hash": "buyer"}, "finished_at": int(time.time() * 1000) - n} for n in range(20)]}
+    routes(cli, {"/as_seller": many, "/as_buyer": {"sales": []}, "/users/me": {"id": "me-1"}, "/reviews/sales/": [], "/create-review": {"to_user": {"name": "Pat"}}})
+    code, env = run(cli, capsys, monkeypatch, "--json", "pending-reviews", "--days", "90")
+    assert (code, len(env["data"]), env["unchecked"], env["truncated"]) == (0, 8, 12, True)
+    code, env = run(cli, capsys, monkeypatch, "--json", "pending-reviews", "--all", "--days", "90")
+    assert (code, len(env["data"]), env["unchecked"], env["truncated"]) == (0, 20, 0, False)
+
+
+@pytest.mark.parametrize("link", ["wallapop://selfservice/dispute?t=tx1&b=false", "wallapop://selfservice/dispute?t=tx1&d=&b=false"])
+def test_dispute_link_without_an_id_is_named_drift(cli, capsys, monkeypatch, link):
+    track = fixture_body(cli, "bff-delivery-transaction-tracking.json")
+    track["shipping_status"]["actions"][0]["action"]["payload"]["link_url"] = link
+    routes(cli, {"/transaction-tracking": track})
+    code, env = run(cli, capsys, monkeypatch, "--json", "dispute", "req1")
+    assert (code, env["outcome"]) == (4, "drift") and "dispute id" in env["error"]["message"] and len(cli.calls) == 1
+
+
+def test_inbox_is_quiet_about_absent_optional_fields_but_not_wrong_types(cli, capsys, monkeypatch):
+    saved = fixture_body(cli, "chats.json")
+    first = saved["conversations"][0]
+    del first["messages"]["messages"][0]["from_self"]
+    first["with_user"]["image_url"], first["with_user"]["slug"] = "", None
+    routes(cli, {"/bff/messaging/inbox": saved, "/messages/unread": {"unread_counter": 0}})
+    code, env = run(cli, capsys, monkeypatch, "--json", "inbox")
+    assert code == 0 and "warnings" not in env
+    code, env = run(cli, capsys, monkeypatch, "--json", "inbox", "--strict-drift")
+    assert (code, env["outcome"]) == (4, "drift")
+    first["with_user"]["blocked"] = "no"
+    code, env = run(cli, capsys, monkeypatch, "--json", "inbox")
+    assert code == 0 and len(env["warnings"]) == 1 and "with_user.blocked: expected boolean, got string" in env["warnings"][0]
+
+
+@pytest.mark.parametrize("argv", [("listing", "sold"), ("sold",)])
+def test_sold_to_a_buyer_records_the_in_person_sale_as_the_web_does(cli, capsys, monkeypatch, argv):
+    saved = json.loads((DOCS / "fixtures" / "record-in-person-sale.json").read_text())["request"]
+    item, buyer = saved["body"]["item_id"], saved["body"]["buyer_user_id"]
+    sent = []
+    call = cli.call
+    monkeypatch.setattr(cli, "call", lambda s, method, path, **kw: sent.append(kw.get("json")) or call(s, method, path, **kw))
+    code, env = run(cli, capsys, monkeypatch, "--json", *argv, item, "--buyer", buyer)
+    req = env["data"]["requests"]
+    assert (code, env["outcome"], len(req), cli.calls) == (0, "preview", 1, [])
+    assert (req[0]["method"], req[0]["url"]) == (saved["method"], "https://" + saved["host"] + saved["path"])
+    assert {**req[0]["body"], "sale_id": saved["body"]["sale_id"]} == saved["body"]
+    code, env = run(cli, capsys, monkeypatch, "--json", *argv, item, "--buyer", buyer, "--confirm")
+    assert code == 0 and cli.calls == [("POST", "https://api.wallapop.com/api/v3/sales")]  # one write, no separate "sold outside"
+    assert env["data"]["sale_id"] == sent[-1]["sale_id"]
+
+
+def test_sold_refuses_an_empty_buyer_instead_of_selling_outside(cli, capsys, monkeypatch):
+    code, env = run(cli, capsys, monkeypatch, "--json", "listing", "sold", "it1", "--buyer", "", "--confirm")
+    assert (code, env["outcome"], cli.calls) == (2, "usage", [])
