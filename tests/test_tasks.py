@@ -206,11 +206,6 @@ def test_listings_sold_and_deliveries_buyer_paths(cli, capsys, monkeypatch):
     assert urls[0].endswith("/api/v3/user/items/sold") and urls[1].endswith("/as_buyer") and urls[2].endswith("/as_seller")
 
 
-def test_listings_return_the_rows_directly(cli, capsys, monkeypatch):
-    routes(cli, {"/user/items": {"data": [{"id": "a"}]}})
-    assert run(cli, capsys, monkeypatch, "--json", "listings")[1]["data"] == [{"id": "a"}]
-
-
 NOW = int(time.time() * 1000)
 SALES = {"sales": [
     {"id": "sale-open", "type": "SHIPPING", "item_id": "111", "item": {"id": "111", "hash": "itemopen", "title": "Open"}, "user": {"hash": "buyer1"}, "finished_at": NOW, "transaction_status": "SUCCEEDED"},

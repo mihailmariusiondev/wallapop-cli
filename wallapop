@@ -332,7 +332,7 @@ def halt(r, what):
     except ValueError:
         try: secs = parsedate_to_datetime(ra).timestamp() - time.time()
         except (TypeError, ValueError): secs = 60 if r.status_code == 403 and not challenge and is_refusal(r) else 3600
-    secs = min(max(secs, 1), 30 * 86400)  # only to keep the timestamp representable; the message shows the raw header next to the applied wait
+    secs = min(max(secs, 60), 30 * 86400)  # a minute at least, even when the site says 0; the top only keeps the timestamp representable; the message shows the raw header next to the applied wait
     with open(os.path.join(STATE, "halt"), "w") as f: f.write(str(time.time() + secs))
     kind = "browser challenge" if challenge else f"HTTP {r.status_code}"
     raise CliError(f"{what}: {kind}; halted for {int(secs)} s (Retry-After {ra or 'absent, default used'})", 5, r.status_code,
@@ -1260,8 +1260,6 @@ def offer(s, args):
     answer the one in --offer-id as the web's offer screen does (PATCH offers/ID/status ACCEPTED|DECLINED, PATCH offers/ID/offer-price); writes preview unless --confirm."""
     writes = [w for w in (args.accept, args.decline, args.counter is not None) if w]
     if len(writes) > 1: raise CliError("use only one of --accept, --decline, --counter", 2)
-    if args.counter is not None and not (0 < args.counter < 1_000_000 and round(args.counter, 2) == args.counter):
-        raise CliError("--counter takes a positive price in EUR with at most 2 decimals", 2)
     if not args.id and not args.offer_id: raise CliError("give a CONVERSATION_ID or --offer-id", 2)
     if writes:
         oid = args.offer_id
@@ -1582,8 +1580,17 @@ def seller_requests(s, args):
 # --- cli ------------------------------------------------------------------------------------------
 
 class Parser(argparse.ArgumentParser):
-    def __init__(self, *a, **k):
-        super().__init__(*a, **{"allow_abbrev": False, **k})  # `--conf` must not mean --confirm: an approval hook can then match the full flag
+    """Built on first use: a run needs one of the ~400 command parsers, and building them all was the largest part of its start-up."""
+    def __init__(self, *a, **k): self._todo = [(super().__init__, a, {"allow_abbrev": False, **k})]  # `--conf` must not mean --confirm: an approval hook can then match the full flag
+    def later(self, f, *a, **k): f(*a, **k) if self._todo is None else self._todo.append((f, a, k))
+    def add_argument(self, *a, **k): self.later(super().add_argument, *a, **k)
+    def set_defaults(self, **k): self.later(super().set_defaults, **k)
+
+    def __getattr__(self, name):  # only reached while an attribute is missing, so any use of the parser builds it
+        todo, self.__dict__["_todo"] = self.__dict__.get("_todo"), None
+        if not todo: raise AttributeError(name)
+        for f, a, k in todo: f(*a, **k)
+        return getattr(self, name)
 
     def error(self, message): raise CliError(f"usage: {message.split(' (choose from')[0]}", 2, hint=hint(p, ARGV, message))
 
@@ -1621,6 +1628,18 @@ def body_args(q, required, help):
 ARGV_SECRET = re.compile(r"passw|parola|token|authori[sz]ation|cookie|secret|card|cvv|iban|api_?key", re.I)
 
 
+FREE_TEXT = {name for name, (path, _, _) in READS.items() if "={id}" in path}  # their ID is a query value
+
+
+def check_ids(args):
+    """An empty id, `..` or one of ? # % / would turn the request into another one."""
+    for name in ("id", "ids", "item", "items", "picture_id", "sale_id", "offer_id", "conversation", "user", "buyer"):
+        value = getattr(args, name, None)
+        for one in value if isinstance(value, list) else [value]:
+            if isinstance(one, str) and re.search(r"^\.*$|[?#%/\s]", one) and args.cmd not in FREE_TEXT:
+                raise CliError(f"{name}: {one!r} is not an id", 2, hint="give it as a list command prints it: not empty, no spaces, no ? # % /")
+
+
 def argv_secret(args):
     """Name of the first argv option carrying a secret-looking key (JSON keys at any depth, KEY=VALUE keys) or a bearer/JWT value, else None."""
     def keys(v):
@@ -1643,6 +1662,11 @@ WALKERS = (search, user_items, listings, favorites)  # commands whose request co
 def limit(v):
     n = int(v)
     if not 1 <= n <= 500: raise argparse.ArgumentTypeError("must be 1-500")
+    return n
+
+
+def price(v):
+    if not (0 < (n := float(v)) < 1_000_000 and round(n, 2) == n): raise argparse.ArgumentTypeError("must be a positive price with at most 2 decimals, under 1000000")
     return n
 
 
@@ -1705,8 +1729,8 @@ add("saved-search-add", saved_search_set, "save a search alert").add_argument("k
 add("saved-search-delete", saved_search_set, "delete a saved search").add_argument("id")
 paging(add("chats", chats, "inbox, newest first, unread flagged"))
 q = add("chat", chat, "messages of one conversation"); q.add_argument("id"); q.add_argument("-n", "--limit", "--amount", "--count", "--max", type=limit, default=100, help="newest N messages (1-500)")
-q = add("offer", offer, "the newest offer in one chat: price, status, actions; --accept, --decline or --counter EUR answer the one in --offer-id (writes preview unless --confirm)"); q.add_argument("id", nargs="?", default=""); q.add_argument("--offer-id", help="offer id instead of a chat; required to answer one"); q.add_argument("--raw", action="store_true", help="also print the whole offer-details response")
-q.add_argument("--accept", action="store_true", help="accept it: the buyer then has 24 h to buy at that price"); q.add_argument("--decline", action="store_true", help="decline it"); q.add_argument("--counter", type=float, metavar="EUR", help="answer with a new price")
+q = add("offer", offer, "the newest offer in one chat: price, status, actions; --accept, --decline or --counter EUR answer the one in --offer-id (writes preview unless --confirm)"); q.add_argument("id", nargs="?"); q.add_argument("--offer-id", help="offer id instead of a chat; required to answer one"); q.add_argument("--raw", action="store_true", help="also print the whole offer-details response")
+q.add_argument("--accept", action="store_true", help="accept it: the buyer then has 24 h to buy at that price"); q.add_argument("--decline", action="store_true", help="decline it"); q.add_argument("--counter", type=price, metavar="EUR", help="answer with a new price")
 add("unread", unread, "unread message counter")
 q = add("reply", pn_publish, "send one chat message (max 300 chars): reply CONVERSATION_ID \"TEXT\" previews offline and resolves the channel and users when executing; the older form CONVERSATION CHANNEL FROM_USER TO_USER TEXT supplies them directly")
 q.add_argument("conversation"); q.add_argument("rest", nargs="+", metavar="TEXT", help="the quoted message, or CHANNEL FROM_USER TO_USER TEXT")
@@ -1746,8 +1770,7 @@ for _n, (_m, _p, _h, _b, _pos) in GATED.items():
     for _a in _pos:
         if _a.endswith("*"): _q.add_argument(_a[:-1], nargs="+")
         else: _q.add_argument(_a)
-    if _b is None: body_args(_q, not _pos, "JSON body (not capturable without executing the action)")
-    else: _q.add_argument("--data", help=argparse.SUPPRESS)
+    if _b is None: _q.later(body_args, _q, not _pos, "JSON body (not capturable without executing the action)")
     if _n == "bump-use": _q.add_argument("--type", default="city_bump"); _q.add_argument("--days", type=int, default=3)
     if _n == "bump-schedule": _q.add_argument("--start", type=int, required=True, help="epoch ms"); _q.add_argument("--end", type=int, required=True); _q.add_argument("--type", default="city_bump")
     if _n == "bump-buy": _q.add_argument("--charged-with", default="CREDIT_CARD")
@@ -1812,7 +1835,7 @@ for _n, (_m, _r, _mode) in ACTIONS.items():
     _q = add(_n, action, f"{_m} {_r}" + ("" if _mode == "live" else " [opens a support chat: previews unless --confirm]" if STATE_GET.search("/" + _r) else " [browser navigation: preview only]" if _m in ("GET", "HEAD") else " [write, never run in verification: previews unless --confirm]"))
     _q.add_argument("ids", nargs="*", help="values for the {} parts of the route, in order")
     _q.add_argument("--param", action="append", default=[], metavar="KEY=VALUE", help="query parameter (repeatable)")
-    body_args(_q, False, "JSON request body")
+    _q.later(body_args, _q, False, "JSON request body")
     _q.add_argument("--header", action="append", default=[], metavar="KEY=VALUE", help="request header (repeatable)")
     if _mode == "dry-run":
         _q.add_argument("--form", action="append", default=[], metavar="KEY=VALUE", help="form field (repeatable)")
@@ -1828,7 +1851,7 @@ add("show", listing_show, "a listing's detail plus views and favourites", parent
 add("buyers", buyers, "users who chatted about one of my listings", parent=lsub).add_argument("id")
 paging(add("list", listings, "my active listings, the same as the `listings` task", parent=lsub), 50).add_argument("--sold", action="store_true", help="my sold listings instead")
 q = add("edit", listing_edit, "change price, title or description; preview the requested fields offline, then build the complete update from the listing's edit form when executing with --confirm", parent=lsub)
-q.add_argument("id"); q.add_argument("--price", type=float, help="new price in EUR"); q.add_argument("--title"); q.add_argument("--description")
+q.add_argument("id"); q.add_argument("--price", type=price, help="new price in EUR"); q.add_argument("--title"); q.add_argument("--description")
 for _v, _c, _h in (("reserve", "reserve", "mark reserved"), ("unreserve", "reserve", "clear the reservation"), ("sold", "sold", "mark sold outside Wallapop"),
                    ("pause", "deactivate", "hide the listing (Wallapop PRO required)"), ("resume", "activate", "show an on-hold listing again if eligible"), ("renew", "reactivate", "renew an expired listing"), ("delete", "delete", "delete the listing")):
     add(_v, item_state, _h + " (write: previews unless --confirm)", parent=lsub, cmd=_c, clear=_v == "unreserve").add_argument("id")
@@ -1903,10 +1926,11 @@ def main():
         if (i := next((i for i, a in enumerate(argv) if not a.startswith("-")), None)) is not None and argv[i] == "api":  # advanced layer: `api NAME` = `NAME`
             argv = argv[:i] + argv[i + 1:]
             if not any(not a.startswith("-") for a in argv[i:]):
-                return out(HELP, [f"{n:<44} {h}" for n, h in HELP.items()] + ["", "run one as `wallapop api NAME ...` or `wallapop NAME ...`; arguments: `wallapop NAME --help`"]) or 0
+                return (emit(data=HELP) if JSON else print("\n".join([f"{n:<44} {h}" for n, h in HELP.items()] + ["", "run one as `wallapop api NAME ...` or `wallapop NAME ...`; arguments: `wallapop NAME --help`"]))) or 0
         ARGV[:] = argv
         args = p.parse_args(argv); CONFIRM, JSON, FIELDS = args.confirm and not args.dry_run, args.json, args.fields
         STRICT_DRIFT = args.strict_drift and not args.soft_drift
+        check_ids(args)
         ALL = getattr(args, "all", False)
         if args.dry_run and args.fn in WALKERS:  # rule 16: the estimate is the run's ceiling, nothing is sent
             n = max_requests() if ALL else min(max_requests(), args.limit)
@@ -1914,6 +1938,8 @@ def main():
         COMMAND = "listing " + args.verb if hasattr(args, "verb") else args.cmd
         if opt := argv_secret(args):  # process arguments are visible to every local user and land in shell history
             raise CliError(f"{opt} carries a secret-looking key or value; refused", 2, hint="pass the JSON body with --data-stdin (auth headers come from the session; passwords: password-change --password-stdin)")
+        if args.fn in (pn_publish, mark_read) and (missing := [f"WALLAPOP_PUBNUB_{k.upper()}" for k, v in PUBNUB.items() if not v]):
+            raise CliError(f"{args.cmd} needs {' and '.join(missing)}", 2, hint=f"set them in {CONFIG_FILE}: the public PubNub keys in Wallapop's web bundle")
         if getattr(args, "data_stdin", False): args.data = sys.stdin.read()
         session = None if args.cmd in ("doctor", "drift") else LazySession()
         return args.fn(session, args) or 0
