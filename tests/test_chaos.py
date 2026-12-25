@@ -7,6 +7,7 @@ import json
 import os
 import signal
 import time
+import types
 
 import pytest
 
@@ -227,6 +228,24 @@ def test_the_account_file_never_blocks_a_login_and_an_empty_one_accepts_nobody(c
 def test_user_agent_is_the_user_chromes_own(cli, tmp_path, monkeypatch):
     (tmp_path / "chrome").mkdir(); (tmp_path / "chrome/Last Version").write_text("188.0.1.2")
     monkeypatch.setattr(cli, "PROFILE", str(tmp_path / "chrome"))
-    assert cli.chrome_major() == 188
+    assert cli.chrome_major(cli.PROFILE) == 188
     monkeypatch.setattr(cli, "PROFILE", str(tmp_path / "no-chrome"))
-    assert cli.chrome_major() == 154  # no Last Version: the old fixed User-Agent, not Chrome/0.0.0.0
+    assert cli.chrome_major(cli.PROFILE) > 0  # no Last Version: the library fallback, not Chrome/0.0.0.0
+
+
+def test_writes_never_follow_redirects(cli, monkeypatch):
+    seen = {}
+    monkeypatch.setattr(cli, "CONFIRM", True)
+    cli.call(types.SimpleNamespace(request=lambda method, url, **kw: seen.update(kw) or Resp()), "PUT", "/a")
+    assert seen["allow_redirects"] is False
+
+
+def test_renewal_keeps_other_cookies_of_the_file(cli, monkeypatch, tmp_path):
+    cookie_file(cli, tmp_path, monkeypatch)
+    path = tmp_path / "cookies.txt"
+    path.write_text(path.read_text() + f".example.com\tTRUE\t/\tTRUE\t{int(time.time()) + 3600}\tkept\tyes\n")
+    s = cli.requests.Session()
+    s.cookies.set(cli.SESSION_COOKIE, "renewed", domain=".wallapop.com", path="/", expires=int(time.time()) + 7200)
+    cli.save_session(s.cookies, {cli.SESSION_COOKIE: "old"})
+    text = path.read_text()
+    assert "renewed" in text and "kept" in text

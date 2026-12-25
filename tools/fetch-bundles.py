@@ -1,10 +1,10 @@
 #!/usr/bin/env -S python3 -I
-"""Download a site's current web JavaScript bundles for tools/resolve-routes.mjs. One file serves several sites (SITE picked by argument).
+"""Download a site's current web JavaScript bundles for tools/resolve-routes.mjs. The site is picked by argument.
 
-  python3 -I tools/fetch-bundles.py wp|ma BUNDLE_DIR      # then: node tools/resolve-routes.mjs SITE BUNDLE_DIR > routes.jsonl
+  python3 -I tools/fetch-bundles.py wp BUNDLE_DIR      # then: node tools/resolve-routes.mjs SITE BUNDLE_DIR > routes.jsonl
 
 Unauthenticated GETs of public pages and static assets only, sequential, 1-2 s apart; stops on 403/429 (exit 5). Starts from the entry pages,
-follows every chunk the downloaded code names (Angular `./chunk-X.js`, Next.js `static/chunks/X.js`, webpack `d.u` id->name/hash maps) on the
+follows every chunk the downloaded code names (Angular `./chunk-X.js`, Next.js `static/chunks/X.js`) on the
 site's static host. Hashed filenames never change content, so files already in BUNDLE_DIR are not fetched again. Writes BUNDLE_DIR/manifest.tsv
 (file, url, sha256, bytes) and prints the bundle id (sha256 of the sorted manifest) so two runs can be compared.
 """
@@ -12,7 +12,6 @@ import hashlib, os, random, re, sys, time, urllib.error, urllib.parse, urllib.re
 
 SITES = {
     "wp": (["https://es.wallapop.com/", "https://es.wallapop.com/app/catalog/published"], "web-static.wallapop.com"),
-    "ma": (["https://www.milanuncios.com/"], "scm-milanuncios-frontend-pro.milanuncios.com"),
 }
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36"
 MAX_FILES = 6000  # shortcut: hard stop against a crawl loop; Wallapop ships ~2,800 files today, raise it if the manifest hits it
@@ -35,10 +34,6 @@ def refs(text, url, host):
         found |= {base + n for n in re.findall(r"(?<![\w-])(chunk-[A-Z0-9]{8}\.js)", text)}
     if "/_next/" in url or "_next/static" in text:
         found |= {f"https://{host}/nextjs/_next/" + n for n in re.findall(r"static/chunks/[\w.-]+\.js", text)}
-    for m in re.finditer(r"(?:\(?\{([^{}]*)\}\)?\[e\]\|\|e\)\+\"\.\"\+)?\{([^{}]*)\}\[e\]\+\"\.js\"", text):  # webpack d.u: names map (optional) + hash map
-        names = dict(re.findall(r'(\d+):"([^"]+)"', m.group(1) or ""))
-        spa = next((u.rsplit("/", 1)[0] + "/" for u in found if "/spa/" in u), base)
-        found |= {f"{spa}{names.get(i, i)}.{h}.js" for i, h in re.findall(r'(\d+):"([0-9a-f]{8})"', m.group(2))}
     return found
 
 

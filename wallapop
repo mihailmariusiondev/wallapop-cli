@@ -12,6 +12,7 @@ from functools import cache
 from http.cookiejar import MozillaCookieJar
 import requests
 from cli_session import require_installed
+from cli_session.chrome import chrome_major
 from cli_session.cli import hint
 
 CONFIG_FILE = os.path.join(os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser("~/.config"), "wallapop-cli/config")
@@ -41,14 +42,7 @@ def setting(key, default=""):
 VERSION = "2.1.0"
 PROFILE = os.path.expanduser(setting("WALLAPOP_CHROME_PROFILE", "~/.config/google-chrome"))  # Chrome user-data dir holding the logged-in session
 COOKIE_FILE = os.path.expanduser(setting("WALLAPOP_COOKIE_FILE", os.path.join(os.environ.get("XDG_DATA_HOME") or "~/.local/share", "wallapop-cli/cookies.txt")))  # Netscape jar, 0600; used instead of Chrome once it exists; every login rewrites its session cookie
-def chrome_major():
-    """Major version of the user's Chrome, from the `Last Version` file of its user-data dir (154, the old fixed User-Agent's, when unreadable)."""
-    try:
-        with open(os.path.join(PROFILE, "Last Version")) as f: return int(f.read().split(".")[0])
-    except (OSError, ValueError): return 154
-
-
-UA = setting("WALLAPOP_USER_AGENT") or f"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/{chrome_major()}.0.0.0 Safari/537.36"  # the user's own Chrome
+UA = setting("WALLAPOP_USER_AGENT") or f"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/{chrome_major(PROFILE)}.0.0.0 Safari/537.36"  # the user's own Chrome
 API = "https://api.wallapop.com"
 WEB = "https://es.wallapop.com"
 VERSION_URL = "https://web-static.wallapop.com/version.json"  # the web app polls it (`${cdnUrl}version.json`); X-AppVersion = version without dots
@@ -279,9 +273,6 @@ class LazySession:
             self.s = login()
             self.expires = bearer_expiry(self.s)
         return self.s
-
-    def request(self, *a, **k):
-        return self.session().request(*a, **k)
 
 
 def halt_until():
@@ -822,8 +813,7 @@ def drift(s, args):
     it names parses. --live: web version and bundle id (version.json) vs the last one seen, plus the shape of one public read vs its saved
     fixture (two GETs, no login). A changed site is drift:true, never an upstream error."""
     if not args.live:
-        docs = os.path.join(os.path.dirname(os.path.realpath(__file__)), "docs")
-        with open(os.path.join(docs, "inventory.tsv"), encoding="utf-8") as f:
+        with open(os.path.join(DOCS, "inventory.tsv"), encoding="utf-8") as f:
             rows = [r for r in (l.rstrip("\n").split("\t") for l in f) if len(r) > 7 and r[6] == "site"]
         mapped = {name.split()[0] for r in rows for name in r[4].split(",") if name not in ("", "-")}
         names = sorted({r[7] for r in rows if r[7].startswith("fixtures/")})
@@ -831,7 +821,7 @@ def drift(s, args):
         commands = set(next(a for a in p._actions if isinstance(a, argparse._SubParsersAction)).choices) - LOCAL_COMMANDS
         bad = []
         for name in names:
-            try: json.load(open(os.path.join(docs, name), encoding="utf-8"))
+            try: json.load(open(os.path.join(DOCS, name), encoding="utf-8"))
             except (OSError, ValueError): bad.append(name)
         data = {"live": False, "routes": len(rows), "fixtures": len(names), "unreadable_fixtures": bad,
                 "inventory_commands_missing": sorted(mapped - commands), "commands_not_in_inventory": sorted(commands - mapped)}
@@ -857,10 +847,6 @@ def drift(s, args):
     data["drift"] = data["version_changed"] or data["bundle_changed"] or bool(data["read"]["missing_keys"])
     out(data, [f"web {now['version']} (X-AppVersion {now['app_version']}, bundle {now['app_id']})" + (f", was {before['version']} / {before.get('app_id')}" if data["version_changed"] or data["bundle_changed"] else ", unchanged" if before else ", first record"),
                f"categories shape: {len(data['read']['missing_keys'])} keys missing, {len(data['read']['new_keys'])} new vs fixture"])
-
-
-def me(s, args):
-    out(get(s, "/api/v3/users/me"))
 
 
 def wallet(s, args):
@@ -908,10 +894,6 @@ def search_image(s, args):
     upload(s, "/api/v3/search/query-image", args.file)
 
 
-def user(s, args):
-    out(get(s, f"/api/v3/users/{args.id}"))
-
-
 def user_items(s, args):
     body, nxt = page_rows(s, f"/api/v3/users/{args.id}/items", args.limit, args.cursor, order_by="newest")
     rows = [{"id": i.get("id"), "title": i.get("title"), "price": fields(i.get("price")).get("amount"), "url": f"https://es.wallapop.com/item/{i.get('web_slug') or i.get('slug')}"} for i in body]
@@ -925,10 +907,6 @@ def seller(s, args):
     out({"user": get(s, f"/api/v3/users/{uid}"), "reviews": get(s, f"/api/v3/users/{uid}/reviews/summary"),
          "items": [{"id": i.get("id"), "title": i.get("title"), "price": fields(i.get("price")).get("amount")} for i in items[:args.limit]],
          "truncated": bool(more) or len(items) > args.limit, "next_cursor": None})
-
-
-def user_reviews_summary(s, args):
-    out(get(s, f"/api/v3/users/{args.id}/reviews/summary"))
 
 
 def delivery_for(s, args):
@@ -1059,14 +1037,6 @@ def pending_reviews(s, args):
     if older: note("the site has more sales of these days than were read" + ("" if ALL else " (--all reads its next pages)") + ": this list is not whole")
     out(rows, [f"{r['sale_id']}  {r['finished']}  {r['role']:<6} {r['type']:<8} {str(r['with'])[:18]:<18} | {str(r['item'])[:40]}" for r in rows] + [f"{len(rows)} sales to review, {len(todo) - min(len(todo), cap)} not checked"],
         unchecked=len(todo) - min(len(todo), cap), truncated=len(todo) > cap or older)
-
-
-def counters(s, args):
-    out(get(s, f"/api/v3/items/{args.id}/counters"))
-
-
-def buyers(s, args):
-    out(get(s, f"/api/v3/items/{args.id}/conversation-users"))
 
 
 def edit(s, args):
@@ -1434,14 +1404,6 @@ def dispute(s, args):
     out(d, lines)
 
 
-def sales_ongoing(s, args):
-    out(get(s, "/api/v3/sales/ongoing"))
-
-
-def purchases(s, args):
-    out(get(s, "/api/v3/web/items/mine/purchases"))
-
-
 def delivery_write(s, args):
     c = args.cmd
     if c == "delivery-cancel": call(s, "DELETE", f"/api/v3/delivery/transaction/{args.id}/cancel/by_seller")
@@ -1454,18 +1416,19 @@ def delivery_write(s, args):
     done(f"{c} {args.id}: ok", id=args.id)
 
 
-def subscriptions(s, args):
-    out(get(s, "/api/v3/subscriptions"))
-
-
-def bumps(s, args):
-    out(get(s, "/api/v3/catalog-management/slots-info"))
-
-
 # --- table-driven endpoints ------------------------------------------------------------------------
 # Reads: name -> (path with {id}/{me}, help, takes an id argument). Own-data writes run live; "gated" writes move money or reach a real
 # person / the public profile. Bodies come from the web bundle.
 READS = {
+    "me": ("/api/v3/users/me", "my profile", False),
+    "user": ("/api/v3/users/{id}", "any user's public profile", True),
+    "user-reviews": ("/api/v3/users/{id}/reviews/summary", "any user's review summary", True),
+    "counters": ("/api/v3/items/{id}/counters", "views / favourites / conversations of one of my listings", True),
+    "buyers": ("/api/v3/items/{id}/conversation-users", "users who chatted about one of my listings", True),
+    "sales-ongoing": ("/api/v3/sales/ongoing", "ongoing sale requests", False),
+    "purchases": ("/api/v3/web/items/mine/purchases", "my paid promotions (bumps) per listing", False),
+    "subscriptions": ("/api/v3/subscriptions", "Wallapop Pro subscription tiers", False),
+    "bumps": ("/api/v3/catalog-management/slots-info", "listing slots", False),
     "payment-cards": ("/api/v3/payments/cards", "my payment card on file (number alias only)", False),
     "stripe-cards": ("/api/v3/payments/c2b/stripe/payment_methods/cards", "my Stripe cards (Pro subscriptions)", False),
     "bank-account": ("/api/v3/payments/bank_accounts/main", "my payout bank account (IBAN masked by the API)", False),
@@ -1551,9 +1514,7 @@ GATED = {  # name -> (method, path, help, body builder(args) or None for multipa
 def table_read(s, args):
     path, _, _ = READS[args.cmd]
     path = path.format(id=urllib.parse.quote(str(getattr(args, "id", "")), safe=""), me=urllib.parse.quote(str(getattr(args, "id", "")), safe=""))
-    data = get(s, path, **kv(args.param))
-    if data is None: return done("")
-    out(data)
+    out(get(s, path, **kv(args.param)))
 
 
 def stdin_passwords():
@@ -1573,7 +1534,6 @@ def gated_write(s, args):
 
 def profile_image(s, args):
     """POST /api/v3/users/me/image or /cover-image (multipart `image`): changes the PUBLIC profile, so dry-run only."""
-    if not os.path.isfile(args.file): raise CliError(f"file not found: {args.file}", 2)
     upload(s, f"/api/v3/users/me/{'image' if args.cmd == 'profile-image' else 'cover-image'}", args.file)
 
 
@@ -1702,22 +1662,17 @@ def paging(q, limit_=30):
 add("selftest", selftest, "run every read task on fixtures; --live uses the actual site and discovers IDs").add_argument("--live", action="store_true", help="use the real site (read-only)")
 add("doctor", doctor, "offline check: cookie source, Chrome profile, session state, state paths, cool-down (no network, no login); --live adds one GET of the website session endpoint").add_argument("--live", action="store_true")
 add("drift", drift, "offline fixture check; --live: web version + bundle id vs the last seen, and one public read's shape vs its fixture (2 GETs, no login)").add_argument("--live", action="store_true", help="compare with the live site (2 anonymous GETs)")
-add("me", me, "my profile")
 add("wallet", wallet, "wallet balance")
 q = paging(add("search", search, "search all of Wallapop: keywords + filters")); q.add_argument("keywords", nargs="?", default="")
 q.add_argument("--order", default="newest", choices=["newest", "most_relevance", "price_low_to_high", "price_high_to_low", "closest"]); q.add_argument("--min-price", type=float); q.add_argument("--max-price", type=float)
 q.add_argument("--category", type=int); q.add_argument("--condition"); q.add_argument("--distance-km", type=int); q.add_argument("--shipping", action="store_true"); q.add_argument("--param", action="append", default=[], help="extra KEY=VALUE query param")
 add("search-image", search_image, "search by image: uploads it (write: previews unless --confirm)").add_argument("file")
 add("item", item, "any listing's public detail").add_argument("id")
-add("user", user, "any user's public profile").add_argument("id")
 paging(add("user-items", user_items, "any user's listings")).add_argument("id")
-add("user-reviews", user_reviews_summary, "any user's review summary").add_argument("id")
 q = add("delivery-for", delivery_for, "shipping transaction between a user and an item"); q.add_argument("--user", required=True); q.add_argument("--item", required=True)
 q = add("reviews", reviews, "reviews received (mine, or --user ID)"); q.add_argument("--user", help="user id (default: my account)"); q.add_argument("--page", "--cursor", type=int, default=0); q.add_argument("--order", default="creation_desc")
 q = add("review-create", review_create, "review the other party of a finished sale (real person: --dry-run first)"); q.add_argument("sale_id", metavar="ID", help="sale id (see pending-reviews), or the item id or chat id of that sale"); q.add_argument("--stars", type=int, choices=range(1, 6), required=True); q.add_argument("--comment", default="")
 paging(add("listings", listings, "my active listings (--sold: my sold ones)"), 50).add_argument("--sold", action="store_true", help="my sold listings instead")
-add("counters", counters, "views / favourites / conversations of one of my listings").add_argument("id")
-add("buyers", buyers, "users who chatted about one of my listings").add_argument("id")
 q = add("edit", edit, "replace an existing listing with the complete edit payload")
 q.add_argument("id")
 body_args(q, True, "complete JSON item update; read item-edit and item-form-components first")
@@ -1766,12 +1721,8 @@ q = add("delivery", delivery, "tracking details of one shipment"); q.add_argumen
 add("dispute", dispute, "a buyer's dispute on one of my shipments: status, claim, return").add_argument("id", help="REQUEST_ID from deliveries")
 add("dispute-accept", delivery_write, "accept a buyer's dispute (agree to the return)").add_argument("id", help="dispute id from `dispute`")
 q = add("dispute-escalate", delivery_write, "contest a buyer's dispute: Wallapop decides"); q.add_argument("id", help="dispute id from `dispute`"); q.add_argument("reason", help="60-1000 characters")
-add("sales-ongoing", sales_ongoing, "ongoing sale requests")
-add("purchases", purchases, "my paid promotions (bumps) per listing")
 for c, h in (("delivery-cancel", "cancel a shipping transaction as seller"), ("delivery-quality-approve", "seller approves the quality check of a returned item"), ("delivery-quality-report", "seller reports an issue in the quality check")):
     add(c, delivery_write, h).add_argument("id")
-add("subscriptions", subscriptions, "Wallapop Pro subscription tiers")
-add("bumps", bumps, "listing slots")
 
 for _n, (_p, _h, _id) in READS.items():
     _q = add(_n, table_read, _h)
@@ -1870,7 +1821,7 @@ q.add_argument("--days", type=int, default=30, help="only sales finished in the 
 q.add_argument("--all", "--all-pages", action="store_true", help="read the next pages of the sales lists too and check up to 98 sales instead of 8 (up to 200 paced requests)")
 lsub = sub.add_parser("listing", description="one of my listings: show, buyers, edit, reserve, unreserve, sold, pause, resume, renew, delete, photo-add, photo-delete, create").add_subparsers(dest="verb", required=True, metavar="VERB")
 add("show", listing_show, "a listing's detail plus views and favourites", parent=lsub).add_argument("id")
-add("buyers", buyers, "users who chatted about one of my listings", parent=lsub).add_argument("id")
+add("buyers", table_read, READS["buyers"][1], parent=lsub, cmd="buyers", param=[]).add_argument("id")
 paging(add("list", listings, "my active listings, the same as the `listings` task", parent=lsub), 50).add_argument("--sold", action="store_true", help="my sold listings instead")
 q = add("edit", listing_edit, "change price, title or description; preview the requested fields offline, then build the complete update from the listing's edit form when executing with --confirm", parent=lsub)
 q.add_argument("id"); q.add_argument("--price", type=price, help="new price in EUR"); q.add_argument("--title"); q.add_argument("--description")

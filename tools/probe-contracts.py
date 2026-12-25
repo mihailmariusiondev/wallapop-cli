@@ -26,11 +26,6 @@ class Any(dict):  # answers every lookup so commands get as far as their request
     __int__ = lambda self: 0
 
 
-AD = {"id": "ZZID", "legacyId": "123456", "title": "t", "description": "d", "price": 1, "status": "ACTIVE", "category": 1, "location": {"locality": {"id": 1}, "province": {"id": 1}},
-      "media": {"images": [{"id": "ZZID", "sorting": 1}]}}
-CH = {"channel": {"id": "ZZID", "extra_data": {"name": "zzid"}, "config": {"max_message_length": 5000}}, "members": [{"user_id": "OTHER", "user": {"name": "o"}}], "messages": [], "read": []}
-
-
 MARK = "SYNTHSECRET"
 HDRS = "Authorization: Basic " + MARK + "T" + "\nCookie: uid=12; cf_clearance=" + MARK + "U; x=" + MARK + "V\nSet-Cookie: sid=" + MARK + "W; Path=/; HttpOnly\nproxy-authorization: Digest " + MARK + "X\nsent Bearer " + MARK + "Y0123456789abcdef"  # whole-header credentials in plain text (not JSON)
 LEAK = {"apiToken": MARK + "A", "accessToken": MARK + "B", "nested": {"password": MARK + "C", "refresh_token": MARK + "D"}, "link": "https://x.test/cb?token=" + MARK + "E&ok=1", "tokens": [MARK + "F"], "apiToken2": {"value": MARK + "G"}, "short": {"token": "abc12"}, "link2": "https://x.test/?token=abc12", "hdr": HDRS, "jwt": "eyJ" + MARK + "aaaa.eyJ" + MARK + "bbbbbb.sig" + MARK}
@@ -65,13 +60,6 @@ def canned0(method, url):
             return Any(id=SENT)
         if path.endswith("/api/v3/search/section"):
             return Any(data={"section": {"items": []}}, meta={})
-    if re.search(r"/v3/users/[^/]+/classifieds$", url.split("?")[0]): return Any(ads=[AD] if "status=ACTIVE" in url or "status=" not in url else [])
-    if url.split("?")[0].endswith("/media"): return Any(media={"images": AD["media"]["images"]})
-    if url.endswith("/v1/chat/session-token") or "session-token" in url: return Any(sessionToken="x")
-    if url.split("?")[0].endswith("/channels"): return Any(channels=[CH])
-    if "/query" in url: return Any(CH)
-    if url.endswith("/classifieds/draft"): return Any(id="ZZID")
-    if "ad-media/draft" in url: return Any(mediaId="ZZID")
     return Any()
 
 
@@ -88,13 +76,12 @@ def fake_request(self, method, url, **kw):
     calls.append((method.upper(), url)); return Resp(canned(method, url))
 requests.Session.request = fake_request
 m.pace = contextlib.nullcontext
-if site == "ma": m.cookies = lambda: {"ma_uid": "OWNER"}
-else:  # wallapop: skip the cookie export / token mint, hand every command a session whose transport is the fake
-    def fake_login(source=None):
-        s = requests.Session(); s.headers["Authorization"] = "Bearer x"; return s
-    m.cookie_source = lambda: ("config", {"__Secure-next-auth.session-token": MARK + "Z"})
-    m.login = fake_login
-    m.time = types.SimpleNamespace(sleep=lambda _seconds: None, time=__import__("time").time)
+# skip the cookie export / token mint, hand every command a session whose transport is the fake
+def fake_login(source=None):
+    s = requests.Session(); s.headers["Authorization"] = "Bearer x"; return s
+m.cookie_source = lambda: ("config", {"__Secure-next-auth.session-token": MARK + "Z"})
+m.login = fake_login
+m.time = types.SimpleNamespace(sleep=lambda _seconds: None, time=__import__("time").time)
 
 tmp = tempfile.NamedTemporaryFile(suffix=".jpg", delete=False); tmp.write(b"x"); tmp.close()
 
@@ -122,10 +109,7 @@ def argv_for(name, q, secrets=False):
             out.append(val)
         elif a.nargs == "?": pass
     if secrets and any("--param" in a.option_strings for a in q._actions): out += ["--param", "token=" + MARK + "Q", "--param", "token=abc12"]
-    return out + EXTRA.get(name, [])
-
-
-EXTRA = {"search-save": ["--province", "50"]}  # the server wants >= 2 filters
+    return out
 
 
 def norm(path):
@@ -141,9 +125,6 @@ def norm(path):
 
 def svc_of(url):
     host = re.match(r"https?://([^/]+)", url).group(1)
-    if site == "ma":
-        if host.endswith(".gw.milanuncios.com"): return host.split(".")[0]
-        if host == "www.milanuncios.com": return "monolith"
     return host
 
 
