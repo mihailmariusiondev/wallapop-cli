@@ -3,7 +3,7 @@
 ## Unreleased
 
 - `listing sold ITEM_ID --buyer USER_ID` (and `sold`) records an in-person sale to that user, as the web does when a buyer is picked (`POST /api/v3/sales`, type `F2F`, in place of "sold outside"), and prints the `sale_id` for `review-create`. Preview until `--confirm`.
-- `pending-reviews --all` exists: it checks up to 98 sales (8 without it). The help named it and the parser refused it.
+- `pending-reviews --all` exists: it reads the next pages of the sales lists back to `--days` and checks up to 98 sales (first page and 8 without it). The help named it and the parser refused it. `review-create` also finds a sale of a later page.
 - A missing, null or empty optional response field is no longer a warning (`inbox` printed seven on a normal read). A wrong type still warns and a required field still fails; `--strict-drift` reports absences too.
 - `dispute` on a dispute link without an id is `drift` (exit 4) naming it, not an unexplained `local_error`.
 - A block that says `Retry-After: 0` (or a date already past) still starts a cool-down of one minute at least (it was one second).

@@ -941,15 +941,24 @@ def reviews(s, args):
     out(rows, truncated=bool(rows), next_cursor=args.page + 1 if rows else None)  # the answer names neither total nor page size: only an empty page is the end
 
 
-def sales(s):
-    """My finished sales and purchases, newest first (the first page of each list the web's review prompts come from)."""
-    rows = []
+def sales(s, whole=False, since=0):
+    """My finished sales and purchases, newest first: the first page of each list the web's review prompts come from; whole: its next pages too, back to `since` (ms)."""
+    rows, s.sales_reads = [], 0
     s.unread_sales = []  # the last date read of each list the site cut
     for role in ("seller", "buyer"):
-        d = get(s, f"/bff/sales/as_{role}")
-        page = [{**x, "role": role} for x in d.get("sales") or []]
-        if d.get("next_page") and page: s.unread_sales.append(min((x["finished_at"] for x in page if x.get("finished_at")), default=0))
-        rows += page
+        number = 0
+        last = (20 if ALL else 8) - 1  # pages per list, so a run stays inside its request ceiling
+        for read in range(last + 1):
+            d = get(s, f"/bff/sales/as_{role}", **({"page": number} if number else {}))
+            s.sales_reads += 1
+            page = [{**x, "role": role} for x in d.get("sales") or []]
+            rows += page
+            number = d.get("next_page")
+            if not (number and page): break
+            oldest = min((x["finished_at"] for x in page if x.get("finished_at")), default=0)
+            if not whole or oldest < since or read == last:
+                s.unread_sales.append(oldest)
+                break
     return sorted(rows, key=lambda x: x.get("finished_at") or 0, reverse=True)
 
 
@@ -960,14 +969,17 @@ def sale_keys(x):
 
 def resolve_sale(s, ident):
     """A sale id passes; an item id or a chat id resolves to the one sale of that item. Anything else (a delivery request id) is refused with the way to the sale id."""
-    rows = sales(s)
+    rows, keys = sales(s), {ident}
     found = {x["id"]: x for x in rows if ident in sale_keys(x)}
     if not found:  # maybe a chat id: its item is the key
         try: item = fields(get(s, f"/bff/messaging/conversation/{ident}", max_messages=1).get("item"))
         except CliError as e:
             if e.code != 4 or e.http is None: raise  # an id that is no chat answers 404, or even 500; drift and network errors are not that
             item = {}
-        found = {x["id"]: x for x in rows if ({item.get("id"), item.get("hash")} - {None}) & sale_keys(x)}
+        keys |= {item.get("id"), item.get("hash")} - {None}
+        found = {x["id"]: x for x in rows if keys & sale_keys(x)}
+    if not found and s.unread_sales:  # an older sale, as `pending-reviews --all` lists it
+        found = {x["id"]: x for x in sales(s, whole=True) if keys & sale_keys(x)}
     if len(found) > 1: raise CliError(f"{ident} matches {len(found)} sales", 2, hint="pass one sale id: " + ", ".join(found))
     if not found: raise CliError(f"{ident} is not a sale id, nor the item or chat of one of my sales", 2, hint="the sale id is the `sale_id` of `wallapop pending-reviews` (or `id` in `wallapop api bff-sales-as-seller|bff-sales-as-buyer`); delivery request ids are not sale ids")
     return next(iter(found.values()))
@@ -1029,8 +1041,8 @@ def pending_reviews(s, args):
     """Task: sales of the last --days days that I have not reviewed yet. The web decides it the same way: api/v3/reviews/sales/ID lists the reviews of a sale
     (404 when none can exist, e.g. sold outside Wallapop) and I am pending while none is mine. The old api/v3/user/items/review stays [] for the web's prompts."""
     cutoff = (time.time() - args.days * 86400) * 1000
-    todo = [x for x in sales(s) if x.get("user") and (x.get("finished_at") or 0) >= cutoff]
-    cap = (max_requests() - 3) // 2  # a check and a name lookup per sale, after the two lists and /me
+    todo = [x for x in sales(s, ALL, cutoff) if x.get("user") and (x.get("finished_at") or 0) >= cutoff]
+    cap = (max_requests() - s.sales_reads - 1) // 2  # a check and a name lookup per sale, after the list pages and /me
     me = get(s, "/api/v3/users/me")["id"] if todo else None
     rows = []
     for x in todo[:cap]:
@@ -1043,8 +1055,8 @@ def pending_reviews(s, args):
         item = fields(x.get("item"))
         rows.append({"sale_id": x["id"], "role": x["role"], "type": x.get("type"), "item_id": item.get("hash") or x.get("item_id"), "item": item.get("title"),
                      "with": who.get("name"), "with_id": who.get("user_id") or fields(x["user"]).get("hash"), "finished": when(x["finished_at"]), "status": x.get("transaction_status")})
-    older = any(at >= cutoff for at in s.unread_sales)  # the next page may hold sales of these --days too
-    if older: note("the site has more sales of these days than its first page: this list is not whole")
+    older = any(at >= cutoff for at in s.unread_sales)  # an unread next page may hold sales of these --days too
+    if older: note("the site has more sales of these days than were read" + ("" if ALL else " (--all reads its next pages)") + ": this list is not whole")
     out(rows, [f"{r['sale_id']}  {r['finished']}  {r['role']:<6} {r['type']:<8} {str(r['with'])[:18]:<18} | {str(r['item'])[:40]}" for r in rows] + [f"{len(rows)} sales to review, {len(todo) - min(len(todo), cap)} not checked"],
         unchecked=len(todo) - min(len(todo), cap), truncated=len(todo) > cap or older)
 
@@ -1855,7 +1867,7 @@ paging(add("inbox", inbox, "my chats, newest first, with the account's unread co
 q = add("seller", seller, "a seller's profile, review summary and newest listings", parent=sub); q.add_argument("id"); q.add_argument("-n", "--limit", "--amount", "--count", "--max", type=limit, default=10, help="listings to show (1-500, default 10)")
 q = add("pending-reviews", pending_reviews, "finished sales (as seller or buyer) still waiting for my review, with the sale id review-create takes", parent=sub)
 q.add_argument("--days", type=int, default=30, help="only sales finished in the last N days (default 30)")
-q.add_argument("--all", "--all-pages", action="store_true", help="check up to 98 sales instead of 8 (up to 200 paced requests)")
+q.add_argument("--all", "--all-pages", action="store_true", help="read the next pages of the sales lists too and check up to 98 sales instead of 8 (up to 200 paced requests)")
 lsub = sub.add_parser("listing", description="one of my listings: show, buyers, edit, reserve, unreserve, sold, pause, resume, renew, delete, photo-add, photo-delete, create").add_subparsers(dest="verb", required=True, metavar="VERB")
 add("show", listing_show, "a listing's detail plus views and favourites", parent=lsub).add_argument("id")
 add("buyers", buyers, "users who chatted about one of my listings", parent=lsub).add_argument("id")

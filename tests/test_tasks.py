@@ -637,3 +637,34 @@ def test_sold_to_a_buyer_records_the_in_person_sale_as_the_web_does(cli, capsys,
 def test_sold_refuses_an_empty_buyer_instead_of_selling_outside(cli, capsys, monkeypatch):
     code, env = run(cli, capsys, monkeypatch, "--json", "listing", "sold", "it1", "--buyer", "", "--confirm")
     assert (code, env["outcome"], cli.calls) == (2, "usage", [])
+
+
+def paged_sales(cli):
+    """The saved seller list (it names a next page) as page 0, one more sale on page 1."""
+    saved = fixture_body(cli, "bff-sales-as-seller.json")
+    one, now = saved["sales"][0], int(time.time() * 1000)
+    pages = [{"sales": [{**one, "id": "sale-new", "user": {"hash": "b"}, "finished_at": now}], "next_page": saved["next_page"]},
+             {"sales": [{**one, "id": "sale-later", "item_id": "9", "user": {"hash": "b"}, "finished_at": now - 1}]}]
+
+    call = cli.call
+
+    def record(s, method, path, **kw):
+        if "/as_seller" in path: cli.page = (kw.get("params") or {}).get("page", 0)
+        return call(s, method, path, **kw)
+    others = {"/as_buyer": {"sales": []}, "/users/me": {"id": "me-1"}, "/reviews/sales/": [], "/create-review": {}}
+    cli.call, cli.page = record, 0
+    cli.reply = lambda method, url: Resp(404) if "/conversation/" in url else Resp(200, pages[cli.page] if "/as_seller" in url else next(body for key, body in others.items() if key in url))
+
+
+def test_pending_reviews_all_follows_the_sites_next_pages(cli, capsys, monkeypatch):
+    paged_sales(cli)
+    code, env = run(cli, capsys, monkeypatch, "--json", "pending-reviews")
+    assert (code, [r["sale_id"] for r in env["data"]], env["truncated"]) == (0, ["sale-new"], True)
+    code, env = run(cli, capsys, monkeypatch, "--json", "pending-reviews", "--all")
+    assert (code, [r["sale_id"] for r in env["data"]], env["unchecked"], env["truncated"]) == (0, ["sale-new", "sale-later"], 0, False)
+
+
+def test_review_create_finds_a_sale_of_a_later_page(cli, capsys, monkeypatch):
+    paged_sales(cli)
+    code, env = run(cli, capsys, monkeypatch, "--json", "review-create", "sale-later", "--stars", "5")
+    assert (code, env["outcome"], env["data"]["requests"][0]["body"]["sale_id"]) == (0, "preview", "sale-later")
