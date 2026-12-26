@@ -81,35 +81,23 @@ def preview_commands():
         return sorted({r["cli"] for r in csv.DictReader(f, delimiter="\t") if r["class"] == "site" and r["mode"] == "dry-run"})
 
 
-def test_every_write_previews_without_sending(cli, capsys, monkeypatch):
-    names = preview_commands()
-    assert len(names) > 100
-    monkeypatch.setattr(sys, "stdin", io.StringIO("old-example\nnew-example\n"))
-    for name in names:
-        if name == "review-create": continue  # resolves the sale with reads first (tests/test_tasks.py)
-        fresh = types.ModuleType("w"); fresh.__file__ = str(CLI)
-        exec(CODE, fresh.__dict__)
-        fresh.login = cli.login
-        code, env = run(fresh, capsys, monkeypatch, "--json", name, *argv_for(fresh, name))
-        assert (code, env["outcome"]) == (0, "preview"), (name, env)
-        assert env["data"]["requests"], name
-    assert cli.calls == []
-
-
 def test_no_command_writes_without_confirm(cli, capsys, monkeypatch):
-    """Every command the parser knows, run without --confirm: only GET/HEAD reads or the inventory's read-POSTs may reach the transport."""
+    """Every command the parser knows, run without --confirm: only GET/HEAD reads or the inventory's read-POSTs may reach the transport, and every write of the inventory answers with its preview."""
     sub = next(a for a in cli.p._actions if isinstance(a, argparse._SubParsersAction))
     read_posts = {n for n, (m, _, mode) in cli.ACTIONS.items() if mode == "live"}
+    writes = set(preview_commands()) - {"review-create"}  # it resolves the sale with reads first (tests/test_tasks.py)
+    assert len(writes) > 100 and writes <= set(sub.choices)
+    cli.web_session = lambda source=None: (requests.Session(), {})
     monkeypatch.setattr(sys, "stdin", io.StringIO("old-example\nnew-example\n"))
     for name in sorted(set(sub.choices) - {"drift"}):  # drift --live is not passed; offline drift is covered below
-        fresh = types.ModuleType("w"); fresh.__file__ = str(CLI)
-        exec(CODE, fresh.__dict__)
-        fresh.login, fresh.web_session, fresh.time = cli.login, lambda source=None: (requests.Session(), {}), cli.time
-        before = len(cli.calls)
-        monkeypatch.setattr(sys, "argv", ["wallapop", "--json", name, *argv_for(fresh, name)])
-        fresh.main(); capsys.readouterr()
-        sent = [m for m, _ in cli.calls[before:] if m not in ("GET", "HEAD")]
+        cli.calls.clear(); cli.PREVIEWS.clear()  # one module for all: loading it per command was most of this test
+        monkeypatch.setattr(sys, "argv", ["wallapop", "--json", name, *argv_for(cli, name)])
+        code, shown = cli.main(), capsys.readouterr().out
+        sent = [m for m, _ in cli.calls if m not in ("GET", "HEAD")]
         assert not sent or name in read_posts, (name, sent)
+        if name in writes:
+            env = json.loads(shown)
+            assert (code, env["outcome"], cli.calls) == (0, "preview", []) and env["data"]["requests"], (name, env)
 
 
 def test_password_change_reads_stdin_and_redacts(cli, capsys, monkeypatch):

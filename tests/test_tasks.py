@@ -256,14 +256,6 @@ def test_review_create_refuses_a_non_sale_id_with_the_way_to_the_sale_id(cli, ca
     assert all(m == "GET" for m, _ in cli.calls)
 
 
-def test_write_tasks_with_confirm_flag_absent_send_nothing(cli, capsys, monkeypatch):
-    for argv in (["favorite", "it1"], ["block", "u1"], ["archive", "c1"], ["saved-search-add", "bicicleta"]):
-        code, env = run(cli, capsys, monkeypatch, "--json", *argv)
-        assert (code, env["outcome"]) == (0, "preview"), argv
-    assert cli.calls == []
-    assert json.dumps(env)  # envelope serialisable
-
-
 @pytest.mark.parametrize("status,headers", [(429, {"Retry-After": "60"}), (200, {"cf-mitigated": "challenge"})])
 def test_reply_blocked_after_publish_is_unconfirmed(cli, capsys, monkeypatch, status, headers):
     """04/12/2026: PubNub answered the publish with a block-class status, the message landed, and the CLI said halted/write_happened false."""
@@ -276,12 +268,6 @@ def test_reply_blocked_after_publish_is_unconfirmed(cli, capsys, monkeypatch, st
     assert cli.halt_until() > cli.time.time()  # the cool-down is still stored for later commands
     sent = len(cli.calls); cli.STAGES.clear()  # a new process starts with no sent writes
     assert run(cli, capsys, monkeypatch, "--json", "--confirm", "reply", "conv-1", "hola")[0] == 5 and len(cli.calls) == sent
-
-
-def test_api_write_answered_429_is_unconfirmed(cli, capsys, monkeypatch):
-    cli.reply = lambda *_: Resp(429, headers={"Retry-After": "60"})
-    code, env = run(cli, capsys, monkeypatch, "--json", "--confirm", "listing", "sold", "it1")
-    assert (code, env["outcome"], env["error"]["write_happened"]) == (6, "unconfirmed", "unknown") and cli.halt_until() > cli.time.time()
 
 
 @pytest.mark.parametrize("argv", [("listing", "sold", "it1"), ("offer", "--offer-id", "o1", "--accept"), ("favorite", "it1")])
