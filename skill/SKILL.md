@@ -34,10 +34,10 @@ Listing pause requires Wallapop PRO. Listing resume uses the web action for elig
 
 ## Advanced layer
 
-- `wallapop api --help` lists the endpoint commands with one line each; the repo maps each endpoint to its command in `docs/inventory.tsv` and to its saved example in `docs/fixtures/` (check it for account eligibility).
+- `wallapop api --help` lists the endpoint commands with one line each; the repo maps each endpoint to its command in `docs/inventory.tsv`; `docs/fixtures/NAME.json`, where there is one, shows the inputs of the request or the refusal it got.
 - Listing wizard: `upload-next-step`, `upload-draft-photo`, `item-form-components`, `create-item`; categories and brands from `categories` and `attributes-brand-options`.
 - `password-change --password-stdin` takes both passwords on stdin; never put a password in arguments.
-- A blocked or unverified read fixture gives the exact known request and the observed blocker or missing input.
+- No fixture: the exact body or parameters of that endpoint were not established, or it takes none.
 
 ```bash
 wallapop --json doctor

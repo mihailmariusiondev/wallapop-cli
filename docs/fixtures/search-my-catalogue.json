@@ -11,13 +11,5 @@
   },
   "status": 202,
   "content_type": "application/json",
-  "body": {
-    "data": [],
-    "meta": {
-      "total": {
-        "value": 0
-      }
-    }
-  },
   "source": "chunk-LE54RTB2.js:3:1283"
 }

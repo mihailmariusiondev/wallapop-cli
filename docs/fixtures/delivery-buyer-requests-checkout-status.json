@@ -10,12 +10,5 @@
     }
   },
   "content_type": "application/json",
-  "body": {
-    "request_id": "[REDACTED]",
-    "request_status": "[REDACTED]",
-    "payment_status": "[REDACTED]",
-    "item_hash": "[REDACTED]",
-    "charge_user_id": "[REDACTED]"
-  },
   "source": "chunk-BHS43VA6.js:3:1807"
 }

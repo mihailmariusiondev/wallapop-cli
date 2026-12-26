@@ -10,11 +10,5 @@
     }
   },
   "content_type": "application/json",
-  "body": [
-    {
-      "id": "[REDACTED]",
-      "from_user_id": "[REDACTED]"
-    }
-  ],
   "source": "chunk-WVOYHPYA.js:3:5312"
 }

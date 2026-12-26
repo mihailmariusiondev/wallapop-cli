@@ -10,25 +10,5 @@
     }
   },
   "content_type": "application/json",
-  "body": {
-    "items": [
-      {
-        "id": "[REDACTED]",
-        "title": "[REDACTED]",
-        "slug": "[REDACTED]",
-        "image": "[REDACTED]"
-      }
-    ],
-    "items_status": "[REDACTED]",
-    "call_to_action": {
-      "offer_call_to_action": {
-        "action": "[REDACTED]",
-        "offer_id": null
-      },
-      "items_call_to_action": {
-        "action": "[REDACTED]"
-      }
-    }
-  },
   "source": "chunk-ADJCHITT.js:14:16630"
 }

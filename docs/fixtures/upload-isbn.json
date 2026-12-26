@@ -11,16 +11,5 @@
     ]
   },
   "content_type": "application/json",
-  "body": {
-    "isbn": "[REDACTED]",
-    "data": {
-      "title": "[REDACTED]",
-      "author": "[REDACTED]",
-      "publisher": "[REDACTED]",
-      "format": "[REDACTED]",
-      "language": "english",
-      "is_digital": false
-    }
-  },
   "source": "chunk-FTCXXSXU.js:3:4148"
 }

@@ -10,5 +10,5 @@
     "host": "api.wallapop.com",
     "path": "/api/v3/sales/ongoing"
   },
-  "source": "endpoints.txt:99 (static scan line)"
+  "source": "static scan"
 }

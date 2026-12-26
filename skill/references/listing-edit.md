@@ -1,6 +1,6 @@
 # Edit a listing
 
-The write is a full update. Start with `wallapop --json item ITEM_ID` and `wallapop --json item-edit ITEM_ID`. Use `item-form-components --data JSON` with the item's ID and last taxonomy ID in `fields`, plus `{"action":"edit","id":"<new UUID>"}` in `mode`. See the fixtures for the exact field names.
+The write is a full update. Start with `wallapop --json item ITEM_ID` and `wallapop --json item-edit ITEM_ID`. Use `item-form-components --data JSON` with the item's ID and last taxonomy ID in `fields`, plus `{"action":"edit","id":"<new UUID>"}` in `mode`. The repo's `docs/fixtures/item-form-components.json` and `docs/fixtures/edit.json` show the exact field names of both requests.
 
 Build the full update body from those responses:
 

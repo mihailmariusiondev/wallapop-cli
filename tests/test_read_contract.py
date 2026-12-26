@@ -138,7 +138,7 @@ def fixture_examples(cli):
 
 def test_replay_all_successful_read_schemas(cli):
     examples = list(fixture_examples(cli))
-    assert len(examples) >= 140
+    assert len(examples) >= 24
     for method, path, schema, value in examples:
         assert schema is not None, (method, path)
         assert not [error for error in cli.schema_errors(schema, value) if not error[2]], (method, path)

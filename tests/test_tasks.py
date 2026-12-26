@@ -402,7 +402,7 @@ def test_the_value_of_fields_is_not_the_command(cli, capsys, monkeypatch):
         assert (code, env["data"]) == (0, [{"id": "a"}]), argv
 
 
-@pytest.mark.parametrize("argv", [("search", "x"), ("api", "calls"), ("api", "bff-messaging-archived")])
+@pytest.mark.parametrize("argv", [("search", "x", "-n", "1"), ("api", "calls"), ("api", "bff-messaging-archived")])
 def test_a_repeated_param_sends_every_value(cli, capsys, monkeypatch, argv):
     sent = []
 

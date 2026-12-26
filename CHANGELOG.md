@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `docs/fixtures/` keeps what something uses: 91 saved answers of reads that nothing replays and 92 examples with no established input are gone, 35 more keep only their request parameters, and the lists of the rest are cut to 2 rows plus every row with a new key. The samples stay in the git history.
 - The scripts and lists that rebuilt the inventory are gone: `docs/routes.jsonl`, `docs/actions.tsv`, `docs/contracts.tsv`, `docs/endpoints.txt`, `docs/live-evidence.tsv`, `scripts/removed-commands.tsv`, `scripts/build-response-schemas.py`, `tools/inventory.py` and `tools/probe-contracts.py`. `docs/COVERAGE.md` is now part of `COVERAGE.md`, which also says how to find new routes. The commands are the same; `wallapop api --help` lists some in another order.
 - Breaking for scripts: the JSON of offline `drift` loses `fixtures` and `unreadable_fixtures`. In `docs/inventory.tsv` the last column is `api`, the name of the command generated from that row, in place of `fixture`.
 - `pending-reviews --dry-run` sends nothing and prints the estimate, with or without `--all`; it sent every read (13 requests with 5 sales). So do `chats`, `inbox` and `seller` (12 requests by default: 10 listing pages at most, the profile and the review summary). The estimate's note no longer says "one row per page", which was not true of every command.

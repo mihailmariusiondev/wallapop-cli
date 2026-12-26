@@ -10,8 +10,5 @@
   },
   "status": 200,
   "content_type": "application/json",
-  "body": {
-    "decision": true
-  },
   "source": "chunk-QUUKIZWW.js:3:1250"
 }

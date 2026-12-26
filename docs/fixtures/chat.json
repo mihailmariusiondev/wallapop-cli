@@ -68,33 +68,6 @@
           "status": "read",
           "type": "text",
           "time_token": "[REDACTED]"
-        },
-        {
-          "id": "[REDACTED]",
-          "from_self": true,
-          "text": "[REDACTED]",
-          "timestamp": 1711404800000,
-          "status": "read",
-          "type": "text",
-          "time_token": "[REDACTED]"
-        },
-        {
-          "id": "[REDACTED]",
-          "from_self": false,
-          "text": "[REDACTED]",
-          "timestamp": 1709158400000,
-          "status": "read",
-          "type": "text",
-          "time_token": "[REDACTED]"
-        },
-        {
-          "id": "[REDACTED]",
-          "from_self": false,
-          "text": "[REDACTED]",
-          "timestamp": 1709072000000,
-          "status": "read",
-          "type": "text",
-          "time_token": "[REDACTED]"
         }
       ],
       "next_from": "[REDACTED]"

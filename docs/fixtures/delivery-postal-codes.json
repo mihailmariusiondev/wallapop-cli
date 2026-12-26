@@ -11,14 +11,5 @@
   },
   "status": 200,
   "content_type": "application/json",
-  "body": [
-    {
-      "id": "[REDACTED]",
-      "postal_code": "[REDACTED]",
-      "city": "[REDACTED]",
-      "region": "[REDACTED]",
-      "country_iso_code": "[REDACTED]"
-    }
-  ],
   "source": "chunk-NW3CPNA7.js:3:2040"
 }

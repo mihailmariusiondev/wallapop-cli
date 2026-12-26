@@ -28,5 +28,5 @@
     "host": "api.wallapop.com",
     "path": "/api/v3/users/{}/reviews/summary"
   },
-  "source": "endpoints.txt:36 (Chrome capture)"
+  "source": "Chrome capture"
 }
