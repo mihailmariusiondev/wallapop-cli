@@ -1,8 +1,4 @@
-#!/usr/bin/env -S uv run --quiet --script
-# /// script
-# requires-python = ">=3.11"
-# dependencies = ["requests==2.34.2", "yt-dlp==2026.11.23"]
-# ///
+#!/usr/bin/env python3
 """Wallapop client for agents: the web app's own API (logged-in session, no browser). Run `wallapop COMMAND --help`; coverage table in COVERAGE.md in the repository."""
 import argparse, base64, difflib, fcntl, io, json, mimetypes, os, random, re, shlex, signal, sys, time, urllib.parse, uuid, warnings
 from contextlib import ExitStack, contextmanager, nullcontext, redirect_stdout

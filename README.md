@@ -6,7 +6,16 @@ A command-line tool for Wallapop, made for agents and scripts: search, your list
 
 ## Install
 
-From a checkout with Python 3.11 or later:
+Requests to Wallapop leave only from a copy that [mise](https://mise.jdx.dev) installed in its default folder (`~/.local/share/mise`). mise needs `uv` or `pipx` for it:
+
+```sh
+mise use -g "pipx:git+https://github.com/mihailmariusiondev/wallapop-cli.git"
+wallapop doctor
+```
+
+Then sign in to es.wallapop.com in your Chrome; `doctor` says whether the session is found.
+
+Any other install, with Python 3.11 or later, runs what sends nothing: the help, the previews, `doctor`, `drift` and `selftest`. From such a copy a command that needs the site is refused before its first request.
 
 ```sh
 git clone https://github.com/mihailmariusiondev/wallapop-cli.git && cd wallapop-cli
@@ -14,8 +23,6 @@ python3 -m pip install .
 ```
 
 Use a virtual environment if your system manages its Python installation.
-
-The `wallapop` file is also a standalone uv script you can run in place.
 
 ## Task commands (start here)
 
