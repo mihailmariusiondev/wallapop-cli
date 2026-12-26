@@ -606,6 +606,13 @@ def kv(items):
     return dict(query_pairs(items))
 
 
+def query_values(items):
+    """kv for a query string: a repeated key keeps all its values."""
+    values = {}
+    for k, v in query_pairs(items): values.setdefault(k, []).append(v)
+    return values
+
+
 def max_requests():
     return 200 if ALL else 20
 
@@ -861,7 +868,7 @@ def search(s, args):
         for k, v in (("min_sale_price", args.min_price), ("max_sale_price", args.max_price), ("category_id", args.category), ("condition", args.condition), ("distance_in_km", args.distance_km)):
             if v is not None: p[k] = v
         if args.shipping: p["shipping"] = "true"
-        p.update(kv(args.param))
+        p.update(query_values(args.param))
         d = get(s, "/api/v3/search/section", **p)
     else:
         d = get(s, "/api/v3/search/section", next_page=cursor)
@@ -1510,7 +1517,7 @@ GATED = {  # name -> (method, path, help, body builder(args) or None for multipa
 def table_read(s, args):
     path, _, _ = READS[args.cmd]
     path = path.format(id=urllib.parse.quote(str(getattr(args, "id", "")), safe=""), me=urllib.parse.quote(str(getattr(args, "id", "")), safe=""))
-    out(get(s, path, **kv(args.param)))
+    out(get(s, path, **query_values(args.param)))
 
 
 def stdin_passwords():
@@ -1661,7 +1668,7 @@ add("drift", drift, "offline fixture check; --live: web version + bundle id vs t
 add("wallet", wallet, "wallet balance")
 q = paging(add("search", search, "search all of Wallapop: keywords + filters")); q.add_argument("keywords", nargs="?", default="")
 q.add_argument("--order", default="newest", choices=["newest", "most_relevance", "price_low_to_high", "price_high_to_low", "closest"]); q.add_argument("--min-price", type=float); q.add_argument("--max-price", type=float)
-q.add_argument("--category", type=int); q.add_argument("--condition"); q.add_argument("--distance-km", type=int); q.add_argument("--shipping", action="store_true"); q.add_argument("--param", action="append", default=[], help="extra KEY=VALUE query param")
+q.add_argument("--category", type=int); q.add_argument("--condition"); q.add_argument("--distance-km", type=int); q.add_argument("--shipping", action="store_true"); q.add_argument("--param", action="append", default=[], help="extra KEY=VALUE query param (repeatable)")
 add("search-image", search_image, "search by image: uploads it (write: previews unless --confirm)").add_argument("file")
 add("item", item, "any listing's public detail").add_argument("id")
 paging(add("user-items", user_items, "any user's listings")).add_argument("id")
@@ -1893,7 +1900,7 @@ def main():
     argv = sys.argv[1:]
     JSON = "--json" in argv
     try:
-        if (i := next((i for i, a in enumerate(argv) if not a.startswith("-")), None)) is not None and argv[i] == "api":  # advanced layer: `api NAME` = `NAME`
+        if (i := next((i for i, a in enumerate(argv) if not a.startswith("-") and argv[i - 1:i] != ["--fields"]), None)) is not None and argv[i] == "api":  # advanced layer: `api NAME` = `NAME`
             argv = argv[:i] + argv[i + 1:]
             if not any(not a.startswith("-") for a in argv[i:]):
                 return (emit(data=HELP) if JSON else print("\n".join([f"{n:<44} {h}" for n, h in HELP.items()] + ["", "run one as `wallapop api NAME ...` or `wallapop NAME ...`; arguments: `wallapop NAME --help`"]))) or 0

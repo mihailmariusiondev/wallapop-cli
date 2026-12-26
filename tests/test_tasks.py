@@ -3,8 +3,10 @@ import json
 import os
 import sys
 import time
+from urllib.parse import parse_qs
 
 import pytest
+import requests
 
 from test_cli import DOCS, Resp, cli, fixture_body, run  # noqa: F401  (cli is a fixture)
 
@@ -405,6 +407,27 @@ def test_hints_aliases_and_fields(cli, capsys, monkeypatch):
     assert run(cli, capsys, monkeypatch, "--json", "listing", "list", "--amount", "1", "--fields", "id")[1]["data"] == [{"id": "a"}]
     code, env = run(cli, capsys, monkeypatch, "--json", "listings", "--fields", "idd")
     assert code == 2 and "Did you mean 'id'?" in env["error"]["next_step"]
+
+
+def test_the_value_of_fields_is_not_the_command(cli, capsys, monkeypatch):
+    routes(cli, {"/user/items": {"data": [{"id": "a", "title": "t"}]}})
+    for argv in (("--fields", "id", "api", "listings"), ("api", "--fields", "id", "listings"), ("--fields=id", "api", "listings"), ("api", "listings", "--fields", "id")):
+        code, env = run(cli, capsys, monkeypatch, "--json", *argv)
+        assert (code, env["data"]) == (0, [{"id": "a"}]), argv
+
+
+@pytest.mark.parametrize("argv", [("search", "x"), ("api", "calls"), ("api", "bff-messaging-archived")])
+def test_a_repeated_param_sends_every_value(cli, capsys, monkeypatch, argv):
+    sent = []
+
+    def request(self, method, url, **kw):
+        sent.append(requests.Request(method, url, params=kw.get("params")).prepare().url)
+        return Resp(200, fixture_body(cli, "search.json") if "/search/" in url else [])
+    monkeypatch.setattr(requests.Session, "request", request)
+    monkeypatch.setattr(cli, "response_schema", lambda *_: None)
+    code, _ = run(cli, capsys, monkeypatch, "--json", *argv, "--param", "brand=a", "--param", "order_by=closest", "--param", "brand=b c")
+    query = parse_qs(sent[0].partition("?")[2])
+    assert code == 0 and (query["brand"], query["order_by"]) == (["a", "b c"], ["closest"])
 
 
 def test_support_previews_both_requests_and_sends_nothing(cli, capsys, monkeypatch):
