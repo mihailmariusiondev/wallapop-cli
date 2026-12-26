@@ -3,6 +3,7 @@
 import base64
 from copy import deepcopy
 import json
+import sys
 
 import pytest
 import requests
@@ -275,6 +276,38 @@ def test_every_list_says_whether_it_was_cut(cli, capsys, monkeypatch):
         chat["messages"]["next_from"] = more
         cli.reply = lambda *_: Resp(200, chat)
         assert cut(run(cli, capsys, monkeypatch, "--json", "chat", "c1")[1]["data"]) == (bool(more), None)
+
+
+def test_a_cut_list_says_so_in_text_too(cli, capsys, monkeypatch):
+    """One line on stderr with the way to the rest; a whole list says nothing, and stdout and --json carry no trace of it."""
+    from test_cli import fixture_body
+
+    def text(*argv):
+        monkeypatch.setattr(sys, "argv", ["wallapop", *argv])
+        assert cli.main() == 0
+        shown = capsys.readouterr()
+        assert "this list is cut" not in shown.out
+        return shown.err
+
+    page = "this list is cut: add --cursor {} for the next page\n".format
+    for argv in (("search", "x", "-n", "1"), ("user-items", "u", "-n", "1"), ("listings", "-n", "1"), ("listing", "list", "-n", "1"), ("favorites", "-n", "1")):
+        walk(cli)
+        assert text(*argv) == page("p1" if argv[0] == "search" else "c1"), argv
+        assert text("--json", *argv) == "", argv
+    chats, chat = fixture_body(cli, "chats.json"), fixture_body(cli, "chat.json")
+    reviews, items = fixture_body(cli, "reviews.json"), {"data": [{"id": "a"}, {"id": "b"}]}
+    cli.reply = lambda _, url: Resp(200, {"unread_counter": 0} if url.endswith("/unread") else chat if "/conversation/" in url else chats if "/inbox" in url
+                                    else reviews if "/bff/sales/reviews/" in url else items if "/items" in url else {})
+    chats["next_from"], chat["messages"]["next_from"] = "n 2", "older"
+    assert text("inbox") == text("chats") == page("'n 2'")
+    assert text("reviews", "--user", "u1", "--cursor", "2") == page("3")
+    assert text("chat", "c1") == "this list is cut: a larger -n shows more\n"
+    monkeypatch.setattr(cli, "response_schema", lambda *_: None)
+    assert text("seller", "u1", "-n", "1") == "this list is cut: a larger -n shows more\n"
+    chats["next_from"] = chat["messages"]["next_from"] = None
+    for argv in (("inbox",), ("chats",), ("chat", "c1"), ("seller", "u1", "-n", "2"), ("favorites",)): assert text(*argv) == "", argv
+    cli.reply = lambda *_: Resp(200, [{"id": "a"}], {"x-nextpage": "page=2"})
+    assert text("api", "calls") == "this list is cut: the site's next page is page=2 (--param, where the command takes it)\n"
 
 
 def test_delivery_and_chat_preserve_discovered_ids(cli, capsys, monkeypatch):
