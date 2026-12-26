@@ -4,6 +4,7 @@
 
 - `pending-reviews --dry-run` sends nothing and prints the estimate, with or without `--all`; it sent every read (13 requests with 5 sales). So do `chats` and `inbox`. The estimate's note no longer says "one row per page", which was not true of every command.
 - `chats --all` and `inbox --all` read every page, up to 200 requests; they accepted the flag and read one. Without `--all` nothing changes: one page of `-n` chats.
+- A KEY given twice in `--header` (upper and lower case count as the same), `--form`, `--file` or `profile-set --field` is a usage error (exit 2); only the last value was sent, without a word.
 - The README says how to install a copy that may reach Wallapop (mise) and what a `pip install .` copy can do. The `wallapop` file is no longer a standalone uv script: its header lacked `cli-session`, so it did not start, and a lone copy is refused by the installed-copy check anyway.
 - A repeated `--param` sends every value (`search` and the endpoint reads kept only the last one).
 - `--fields id api NAME` works; the value of `--fields` was taken for the command.

@@ -611,7 +611,11 @@ def query_pairs(items):
 
 
 def kv(items):
-    return dict(query_pairs(items))
+    pairs = query_pairs(items)
+    keys = [k.lower() for k, _ in pairs]  # header names ignore case
+    if twice := {k for k in keys if keys.count(k) > 1}:
+        raise CliError(f"{', '.join(sorted(twice))} given twice: only one value can be sent", 2)
+    return dict(pairs)
 
 
 def query_values(items):
@@ -1827,10 +1831,10 @@ for _n, (_m, _r, _mode) in ACTIONS.items():
     _q.add_argument("ids", nargs="*", help="values for the {} parts of the route, in order")
     _q.add_argument("--param", action="append", default=[], metavar="KEY=VALUE", help="query parameter (repeatable)")
     _q.later(body_args, _q, False, "JSON request body")
-    _q.add_argument("--header", action="append", default=[], metavar="KEY=VALUE", help="request header (repeatable)")
+    _q.add_argument("--header", action="append", default=[], metavar="KEY=VALUE", help="request header (repeatable, each KEY once)")
     if _mode == "dry-run":
-        _q.add_argument("--form", action="append", default=[], metavar="KEY=VALUE", help="form field (repeatable)")
-        _q.add_argument("--file", action="append", default=[], metavar="KEY=PATH", help="multipart upload field (repeatable)")
+        _q.add_argument("--form", action="append", default=[], metavar="KEY=VALUE", help="form field (repeatable, each KEY once)")
+        _q.add_argument("--file", action="append", default=[], metavar="KEY=PATH", help="multipart upload field (repeatable, each KEY once)")
 
 
 # --- task layer: the front door. Composites and the `listing` group; everything above stays reachable as `wallapop api NAME` or plain `wallapop NAME`.

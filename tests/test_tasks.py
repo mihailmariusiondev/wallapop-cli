@@ -430,6 +430,13 @@ def test_a_repeated_param_sends_every_value(cli, capsys, monkeypatch, argv):
     assert code == 0 and (query["brand"], query["order_by"]) == (["a", "b c"], ["closest"])
 
 
+@pytest.mark.parametrize("argv", [("create-claim", "--header", "X-A=1", "--header", "x-a=2"), ("create-claim", "--form", "a=1", "--form", "a=2"),
+                                  ("create-claim", "--file", f"a={__file__}", "--file", f"a={DOCS}/endpoints.txt"), ("profile-set", "--field", "gender=a", "--field", "gender=b")])
+def test_a_key_given_twice_is_refused_not_dropped(cli, capsys, monkeypatch, argv):
+    code, env = run(cli, capsys, monkeypatch, "--json", *argv)
+    assert (code, env["outcome"], cli.calls) == (2, "usage", []) and "given twice" in env["error"]["message"]
+
+
 def test_support_previews_both_requests_and_sends_nothing(cli, capsys, monkeypatch):
     code, env = run(cli, capsys, monkeypatch, "--json", "support", "hello support")
     reqs = env["data"]["requests"]
