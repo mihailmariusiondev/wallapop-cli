@@ -1645,7 +1645,7 @@ def argv_secret(args):
     return None
 
 
-WALKERS = (search, user_items, listings, favorites)  # commands whose request count grows with the data
+WALKERS = (search, user_items, listings, favorites, pending_reviews)  # commands whose request count grows with the data
 
 
 def limit(v):
@@ -1919,8 +1919,9 @@ def main():
         check_ids(args)
         ALL = getattr(args, "all", False)
         if args.dry_run and args.fn in WALKERS:  # rule 16: the estimate is the run's ceiling, nothing is sent
-            n = max_requests() if ALL else min(max_requests(), args.limit)
-            return out({"estimated_requests": n, "max_requests": max_requests(), "note": "upper bound: one row per page"}) or 0
+            asked = getattr(args, "limit", max_requests())  # a page has at least one row
+            n = max_requests() if ALL else min(max_requests(), asked)
+            return out({"estimated_requests": n, "max_requests": max_requests(), "note": "upper bound: a run stops at the end of the list"}) or 0
         COMMAND = "listing " + args.verb if hasattr(args, "verb") else args.cmd
         if opt := argv_secret(args):  # process arguments are visible to every local user and land in shell history
             raise CliError(f"{opt} carries a secret-looking key or value; refused", 2, hint="pass the JSON body with --data-stdin (auth headers come from the session; passwords: password-change --password-stdin)")

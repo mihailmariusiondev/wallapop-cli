@@ -379,3 +379,6 @@ def test_walker_dry_run_sends_nothing_and_estimates(cli, capsys, monkeypatch):
     assert code == 0 and result["data"]["estimated_requests"] == 20 and cli.calls == []
     code, result = run(cli, capsys, monkeypatch, "--json", "listings", "--all", "--dry-run")
     assert result["data"]["estimated_requests"] == 200 and cli.calls == []
+    for argv, sent in ((("pending-reviews",), 20), (("pending-reviews", "--all"), 200)):
+        code, result = run(cli, capsys, monkeypatch, "--json", *argv, "--dry-run")
+        assert (code, result["data"]["estimated_requests"], cli.calls) == (0, sent, []), argv
