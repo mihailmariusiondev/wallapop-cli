@@ -330,16 +330,23 @@ def test_delivery_and_chat_preserve_discovered_ids(cli, capsys, monkeypatch):
     assert result["data"][0]["status"] == "IN_TRANSIT" and result["data"][0]["item"] == "Example bundle"
 
 
-def test_empty_search_page_stops_and_preserves_cursor(cli, capsys, monkeypatch):
+def test_search_goes_past_empty_pages(cli, capsys, monkeypatch):
+    """`newest` pages by dates: the first pages can be empty and the matches come later."""
     from test_cli import fixture_body
 
-    response = fixture_body(cli, "search.json")
-    response["data"]["section"].update(items=[], title=None)
-    response["meta"] = {**(response.get("meta") or {}), "next_page": "opaque-next"}
-    cli.reply = lambda *_: Resp(200, response)
+    full, empty = fixture_body(cli, "search.json"), fixture_body(cli, "search.json")
+    empty["data"]["section"].update(items=[], title=None)
+    def pages(hit):
+        def reply(*_):
+            n = len(cli.calls)
+            return Resp(200, {**(full if n == hit else empty), "meta": {"next_page": f"page-{n}"}})
+        return reply
+    cli.reply = pages(8)
     code, result = run(cli, capsys, monkeypatch, "--json", "search", "exact title", "-n", "1")
-    assert code == 0 and result["data"] == [] and result["next_cursor"] == "opaque-next"
-    assert len(cli.calls) == 1
+    assert code == 0 and result["data"] and len(cli.calls) == 8 and result["next_cursor"] == "page-8"
+    cli.calls.clear(); cli.reply = pages(0)
+    code, result = run(cli, capsys, monkeypatch, "--json", "search", "exact title", "-n", "1")
+    assert code == 0 and result["data"] == [] and len(cli.calls) == 20 and result["next_cursor"] == "page-20"
 
 
 def test_empty_listing_page_stops_and_preserves_cursor(cli, capsys, monkeypatch):

@@ -882,7 +882,7 @@ def search(s, args):
         rows.extend(page)
         cursor = fields(d.get("meta")).get("next_page")
         if not isinstance(cursor, str): cursor = None
-        if not page or not cursor or (len(rows) >= args.limit and not ALL) or len(seen) >= max_requests():
+        if not cursor or (len(rows) >= args.limit and not ALL) or len(seen) >= max_requests():  # an empty page with a cursor is not the end: `newest` pages by dates
             break
         if cursor in seen: raise CliError("pagination cursor repeated", 4)
         seen.add(cursor)
@@ -1919,7 +1919,7 @@ def main():
         check_ids(args)
         ALL = getattr(args, "all", False)
         if args.dry_run and args.fn in WALKERS:  # rule 16: the estimate is the run's ceiling, nothing is sent
-            asked = {chats: 1, inbox: 2}.get(args.fn) or getattr(args, "limit", max_requests())  # the others: a page has at least one row
+            asked = {chats: 1, inbox: 2, search: max_requests()}.get(args.fn) or getattr(args, "limit", max_requests())  # a search page can be empty; the others have at least one row
             extra = 2 if args.fn is seller else 0  # the profile and the review summary, besides the listing pages
             n = extra + (max_requests() if ALL else min(max_requests(), asked))
             return out({"estimated_requests": n, "max_requests": max_requests() + extra, "note": "upper bound: a run stops at the end of the list"}) or 0
