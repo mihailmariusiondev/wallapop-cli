@@ -405,6 +405,10 @@ def test_walker_dry_run_sends_nothing_and_estimates(cli, capsys, monkeypatch):
     assert code == 0 and result["data"]["estimated_requests"] == 20 and cli.calls == []
     code, result = run(cli, capsys, monkeypatch, "--json", "listings", "--all", "--dry-run")
     assert result["data"]["estimated_requests"] == 200 and cli.calls == []
-    for argv, sent in ((("pending-reviews",), 20), (("pending-reviews", "--all"), 200), (("chats",), 1), (("inbox",), 2), (("inbox", "--all"), 200)):
+    for argv, sent in ((("pending-reviews",), 20), (("pending-reviews", "--all"), 200), (("chats",), 1), (("inbox",), 2), (("inbox", "--all"), 200), (("seller", "u1"), 12), (("seller", "u1", "-n", "500"), 22)):
         code, result = run(cli, capsys, monkeypatch, "--json", *argv, "--dry-run")
         assert (code, result["data"]["estimated_requests"], cli.calls) == (0, sent, []), argv
+    walk(cli)
+    page = cli.reply
+    cli.reply = lambda method, url: page(method, url) if url.endswith("/items") else Resp(200, {"id": "u1"})
+    assert run(cli, capsys, monkeypatch, "--json", "seller", "u1", "-n", "500")[0] == 0 and len(cli.calls) == 22  # the estimate is what the longest run sends
