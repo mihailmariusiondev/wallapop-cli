@@ -1684,11 +1684,12 @@ q = add("delivery-for", delivery_for, "shipping transaction between a user and a
 q = add("reviews", reviews, "reviews received (mine, or --user ID)"); q.add_argument("--user", help="user id (default: my account)"); q.add_argument("--page", "--cursor", type=int, default=0); q.add_argument("--order", default="creation_desc")
 q = add("review-create", review_create, "review the other party of a finished sale (real person: --dry-run first)"); q.add_argument("sale_id", metavar="ID", help="sale id (see pending-reviews), or the item id or chat id of that sale"); q.add_argument("--stars", type=int, choices=range(1, 6), required=True); q.add_argument("--comment", default="")
 paging(add("listings", listings, "my active listings (--sold: my sold ones)"), 50).add_argument("--sold", action="store_true", help="my sold listings instead")
+PHOTO_ORDER_HELP = "position sent with the photo; 0 does not make it the main photo: reorder with `wallapop api edit ITEM_ID --data JSON` (the whole item, photos in `pictures`)"
 q = add("edit", edit, "replace an existing listing with the complete edit payload")
 q.add_argument("id")
 body_args(q, True, "complete JSON item update; read item-edit and item-form-components first")
 q.add_argument("--photo", help="replace the main image in the same update")
-q = add("photo-add", photo_add, "append a photo to one of my listings"); q.add_argument("id"); q.add_argument("file"); q.add_argument("--order", type=int, required=True)
+q = add("photo-add", photo_add, "append a photo to one of my listings"); q.add_argument("id"); q.add_argument("file"); q.add_argument("--order", type=int, required=True, help=PHOTO_ORDER_HELP)
 q = add("photo-delete", photo_delete, "remove a photo (id from `item ID` images[].id)"); q.add_argument("id"); q.add_argument("picture_id")
 BUYER_HELP = "record an in-person sale to this user (an id of `listing buyers ITEM_ID`), so both can be reviewed"
 for c, h in (("reserve", "mark reserved, or clear with --clear"), ("sold", "mark sold outside Wallapop"), ("delete", "delete a listing"),
@@ -1840,7 +1841,7 @@ for _v, _c, _h in (("reserve", "reserve", "mark reserved"), ("unreserve", "reser
                    ("pause", "deactivate", "hide the listing (Wallapop PRO required)"), ("resume", "activate", "show an on-hold listing again if eligible"), ("renew", "reactivate", "renew an expired listing"), ("delete", "delete", "delete the listing")):
     q = add(_v, item_state, _h + " (write: previews unless --confirm)", parent=lsub, cmd=_c, clear=_v == "unreserve"); q.add_argument("id")
     if _v == "sold": q.add_argument("--buyer", metavar="USER_ID", help=BUYER_HELP)
-q = add("photo-add", photo_add, "append a photo (write: previews unless --confirm)", parent=lsub); q.add_argument("id"); q.add_argument("file"); q.add_argument("--order", type=int, required=True, help="position, 0 = main photo")
+q = add("photo-add", photo_add, "append a photo (write: previews unless --confirm)", parent=lsub); q.add_argument("id"); q.add_argument("file"); q.add_argument("--order", type=int, required=True, help=PHOTO_ORDER_HELP)
 q = add("photo-delete", photo_delete, "remove a photo (PICTURE_ID from `listing show` images[].id; write: previews unless --confirm)", parent=lsub); q.add_argument("id"); q.add_argument("picture_id")
 q = add("create", create_item, "new listing from the main photo and the complete item JSON (fields: fixture docs/fixtures/create-item.json; write: previews unless --confirm)", parent=lsub)
 q.add_argument("file"); body_args(q, True, "complete JSON item object")

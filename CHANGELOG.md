@@ -6,6 +6,7 @@
 - A repeated `--param` sends every value (`search` and the endpoint reads kept only the last one).
 - `--fields id api NAME` works; the value of `--fields` was taken for the command.
 - In text mode a list that is cut says so in one line on stderr, with the way to the rest (`--cursor TOKEN`, a larger `-n`, or the site's next page). `search` no longer ends its count with "(more: --cursor)", and `pending-reviews` names `--all` when sales were left unchecked. `--json` is unchanged.
+- The help of `photo-add --order` no longer promises that 0 is the main photo: on the site it was not. Reorder with the full update of `edit`.
 - `listing sold ITEM_ID --buyer USER_ID` (and `sold`) records an in-person sale to that user, as the web does when a buyer is picked (`POST /api/v3/sales`, type `F2F`, in place of "sold outside"), and prints the `sale_id` for `review-create`. Preview until `--confirm`.
 - `pending-reviews --all` exists: it reads the next pages of the sales lists back to `--days` and checks up to 98 sales (first page and 8 without it). The help named it and the parser refused it. `review-create` also finds a sale of a later page.
 - A missing, null or empty optional response field is no longer a warning (`inbox` printed seven on a normal read). A wrong type still warns and a required field still fails; `--strict-drift` reports absences too.
