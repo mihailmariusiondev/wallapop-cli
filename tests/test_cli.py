@@ -214,9 +214,9 @@ def test_every_command_has_help(cli):
     assert [n for n, q in sub.choices.items() if not (q.description or "").strip()] == []
 
 
-def test_drift_offline_checks_fixtures(cli, capsys, monkeypatch):
+def test_drift_offline_checks_the_inventory(cli, capsys, monkeypatch):
     code, env = run(cli, capsys, monkeypatch, "--json", "drift")
-    assert code == 0 and env["data"]["live"] is False and env["data"]["fixtures"] > 300 and env["data"]["drift"] is False and cli.calls == []
+    assert code == 0 and env["data"]["live"] is False and env["data"]["drift"] is False and cli.calls == []
     cli.LOCAL_COMMANDS = cli.LOCAL_COMMANDS - {"drift"}  # a command the inventory does not map is drift, not ok
     code, env = run(cli, capsys, monkeypatch, "--json", "drift")
     assert code == 0 and env["data"]["drift"] is True and env["data"]["commands_not_in_inventory"] == ["drift"]

@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Check or regenerate the command help block in the README."""
 import argparse
-import os
 import re
 import subprocess
 import sys
@@ -28,7 +27,6 @@ def update_readme(check):
 
 
 def main():
-    os.environ.pop("CLI_NO_ACTIONS", None)
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--readme", action="store_true", help="regenerate the README help")

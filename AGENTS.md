@@ -17,4 +17,4 @@ Skill: `skill/SKILL.md`
 - Optional config: `KEY=VALUE` lines in `$XDG_CONFIG_HOME/wallapop-cli/config` (template: `config.example`); the environment wins. Keys: `WALLAPOP_CHROME_PROFILE`, `WALLAPOP_COOKIE_FILE`, `WALLAPOP_STATE_DIR`, `WALLAPOP_MIN_REQUEST_GAP`, `WALLAPOP_BROWSER_CMD`, `WALLAPOP_USER_AGENT` (default: that Chrome's own), `WALLAPOP_PUBNUB_PUB`/`_SUB` (`reply`, `read`).
 - `WALLAPOP_STATE_DIR` holds the shared request clock and the 429/403 cool-down: one command at a time, never loop a live command.
 - `--live` commands (`doctor`, `drift`, `selftest`) hit the real site: by hand or a scheduled health probe only. Tests are offline (fictional fixtures).
-- Documented JSON fields in `docs/` and the README stay stable; `COVERAGE.md` says how `tools/` rebuilds the route inventory.
+- Documented JSON fields in `docs/` and the README stay stable; `COVERAGE.md` says how `tools/` finds the routes the inventory lacks.

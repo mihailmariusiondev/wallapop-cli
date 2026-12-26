@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Resolve every HTTP call in a downloaded web bundle into METHOD + concrete path template, with file:line:col.
-// usage: node resolve-routes.mjs wp BUNDLE_DIR > routes.jsonl   (needs `npm i acorn` next to it or in NODE_PATH)
+// usage: node resolve-routes.mjs wp BUNDLE_DIR > calls.jsonl   (needs `npm i acorn` next to it or in NODE_PATH)
 // Placeholders: {name} = function parameter / runtime value; {?expr} = could not be resolved statically (kept visible, never guessed).
 // shortcut: constant propagation only (const/var inits, helper functions, class fields, esbuild imports, webpack config.get keys); no loops/flow.
 import fs from "node:fs";

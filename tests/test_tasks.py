@@ -417,7 +417,7 @@ def test_a_repeated_param_sends_every_value(cli, capsys, monkeypatch, argv):
 
 
 @pytest.mark.parametrize("argv", [("create-claim", "--header", "X-A=1", "--header", "x-a=2"), ("create-claim", "--form", "a=1", "--form", "a=2"),
-                                  ("create-claim", "--file", f"a={__file__}", "--file", f"a={DOCS}/endpoints.txt"), ("profile-set", "--field", "gender=a", "--field", "gender=b")])
+                                  ("create-claim", "--file", f"a={__file__}", "--file", f"a={DOCS}/inventory.tsv"), ("profile-set", "--field", "gender=a", "--field", "gender=b")])
 def test_a_key_given_twice_is_refused_not_dropped(cli, capsys, monkeypatch, argv):
     code, env = run(cli, capsys, monkeypatch, "--json", *argv)
     assert (code, env["outcome"], cli.calls) == (2, "usage", []) and "given twice" in env["error"]["message"]

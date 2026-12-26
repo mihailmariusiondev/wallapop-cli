@@ -1,7 +1,7 @@
 #!/usr/bin/env -S python3 -I
 """Download a site's current web JavaScript bundles for tools/resolve-routes.mjs. The site is picked by argument.
 
-  python3 -I tools/fetch-bundles.py wp BUNDLE_DIR      # then: node tools/resolve-routes.mjs SITE BUNDLE_DIR > routes.jsonl
+  python3 -I tools/fetch-bundles.py wp BUNDLE_DIR      # then: node tools/resolve-routes.mjs SITE BUNDLE_DIR > calls.jsonl
 
 Unauthenticated GETs of public pages and static assets only, sequential, 1-2 s apart; stops on 403/429 (exit 5). Starts from the entry pages,
 follows every chunk the downloaded code names (Angular `./chunk-X.js`, Next.js `static/chunks/X.js`) on the

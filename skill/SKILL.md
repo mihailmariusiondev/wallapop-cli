@@ -30,11 +30,11 @@ Listing pause requires Wallapop PRO. Listing resume uses the web action for elig
 - `--json` and `--confirm` work before or after the command. A preview answers `outcome: "preview"` with `data.requests[]`. `reply` and `listing edit` mark fields resolved at execution in `data.deferred`.
 - Show the exact preview in chat first. A write is never retried: on exit 6 with `outcome: "unconfirmed"` (`error.write_happened: "unknown"`; a 403, 429 or challenge on the write too, after its cool-down) read the item or chat back before anything else; `error.writes[]` lists each request sent and whether it landed. Confirm a sent reply with `chat ID`; every further message is a separate approval.
 - Requests are paced 1-2 s apart across processes. Exit 5 (HTTP 403/429 or a Cloudflare challenge) halts every command for the `Retry-After` cool-down (`doctor` shows the end time); wait, do not work around it. Exits: `doctor --json` → `data.exit_codes`.
-- `wallapop --json drift --live` (no login) says whether the web version, bundle or the `categories` shape changed since the last check; on drift, rebuild the inventory as COVERAGE.md says before trusting old routes.
+- `wallapop --json drift --live` (no login) says whether the web version, bundle or the `categories` shape changed since the last check; on drift, update the inventory as COVERAGE.md says before trusting old routes.
 
 ## Advanced layer
 
-- `wallapop api --help` lists the endpoint commands with one line each; the repo maps each endpoint to its command and saved example in `docs/inventory.tsv` (check the fixture for account eligibility).
+- `wallapop api --help` lists the endpoint commands with one line each; the repo maps each endpoint to its command in `docs/inventory.tsv` and to its saved example in `docs/fixtures/` (check it for account eligibility).
 - Listing wizard: `upload-next-step`, `upload-draft-photo`, `item-form-components`, `create-item`; categories and brands from `categories` and `attributes-brand-options`.
 - `password-change --password-stdin` takes both passwords on stdin; never put a password in arguments.
 - A blocked or unverified read fixture gives the exact known request and the observed blocker or missing input.
