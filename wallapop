@@ -1178,9 +1178,21 @@ def saved_search_set(s, args):
 
 # --- chats ----------------------------------------------------------------------------------------
 
-def chat_rows(d, role=False):
+def chat_pages(s, args, others=0):
+    """One inbox page of --limit chats, or with --all every page up to the run's request ceiling, less the `others` the command sends. Returns (conversations, next_cursor)."""
+    found, cursor, seen = [], args.cursor, set()
+    while True:
+        if cursor in seen: raise CliError("pagination cursor repeated", 4)
+        seen.add(cursor)
+        d = get(s, "/bff/messaging/inbox", page_size=args.limit, max_messages=1, **({"from": cursor} if cursor else {}))
+        found += d["conversations"]
+        cursor = d.get("next_from")
+        if not (ALL and cursor and d["conversations"]) or len(seen) >= max_requests() - others: return found, cursor
+
+
+def chat_rows(conversations, role=False):
     rows = []
-    for c in d["conversations"]:
+    for c in conversations:
         messages = fields(c.get("messages")).get("messages")
         m = fields(messages[0]) if isinstance(messages, list) and messages else {}
         try:
@@ -1194,23 +1206,19 @@ def chat_rows(d, role=False):
 
 
 def inbox(s, args):
-    """Task: the inbox page plus the account's unread counter; --unread keeps only chats with unread messages."""
-    params = {"page_size": args.limit, "max_messages": 1}
-    if args.cursor: params["from"] = args.cursor
-    d = get(s, "/bff/messaging/inbox", **params)
-    rows = [r for r in chat_rows(d, role=True) if r["unread"] or not args.unread]
+    """Task: the inbox plus the account's unread counter; --unread keeps only chats with unread messages."""
+    found, cursor = chat_pages(s, args, others=1)
+    rows = [r for r in chat_rows(found, role=True) if r["unread"] or not args.unread]
     n = get(s, "/api/v3/instant-messaging/messages/unread")["unread_counter"]
-    out({"unread": n, "chats": rows, "truncated": bool(d.get("next_from")), "next_cursor": d.get("next_from") or None}, [f"{'*' if r['unread'] else ' '} {r['id']}  {r['last_at']}  {r['role']:<6} {r['with'][:18]:<18} | {r['item'][:40]:<40} | {r['last_from']}: {str(r['last'])[:60]!r}" for r in rows]
-        + [f"{n} unread messages, {len(rows)} chats shown"], next_cursor=d.get("next_from"))
+    out({"unread": n, "chats": rows, "truncated": bool(cursor), "next_cursor": cursor or None}, [f"{'*' if r['unread'] else ' '} {r['id']}  {r['last_at']}  {r['role']:<6} {r['with'][:18]:<18} | {r['item'][:40]:<40} | {r['last_from']}: {str(r['last'])[:60]!r}" for r in rows]
+        + [f"{n} unread messages, {len(rows)} chats shown"], next_cursor=cursor)
 
 
 def chats(s, args):
-    params = {"page_size": args.limit, "max_messages": 1}
-    if args.cursor: params["from"] = args.cursor
-    d = get(s, "/bff/messaging/inbox", **params)
-    rows = chat_rows(d)
+    found, cursor = chat_pages(s, args)
+    rows = chat_rows(found)
     out(rows, [f"{'*' if r['unread'] else ' '} {r['id']}  {r['last_at']}  {r['with'][:18]:<18} | {r['item'][:40]:<40} | {r['last_from']}: {str(r['last'])[:60]!r}" for r in rows]
-        + [f"{len(rows)} chats, {sum(1 for r in rows if r['unread'])} unread (* = unread)"], next_cursor=d.get("next_from"))
+        + [f"{len(rows)} chats, {sum(1 for r in rows if r['unread'])} unread (* = unread)"], next_cursor=cursor)
 
 
 def chat(s, args):
@@ -1645,7 +1653,7 @@ def argv_secret(args):
     return None
 
 
-WALKERS = (search, user_items, listings, favorites, pending_reviews)  # commands whose request count grows with the data
+WALKERS = (search, user_items, listings, favorites, chats, inbox, pending_reviews)  # commands whose request count grows with the data
 
 
 def limit(v):
@@ -1919,7 +1927,7 @@ def main():
         check_ids(args)
         ALL = getattr(args, "all", False)
         if args.dry_run and args.fn in WALKERS:  # rule 16: the estimate is the run's ceiling, nothing is sent
-            asked = getattr(args, "limit", max_requests())  # a page has at least one row
+            asked = {chats: 1, inbox: 2}.get(args.fn) or getattr(args, "limit", max_requests())  # the others: a page has at least one row
             n = max_requests() if ALL else min(max_requests(), asked)
             return out({"estimated_requests": n, "max_requests": max_requests(), "note": "upper bound: a run stops at the end of the list"}) or 0
         COMMAND = "listing " + args.verb if hasattr(args, "verb") else args.cmd

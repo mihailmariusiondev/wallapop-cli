@@ -374,11 +374,37 @@ def test_walkers_stop_at_20_requests_and_200_with_all(cli, capsys, monkeypatch, 
     assert code == 0 and len(cli.calls) == 200 and result["next_cursor"]
 
 
+def test_chats_and_inbox_all_walk_to_the_end_and_one_page_without_it(cli, capsys, monkeypatch):
+    from test_cli import fixture_body
+
+    chats, sent, last = fixture_body(cli, "chats.json"), [], 3
+    row = chats["conversations"][0]
+
+    def request(self, method, url, **kw):
+        if url.endswith("/unread"): return Resp(200, {"unread_counter": 0})
+        sent.append((kw.get("params") or {}).get("from"))
+        n = len(sent)
+        return Resp(200, {**chats, "conversations": [{**row, "hash": f"h{n}"}], "next_from": f"n{n}" if n < last else None})
+    monkeypatch.setattr(requests.Session, "request", request)
+    for name in ("chats", "inbox"):
+        rows = lambda env: [r["id"] for r in (env["data"]["chats"] if name == "inbox" else env["data"])]
+        sent.clear()
+        code, one = run(cli, capsys, monkeypatch, "--json", name, "-n", "30")
+        assert (code, rows(one), one["next_cursor"], sent) == (0, ["h1"], "n1", [None])  # -n stays the page size: scripts read this layout
+        sent.clear()
+        code, env = run(cli, capsys, monkeypatch, "--json", name, "--all")
+        assert (code, rows(env), env["next_cursor"], sent) == (0, ["h1", "h2", "h3"], None, [None, "n1", "n2"])
+    last = 999
+    for name, pages in (("chats", 200), ("inbox", 199)):  # inbox keeps one request for the unread counter
+        sent.clear()
+        assert run(cli, capsys, monkeypatch, "--json", name, "--all")[1]["next_cursor"] == f"n{pages}" and len(sent) == pages
+
+
 def test_walker_dry_run_sends_nothing_and_estimates(cli, capsys, monkeypatch):
     code, result = run(cli, capsys, monkeypatch, "--json", "listings", "-n", "500", "--dry-run")
     assert code == 0 and result["data"]["estimated_requests"] == 20 and cli.calls == []
     code, result = run(cli, capsys, monkeypatch, "--json", "listings", "--all", "--dry-run")
     assert result["data"]["estimated_requests"] == 200 and cli.calls == []
-    for argv, sent in ((("pending-reviews",), 20), (("pending-reviews", "--all"), 200)):
+    for argv, sent in ((("pending-reviews",), 20), (("pending-reviews", "--all"), 200), (("chats",), 1), (("inbox",), 2), (("inbox", "--all"), 200)):
         code, result = run(cli, capsys, monkeypatch, "--json", *argv, "--dry-run")
         assert (code, result["data"]["estimated_requests"], cli.calls) == (0, sent, []), argv
