@@ -1677,7 +1677,7 @@ def paging(q, limit_=30):
 
 add("selftest", selftest, "run every read task on fixtures; --live uses the actual site and discovers IDs").add_argument("--live", action="store_true", help="use the real site (read-only)")
 add("doctor", doctor, "offline check: cookie source, Chrome profile, session state, state paths, cool-down (no network, no login); --live adds one GET of the website session endpoint").add_argument("--live", action="store_true")
-add("drift", drift, "offline fixture check; --live: web version + bundle id vs the last seen, and one public read's shape vs its fixture (2 GETs, no login)").add_argument("--live", action="store_true", help="compare with the live site (2 anonymous GETs)")
+add("drift", drift, "offline check that every mapped command exists; --live: web version + bundle id vs the last seen, and one public read's shape vs its fixture (2 GETs, no login)").add_argument("--live", action="store_true", help="compare with the live site (2 anonymous GETs)")
 add("wallet", wallet, "wallet balance")
 q = paging(add("search", search, "search all of Wallapop: keywords + filters")); q.add_argument("keywords", nargs="?", default="")
 q.add_argument("--order", default="newest", choices=["newest", "most_relevance", "price_low_to_high", "price_high_to_low", "closest"]); q.add_argument("--min-price", type=float); q.add_argument("--max-price", type=float)
