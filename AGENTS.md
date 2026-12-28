@@ -8,7 +8,6 @@ Skill: `skill/SKILL.md`
 | Install | `uv sync --locked --group dev` |
 | Test | `uv run --locked pytest` |
 | Test one | `uv run --locked pytest tests/test_cli.py -k NAME` |
-| Command inventory | `uv run --locked python scripts/command-inventory.py --check`; after changing the command surface, `--readme` rewrites the README help |
 
 ## Runtime
 - Python 3.11+, uv; live requests are refused outside a mise install. Account commands use the session cookie in `WALLAPOP_COOKIE_FILE` (renewed by every login) or the user's Chrome profile files, re-read once when the session is missing or refused. No password login: that page needs a browser.

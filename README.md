@@ -28,7 +28,6 @@ Use a virtual environment if your system manages its Python installation.
 
 Use `wallapop COMMAND --help` for the full options for each command.
 
-<!-- command-inventory:start -->
 ```text
 usage: wallapop [-h] [--json] [--confirm] [--soft-drift] [--strict-drift]
                 [--fields A,B] [--dry-run] [--version]
@@ -161,7 +160,6 @@ options:
 
 Exit codes: 0 ok or offline preview; 1 local failure (bad local input, unexpected response shape); 2 usage; 3 authentication: no session or an expired one; 4 upstream unavailable or rejected; 5 blocked: HTTP 403/429 or browser challenge; cool-down stored, every later command halts; 6 a write that may have landed (unconfirmed: read it back, never retry). Every write previews offline unless --confirm (abbreviated flags are rejected). Pagination: -n/--limit N where listed, --cursor TOKEN (= next_cursor of the previous page); a run sends at most 20 requests, 200 with --all (which ignores --limit); --dry-run prints the estimate.
 ```
-<!-- command-inventory:end -->
 
 ```bash
 wallapop --json doctor
@@ -255,7 +253,7 @@ The verification run executed reads only. The examples marked **not executed by 
 
 ## Tests and packaging
 
-Run `uv run --locked --group dev pytest` for the offline suite with sockets blocked. Run `uv run --locked python scripts/command-inventory.py --check` to validate the generated command block. Use `--readme` to regenerate the block.
+Run `uv run --locked --group dev pytest` for the offline suite with sockets blocked.
 
 ## Public keys
 
