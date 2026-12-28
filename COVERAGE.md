@@ -24,7 +24,7 @@ Counts: 368 site routes in 368 inventory rows (195 reads executable, 173 writes 
 | Publish / edit / delete a listing, photos | `listing create`, `listing edit`, `listing delete`, `listing photo-add`, `listing photo-delete`, `item-form-components`, `upload-draft-photo` | done, writes unproven |
 | Reserve, mark sold, pause, resume, renew, bulk actions | `listing reserve|unreserve|sold|pause|resume|renew`, `reserve-items`, `activate-items`, `deactivate-items`, `bulk-delete`, `update-stock`, `update-sale-price` | done, writes unproven |
 | Promote: bumps, smart bump, scheduled bumps | `bumps`, `bumps-balance`, `bump-buy`, `bump-use`, `bump-schedule`, `smartbump`, `update-smart-bump` | done; purchases need a payment method (preview only) |
-| Sales and shipments as seller, tracking, cancel | `sales-ongoing`, `deliveries`, `delivery`, `accept-seller-delivery-request`, `update-seller-delivery-request`, `delivery-cancel`, `bff-sales-as-seller` | done |
+| Sales and shipments as seller, tracking, cancel | `sales-ongoing`, `deliveries`, `delivery`, `ship`, `accept-seller-delivery-request`, `update-seller-delivery-request`, `delivery-cancel`, `bff-sales-as-seller` | done |
 | Purchases and shipments as buyer | `deliveries --buyer`, `bff-sales-as-buyer`, `purchases`, `delivery-received`, `charge-cancel` | done |
 | Disputes and claims | `dispute`, `dispute-accept`, `dispute-escalate`, `open-delivery-dispute`, `create-claim`, `claim-status`, `upload-dispute-evidence` | done, writes unproven |
 | Reviews: write and pending | `review-create`, `pending-reviews`, `reviews`, `reviews-patch` | done, writes unproven; `reviews-patch` added now; `pending-reviews` checks `reviews-sales` per sale, `review-create` resolves item and chat ids to the sale |

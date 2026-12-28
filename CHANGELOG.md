@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add `ship REQUEST_ID`: how a sale can be sent (drop-off mode, carrier, my cost, limits). `--mode POST_OFFICE|HOME_PICKUP|CLICK_AND_COLLECT` chooses one and sends the web's own request; preview until `--confirm`. The example of `accept-seller-delivery-request` had `CARRIER_OFFICE`, a value the site does not take there.
+- An action of the shipment tracking may bring an icon (the button of the label does): it is no longer reported as drift.
 - `search` goes on past an empty page while the site gives a cursor, up to 20 requests (200 with `--all`): in its default order (`newest`) it stopped at the first one and said 0 results with matches further on.
 - `docs/fixtures/` keeps what something uses: 91 saved answers of reads that nothing replays and 92 examples with no established input are gone, 35 more keep only their request parameters, and the lists of the rest are cut to 2 rows plus every row with a new key. The samples stay in the git history.
 - The scripts and lists that rebuilt the inventory are gone: `docs/routes.jsonl`, `docs/actions.tsv`, `docs/contracts.tsv`, `docs/endpoints.txt`, `docs/live-evidence.tsv`, `scripts/removed-commands.tsv`, `scripts/build-response-schemas.py`, `tools/inventory.py` and `tools/probe-contracts.py`. `docs/COVERAGE.md` is now part of `COVERAGE.md`, which also says how to find new routes. The commands are the same; `wallapop api --help` lists some in another order.

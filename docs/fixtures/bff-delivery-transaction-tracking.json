@@ -39,6 +39,27 @@
             }
           },
           "icon": null
+        },
+        {
+          "title": "[REDACTED]",
+          "style": "[REDACTED]",
+          "state": "enabled",
+          "action": {
+            "action_type": "[REDACTED]",
+            "payload": {
+              "link_url": "[REDACTED]"
+            },
+            "analytics": {
+              "user_id": "[REDACTED]",
+              "request_id": "[REDACTED]",
+              "source": "Tracer",
+              "item_id": "[REDACTED]",
+              "user_type": "[REDACTED]"
+            }
+          },
+          "icon": {
+            "name": "qr_code"
+          }
         }
       ]
     },

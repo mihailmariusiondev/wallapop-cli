@@ -5,7 +5,7 @@
     "host": "api.wallapop.com",
     "path": "/api/v3/delivery/seller/requests/example-id/accept",
     "body": {
-      "drop_off_mode": "CARRIER_OFFICE",
+      "drop_off_mode": "POST_OFFICE",
       "carrier": "example-carrier",
       "transaction_id": "00000000-0000-4000-8000-000000000001"
     }

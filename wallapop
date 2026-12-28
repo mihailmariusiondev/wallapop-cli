@@ -1420,6 +1420,23 @@ def dispute(s, args):
     out(d, lines)
 
 
+def ship(s, args):
+    """Task: how a sale leaves, as the web's shipping screen does it: the options the site offers for this request; --mode picks one (POST seller/requests/ID/accept)."""
+    rid = urllib.parse.quote(args.id, safe="")
+    modes = [{"mode": m["drop_off_mode"], "carrier": det.get("carrier"), "seller_cost": money(m.get("seller_costs")), "restrictions": m.get("restrictions"), "office_missing": bool(det.get("selection_required") and not det.get("last_address_used"))}
+             for m in get(s, f"/api/v3/delivery/carrier-drop-off-mode/request/{rid}")["drop_off_modes"] for det in [fields(m.get(f"{m['drop_off_mode'].lower()}_details"))]]
+    if not args.mode:
+        if args.carrier: raise CliError("--carrier goes with --mode", 2)
+        return out(modes, [f"{m['mode']}  {m['carrier']}  costs me {m['seller_cost']} EUR  {m['restrictions'] or ''}" for m in modes] or ["the site offers no way to ship this request"])
+    found = [m for m in modes if m["mode"] == args.mode and args.carrier in (None, m["carrier"])]
+    if len(found) != 1:
+        raise CliError(f"{len(found)} options are {args.mode}{f' with {args.carrier}' if args.carrier else ''}", 2, hint="the site offers " + (", ".join(f"--mode {m['mode']} --carrier {m['carrier']}" for m in modes) or "none for this request"))
+    if not found[0]["carrier"]: raise drift_error("GET", "drop_off_modes", f"{args.mode} names no carrier")
+    if found[0]["office_missing"]: raise CliError(f"{args.mode} needs a drop-off office first", 2, hint="see `wallapop api bff-delivery-carrier-offices-dropoff --help` and `wallapop api add-carrier-office-address --help`")
+    call(s, "POST", f"/api/v3/delivery/seller/requests/{rid}/accept", json={"drop_off_mode": args.mode, "carrier": found[0]["carrier"], "transaction_id": str(uuid.uuid4())})
+    done(f"{args.id}: {args.mode} with {found[0]['carrier']}", request_id=args.id)
+
+
 def delivery_write(s, args):
     c = args.cmd
     if c == "delivery-cancel": call(s, "DELETE", f"/api/v3/delivery/transaction/{args.id}/cancel/by_seller")
@@ -1735,6 +1752,8 @@ for c, h in (("archive", "archive a conversation"), ("unarchive", "unarchive a c
     add(c, chat_state, h).add_argument("id")
 add("deliveries", deliveries, "ongoing shipments as seller (--buyer: as buyer)").add_argument("--buyer", action="store_true", help="shipments I am receiving instead")
 q = add("delivery", delivery, "tracking details of one shipment"); q.add_argument("id"); q.add_argument("--by", choices=["request", "transaction"], default="request")
+q = add("ship", ship, "how to send a sale: the options the site offers, or --mode to choose one"); q.add_argument("id", help="REQUEST_ID from deliveries")
+q.add_argument("--mode", choices=["POST_OFFICE", "HOME_PICKUP", "CLICK_AND_COLLECT"], help="choose this one: accepts the sale and creates the label"); q.add_argument("--carrier", help="when the mode has more than one")
 add("dispute", dispute, "a buyer's dispute on one of my shipments: status, claim, return").add_argument("id", help="REQUEST_ID from deliveries")
 add("dispute-accept", delivery_write, "accept a buyer's dispute (agree to the return)").add_argument("id", help="dispute id from `dispute`")
 q = add("dispute-escalate", delivery_write, "contest a buyer's dispute: Wallapop decides"); q.add_argument("id", help="dispute id from `dispute`"); q.add_argument("reason", help="60-1000 characters")
@@ -1868,6 +1887,7 @@ TASK_GROUPS = (
                      ("listing create FILE --data JSON", "publish a new listing from the complete item JSON"))),
     ("Sales and shipping", (("sales-ongoing", "ongoing sale requests"), ("deliveries [--buyer]", "ongoing shipments I send as seller; --buyer: the ones I am receiving as buyer"),
                             ("delivery REQUEST_ID [--by transaction]", "tracking of one shipment"),
+                            ("ship REQUEST_ID [--mode MODE]", "how a sale can be sent; --mode chooses one: accepts the sale and creates its label"),
                             ("dispute REQUEST_ID", "a buyer's dispute: status, claim, return deadline"), ("dispute-accept DISPUTE_ID", "accept it (agree to the return)"),
                             ("dispute-escalate DISPUTE_ID \"REASON\"", "contest it, Wallapop decides (60-1000 chars)"), ("reviews [--user USER_ID]", "reviews I received, or another user's"),
                             ("pending-reviews [--days N] [--all]", "sales I still have to review, with their SALE_ID"), ("review-create SALE_ID --stars 1-5 [--comment T]", "review the other party; SALE_ID from pending-reviews (an item or chat id of the sale also works)"))),
@@ -1879,7 +1899,7 @@ p.description = "Wallapop for agents and scripts: the web app's own API with you
     "\nWrites (reply, listing edit/reserve/sold/delete, favorite, block, review-create...) only preview: add --confirm to execute.\n"
     f"Advanced commands ({len(HELP)}): `wallapop api --help`; run one as `wallapop api NAME` (or plain `wallapop NAME`). Arguments: `wallapop COMMAND --help`.")
 
-LOCAL_COMMANDS = {"selftest", "doctor", "drift", "inbox", "seller", "pending-reviews", "listing", "dispute", "dispute-accept", "dispute-escalate", "support", "offer"}  # no route of their own (tasks compose mapped routes), so absent from docs/inventory.tsv
+LOCAL_COMMANDS = {"selftest", "doctor", "drift", "inbox", "seller", "pending-reviews", "listing", "ship", "dispute", "dispute-accept", "dispute-escalate", "support", "offer"}  # no route of their own (tasks compose mapped routes), so absent from docs/inventory.tsv
 SLUG = {1: "local_error", 2: "usage", 3: "auth", 4: "upstream_error", 5: "halted"}
 NEXT_STEP = {1: "check the input and the endpoint fixture", 2: "fix the arguments: wallapop COMMAND --help", 3: LOGIN_STEP,
              4: "retry once later if it was a read; a write is never retried", 5: "wait for the cool-down (doctor shows it); do not retry"}

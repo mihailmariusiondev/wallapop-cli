@@ -383,6 +383,24 @@ def test_dispute_reads_summary_from_tracking_deeplink_and_accept_previews(cli, c
     assert code == 2
 
 
+def test_ship_lists_the_options_and_sends_the_webs_own_choice(cli, capsys, monkeypatch):
+    mode = lambda name, carrier, **det: {"drop_off_mode": name, f"{name.lower()}_details": {"carrier": carrier, "last_address_used": None, "selection_required": False, **det}, "seller_costs": {"amount": 0.0, "currency": "EUR"}, "restrictions": "small"}
+    offers = [mode("POST_OFFICE", "EXAMPLE_POST"), mode("HOME_PICKUP", "EXAMPLE_VAN"), mode("HOME_PICKUP", "EXAMPLE_BIKE"), mode("CLICK_AND_COLLECT", "EXAMPLE_BOX", selection_required=True)]
+    routes(cli, {"/carrier-drop-off-mode/request/req1": {"drop_off_modes": offers}})
+    code, env = run(cli, capsys, monkeypatch, "--json", "ship", "req1")
+    assert code == 0 and [(m["mode"], m["carrier"], m["seller_cost"]) for m in env["data"]][:2] == [("POST_OFFICE", "EXAMPLE_POST", 0.0), ("HOME_PICKUP", "EXAMPLE_VAN", 0.0)]
+    code, env = run(cli, capsys, monkeypatch, "--json", "ship", "req1", "--mode", "POST_OFFICE")
+    sent = env["data"]["requests"][0]
+    wanted = json.loads((DOCS / "fixtures/accept-seller-delivery-request.json").read_text())["request"]
+    assert (code, env["outcome"], sent["method"]) == (0, "preview", wanted["method"]) and sent["url"].endswith("/api/v3/delivery/seller/requests/req1/accept")
+    assert sent["body"].keys() == wanted["body"].keys() and (sent["body"]["drop_off_mode"], sent["body"]["carrier"]) == (wanted["body"]["drop_off_mode"], "EXAMPLE_POST")
+    assert all(method == "GET" for method, *_ in cli.calls)
+    assert run(cli, capsys, monkeypatch, "--json", "ship", "req1", "--mode", "HOME_PICKUP", "--carrier", "EXAMPLE_BIKE")[1]["data"]["requests"][-1]["body"]["carrier"] == "EXAMPLE_BIKE"
+    for argv in (("--mode", "HOME_PICKUP"), ("--mode", "POST_OFFICE", "--carrier", "OTHER"), ("--mode", "CLICK_AND_COLLECT"), ("--carrier", "EXAMPLE_POST")):
+        code, env = run(cli, capsys, monkeypatch, "--json", "ship", "req1", *argv)
+        assert code == 2 and env["outcome"] == "usage"
+
+
 def test_hints_aliases_and_fields(cli, capsys, monkeypatch):
     for argv, fix in ((("--json", "listin"), "Did you mean `wallapop --json listing`?"), (("--json", "listings", "--sol"), "Did you mean `wallapop --json listings --sold`?"),
                       (("--json", "listing", "lst"), "Did you mean `wallapop --json listing list`?"),

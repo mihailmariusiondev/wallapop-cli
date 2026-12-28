@@ -114,6 +114,8 @@ Sales and shipping:
       ongoing shipments I send as seller; --buyer: the ones I am receiving as buyer
   delivery REQUEST_ID [--by transaction]
       tracking of one shipment
+  ship REQUEST_ID [--mode MODE]
+      how a sale can be sent; --mode chooses one: accepts the sale and creates its label
   dispute REQUEST_ID
       a buyer's dispute: status, claim, return deadline
   dispute-accept DISPUTE_ID
@@ -134,7 +136,7 @@ Maintenance:
       check all read tasks with fixtures or with the live site
 
 Writes (reply, listing edit/reserve/sold/delete, favorite, block, review-create...) only preview: add --confirm to execute.
-Advanced commands (375): `wallapop api --help`; run one as `wallapop api NAME` (or plain `wallapop NAME`). Arguments: `wallapop COMMAND --help`.
+Advanced commands (376): `wallapop api --help`; run one as `wallapop api NAME` (or plain `wallapop NAME`). Arguments: `wallapop COMMAND --help`.
 
 positional arguments:
   COMMAND
