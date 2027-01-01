@@ -378,6 +378,11 @@ TASK_GROUPS = (
 )
 
 
+HELP_NOTES = r"""- `chats`, `chat` and `unread` keep their layout for scripts.
+- `selftest --live`: exit 4 outcome drift names the field; an optional field of the wrong type only warns. `drift --live` reports a change: update the inventory (COVERAGE.md) before trusting old routes.
+- Endpoint to command: docs/inventory.tsv; docs/fixtures/NAME.json shows a request's inputs (no fixture: never established, or it takes none).
+- Listing wizard: upload-next-step, upload-draft-photo, item-form-components, create-item; categories and brands: categories, attributes-brand-options."""
+
 p.description = "Wallapop for agents and scripts: the web app's own API with your logged-in session.\n" + "".join(
     f"\n{g}:\n" + "".join(f"  {u}\n      {h}\n" for u, h in rows) for g, rows in TASK_GROUPS) + (
     "\nStart with `wallapop --json doctor` (offline). Never try a login to find out: the session renews by use and lapses after a month unused; with"
@@ -387,7 +392,7 @@ p.description = "Wallapop for agents and scripts: the web app's own API with you
     "Exit 5: wait out the cool-down (doctor shows it), never loop. pending-reviews: add --all when `unchecked` is above 0 or `truncated`.\n"
     "A run sends at most 20 requests and answers next_cursor (--cursor resumes); --all lifts it to 200 and ignores -n; never loop a live read.\n"
     "In a pipe use `set -o pipefail`, and never cut --json with head: use -n.\n"
-    f"Advanced commands ({len(HELP)}): `wallapop api --help`; run one as `wallapop api NAME` (or plain `wallapop NAME`). Arguments: `wallapop COMMAND --help`.")
+    f"Advanced commands ({len(HELP)}): `wallapop api --help`; run one as `wallapop api NAME` (or plain `wallapop NAME`). Arguments: `wallapop COMMAND --help`." + "\n" + HELP_NOTES)
 
 
 def fail(e):
