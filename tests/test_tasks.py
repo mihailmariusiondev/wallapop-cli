@@ -7,8 +7,8 @@ from urllib.parse import parse_qs
 
 import pytest
 import requests
-
-from test_cli import DOCS, Resp, cli, fixture_body, run  # noqa: F401  (cli is a fixture)
+from conftest import Resp
+from test_cli import DOCS, fixture_body, run
 
 EDIT_VIEW = {"id": "it1", "taxonomy": [{"id": "100"}, {"id": "12485"}], "location": {"latitude": 40.4, "longitude": -3.7},
              "shipping": {"user_allows_shipping": True, "cost_configuration_id": "cc1"}, "type_attributes": {"up_to_kg": {"value": "2.0"}},  # the edit view answers a string
@@ -346,7 +346,7 @@ def test_the_web_version_is_read_once_a_day(cli, monkeypatch, tmp_path):
 
 def test_a_missing_ad_is_not_worth_a_retry(cli, capsys, monkeypatch):
     for status, retryable in ((404, False), (502, True)):
-        cli.reply = lambda method, url: Resp(status)
+        cli.reply = lambda method, url, status=status: Resp(status)
         code, env = run(cli, capsys, monkeypatch, "--json", "item", "it1")
         assert (code, env["error"]["retryable"]) == (4, retryable)
 

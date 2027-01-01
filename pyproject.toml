@@ -7,7 +7,7 @@ license = "MIT"
 license-files = ["LICENSE"]
 keywords = ["wallapop", "cli", "agents", "marketplace"]
 requires-python = ">=3.11"
-dependencies = ["requests==2.34.2", "yt-dlp==2026.11.23", "cli-session @ git+https://github.com/mihailmariusiondev/cli-session@d5cc82c902300fa55abe18c05dacdce4bce75d2e"]
+dependencies = ["requests==2.34.2", "cli-session @ git+https://github.com/mihailmariusiondev/cli-session@cddc8d076c4f55ae123e18b930176275a1a4174b"]
 
 [project.scripts]
 wallapop = "wallapop_cli.cli:main"
@@ -22,12 +22,11 @@ allow-direct-references = true
 requires = ["hatchling==1.33.0"]
 build-backend = "hatchling.build"
 
-# The CLI stays one runnable file at the repo root; the wheel maps it (and the docs it reads) into a package.
+# The wheel carries the package and the docs it reads.
 [tool.hatch.build.targets.wheel]
-bypass-selection = true
+packages = ["wallapop_cli"]
 
 [tool.hatch.build.targets.wheel.force-include]
-"wallapop" = "wallapop_cli/cli.py"
 "docs" = "wallapop_cli/docs"
 
 [tool.pytest.ini_options]

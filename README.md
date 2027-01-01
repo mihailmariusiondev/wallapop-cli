@@ -88,8 +88,8 @@ My listings:
       detail plus views and favourites
   listing buyers ITEM_ID
       see who asked about this listing
-  listing edit ITEM_ID [--price EUR] [--title T] [--description D]
-      change a listing's price, title or description; offline preview
+  listing edit ITEM_ID [--price EUR] [--title T] [--description D] [--no-shipping]
+      change a listing's price, title or description, or turn its shipping off; offline preview
   listing reserve|unreserve ITEM_ID
       preview with listing reserve ITEM_ID or listing unreserve ITEM_ID
   listing sold ITEM_ID [--buyer USER_ID]
@@ -114,8 +114,8 @@ Sales and shipping:
       ongoing shipments I send as seller; --buyer: the ones I am receiving as buyer
   delivery REQUEST_ID [--by transaction]
       tracking of one shipment
-  ship REQUEST_ID [--mode MODE]
-      how a sale can be sent; --mode chooses one: accepts the sale and creates its label
+  ship REQUEST_ID [--mode MODE | --reject]
+      how a sale can be sent; --mode chooses one: accepts the sale and creates its label; --reject refuses it
   dispute REQUEST_ID
       a buyer's dispute: status, claim, return deadline
   dispute-accept DISPUTE_ID
@@ -135,7 +135,14 @@ Maintenance:
   selftest [--live]
       check all read tasks with fixtures or with the live site
 
+Start with `wallapop --json doctor` (offline). Never try a login to find out: the session renews by use and lapses after a month unused; with
+data.next_step set, the user signs in at es.wallapop.com in that Chrome.
+
 Writes (reply, listing edit/reserve/sold/delete, favorite, block, review-create...) only preview: add --confirm to execute.
+Add it only to the exact preview the user approved (each further message too). Exit 6: read the item or chat back, never resend.
+Exit 5: wait out the cool-down (doctor shows it), never loop. pending-reviews: add --all when `unchecked` is above 0 or `truncated`.
+A run sends at most 20 requests and answers next_cursor (--cursor resumes); --all lifts it to 200 and ignores -n; never loop a live read.
+In a pipe use `set -o pipefail`, and never cut --json with head: use -n.
 Advanced commands (376): `wallapop api --help`; run one as `wallapop api NAME` (or plain `wallapop NAME`). Arguments: `wallapop COMMAND --help`.
 
 positional arguments:

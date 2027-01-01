@@ -3,52 +3,18 @@ import argparse
 import csv
 import io
 import json
-import os
 import re
 import sys
-import types
 from pathlib import Path
 
 import pytest
 import requests
+from conftest import Cli, Resp
 
 ROOT = Path(__file__).resolve().parents[1]
-CLI = ROOT / "wallapop"
-CODE = compile(CLI.read_text(encoding="utf-8"), str(CLI), "exec")  # once: compiling per command was a quarter of the suite
+AFILE = ROOT / "pyproject.toml"  # any file that exists, for the commands that take one
 DOCS = ROOT / "docs"
 SENT = "ZZID"
-
-
-class Resp:
-    def __init__(self, status=200, body=None, headers=None):
-        self.status_code, self.body = status, {} if body is None else body
-        self.headers = {"content-type": "application/json", **(headers or {})}
-        self.text = json.dumps(self.body); self.content = self.text.encode()
-
-    def json(self):
-        return self.body
-
-
-@pytest.fixture
-def cli(tmp_path, monkeypatch):
-    """A fresh CLI module per test (its globals collect previews), state in tmp, a recording transport and a fake login."""
-    monkeypatch.setenv("WALLAPOP_STATE_DIR", str(tmp_path))
-    monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path))  # never the real user config
-    monkeypatch.setenv("XDG_DATA_HOME", str(tmp_path))  # nor the real default cookie jar
-    monkeypatch.setenv("WALLAPOP_CHROME_PROFILE", str(tmp_path / "no-chrome"))
-    monkeypatch.delenv("WALLAPOP_COOKIE_FILE", raising=False)
-    monkeypatch.setenv("WALLAPOP_PUBNUB_PUB", "pub"); monkeypatch.setenv("WALLAPOP_PUBNUB_SUB", "sub")
-    m = types.ModuleType("wallapop_under_test"); m.__file__ = str(CLI)
-    exec(CODE, m.__dict__)
-    m.calls, m.reply = [], lambda method, url: Resp()
-
-    def request(self, method, url, **kw):
-        m.calls.append((method.upper(), url))
-        return m.reply(method.upper(), url)
-    monkeypatch.setattr(requests.Session, "request", request)
-    m.real_login, m.login = m.login, lambda source=None: requests.Session()
-    m.time = types.SimpleNamespace(sleep=lambda s: None, time=__import__("time").time)
-    return m
 
 
 def run(m, capsys, monkeypatch, *argv):
@@ -65,7 +31,7 @@ def argv_for(m, name):
     for a in sub._actions:
         if isinstance(a, argparse._HelpAction) or (name in m.ACTIONS and not a.option_strings):
             continue
-        val = str(next(iter(a.choices))) if a.choices else "1" if a.type in (int, float) else str(CLI) if a.dest in ("file", "files", "photo") else SENT
+        val = str(next(iter(a.choices))) if a.choices else "1" if a.type in (int, float) else str(AFILE) if a.dest in ("file", "files", "photo") else SENT
         if a.option_strings:
             if a.dest == "data": out += ["--data", "{}"]
             elif a.required: out += [a.option_strings[0]] + ([] if a.nargs == 0 else [val])
@@ -230,15 +196,11 @@ def test_settings_env_then_config_file_then_default(tmp_path, monkeypatch):
         monkeypatch.delenv(name, raising=False)
     monkeypatch.setenv("WALLAPOP_BROWSER_CMD", "from-env")
 
-    def load():
-        m = types.ModuleType("wallapop_config_test"); m.__file__ = str(CLI)
-        exec(CODE, m.__dict__)
-        return m
-    m = load()
+    m = Cli()
     assert (m.PROFILE, m.BROWSER_CMD) == ("/p/from-file", "from-env")
     assert m.STATE.endswith("/.local/state/wallapop-cli")
     monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path / "none"))
-    assert load().PROFILE.endswith("/.config/google-chrome")
+    assert Cli().PROFILE.endswith("/.config/google-chrome")
 
 
 @pytest.mark.parametrize("argv", [

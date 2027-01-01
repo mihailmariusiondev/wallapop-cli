@@ -1,14 +1,14 @@
 """Recorded read schemas, request failure guidance and access-token renewal."""
 
 import base64
-from copy import deepcopy
 import json
 import sys
+from copy import deepcopy
 
 import pytest
 import requests
-
-from test_cli import Resp, cli, run  # noqa: F401
+from conftest import Resp
+from test_cli import run
 
 
 def bearer(exp):
@@ -394,7 +394,7 @@ def test_chats_and_inbox_all_walk_to_the_end_and_one_page_without_it(cli, capsys
         return Resp(200, {**chats, "conversations": [{**row, "hash": f"h{n}"}], "next_from": f"n{n}" if n < last else None})
     monkeypatch.setattr(requests.Session, "request", request)
     for name in ("chats", "inbox"):
-        rows = lambda env: [r["id"] for r in (env["data"]["chats"] if name == "inbox" else env["data"])]
+        rows = lambda env, name=name: [r["id"] for r in (env["data"]["chats"] if name == "inbox" else env["data"])]
         sent.clear()
         code, one = run(cli, capsys, monkeypatch, "--json", name, "-n", "30")
         assert (code, rows(one), one["next_cursor"], sent) == (0, ["h1"], "n1", [None])  # -n stays the page size: scripts read this layout

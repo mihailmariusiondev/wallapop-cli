@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- The code is a package, `wallapop_cli/`, not one file; the commands are the same.
+- The Chrome profile's cookies are read by `cli-session` (which pins `yt-dlp`); an expired cookie in Chrome now reads as missing, not expired.
+- Every live request is added to the shared request count of `cli-session` (0.2.0) and waits there when a cap is set and full; previews are not counted.
+- Add `ship REQUEST_ID --reject` (reject a sale request) and `listing edit ITEM_ID --no-shipping` (turn shipping off on a listing); both preview until `--confirm`.
+- A settings or cool-down file that cannot be read is said on stderr instead of passing in silence.
+- What was only in the agent skill is in `--help` (`wallapop --help`, `wallapop edit --help`, `wallapop review-create --help`).
 - Add `ship REQUEST_ID`: how a sale can be sent (drop-off mode, carrier, my cost, limits). `--mode POST_OFFICE|HOME_PICKUP|CLICK_AND_COLLECT` chooses one and sends the web's own request; preview until `--confirm`. The example of `accept-seller-delivery-request` had `CARRIER_OFFICE`, a value the site does not take there.
 - An action of the shipment tracking may bring an icon (the button of the label does): it is no longer reported as drift.
 - `search` goes on past an empty page while the site gives a cursor, up to 20 requests (200 with `--all`): in its default order (`newest`) it stopped at the first one and said 0 results with matches further on.

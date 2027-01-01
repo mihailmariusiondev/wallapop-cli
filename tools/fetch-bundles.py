@@ -8,7 +8,15 @@ follows every chunk the downloaded code names (Angular `./chunk-X.js`, Next.js `
 site's static host. Hashed filenames never change content, so files already in BUNDLE_DIR are not fetched again. Writes BUNDLE_DIR/manifest.tsv
 (file, url, sha256, bytes) and prints the bundle id (sha256 of the sorted manifest) so two runs can be compared.
 """
-import hashlib, os, random, re, sys, time, urllib.error, urllib.parse, urllib.request
+import hashlib
+import os
+import random
+import re
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
 
 SITES = {
     "wp": (["https://es.wallapop.com/", "https://es.wallapop.com/app/catalog/published"], "web-static.wallapop.com"),

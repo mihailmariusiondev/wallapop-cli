@@ -10,8 +10,8 @@ import time
 import types
 
 import pytest
-
-from test_cli import Resp, cli, run  # noqa: F401  (cli is a fixture)
+from conftest import Resp
+from test_cli import run
 
 
 def cookie_file(cli, tmp_path, monkeypatch, *, expires=None, name=None):
